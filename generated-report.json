@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-13",
+  "date": "2026-11-14",
   "snippets": 0,
   "guides": 0,
   "products": 0,
@@ -7,42 +7,52 @@
   "lessons": 0,
   "dropped": [
     {
-      "type": "snippet-item",
-      "errs": [
-        "Bad control character in string literal in JSON at position 2289 (line 51 column 761)"
-      ]
-    },
-    {
-      "type": "guide",
-      "slug": "custom-sticky-add-to-cart-bar-dawn",
+      "type": "snippet",
+      "id": "tiered-quantity-discounts",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
-      "type": "product-php-item",
+      "type": "snippet",
+      "id": "delivery-estimator",
       "errs": [
-        "Bad control character in string literal in JSON at position 12462 (line 12 column 11972)"
+        "duplicate id"
+      ]
+    },
+    {
+      "type": "guide",
+      "slug": "build-sticky-add-to-cart-bar-liquid",
+      "errs": [
+        "reviewer rejected"
       ]
     },
     {
       "type": "product-php",
-      "slug": "micro-invoice-generator",
+      "slug": "uptime-pulse-status-monitor",
+      "errs": [
+        "reviewer rejected"
+      ]
+    },
+    {
+      "type": "product-php",
+      "slug": "php-invoice-receipt-generator",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
       "type": "product-html",
-      "slug": "solis-solar-energy-landing",
+      "slug": "voltpulse-eco-saas-landing",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
-      "type": "product-ebook-item",
+      "type": "product-ebook",
+      "slug": "shopify-liquid-performance-optimization",
       "errs": [
-        "LLM 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+        "reviewer rejected"
       ]
     }
   ]
