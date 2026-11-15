@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "snippets": 0,
   "guides": 0,
   "products": 0,
@@ -8,7 +8,14 @@
   "dropped": [
     {
       "type": "snippet",
-      "id": "tiered-quantity-discounts",
+      "id": "delivery-estimator",
+      "errs": [
+        "duplicate id"
+      ]
+    },
+    {
+      "type": "snippet",
+      "id": "free-shipping-progress",
       "errs": [
         "reviewer rejected"
       ]
@@ -17,40 +24,38 @@
       "type": "snippet",
       "id": "delivery-estimator",
       "errs": [
-        "duplicate id"
+        "reviewer rejected"
       ]
     },
     {
       "type": "guide",
-      "slug": "build-sticky-add-to-cart-bar-liquid",
+      "slug": "estimated-delivery-date-shopify-liquid",
       "errs": [
         "reviewer rejected"
+      ]
+    },
+    {
+      "type": "product-php-item",
+      "errs": [
+        "Expected ',' or '}' after property value in JSON at position 8141 (line 16 column 6298)"
       ]
     },
     {
       "type": "product-php",
-      "slug": "uptime-pulse-status-monitor",
+      "slug": "php-uptime-status-monitor",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
-      "type": "product-php",
-      "slug": "php-invoice-receipt-generator",
+      "type": "product-html-item",
       "errs": [
-        "reviewer rejected"
-      ]
-    },
-    {
-      "type": "product-html",
-      "slug": "voltpulse-eco-saas-landing",
-      "errs": [
-        "reviewer rejected"
+        "Bad escaped character in JSON at position 40186 (line 20 column 2377)"
       ]
     },
     {
       "type": "product-ebook",
-      "slug": "shopify-liquid-performance-optimization",
+      "slug": "shopify-theme-performance-guide",
       "errs": [
         "reviewer rejected"
       ]
