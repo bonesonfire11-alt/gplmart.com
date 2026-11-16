@@ -42,5 +42,52 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "sticky-add-to-cart-bar-dawn-theme",
+    "title": "How to Build a Sticky Add to Cart Bar for Shopify Dawn",
+    "excerpt": "Boost mobile conversions by adding a lightweight, single-file sticky add-to-cart bar to your Shopify Dawn theme.",
+    "date": "2024-03-28",
+    "readMin": 5,
+    "tag": "Conversion",
+    "blocks": [
+      {
+        "p": "Standard product pages lose conversions when mobile customers scroll past the main buy button. A sticky add-to-cart bar keeps your call-to-action permanently visible as buyers read product descriptions and reviews."
+      },
+      {
+        "h": "Create the Single-File OS 2.0 Section"
+      },
+      {
+        "p": "In your Shopify Theme Editor, navigate to Edit Code. Under the Sections directory, create a new file named sticky-add-to-cart.liquid. Paste the markup below to construct the structural markup for your bar."
+      },
+      {
+        "code": {
+          "lang": "liquid",
+          "code": "{% comment %}\n  Sticky Add to Cart Bar - GPLMart Section Pattern\n{% endcomment %}\n\n{% if product.available %}\n  <div class=\"sticky-atc-bar\" id=\"StickyAddToCart-{{ section.id }}\">\n    <div class=\"sticky-atc-container\">\n      <div class=\"sticky-atc-info\">\n        {% if product.featured_image %}\n          <img src=\"{{ product.featured_image | image_url: width: 100 }}\" alt=\"{{ product.title | escape }}\" width=\"40\" height=\"40\" loading=\"lazy\">\n        {% endif %}\n        <div>\n          <p class=\"sticky-atc-title\">{{ product.title }}</p>\n          <p class=\"sticky-atc-price\">{{ product.selected_or_first_available_variant.price | money }}</p>\n        </div>\n      </div>\n      <form method=\"post\" action=\"/cart/add\" class=\"sticky-atc-form\">\n        <input type=\"hidden\" name=\"id\" value=\"{{ product.selected_or_first_available_variant.id }}\">\n        <button type=\"submit\" class=\"sticky-atc-button button button--primary\">\n          {{ 'products.product.add_to_cart' | t | default: 'Add to Cart' }}\n        </button>\n      </form>\n    </div>\n  </div>\n{% endif %}"
+        }
+      },
+      {
+        "h": "Attach CSS Styles and Scroll Detection"
+      },
+      {
+        "p": "Keep your code encapsulated by placing CSS and JS inside Liquid standard asset tags directly within the same section file. This ensures asset loading only triggers on product pages."
+      },
+      {
+        "code": {
+          "lang": "liquid",
+          "code": "{% stylesheet %}\n  .sticky-atc-bar {\n    position: fixed;\n    bottom: 0;\n    left: 0;\n    right: 0;\n    background: #ffffff;\n    border-top: 1px solid #e2e8f0;\n    padding: 12px 20px;\n    z-index: 99;\n    transform: translateY(100%);\n    transition: transform 0.3s ease-in-out;\n  }\n  .sticky-atc-bar.is-visible {\n    transform: translateY(0);\n  }\n  .sticky-atc-container {\n    max-width: 1200px;\n    margin: 0 auto;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n  }\n  .sticky-atc-info {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n  }\n  .sticky-atc-title {\n    font-weight: 600;\n    margin: 0;\n    font-size: 0.9rem;\n  }\n  .sticky-atc-price {\n    margin: 0;\n    font-size: 0.85rem;\n    opacity: 0.8;\n  }\n{% endstylesheet %}\n\n{% javascript %}\n  document.addEventListener('DOMContentLoaded', () => {\n    const bar = document.querySelector('.sticky-atc-bar');\n    if (!bar) return;\n    window.addEventListener('scroll', () => {\n      if (window.scrollY > 400) {\n        bar.classList.add('is-visible');\n      } else {\n        bar.classList.remove('is-visible');\n      }\n    });\n  });\n{% endjavascript %}"
+        }
+      },
+      {
+        "h": "Integration Steps"
+      },
+      {
+        "list": [
+          "Open your theme customizer and add the new Sticky Add to Cart section to your default product template.",
+          "Verify scroll activation thresholds on smaller mobile screens.",
+          "Check for z-index conflicts with live chat widgets or cookie notification popups."
+        ]
+      }
+    ]
   }
 ]

@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-15",
+  "date": "2026-11-16",
   "snippets": 0,
-  "guides": 0,
+  "guides": 1,
   "products": 0,
   "ebooks": 0,
   "lessons": 0,
@@ -15,21 +15,7 @@
     },
     {
       "type": "snippet",
-      "id": "free-shipping-progress",
-      "errs": [
-        "reviewer rejected"
-      ]
-    },
-    {
-      "type": "snippet",
       "id": "delivery-estimator",
-      "errs": [
-        "reviewer rejected"
-      ]
-    },
-    {
-      "type": "guide",
-      "slug": "estimated-delivery-date-shopify-liquid",
       "errs": [
         "reviewer rejected"
       ]
@@ -37,25 +23,26 @@
     {
       "type": "product-php-item",
       "errs": [
-        "Expected ',' or '}' after property value in JSON at position 8141 (line 16 column 6298)"
+        "Expected ',' or '}' after property value in JSON at position 7532 (line 12 column 6936)"
       ]
     },
     {
       "type": "product-php",
-      "slug": "php-uptime-status-monitor",
+      "slug": "php-status-page-monitor",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
-      "type": "product-html-item",
+      "type": "product-html",
+      "slug": "podflow-ai-audio-landing",
       "errs": [
-        "Bad escaped character in JSON at position 40186 (line 20 column 2377)"
+        "reviewer rejected"
       ]
     },
     {
       "type": "product-ebook",
-      "slug": "shopify-theme-performance-guide",
+      "slug": "shopify-liquid-performance-manual",
       "errs": [
         "reviewer rejected"
       ]
