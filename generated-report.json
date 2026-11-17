@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-16",
+  "date": "2026-11-17",
   "snippets": 0,
-  "guides": 1,
+  "guides": 0,
   "products": 0,
   "ebooks": 0,
   "lessons": 0,
@@ -17,32 +17,40 @@
       "type": "snippet",
       "id": "delivery-estimator",
       "errs": [
+        "duplicate id"
+      ]
+    },
+    {
+      "type": "guide",
+      "slug": "custom-trust-badges-liquid-section",
+      "errs": [
         "reviewer rejected"
       ]
     },
     {
-      "type": "product-php-item",
+      "type": "product-php",
+      "slug": "simple-invoice-generator",
       "errs": [
-        "Expected ',' or '}' after property value in JSON at position 7532 (line 12 column 6936)"
+        "README.md too short for ebook content"
       ]
     },
     {
       "type": "product-php",
-      "slug": "php-status-page-monitor",
+      "slug": "php-uptime-ssl-monitor",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
       "type": "product-html",
-      "slug": "podflow-ai-audio-landing",
+      "slug": "vortex-ai-video-studio",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
       "type": "product-ebook",
-      "slug": "shopify-liquid-performance-manual",
+      "slug": "shopify-theme-extension-guide",
       "errs": [
         "reviewer rejected"
       ]
