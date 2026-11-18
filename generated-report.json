@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-17",
+  "date": "2026-11-18",
   "snippets": 0,
   "guides": 0,
   "products": 0,
@@ -7,52 +7,61 @@
   "lessons": 0,
   "dropped": [
     {
-      "type": "snippet",
-      "id": "delivery-estimator",
+      "type": "snippet-item",
       "errs": [
-        "duplicate id"
+        "LLM 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
       ]
     },
     {
       "type": "snippet",
-      "id": "delivery-estimator",
+      "id": "progress-bar-purchase",
       "errs": [
-        "duplicate id"
+        "reviewer rejected"
       ]
     },
     {
-      "type": "guide",
-      "slug": "custom-trust-badges-liquid-section",
+      "type": "snippet",
+      "id": "progress-bar-purchase",
       "errs": [
         "reviewer rejected"
+      ]
+    },
+    {
+      "type": "guides-batch",
+      "errs": [
+        "fetch failed"
+      ]
+    },
+    {
+      "type": "product-php-item",
+      "errs": [
+        "Expected ',' or '}' after property value in JSON at position 6798 (line 12 column 6278)"
       ]
     },
     {
       "type": "product-php",
-      "slug": "simple-invoice-generator",
-      "errs": [
-        "README.md too short for ebook content"
-      ]
-    },
-    {
-      "type": "product-php",
-      "slug": "php-uptime-ssl-monitor",
+      "slug": "litestatus-php-uptime-monitor",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
-      "type": "product-html",
-      "slug": "vortex-ai-video-studio",
+      "type": "product-html-item",
       "errs": [
-        "reviewer rejected"
+        "Bad escaped character in JSON at position 6118 (line 12 column 5581)"
       ]
     },
     {
       "type": "product-ebook",
-      "slug": "shopify-theme-extension-guide",
+      "slug": "shopify-custom-sections-masterclass",
       "errs": [
         "reviewer rejected"
+      ]
+    },
+    {
+      "type": "lessons-batch",
+      "errs": [
+        "fetch failed"
       ]
     }
   ]
