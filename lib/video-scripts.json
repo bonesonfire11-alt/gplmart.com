@@ -1,0 +1,211 @@
+{
+  "liquid-snippets/foundations/what-is-liquid": {
+    "title": "What Liquid Actually Is (and Isn't)",
+    "script": "If you're building Shopify themes, Liquid is the bridge between your store's database and what your customers actually see. Created by Shopify, Liquid is an open-source, server-side templating language. Think of it as a secure middleman that fetches dynamic data—like product titles, prices, and inventory levels—and injects it directly into your HTML markup before the page hits the browser. But here's what Liquid isn't: it's not a full-fledged programming language like Ruby or JavaScript. You can't write to a database, modify server files, or listen for browser events like clicks or scrolls with pure Liquid. Because it runs in a sandboxed environment, it keeps Shopify stores safe and fast. When a shopper requests a page, Shopify processes all the Liquid tags on the server, outputs standard HTML and CSS, and serves that result to the client. Understanding this server-rendered boundary is the single most important mental model for theme development. Once you realize Liquid only prepares the HTML snapshot, building custom Shopify experiences becomes second nature.",
+    "captions": [
+      {
+        "start": 0,
+        "end": 3.5,
+        "text": "If you're building Shopify themes, Liquid is the bridge"
+      },
+      {
+        "start": 3.5,
+        "end": 7,
+        "text": "between your store's database and what customers see."
+      },
+      {
+        "start": 7,
+        "end": 10.5,
+        "text": "Liquid is an open-source, server-side templating language."
+      },
+      {
+        "start": 10.5,
+        "end": 14.5,
+        "text": "Think of it as a secure middleman fetching dynamic data"
+      },
+      {
+        "start": 14.5,
+        "end": 18,
+        "text": "like product titles, prices, and inventory levels."
+      },
+      {
+        "start": 18,
+        "end": 22,
+        "text": "It injects this data into HTML before hitting the browser."
+      },
+      {
+        "start": 22,
+        "end": 26,
+        "text": "But Liquid isn't a full programming language like JavaScript."
+      },
+      {
+        "start": 26,
+        "end": 30.5,
+        "text": "You can't write to databases or handle click events with it."
+      },
+      {
+        "start": 30.5,
+        "end": 34.5,
+        "text": "Because it's sandboxed, it keeps stores safe and fast."
+      },
+      {
+        "start": 34.5,
+        "end": 39,
+        "text": "Shopify processes Liquid on the server to output standard HTML."
+      },
+      {
+        "start": 39,
+        "end": 43,
+        "text": "This server-rendered boundary is key for theme development."
+      },
+      {
+        "start": 43,
+        "end": 47.5,
+        "text": "Once you understand this snapshot model, everything clicks."
+      }
+    ],
+    "lesson": "liquid-snippets/foundations/what-is-liquid",
+    "generated": "2026-11-16"
+  },
+  "liquid-snippets/foundations/theme-anatomy": {
+    "title": "Shopify Theme Architecture & Render Order Explained",
+    "script": "Ever wonder what actually happens under the hood when a Shopify page loads? It all comes down to four key folders and a precise render order. First, Shopify starts with the layout folder, usually loading theme.liquid. Think of this as the outer shell—it contains your document head, global scripts, header, and footer. Inside that layout shell, Shopify injects a template based on the current URL, such as product.json or collection.json. Modern templates are mostly JSON files that define which sections to display. Sections live in the sections folder. They are modular, customizable building blocks like hero banners, product grids, or rich text blocks that merchants can rearrange in the theme editor. Finally, sections call snippets from the snippets folder. Snippets are bite-sized, reusable pieces of code—like star ratings, price tags, or SVG icons—loaded using the liquid render tag. To recap the render order: the layout wraps everything, the template defines the page structure, sections build the content blocks, and snippets handle the micro-details. Master this flow, and you can edit any Shopify theme effortlessly.",
+    "captions": [
+      {
+        "start": 0,
+        "end": 4,
+        "text": "Ever wonder what happens under the hood when Shopify loads?"
+      },
+      {
+        "start": 4,
+        "end": 7.5,
+        "text": "It comes down to four key folders and render order."
+      },
+      {
+        "start": 7.5,
+        "end": 13,
+        "text": "Shopify starts with the layout folder, usually theme.liquid."
+      },
+      {
+        "start": 13,
+        "end": 18.5,
+        "text": "This outer shell holds the HTML head, header, and footer."
+      },
+      {
+        "start": 18.5,
+        "end": 24.5,
+        "text": "Inside the layout, Shopify injects a template based on URL."
+      },
+      {
+        "start": 24.5,
+        "end": 30.5,
+        "text": "Templates like product.json define which sections to render."
+      },
+      {
+        "start": 30.5,
+        "end": 37,
+        "text": "Sections live in the sections folder as modular building blocks."
+      },
+      {
+        "start": 37,
+        "end": 43.5,
+        "text": "Merchants can customize and reorder them in the editor."
+      },
+      {
+        "start": 43.5,
+        "end": 49.5,
+        "text": "Finally, sections call reusable snippets from the snippets folder."
+      },
+      {
+        "start": 49.5,
+        "end": 56,
+        "text": "Snippets handle micro-details like star ratings or SVG icons."
+      },
+      {
+        "start": 56,
+        "end": 62.5,
+        "text": "Layout wraps everything, templates structure the page,"
+      },
+      {
+        "start": 62.5,
+        "end": 68,
+        "text": "sections build the content, and snippets handle smaller details."
+      },
+      {
+        "start": 68,
+        "end": 73,
+        "text": "Master this flow to edit any Shopify theme effortlessly."
+      }
+    ],
+    "lesson": "liquid-snippets/foundations/theme-anatomy",
+    "generated": "2026-11-16"
+  },
+  "liquid-snippets/foundations/liquid-syntax-crash-course": {
+    "title": "Liquid Syntax Crash Course: Objects, Filters, Tags",
+    "script": "Master Liquid by understanding just three core building blocks: double curly braces for objects, pipes for filters, and curly-percent symbols for logic tags. Objects bring your data directly to the screen. Standard properties like product dot title print specific values, while global objects like shop dot name give you context anywhere in your store. Filters take that raw data and transform it on the fly. By adding a pipe character after an object, you can format currencies with the money filter, alter text cases, or reformat dates. You can even chain multiple filters together, processing data sequentially from left to right. Finally, tags handle control flow without rendering output directly. You will rely on if statements for conditional display, for loops to iterate through collection products, and render tags to keep your snippet code clean and modular. Master these three syntax patterns, and you can comfortably read and edit ninety-five percent of all Shopify theme code.",
+    "captions": [
+      {
+        "start": 0,
+        "end": 4,
+        "text": "Master Liquid by understanding three core building blocks:"
+      },
+      {
+        "start": 4,
+        "end": 8.5,
+        "text": "double curly braces, pipes, and curly-percent logic tags."
+      },
+      {
+        "start": 8.5,
+        "end": 12,
+        "text": "Objects bring your data directly to the screen."
+      },
+      {
+        "start": 12,
+        "end": 16.5,
+        "text": "Properties like product dot title print specific values,"
+      },
+      {
+        "start": 16.5,
+        "end": 21,
+        "text": "while global objects work anywhere in your store."
+      },
+      {
+        "start": 21,
+        "end": 25,
+        "text": "Filters transform raw data right on the fly."
+      },
+      {
+        "start": 25,
+        "end": 29.5,
+        "text": "Pipe characters format currencies, text cases, or dates."
+      },
+      {
+        "start": 29.5,
+        "end": 34,
+        "text": "You can even chain multiple filters left to right."
+      },
+      {
+        "start": 34,
+        "end": 38.5,
+        "text": "Finally, tags handle logic without rendering output directly."
+      },
+      {
+        "start": 38.5,
+        "end": 42.5,
+        "text": "Use if statements, for loops, and render tags"
+      },
+      {
+        "start": 42.5,
+        "end": 46.5,
+        "text": "to keep your snippet code clean and modular."
+      },
+      {
+        "start": 46.5,
+        "end": 52,
+        "text": "Master these patterns to read 95% of theme code."
+      }
+    ],
+    "lesson": "liquid-snippets/foundations/liquid-syntax-crash-course",
+    "generated": "2026-11-16"
+  }
+}
