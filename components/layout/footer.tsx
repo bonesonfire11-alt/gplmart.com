@@ -41,8 +41,8 @@ export function Footer() {
         </div>
         {Object.entries(footerLinks).map(([group, links]) => (
           <nav key={group} aria-label={group}>
-            <h2 className="text-sm font-semibold">{group}</h2>
-            <ul className="mt-4 space-y-2.5">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-subtle">{group}</h2>
+            <ul className="mt-7 space-y-3">
               {links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-sm text-muted transition hover:text-fg">
