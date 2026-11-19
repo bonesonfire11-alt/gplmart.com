@@ -11,7 +11,7 @@ const addresses = [
   },
   {
     label: "USA",
-    lines: ["Westwood Street,", "Hayward, California 94544"],
+    lines: ["202 Main Street,", "Wasco, Oregon 97065"],
   },
 ];
 

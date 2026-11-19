@@ -44,7 +44,7 @@ export function GET() {
     `## Trust`,
     `- Independent - not affiliated with Shopify Inc. or Automattic.`,
     `- India: Ramanashree Arcade, 18, Mahatma Gandhi Rd, Craig Park Layout, Ashok Nagar, Bengaluru, Karnataka 560001`,
-    `- USA: Westwood Street, Hayward, California 94544`,
+    `- USA: 202 Main Street, Wasco, Oregon 97065`,
     ``,
     `Free code samples: ${siteConfig.url}/playground (examples marked Free show complete source)`,
   ];

@@ -17,7 +17,7 @@ export default function TermsPage() {
       </p>
       <p>
         GPLMart is an independent digital-resource platform operated from Bengaluru, India, with a US mailing
-        address in Hayward, California. We are not affiliated with Shopify Inc., Automattic Inc. or any
+        address in Wasco, Oregon. We are not affiliated with Shopify Inc., Automattic Inc. or any
         third-party theme or plugin vendor.
       </p>
 
@@ -148,7 +148,7 @@ export default function TermsPage() {
       <p>Questions about these terms:</p>
       <ul>
         <li>India: Ramanashree Arcade, 18, Mahatma Gandhi Rd, Craig Park Layout, Ashok Nagar, Bengaluru, Karnataka 560001</li>
-        <li>USA: Westwood Street, Hayward, California 94544</li>
+        <li>USA: 202 Main Street, Wasco, Oregon 97065</li>
       </ul>
       <p>You can also reach us through the <a href="/contact">contact page</a>.</p>
     </InfoPage>

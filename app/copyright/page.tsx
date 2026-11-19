@@ -51,7 +51,7 @@ export default function CopyrightPage() {
       <h2>5. Contact</h2>
       <ul>
         <li>India: Ramanashree Arcade, 18, Mahatma Gandhi Rd, Craig Park Layout, Ashok Nagar, Bengaluru, Karnataka 560001</li>
-        <li>USA: Westwood Street, Hayward, California 94544</li>
+        <li>USA: 202 Main Street, Wasco, Oregon 97065</li>
       </ul>
 
       <h2>6. Licence terms for buyers</h2>

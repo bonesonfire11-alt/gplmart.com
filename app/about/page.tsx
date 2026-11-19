@@ -139,8 +139,8 @@ export default function AboutPage() {
             <MapPin aria-hidden className="size-4 text-accent" /> United States
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-muted">
-            Westwood Street,<br />
-            Hayward, California 94544
+            202 Main Street,<br />
+            Wasco, Oregon 97065
           </p>
         </div>
       </div>
