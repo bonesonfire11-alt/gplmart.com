@@ -1761,5 +1761,62 @@
         "p": "The brutal truth: 80% of ad tests fail. The skill isn't picking winners upfront - it's killing losers fast and doubling down on what works. That's the whole game."
       }
     ]
+  },
+  {
+    "course": "shopify-basic",
+    "module": "store-content",
+    "slug": "navigation-menus-legal-pages",
+    "title": "Building Navigation Menus and Essential Policy Pages",
+    "excerpt": "Learn how to generate mandatory legal policies and structure your header and footer menus for seamless navigation and payment gateway approval.",
+    "readMin": 6,
+    "blocks": [
+      {
+        "p": "Clear store navigation and legally compliant policy pages are essential before launching. Payment gateways like Razorpay, PayU, and Cashfree in India strictly require accessible Privacy, Refund, and Shipping policies on your domain before approving live API credentials."
+      },
+      {
+        "h": "Generating Store Policies in Shopify Admin"
+      },
+      {
+        "p": "Shopify provides built-in policy generators that give you standard legal templates. You must customize these templates to reflect your actual business terms, return windows, and GST registration details."
+      },
+      {
+        "list": [
+          "Navigate to Settings > Policies in your Shopify Admin.",
+          "Click 'Create from template' for Refund Policy, Privacy Policy, and Terms of Service.",
+          "Write a custom Shipping Policy specifying carrier timelines (e.g., 3 to 7 business days across India) and Cash on Delivery (COD) order verification rules.",
+          "Include your legal business name, registered entity address, GSTIN (if registered), and support email in the Contact Information section."
+        ]
+      },
+      {
+        "h": "Structuring Header and Footer Navigation"
+      },
+      {
+        "p": "Once policy pages are generated, they automatically exist at dedicated system URLs (such as /policies/privacy-policy). Next, you must attach them to menu items so visitors and search engine crawlers can find them easily."
+      },
+      {
+        "list": [
+          "Go to Online Store > Navigation.",
+          "Select Main Menu for top header navigation: include Shop All, Key Collections, About Us, and Contact Us.",
+          "Select Footer Menu: add links to Search, Shipping Policy, Refund & Return Policy, Privacy Policy, and Terms of Service.",
+          "Keep drop-down menus limited to two nesting levels so mobile navigation remains uncluttered."
+        ]
+      },
+      {
+        "h": "Rendering Navigation Menus in Liquid"
+      },
+      {
+        "code": {
+          "lang": "liquid",
+          "code": "<footer class=\"site-footer\">\n  <div class=\"footer-menu-wrapper\">\n    <h4>Customer Information</h4>\n    <ul class=\"footer-links\">\n      {% for link in linklists['footer'].links %}\n        <li>\n          <a href=\"{{ link.url }}\">{{ link.title }}</a>\n        </li>\n      {% endfor %}\n    </ul>\n  </div>\n</footer>"
+        }
+      },
+      {
+        "img": {
+          "src": "https://picsum.photos/seed/navigation-menus-legal-pages-1/1200/675",
+          "alt": "Shopify Admin panel showing navigation menu item list",
+          "caption": "Configuring header and footer menu structures inside Shopify Admin Navigation settings."
+        }
+      }
+    ]
   }
 ]
