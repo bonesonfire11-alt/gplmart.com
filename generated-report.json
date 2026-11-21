@@ -1,48 +1,48 @@
 {
-  "date": "2026-11-20",
+  "date": "2026-11-21",
   "snippets": 0,
   "guides": 0,
   "products": 0,
   "ebooks": 0,
-  "lessons": 1,
+  "lessons": 0,
   "dropped": [
     {
-      "type": "snippet-item",
+      "type": "snippet",
+      "id": "delivery-estimator",
       "errs": [
-        "Expected ',' or '}' after property value in JSON at position 3325 (line 49 column 1807)"
+        "duplicate id"
       ]
     },
     {
       "type": "guide",
-      "slug": "shopify-low-stock-urgency-badge-liquid",
+      "slug": "shopify-low-stock-counter-dawn",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
       "type": "product-php",
-      "slug": "php-uptime-status-monitor",
+      "slug": "php-quick-invoice-generator",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
       "type": "product-php",
-      "slug": "php-uptime-status-page",
+      "slug": "micro-invoice-receipt-generator",
       "errs": [
         "reviewer rejected"
       ]
     },
     {
-      "type": "product-html",
-      "slug": "lumina-ai-workspace-template",
+      "type": "product-html-item",
       "errs": [
-        "reviewer rejected"
+        "Expected ',' or '}' after property value in JSON at position 42001 (line 16 column 10574)"
       ]
     },
     {
       "type": "product-ebook",
-      "slug": "shopify-custom-section-architecture-handbook",
+      "slug": "shopify-app-development-php",
       "errs": [
         "reviewer rejected"
       ]
