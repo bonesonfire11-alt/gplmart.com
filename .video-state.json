@@ -1,1 +1,5 @@
-{}
+{
+  "fail:liquid-snippets/product-pages/product-objects-metafields": 1,
+  "fail:liquid-snippets/product-pages/buy-box-conversion": 1,
+  "fail:liquid-snippets/product-pages/variant-options-customization": 1
+}
