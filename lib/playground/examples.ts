@@ -11642,6 +11642,400 @@ if (!customElements.get('gpl-qv')) customElements.define('gpl-qv', GplQv);`,
 if (!customElements.get('gpl-upsell')) customElements.define('gpl-upsell', GplUpsellModal);`,
     }),
   },
+  {
+    id: "announcement-countdown",
+    name: "Announcement bar with countdown",
+    description: "A top-of-page promo bar with a live countdown to a fixed end date - the highest-converting announcement pattern. Same honest fixed deadline for every visitor.",
+    category: "Headers & navigation",
+    kind: "section",
+    controls: [
+      { id: "text", label: "Message", type: "text", maxLength: 60 },
+      { id: "end", label: "Ends (ISO date)", type: "text", maxLength: 25 },
+      { id: "link", label: "Link (optional)", type: "text", maxLength: 60 },
+      { id: "bg", label: "Background", type: "color" },
+      { id: "fg", label: "Text colour", type: "color" },
+      { id: "dismissible", label: "Dismissible", type: "toggle" },
+    ],
+    defaults: { text: "Sale ends soon - shop now", end: "2030-12-31T23:59:59+05:30", link: "", bg: "#0b1220", fg: "#ffffff", dismissible: true },
+    install: sectionSteps,
+    files: (v) => ({
+      liquid: `{%- if section.settings.text != blank -%}
+<gpl-acd
+  class="gpl-acd"
+  data-end="{{ section.settings.end_date | escape }}"
+  style="--gpl-acd-bg: {{ section.settings.bg }}; --gpl-acd-fg: {{ section.settings.fg }};"
+>
+  <div class="gpl-acd__inner">
+{%- if section.settings.link != blank -%}
+    <a class="gpl-acd__text" href="{{ section.settings.link }}">{{ section.settings.text | escape }}</a>
+{%- else -%}
+    <span class="gpl-acd__text">{{ section.settings.text | escape }}</span>
+{%- endif -%}
+    <span class="gpl-acd__clock" role="timer" aria-label="Time remaining">
+      <b data-h>00</b><i>:</i><b data-m>00</b><i>:</i><b data-s>00</b>
+    </span>
+${on(v, "dismissible") ? `    <button type="button" class="gpl-acd__close" aria-label="Dismiss announcement">&times;</button>\n` : ""}  </div>
+</gpl-acd>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar with countdown",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Message", "default": ${js(str(v, "text", 60))} },
+    { "type": "url", "id": "link", "label": "Link (optional)" },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date (ISO 8601)",
+      "info": "Example: ${str(v, "end", 25)}. One fixed deadline for all visitors.",
+      "default": ${js(str(v, "end", 25))}
+    },
+    { "type": "color", "id": "bg", "label": "Background", "default": ${js(hex(v, "bg"))} },
+    { "type": "color", "id": "fg", "label": "Text colour", "default": ${js(hex(v, "fg"))} }
+  ],
+  "presets": [{ "name": "Announcement bar with countdown" }]
+}
+{% endschema %}`,
+      css: `.gpl-acd {
+  background: var(--gpl-acd-bg);
+  color: var(--gpl-acd-fg);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.gpl-acd__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.55rem 2.75rem 0.55rem 0.75rem;
+  flex-wrap: wrap;
+}
+.gpl-acd__text { color: inherit; text-decoration: none; letter-spacing: 0.02em; }
+.gpl-acd__text:hover { text-decoration: underline; }
+.gpl-acd__clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, "Roboto Mono", Menlo, monospace;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.gpl-acd__clock b {
+  min-width: 1.6rem;
+  text-align: center;
+  padding: 0.1rem 0.3rem;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.14);
+}
+.gpl-acd__clock i { font-style: normal; opacity: 0.6; }
+.gpl-acd__clock[data-done] { display: none; }
+.gpl-acd__close {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.gpl-acd__close:hover { opacity: 1; }
+.gpl-acd[hidden] { display: none; }
+@media (max-width: 480px) {
+  .gpl-acd__clock { font-size: 0.75rem; }
+  .gpl-acd__clock b { min-width: 1.3rem; }
+}`,
+      js: `class GplAnnounceCountdown extends HTMLElement {
+  connectedCallback() {
+    const end = Date.parse(this.dataset.end || '');
+    const clock = this.querySelector('.gpl-acd__clock');
+    const close = this.querySelector('.gpl-acd__close');
+    if (Number.isNaN(end)) return;
+    const h = clock.querySelector('[data-h]');
+    const m = clock.querySelector('[data-m]');
+    const s = clock.querySelector('[data-s]');
+    const pad = (n) => String(n).padStart(2, '0');
+    const tick = () => {
+      const left = Math.max(0, end - Date.now());
+      h.textContent = pad(Math.floor(left / 3600000) % 100);
+      m.textContent = pad(Math.floor((left % 3600000) / 60000));
+      s.textContent = pad(Math.floor((left % 60000) / 1000));
+      if (left <= 0) { clearInterval(timer); clock.dataset.done = '1'; }
+    };
+    const timer = setInterval(tick, 1000);
+    tick();
+    if (close) close.addEventListener('click', () => { this.hidden = true; });
+  }
+}
+if (!customElements.get('gpl-acd')) customElements.define('gpl-acd', GplAnnounceCountdown);`,
+    }),
+  },
+  {
+    id: "discount-code-bar",
+    name: "Discount code bar",
+    description: "A slim bar that shows a promo code and copies it to the clipboard in one tap - 'Use code SAVE10 at checkout'. Complements the coupon cards snippet.",
+    category: "Marketing",
+    kind: "snippet",
+    controls: [
+      { id: "text", label: "Message", type: "text", maxLength: 60 },
+      { id: "code", label: "Discount code", type: "text", maxLength: 24 },
+      { id: "cta", label: "Button label", type: "text", maxLength: 24 },
+      { id: "bg", label: "Background", type: "color" },
+      { id: "fg", label: "Text colour", type: "color" },
+    ],
+    defaults: { text: "Use this code at checkout for", code: "SAVE10", cta: "Copy code", bg: "#0b1220", fg: "#ffffff" },
+    install: snippetSteps("discount-code-bar.liquid"),
+    files: (v) => ({
+      liquid: `<div class="gpl-codebar" role="region" aria-label="Discount code"
+     style="--gpl-cb-bg: ${hex(v, "bg")}; --gpl-cb-fg: ${hex(v, "fg")};">
+  <p class="gpl-codebar__text">${str(v, "text")} <strong class="gpl-codebar__code" data-code="${str(v, "code", 24)}">${str(v, "code", 24)}</strong></p>
+  <button type="button" class="gpl-codebar__btn" data-copy>${str(v, "cta", 24)}</button>
+</div>`,
+      css: `.gpl-codebar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 1rem;
+  background: var(--gpl-cb-bg);
+  color: var(--gpl-cb-fg);
+  font-size: 0.82rem;
+}
+.gpl-codebar__text { margin: 0; }
+.gpl-codebar__code {
+  font-family: ui-monospace, "Roboto Mono", Menlo, monospace;
+  letter-spacing: 0.08em;
+  border-bottom: 2px dashed currentColor;
+}
+.gpl-codebar__btn {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+.gpl-codebar__btn:hover { background: var(--gpl-cb-fg); color: var(--gpl-cb-bg); }
+.gpl-codebar__btn.is-copied { background: var(--gpl-cb-fg); color: var(--gpl-cb-bg); }`,
+      js: `document.querySelectorAll('.gpl-codebar__btn').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const code = btn.closest('.gpl-codebar').querySelector('.gpl-codebar__code').dataset.code;
+    try { await navigator.clipboard.writeText(code); }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+    btn.classList.add('is-copied');
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.classList.remove('is-copied'); btn.textContent = 'Copy code'; }, 2000);
+  });
+});`,
+      usage: `{% render 'discount-code-bar' %}`,
+    }),
+  },
+  {
+    id: "collection-circles",
+    name: "Collection circles",
+    description: "Round collection image links with captions - the playful nav pattern that works for fashion, beauty and gift stores.",
+    category: "Headers & navigation",
+    kind: "section",
+    controls: [
+      { id: "heading", label: "Heading", type: "text", maxLength: 60 },
+      { id: "size", label: "Circle size", type: "select", options: [{ value: "small", label: "Small" }, { value: "medium", label: "Medium" }, { value: "large", label: "Large" }] },
+      { id: "labels", label: "Show titles", type: "toggle" },
+    ],
+    defaults: { heading: "Shop by category", size: "medium", labels: true },
+    install: sectionSteps,
+    files: (v) => {
+      const sizeMap: Record<string, string> = { small: "6rem", medium: "8.5rem", large: "11rem" };
+      const size = sizeMap[str(v, "size")] ?? sizeMap.medium;
+      return {
+        liquid: `{%- if section.settings.heading != blank -%}
+  <h2 class="gpl-circ__heading">{{ section.settings.heading | escape }}</h2>
+{%- endif -%}
+<div class="gpl-circ" style="--gpl-circ-size: ${size};">
+  {%- for block in section.blocks -%}
+    {%- assign collection = block.settings.collection -%}
+    {%- if collection != blank -%}
+      <a class="gpl-circ__item" href="{{ collection.url }}" {{ block.shopify_attributes }}>
+        <span class="gpl-circ__circle">
+          {%- if collection.image -%}
+            {{ collection.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: collection.title }}
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </span>
+${on(v, "labels") ? `        <span class="gpl-circ__label">{{ collection.title | escape }}</span>\n` : ""}      </a>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection circles",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": ${js(str(v, "heading", 60))} },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Circle size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": ${js(str(v, "size"))}
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [{ "type": "collection", "id": "collection", "label": "Collection" }]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Collection circles" }]
+}
+{% endschema %}`,
+        css: `.gpl-circ__heading { margin: 0 0 1.5rem; font-size: 1.35rem; text-align: center; }
+.gpl-circ {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem 1.5rem;
+}
+.gpl-circ__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  width: var(--gpl-circ-size);
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+.gpl-circ__circle {
+  display: block;
+  width: var(--gpl-circ-size);
+  height: var(--gpl-circ-size);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgb(var(--color-foreground, 148 163 184) / 0.2);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.gpl-circ__circle img,
+.gpl-circ__circle svg { width: 100%; height: 100%; object-fit: cover; }
+.gpl-circ__item:hover .gpl-circ__circle {
+  transform: scale(1.04);
+  border-color: rgb(var(--color-foreground, 148 163 184) / 0.55);
+}
+.gpl-circ__label { font-size: 0.82rem; font-weight: 600; }`,
+      };
+    },
+  },
+  {
+    id: "how-it-works-steps",
+    name: "How it works steps",
+    description: "Numbered step cards that explain ordering, booking or setup - the '3 easy steps' section every service store needs.",
+    category: "Content",
+    kind: "section",
+    controls: [
+      { id: "heading", label: "Heading", type: "text", maxLength: 60 },
+      { id: "subheading", label: "Subheading", type: "text", maxLength: 100 },
+    ],
+    defaults: { heading: "How it works", subheading: "Three simple steps from order to delivery." },
+    install: sectionSteps,
+    files: (v) => ({
+      liquid: `{%- if section.settings.heading != blank -%}
+  <div class="gpl-steps__head">
+    <h2 class="gpl-steps__title">{{ section.settings.heading | escape }}</h2>
+{%- if section.settings.subheading != blank -%}
+    <p class="gpl-steps__sub">{{ section.settings.subheading | escape }}</p>
+{%- endif -%}
+  </div>
+{%- endif -%}
+<ol class="gpl-steps">
+  {%- for block in section.blocks -%}
+    <li class="gpl-steps__step" {{ block.shopify_attributes }}>
+      <span class="gpl-steps__num" aria-hidden="true">{{ forloop.index }}</span>
+      {%- if block.settings.title != blank -%}
+        <h3 class="gpl-steps__name">{{ block.settings.title | escape }}</h3>
+      {%- endif -%}
+      {%- if block.settings.text != blank -%}
+        <p class="gpl-steps__text">{{ block.settings.text | escape }}</p>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+</ol>
+
+{% schema %}
+{
+  "name": "How it works steps",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": ${js(str(v, "heading", 60))} },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": ${js(str(v, "subheading", 100))} }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Step title" },
+        { "type": "textarea", "id": "text", "label": "Step description" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "How it works steps" }]
+}
+{% endschema %}`,
+      css: `.gpl-steps__head { text-align: center; margin-bottom: 2.5rem; }
+.gpl-steps__title { margin: 0; font-size: 1.75rem; }
+.gpl-steps__sub { margin: 0.6rem 0 0; color: rgb(var(--color-foreground, 100 116 139) / 0.8); }
+.gpl-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.gpl-steps__step {
+  position: relative;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border: 1px solid rgb(var(--color-foreground, 148 163 184) / 0.2);
+  border-radius: 16px;
+  background: rgb(var(--color-background, 11 18 32));
+  text-align: center;
+}
+.gpl-steps__num {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: rgb(var(--color-foreground, 200 245 66) / 0.12);
+  color: rgb(var(--color-foreground, 200 245 66));
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.gpl-steps__name { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.gpl-steps__text { margin: 0; color: rgb(var(--color-foreground, 148 163 184) / 0.85); font-size: 0.88rem; line-height: 1.55; }`,
+    }),
+  },
 ];
 
 /** Hand-written examples plus AI-generated ones appended by the daily content job. */
