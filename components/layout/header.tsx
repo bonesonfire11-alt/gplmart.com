@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
-import { buttonClasses } from "@/components/ui/button";
 import { mainNav, siteConfig } from "@/lib/site";
+import { CartIcon } from "@/components/cart/cart-icon";
 import { MobileNav } from "./mobile-nav";
 
 export function AnnouncementBar() {
@@ -21,7 +21,7 @@ export function Header() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:text-ink-950 focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
@@ -35,7 +35,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-white/[0.06] hover:text-fg"
+                    className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-ink-800 hover:text-fg"
                   >
                     {item.label}
                   </Link>
@@ -44,9 +44,7 @@ export function Header() {
             </ul>
           </nav>
           <div className="flex items-center gap-2">
-            <Link href="/checkout" className={buttonClasses("primary", "md", "hidden sm:inline-flex")}>
-              Get access
-            </Link>
+            <CartIcon />
             <MobileNav />
           </div>
         </Container>

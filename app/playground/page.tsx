@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowRight, FlaskConical } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -54,7 +55,8 @@ export default async function PlaygroundPage({
           <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-mint" />
           <span>
             {freeExampleIds.size} examples are fully open - inspect and copy the code freely. Everything else <strong>previews live</strong>{" "}
-            but the source unlocks with all-access, the same deal as the paid library.
+            and the full source is inside the{" "}
+            <Link href="/products/shopify-liquid-code-bundle" className="text-accent underline">Shopify Liquid bundle</Link>.
           </span>
         </p>
         <Workbench initialId={example} />

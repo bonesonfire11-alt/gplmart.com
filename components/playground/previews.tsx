@@ -337,7 +337,7 @@ function Delivery({ v }: P) {
             </button>
           </>
         )}
-        {error && <p role="alert" className="mt-1.5 text-xs text-red-300">Please enter a valid 6-digit PIN code.</p>}
+        {error && <p role="alert" className="mt-1.5 text-xs text-red-700">Please enter a valid 6-digit PIN code.</p>}
       </div>
       <p className="mt-2 text-[0.65rem] text-neutral-400">Try 110001 (metro zone) or another code to see different estimates.</p>
     </div>
@@ -678,7 +678,7 @@ function StickyBuyBar({ v }: P) {
         <span className="flex items-baseline gap-1.5">
           <strong className="text-base font-black text-white" style={{ textShadow: "0 0 16px rgb(94 234 212 / 0.4)" }}>₹499</strong>
           <s className="text-xs text-slate-500">₹799</s>
-          <span className="rounded border border-red-500/35 bg-red-500/15 px-1 py-0.5 text-[0.58rem] font-extrabold text-red-400">38% off</span>
+          <span className="rounded border border-red-500/35 bg-red-500/15 px-1 py-0.5 text-[0.58rem] font-extrabold text-red-600">38% off</span>
         </span>
         <button
           type="button"

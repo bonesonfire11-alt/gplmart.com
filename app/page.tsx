@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -29,11 +30,11 @@ import { FaqList } from "@/components/ui/faq";
 import { HomeSandbox } from "@/components/home/sandbox";
 import { faqs } from "@/lib/faq";
 import { examples, getExample } from "@/lib/playground/examples";
-import { faqJsonLd, jsonLdPayload, productJsonLd } from "@/lib/seo";
+import { faqJsonLd, jsonLdPayload } from "@/lib/seo";
 import { getCatalog } from "@/lib/products";
 import { software } from "@/lib/software";
-import { formatOfferPrice } from "@/lib/offer";
-import { GeoPrice } from "@/components/ui/geo-price";
+import { formatINR } from "@/lib/store";
+import { AddToCartButton } from "@/components/cart/add-to-cart";
 
 const catalogItems = getCatalog().items;
 const ebookCount = catalogItems.filter((p) => p.category === "ebook").length;
@@ -184,7 +185,7 @@ function StorefrontMockup() {
         <span aria-hidden className="size-2.5 rounded-full bg-[#ff5f57]" />
         <span aria-hidden className="size-2.5 rounded-full bg-[#febc2e]" />
         <span aria-hidden className="size-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-2 flex-1 truncate rounded-md bg-white/[0.06] px-2.5 py-1 text-center font-mono text-[0.65rem] text-subtle">
+        <span className="ml-2 flex-1 truncate rounded-md bg-ink-800 px-2.5 py-1 text-center font-mono text-[0.65rem] text-subtle">
           your-store.myshopify.com
         </span>
       </div>
@@ -244,8 +245,9 @@ function StorefrontMockup() {
 }
 
 export default function HomePage() {
-  const price = formatOfferPrice();
-  const jsonLd = jsonLdPayload(productJsonLd(), faqJsonLd(faqs));
+  const jsonLd = jsonLdPayload(faqJsonLd(faqs));
+  const featuredSoftware = software.filter((s) => s.popular).slice(0, 4);
+  const featuredProducts = catalogItems.filter((p) => p.pricePaise).slice(0, 4);
   const popular = ["variant-swatches", "countdown-timer", "sticky-buy-bar", "trust-grid", "faq-accordion", "quick-view"]
     .map((id) => examples.find((e) => e.id === id))
     .filter((e): e is NonNullable<typeof e> => Boolean(e));
@@ -270,22 +272,22 @@ export default function HomePage() {
               at Reseller Prices
             </h1>
             <p className="mt-6 max-w-xl font-display text-lg text-pretty text-muted">
-              Genuine software licenses - Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN,
-              ChatGPT Plus, Adobe - plus {catalogItems.length} digital products: AI skill packs,
-              PDF ebooks, spreadsheets, planners &amp; template kits. Pay per product or grab
-              all-access for {examples.length} Shopify Liquid snippets &amp; sections.
+              {softwareCount} genuine software licenses at reseller prices - Filmora Pro, Canva Pro,
+              Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe - plus {catalogItems.length} digital
+              products: AI skill packs, PDF ebooks, spreadsheets, templates &amp; the complete Shopify
+              Liquid bundle. Pay per product, get it instantly.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <ButtonLink href="/software" size="lg">
-                Browse software licenses <ArrowRight aria-hidden className="size-4" />
+                Shop software licenses <ArrowRight aria-hidden className="size-4" />
               </ButtonLink>
-              <ButtonLink href="/checkout" variant="secondary" size="lg">
-                Get all-access — <GeoPrice fallback={price} />
+              <ButtonLink href="/products" variant="secondary" size="lg">
+                Digital products
               </ButtonLink>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-subtle">
               <span className="inline-flex items-center gap-1.5">
-                <Star aria-hidden className="size-4 fill-amber-400 text-amber-400" />
+                <Star aria-hidden className="size-4 fill-amber-500 text-amber-500" />
                 {softwareCount} software licenses in stock
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -343,6 +345,59 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* Featured products */}
+      <Section>
+        <SectionHeading
+          eyebrow="Best sellers"
+          title="Popular right now"
+          description="Hand-picked licenses and digital products - priced per item, delivered instantly."
+        />
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredSoftware.map((p) => (
+            <li key={p.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-900/60 transition hover:border-accent/50">
+              <Link href={`/software/${p.slug}`} className="block">
+                <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-ink-950">
+                  <Image src={`/img/products/${p.slug}.svg`} alt={p.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
+                </div>
+              </Link>
+              <div className="flex flex-1 flex-col p-4">
+                <Link href={`/software/${p.slug}`}>
+                  <h3 className="font-display text-sm font-semibold hover:text-accent">{p.name}</h3>
+                </Link>
+                <p className="mt-1 line-clamp-2 flex-1 text-xs text-muted">{p.tagline}</p>
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <span className="font-display text-base font-semibold">{formatINR(p.pricePaise)}</span>
+                  <AddToCartButton kind="sw" slug={p.slug} pricePaise={p.pricePaise} size="md" label="Add" />
+                </div>
+              </div>
+            </li>
+          ))}
+          {featuredProducts.map((p) => (
+            <li key={p.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-900/60 transition hover:border-accent/50">
+              <Link href={`/products/${p.slug}`} className="block">
+                <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-ink-950">
+                  <Image src={`/img/products/${p.slug}.svg`} alt={p.title} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
+                </div>
+              </Link>
+              <div className="flex flex-1 flex-col p-4">
+                <Link href={`/products/${p.slug}`}>
+                  <h3 className="font-display text-sm font-semibold hover:text-accent">{p.title}</h3>
+                </Link>
+                <p className="mt-1 line-clamp-2 flex-1 text-xs text-muted">{p.short ?? p.description}</p>
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <span className="font-display text-base font-semibold">{formatINR(p.pricePaise!)}</span>
+                  <AddToCartButton kind="dp" slug={p.slug} pricePaise={p.pricePaise!} size="md" label="Add" />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <ButtonLink href="/software">All {softwareCount} software licenses</ButtonLink>
+          <ButtonLink href="/products" variant="secondary">All {catalogItems.length} digital products</ButtonLink>
+        </div>
+      </Section>
+
       {/* Apps vs library */}
       <Section>
         <SectionHeading
@@ -362,7 +417,7 @@ export default function HomePage() {
                 "Five tools for what should be one",
               ].map((t) => (
                 <li key={t} className="flex gap-3">
-                  <X aria-hidden className="mt-0.5 size-4 shrink-0 text-red-400" />
+                  <X aria-hidden className="mt-0.5 size-4 shrink-0 text-red-600" />
                   {t}
                 </li>
               ))}
@@ -372,7 +427,7 @@ export default function HomePage() {
             <h3 className="font-display text-lg font-semibold">The GPLMart approach</h3>
             <ul className="mt-5 space-y-3.5 text-sm text-muted">
               {[
-                `One payment - full access, zero recurring charges`,
+                `Pay per product - zero recurring charges`,
                 "Software licenses, digital products, AI skills & Shopify Liquid code",
                 "Native components - they run on Shopify's own servers",
                 "Readable source you customise in the theme editor",
@@ -391,7 +446,7 @@ export default function HomePage() {
             <Link
               key={c}
               href="/library"
-              className="rounded-full border border-line-strong bg-white/[0.03] px-4 py-2 text-sm text-muted transition hover:border-accent/50 hover:text-fg"
+              className="rounded-full border border-line-strong bg-ink-800 px-4 py-2 text-sm text-muted transition hover:border-accent/50 hover:text-fg"
             >
               {c}
             </Link>
@@ -468,9 +523,9 @@ export default function HomePage() {
         <ul className="grid gap-5 md:grid-cols-3">
           {reviews.map((r) => (
             <li key={r.name} className="flex flex-col rounded-2xl border border-line bg-ink-900/60 p-6">
-              <div className="flex gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+              <div className="flex gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} aria-hidden className="size-4 fill-amber-400" />
+                  <Star key={i} aria-hidden className="size-4 fill-amber-500" />
                 ))}
               </div>
               <blockquote className="mt-4 flex-1 text-pretty text-sm leading-relaxed text-muted">
@@ -564,7 +619,7 @@ export default function HomePage() {
       <Section className="pt-0 sm:pt-0">
         <SectionHeading
           eyebrow="Do the math"
-          title="One membership replaces a stack of paid apps"
+          title="The Liquid bundle replaces a stack of paid apps"
           description="These are full sections in the library - paste one file, skip the monthly bill. Typical app pricing shown for comparison."
         />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -589,49 +644,43 @@ export default function HomePage() {
           ))}
         </ul>
         <p className="mt-5 text-center text-sm text-muted">
-          Typical replacements total <span className="font-semibold text-accent">$100+/mo in subscriptions</span> - membership is a one-time ₹499.
+          Typical replacements total <span className="font-semibold text-accent">$100+/mo in subscriptions</span> - or grab the{" "}
+          <Link href="/products/shopify-liquid-code-bundle" className="text-accent underline">complete Liquid bundle</Link> once.
         </p>
       </Section>
 
-      {/* Pricing card */}
-      <section id="membership" className="border-y border-line bg-ink-900/40">
+      {/* Category shop grid */}
+      <section id="shop" className="border-y border-line bg-ink-900/40">
         <Section>
           <SectionHeading
-            eyebrow="One payment - 12 months of everything"
-            title="GPLMart All-Access"
-            description="Liquid code, AI skills, ebooks, spreadsheets and template kits - one payment unlocks all of it for a full year. Software licenses are priced per product."
+            eyebrow="The store"
+            title="Shop by category"
+            description="Every item is priced individually - pay only for what you need, check out once for the whole cart."
           />
-          <div className="mx-auto max-w-xl rounded-3xl border border-accent/35 bg-gradient-to-b from-ink-800 to-ink-900 p-8 text-center shadow-card sm:p-10">
-            <p className="text-sm font-medium text-mint">All-access membership</p>
-            <p className="mt-3 font-display text-7xl font-semibold"><GeoPrice fallback={price} /></p>
-            <p className="mt-2 text-sm text-muted">One-time payment. 12 months of access. Not a subscription.</p>
-            <ul className="mx-auto mt-7 max-w-sm space-y-3 text-left text-sm text-muted">
-              {[
-                `${examples.length} Liquid snippets & sections + 6 curated snippet packs`,
-                `${softwareCount} software licenses sold separately - Filmora, Canva, Office, VPN, AI tools`,
-                `${skillPackCount} AI skill packs for ecommerce agents + AI prompt packs`,
-                `${ebookCount} PDF ebooks with resell rights - ecommerce to personal finance`,
-                `${toolPackCount} spreadsheets, swipe files, template kits & bundles`,
-                "Live sandbox, member dashboard & instant zip downloads",
-                "New drops every week - all included during your 12 months",
-              ].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <ButtonLink href="/checkout" size="lg" className="mt-8 w-full">
-              Get all-access &mdash; <GeoPrice fallback={price} /> <ArrowRight aria-hidden className="size-4" />
-            </ButtonLink>
-            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-subtle">
-              <LockKeyhole aria-hidden className="size-3.5 text-accent" />
-              Secure checkout via Razorpay &middot; card details never touch this site
-            </p>
-            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-subtle">
-              Instant access after payment &middot; delivered to your email and WhatsApp
-            </p>
-          </div>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: "/software", icon: KeyRound, title: "Software licenses", text: `${softwareCount} genuine licenses - video, design, office, VPN, AI, PDF & cloud`, tag: "From ₹399" },
+              { href: "/products/shopify-liquid-code-bundle", icon: Code2, title: "Shopify Liquid bundle", text: `${examples.length} snippets & sections + packs + install guides in one zip`, tag: "₹1,499 once" },
+              { href: "/products", icon: ShoppingBag, title: "Digital products", text: `${catalogItems.length} skill packs, ebooks, spreadsheets, swipe files & template kits`, tag: "From ₹199" },
+              { href: "/skills", icon: Puzzle, title: "AI skill packs", text: `${skillPackCount} installable agent skills for ecommerce workflows`, tag: "From ₹499" },
+            ].map(({ href, icon: Icon, title, text, tag }) => (
+              <li key={title}>
+                <Link href={href} className="group flex h-full flex-col rounded-2xl border border-line bg-ink-900/60 p-6 transition hover:border-accent/50">
+                  <div className="flex items-center justify-between">
+                    <span className="grid size-11 place-items-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
+                      <Icon aria-hidden className="size-5" />
+                    </span>
+                    <span className="rounded-full border border-line px-2.5 py-0.5 text-[0.65rem] font-medium text-subtle">{tag}</span>
+                  </div>
+                  <h3 className="mt-4 font-display text-lg font-semibold group-hover:text-accent">{title}</h3>
+                  <p className="mt-1.5 flex-1 text-sm text-muted">{text}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                    Shop now <ArrowRight aria-hidden className="size-3.5" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Section>
       </section>
 
@@ -678,14 +727,14 @@ export default function HomePage() {
             Start building a faster, more custom storefront
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-muted">
-            Try the free sandbox first - then unlock the library and products with one payment.
+            Software licenses, digital products and Shopify Liquid code - all in one store, priced per item.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <ButtonLink href="/checkout" size="lg">
-              Get all-access &mdash; <GeoPrice fallback={price} /> <ArrowRight aria-hidden className="size-4" />
+            <ButtonLink href="/software" size="lg">
+              Shop the store <ArrowRight aria-hidden className="size-4" />
             </ButtonLink>
             <ButtonLink href="/playground" variant="secondary" size="lg">
-              Open the playground
+              Try the playground free
             </ButtonLink>
           </div>
           <p className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-subtle">
@@ -702,15 +751,15 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Mobile sticky CTA (like liquidritual's buy bar) */}
+      {/* Mobile sticky CTA */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink-950/95 px-4 py-3 backdrop-blur md:hidden">
         <div className="mx-auto flex max-w-md items-center justify-between gap-3">
           <div>
-            <p className="font-display text-lg font-semibold leading-none"><GeoPrice fallback={price} /></p>
-            <p className="text-[0.65rem] text-subtle">One-time payment</p>
+            <p className="font-display text-lg font-semibold leading-none">{softwareCount}+ products</p>
+            <p className="text-[0.65rem] text-subtle">Priced per item - no subscriptions</p>
           </div>
-          <ButtonLink href="/checkout" className="shrink-0">
-            Get all-access <ArrowRight aria-hidden className="size-4" />
+          <ButtonLink href="/software" className="shrink-0">
+            Shop now <ArrowRight aria-hidden className="size-4" />
           </ButtonLink>
         </div>
       </div>

@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f2f5ea;
+  --color-paper: #f6f7f5;
   --color-paper-ink: #0b1220;
-  --color-ink-950: #070b14;
-  --color-ink-900: #0c121f;
-  --color-ink-800: #131b2e;
-  --color-ink-700: #1c2740;
-  --color-line: rgb(148 163 255 / 0.14);
-  --color-line-strong: rgb(148 163 255 / 0.28);
-  --color-fg: #eef0ff;
-  --color-muted: #a3aad1;
-  --color-subtle: #7c85b3;
-  --color-accent: #c8f542;
-  --color-accent-strong: #9fd91f;
-  --color-mint: #5eead4;
+  --color-ink-950: #f6f7f5;
+  --color-ink-900: #ffffff;
+  --color-ink-800: #eef1ea;
+  --color-ink-700: #e2e7dc;
+  --color-line: rgb(15 23 42 / 0.09);
+  --color-line-strong: rgb(15 23 42 / 0.18);
+  --color-fg: #101828;
+  --color-muted: #475467;
+  --color-subtle: #667085;
+  --color-accent: #16a34a;
+  --color-accent-strong: #15803d;
+  --color-mint: #0d9488;
   --font-sans: var(--font-roboto), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-display: var(--font-condensed), var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05), 0 10px 28px -14px rgb(16 24 40 / 0.18);
   --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   @keyframes rise {
     from {
@@ -33,7 +33,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   font-size: 16.5px;
 }
@@ -47,7 +47,7 @@ body {
 }
 
 ::selection {
-  background: rgb(200 245 66 / 0.35);
+  background: rgb(22 163 74 / 0.25);
 }
 
 :focus-visible {
@@ -58,14 +58,14 @@ body {
 
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(148 163 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 255 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, #f4ffd0 0%, #c8f542 45%, #5eead4 100%);
+  background: linear-gradient(100deg, #14532d 0%, #16a34a 50%, #0d9488 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -84,16 +84,16 @@ body {
   }
 }
 
-.tok-comment { color: #6f7f9c; font-style: italic; }
-.tok-string { color: #f6c177; }
-.tok-keyword { color: #c8f542; }
-.tok-delim { color: #5eead4; }
-.tok-filter { color: #7dd3fc; }
-.tok-number { color: #f0abfc; }
-.tok-tag { color: #fb7185; }
-.tok-attr { color: #93c5fd; }
-.tok-prop { color: #7dd3fc; }
-.tok-punct { color: #8a97b3; }
+.tok-comment { color: #6b7a90; font-style: italic; }
+.tok-string { color: #b45309; }
+.tok-keyword { color: #15803d; }
+.tok-delim { color: #0d9488; }
+.tok-filter { color: #1d4ed8; }
+.tok-number { color: #a21caf; }
+.tok-tag { color: #be123c; }
+.tok-attr { color: #1e40af; }
+.tok-prop { color: #1d4ed8; }
+.tok-punct { color: #475467; }
 
 .caret::after {
   content: "";

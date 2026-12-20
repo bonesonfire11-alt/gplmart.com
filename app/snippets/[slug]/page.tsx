@@ -167,10 +167,10 @@ export default async function SnippetPage({ params }: Params) {
                   <div className="absolute inset-0 grid place-items-center rounded-xl bg-ink-950/60">
                     <div className="text-center">
                       <LockKeyhole aria-hidden className="mx-auto size-6 text-accent" />
-                      <p className="mt-2 max-w-xs text-sm font-medium">Full source is for members</p>
-                      <p className="mt-1 text-xs text-muted">One payment - every snippet, product and ebook</p>
-                      <ButtonLink href="/checkout" className="mt-4">
-                        Get all-access
+                      <p className="mt-2 max-w-xs text-sm font-medium">Full source is in the Liquid bundle</p>
+                      <p className="mt-1 text-xs text-muted">One purchase - every snippet, section and pack</p>
+                      <ButtonLink href="/products/shopify-liquid-code-bundle" className="mt-4">
+                        Get the bundle
                       </ButtonLink>
                     </div>
                   </div>

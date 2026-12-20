@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { CodeBlock } from "@/components/ui/code-block";
 import { ButtonLink } from "@/components/ui/button";
 import { guides } from "@/lib/guides";
-import { formatOfferPrice } from "@/lib/offer";
+
 
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
@@ -74,11 +74,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <div className="not-prose mt-12 rounded-2xl border border-accent/30 bg-accent/[0.06] p-6">
         <h2 className="font-display text-lg font-semibold">Build it with the library</h2>
         <p className="mt-1.5 text-sm text-muted">
-          The snippets in this guide and 37 more conversion components are in the GPLMart library - one-time{" "}
-          {formatOfferPrice()}, no subscription.
+          The snippets in this guide and 200+ more conversion components ship in the Shopify Liquid bundle -
+          one-time purchase, no subscription.
         </p>
-        <ButtonLink href="/checkout" className="mt-4">
-          Get all-access &mdash; {formatOfferPrice()} <ArrowRight aria-hidden className="size-4" />
+        <ButtonLink href="/products/shopify-liquid-code-bundle" className="mt-4">
+          Get the Liquid bundle <ArrowRight aria-hidden className="size-4" />
         </ButtonLink>
       </div>
     </InfoPage>

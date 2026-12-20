@@ -19,7 +19,7 @@ export function Table({ head, children }: { head: string[]; children: React.Reac
   return (
     <div className="overflow-x-auto rounded-2xl border border-line">
       <table className="w-full text-left text-sm">
-        <thead className="bg-white/[0.03] text-xs uppercase tracking-wide text-subtle">
+        <thead className="bg-ink-800 text-xs uppercase tracking-wide text-subtle">
           <tr>
             {head.map((h) => (
               <th key={h} scope="col" className="px-4 py-3 font-medium">

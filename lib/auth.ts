@@ -59,6 +59,29 @@ export async function hasActiveEntitlement(userId: string): Promise<boolean> {
   return Date.now() - granted < MEMBERSHIP_DAYS * 24 * 60 * 60 * 1000;
 }
 
+/** Per-product purchase check: prod_<slug> entitlements are perpetual. */
+export async function hasProductEntitlement(userId: string, slug: string): Promise<boolean> {
+  const { data } = await createServiceClient()
+    .from("entitlements")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("plan", `prod_${slug}`)
+    .eq("status", "active")
+    .maybeSingle();
+  return Boolean(data);
+}
+
+/** All active prod_* plans for a user - used by the members hub. */
+export async function getProductEntitlements(userId: string): Promise<string[]> {
+  const { data } = await createServiceClient()
+    .from("entitlements")
+    .select("plan")
+    .eq("user_id", userId)
+    .eq("status", "active")
+    .like("plan", "prod_%");
+  return (data ?? []).map((r) => (r.plan as string).replace(/^prod_/, ""));
+}
+
 export async function getAccessState(user: SessionUser): Promise<AccessState> {
   const [hasEntitlement, admin, contentReady] = await Promise.all([
     hasActiveEntitlement(user.id),

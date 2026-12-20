@@ -7,12 +7,18 @@ export interface ProductItem {
   slug: string;
   title: string;
   description: string;
+  /** One-line summary for cards. */
+  short?: string;
   category: "html-template" | "php-script" | string;
   version: string;
   license: string;
   files: string[];
   /** Other catalog slugs whose files are included in this product's zip. */
   includes?: string[];
+  /** Price in INR paise; 0/undefined = not sold individually. */
+  pricePaise?: number;
+  /** Special bundle kinds handled by custom download routes. */
+  liquidBundle?: boolean;
   added: string;
 }
 

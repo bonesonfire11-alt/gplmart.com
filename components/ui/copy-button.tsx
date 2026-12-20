@@ -27,7 +27,7 @@ export function CopyButton({ text, label = "Copy", className }: { text: string; 
         type="button"
         onClick={onCopy}
         className={cn(
-          "inline-flex h-8 items-center gap-1.5 rounded-lg border border-line-strong bg-white/[0.04] px-2.5 text-xs font-medium text-muted transition hover:bg-white/[0.08] hover:text-fg",
+          "inline-flex h-8 items-center gap-1.5 rounded-lg border border-line-strong bg-ink-800 px-2.5 text-xs font-medium text-muted transition hover:bg-ink-700 hover:text-fg",
           className,
         )}
       >

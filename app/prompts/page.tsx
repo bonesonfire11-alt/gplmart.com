@@ -6,7 +6,6 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { PromptGenerator } from "@/components/prompts/generator";
 import { LeadForm } from "@/components/prompts/lead-form";
 import { promptCategories, prompts } from "@/lib/prompts";
-import { formatOfferPrice } from "@/lib/offer";
 
 export const metadata = infoMetadata(
   "50 Free AI Prompts for Shopify & E-commerce",
@@ -75,8 +74,8 @@ export default function PromptsPage() {
               back it up - countdowns, trust badges, delivery ETAs, cart upsells and 200+ more snippets &amp; sections.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <ButtonLink href="/checkout">
-                Get all-access &mdash; {formatOfferPrice()} <ArrowRight aria-hidden className="size-4" />
+              <ButtonLink href="/products/shopify-liquid-code-bundle">
+                Get the Liquid bundle <ArrowRight aria-hidden className="size-4" />
               </ButtonLink>
               <ButtonLink href="/playground" variant="secondary">
                 <ClipboardCopy aria-hidden className="size-4" /> Try the free playground

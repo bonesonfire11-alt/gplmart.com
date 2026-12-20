@@ -6,7 +6,6 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { getCatalog } from "@/lib/products";
-import { formatOfferPrice } from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "AI Skill Packs - Ecommerce Tools for AI Agents | GPLMart",
@@ -61,7 +60,7 @@ export default function SkillsPage() {
           <h2 className="font-display text-lg font-semibold">How to use AI skills - step by step</h2>
           <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { n: "1", t: "Download the zip", d: "Open any skill page and click Download zip - it's included in all-access." },
+              { n: "1", t: "Buy the skill pack", d: "Open any skill page and add it to your cart - priced per pack." },
               { n: "2", t: "Unzip the folder", d: "Inside is a skill folder containing SKILL.md (instructions) and USAGE.md (guide)." },
               { n: "3", t: "Upload to your agent", d: "Drop the folder into Claude Code, Devin, Cursor or any skill-compatible agent." },
               { n: "4", t: "Follow USAGE.md", d: "Each skill walks you through prompts, inputs and expected outputs." },
@@ -122,9 +121,9 @@ export default function SkillsPage() {
 
         <div className="mt-12 rounded-2xl border border-line-strong bg-ink-900 p-6 text-center">
           <h2 className="font-display text-lg font-semibold">All skills + software + code library + ebooks</h2>
-          <p className="mt-2 text-sm text-muted">One membership unlocks the digital library - software licenses are priced per product.</p>
-          <ButtonLink href="/checkout" className="mt-4">
-            Get all-access - {formatOfferPrice()}
+          <p className="mt-2 text-sm text-muted">Every product is priced per item - add to cart and check out once.</p>
+          <ButtonLink href="/products" className="mt-4">
+            Browse all products
           </ButtonLink>
         </div>
       </Container>

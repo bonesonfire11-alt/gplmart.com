@@ -37,7 +37,7 @@ export function SnippetViewer({
       aria-selected={tab === id}
       aria-controls={`panel-${id}`}
       onClick={() => setTab(id)}
-      className={`rounded-lg px-3 py-1.5 text-sm font-medium ${tab === id ? "bg-white/10 text-fg" : "text-muted hover:text-fg"}`}
+      className={`rounded-lg px-3 py-1.5 text-sm font-medium ${tab === id ? "bg-ink-800 text-fg" : "text-muted hover:text-fg"}`}
     >
       {label}
     </button>
@@ -52,7 +52,7 @@ export function SnippetViewer({
         </div>
         <div className="flex items-center gap-2">
           <Button variant="secondary" onClick={onCopy}>
-            {copy === "ok" ? <Check aria-hidden className="size-4 text-emerald-400" /> : <Copy aria-hidden className="size-4" />}
+            {copy === "ok" ? <Check aria-hidden className="size-4 text-emerald-600" /> : <Copy aria-hidden className="size-4" />}
             {copy === "ok" ? "Copied" : "Copy"}
           </Button>
           <ButtonLink href={downloadHref} variant="secondary" prefetch={false}>
@@ -63,7 +63,7 @@ export function SnippetViewer({
       <p role="status" className="sr-only">
         {copy === "ok" ? "Code copied to clipboard" : copy === "error" ? "Copy failed" : ""}
       </p>
-      {copy === "error" && <p role="alert" className="border-b border-line bg-rose-400/10 px-4 py-2 text-sm text-rose-100">Copy failed. Select the code and copy it manually.</p>}
+      {copy === "error" && <p role="alert" className="border-b border-line bg-rose-400/10 px-4 py-2 text-sm text-rose-700">Copy failed. Select the code and copy it manually.</p>}
 
       <div id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden={tab !== "code"}>
         <p className="border-b border-line px-4 py-2 font-mono text-xs text-subtle">{filename}</p>

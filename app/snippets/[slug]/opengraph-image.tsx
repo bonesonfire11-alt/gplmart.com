@@ -29,10 +29,10 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
         }}
       >
         <div style={{ fontSize: 44, fontWeight: 700, display: "flex" }}>
-          GPL<span style={{ color: "#c8f542" }}>Mart</span>
+          GPL<span style={{ color: "#16a34a" }}>Mart</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 30, color: "#c8f542" }}>{category}</div>
+          <div style={{ fontSize: 30, color: "#16a34a" }}>{category}</div>
           <div style={{ fontSize: 84, fontWeight: 700, marginTop: 12 }}>{name}</div>
           <div style={{ fontSize: 34, color: "#a3aad1", marginTop: 20, display: "flex" }}>
             Shopify Liquid {kind} code - paste into any OS 2.0 theme

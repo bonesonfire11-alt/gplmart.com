@@ -6,10 +6,10 @@ export default function Loading() {
       <span className="sr-only" role="status">
         Loading
       </span>
-      <div className="h-10 w-1/2 animate-pulse rounded-xl bg-white/[0.06]" />
+      <div className="h-10 w-1/2 animate-pulse rounded-xl bg-ink-800" />
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }, (_, i) => (
-          <div key={i} className="h-64 animate-pulse rounded-2xl bg-white/[0.04]" />
+          <div key={i} className="h-64 animate-pulse rounded-2xl bg-ink-800" />
         ))}
       </div>
     </Container>

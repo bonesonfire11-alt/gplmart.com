@@ -45,7 +45,7 @@ function Field({ def, value, onChange }: { def: ControlDef; value: string | bool
           type="checkbox"
           checked={value === true}
           onChange={(e) => onChange(e.target.checked)}
-          className="size-4 accent-[#c8f542]"
+          className="size-4 accent-[#16a34a]"
         />
       </label>
     );
@@ -125,7 +125,7 @@ function Card({ ex, onPick, freeTier }: { ex: PlaygroundExample; onPick: (id: st
           <Badge className="px-1.5 py-0 text-[0.6rem]">{ex.kind === "section" ? "Section" : "Snippet"}</Badge>
           <Badge className="px-1.5 py-0 text-[0.6rem]">{ex.category}</Badge>
           <Badge className={cn("px-1.5 py-0 text-[0.6rem]", free ? "border-mint/40 bg-mint/10 text-mint" : "text-subtle")}>
-            {free ? "Free" : "Members"}
+            {free ? "Free" : "Paid"}
           </Badge>
         </div>
         <h3 className="mt-2.5 font-display text-sm font-semibold group-hover:text-accent">{ex.name}</h3>
@@ -314,7 +314,7 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
               title={label}
               className={cn(
                 "inline-flex size-8 items-center justify-center rounded-lg transition",
-                device === d ? "bg-white/10 text-accent" : "text-muted hover:text-fg",
+                device === d ? "bg-ink-800 text-accent" : "text-muted hover:text-fg",
               )}
             >
               <Icon aria-hidden className="size-4" />
@@ -326,7 +326,7 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
             type="checkbox"
             checked={darkCanvas}
             onChange={(e) => setDarkCanvas(e.target.checked)}
-            className="size-3.5 accent-[#c8f542]"
+            className="size-3.5 accent-[#16a34a]"
           />
           Dark theme canvas
         </label>
@@ -348,18 +348,18 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
         <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-accent/30 bg-accent/10">
           <Lock aria-hidden className="size-5 text-accent" />
         </span>
-        <h3 className="mt-4 font-display text-lg font-semibold">Members-only code</h3>
+        <h3 className="mt-4 font-display text-lg font-semibold">Bundle-only code</h3>
         <p className="mt-2 text-sm text-muted">
-          The preview works freely - the Liquid source, CSS, JS and downloads unlock with all-access.
+          The preview works freely - the Liquid source, CSS, JS and downloads ship in the Liquid bundle.
         </p>
         <Link
-          href="/checkout"
-          className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-accent-strong"
+          href="/products/shopify-liquid-code-bundle"
+          className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-strong"
         >
-          Unlock all snippets
+          Get the Liquid bundle
         </Link>
         <p className="mt-3 text-xs text-subtle">
-          {freeTier ? `${freeExampleIds.size} examples are free - this one is in the members set.` : "All snippets unlock with all-access membership."}
+          {freeTier ? `${freeExampleIds.size} examples are free - this one is in the paid set.` : "All snippets ship in the bundle."}
         </p>
       </div>
     </div>
@@ -380,7 +380,7 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
               onClick={() => setTab(t.id)}
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-medium transition",
-                active?.id === t.id ? "bg-white/10 text-fg" : "text-muted hover:text-fg",
+                active?.id === t.id ? "bg-ink-800 text-fg" : "text-muted hover:text-fg",
               )}
             >
               {t.label}
@@ -415,7 +415,7 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
               <Badge>{ex.kind === "section" ? "Theme section" : "Snippet"}</Badge>
               {locked ? (
                 <Badge className="text-subtle">
-                  <Lock aria-hidden className="size-3" /> Members
+                  <Lock aria-hidden className="size-3" /> Paid
                 </Badge>
               ) : (
                 <Badge className="border-mint/40 bg-mint/10 text-mint">Free</Badge>
@@ -457,7 +457,7 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
               type="button"
               aria-pressed={view === v}
               onClick={() => setView(v)}
-              className={cn("rounded-lg py-2 text-sm font-medium capitalize transition", view === v ? "bg-white/10 text-fg" : "text-muted")}
+              className={cn("rounded-lg py-2 text-sm font-medium capitalize transition", view === v ? "bg-ink-800 text-fg" : "text-muted")}
             >
               {v}
             </button>

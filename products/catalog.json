@@ -7,6 +7,19 @@
   ],
   "items": [
     {
+      "slug": "shopify-liquid-code-bundle",
+      "title": "Shopify Liquid Code Bundle",
+      "short": "Every GPLMart Liquid snippet & section - 200+ components with install guides, one zip.",
+      "description": "The complete GPLMart Liquid library as a single download: 200+ conversion-focused snippets and sections for product pages, cart, collections, trust and marketing - full source, install notes and live-preview examples. Works on any OS 2.0 theme.",
+      "category": "bundle",
+      "version": "1.0",
+      "license": "GPL-3.0-or-later",
+      "files": [],
+      "liquidBundle": true,
+      "pricePaise": 149900,
+      "added": "2026-12-20"
+    },
+    {
       "slug": "ecom-product-video-skill",
       "title": "Ecom Product Video Skill",
       "description": "A complete AI-agent skill bundle that turns one product photo into a professional short product film - intake, shot design, prompt engineering, Higgsfield/fal.ai generation and a Remotion finishing pass. Includes setup guide, 11 reference docs and composer scripts.",
@@ -49,7 +62,9 @@
         "references/why.md",
         "scripts/ledger.mjs"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 69900,
+      "short": "A complete AI-agent skill bundle that turns one product photo into a professional short product film - inta..."
     },
     {
       "slug": "storefront-promo-video-skill",
@@ -68,7 +83,9 @@
         "references/finishing.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 59900,
+      "short": "An AI-agent skill for short brand promo videos - hero shots, product range, mood and a CTA end card, genera..."
     },
     {
       "slug": "shopify-launch-video-skill",
@@ -86,7 +103,9 @@
         "references/providers.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 49900,
+      "short": "AI-agent skill for store launch announcement videos - tease, first look, the drop, why now, CTA close"
     },
     {
       "slug": "product-photoshoot-skill",
@@ -105,7 +124,9 @@
         "references/providers.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 69900,
+      "short": "Turn one phone photo into a full e-commerce shoot - hero, angles, macros, lifestyle and platform-ready crop..."
     },
     {
       "slug": "ad-creative-skill",
@@ -125,7 +146,9 @@
         "references/compliance.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 59900,
+      "short": "Generate complete Meta ad campaign kits - 3 copy angles, headlines, creative briefs and A/B test matrices"
     },
     {
       "slug": "seo-audit-skill",
@@ -144,7 +167,9 @@
         "references/tools.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 49900,
+      "short": "Run a structured SEO audit on any store - technical checks, on-page analysis, content gaps, Shopify-specifi..."
     },
     {
       "slug": "product-listing-copy-skill",
@@ -164,7 +189,9 @@
         "references/platforms.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 69900,
+      "short": "AI-agent skill for writing e-commerce listings that convert - titles, bullets, descriptions and keywords fo..."
     },
     {
       "slug": "email-whatsapp-copy-skill",
@@ -184,7 +211,9 @@
         "references/compliance.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 59900,
+      "short": "AI-agent skill for customer messaging that converts - welcome series, abandoned cart, launches, win-back an..."
     },
     {
       "slug": "competitor-analysis-skill",
@@ -203,7 +232,9 @@
         "references/differentiation.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 49900,
+      "short": "AI-agent skill for structured competitor teardowns - product, positioning, pricing, marketing, UX analysis ..."
     },
     {
       "slug": "returns-rma-skill",
@@ -223,7 +254,9 @@
         "references/reason-analysis.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 69900,
+      "short": "AI-agent skill for building returns/exchange systems - policy writing, workflow automation, fraud preventio..."
     },
     {
       "slug": "google-ads-skill",
@@ -243,7 +276,9 @@
         "references/optimization.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 59900,
+      "short": "AI-agent skill for Google Ads campaigns - Shopping, Search, Performance Max and YouTube"
     },
     {
       "slug": "influencer-outreach-skill",
@@ -263,7 +298,9 @@
         "references/roi-tracking.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 49900,
+      "short": "AI-agent skill for influencer marketing - creator discovery, vetting scorecards, outreach templates, negoti..."
     },
     {
       "slug": "email-sequence-builder-skill",
@@ -283,7 +320,9 @@
         "references/platform-setup.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 69900,
+      "short": "AI-agent skill for lifecycle email programs - welcome, post-purchase, abandonment, win-back, VIP flows"
     },
     {
       "slug": "social-media-calendar-skill",
@@ -303,7 +342,9 @@
         "references/hashtag-guide.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 59900,
+      "short": "AI-agent skill for content calendars - platform strategy, content pillars, posting schedules, caption templ..."
     },
     {
       "slug": "pricing-optimizer-skill",
@@ -323,7 +364,9 @@
         "references/price-testing.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 49900,
+      "short": "AI-agent skill for pricing strategy - positioning, psychological pricing, discount strategy, bundle math, d..."
     },
     {
       "slug": "review-generation-skill",
@@ -343,7 +386,9 @@
         "references/review-management.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 69900,
+      "short": "AI-agent skill for review collection systems - timing triggers, request sequences, incentive strategies, pl..."
     },
     {
       "slug": "bundle-offer-skill",
@@ -363,7 +408,9 @@
         "references/performance-tracking.md",
         "references/self-check.md"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 59900,
+      "short": "AI-agent skill for bundle offers that increase AOV - bundle types, pricing math, platform implementation, p..."
     },
     {
       "slug": "shopify-store-launch-bible",
@@ -377,7 +424,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 19900,
+      "short": "From zero to first sale in 30 days - pre-launch decisions, store setup, listings, traffic plan, fulfilment ..."
     },
     {
       "slug": "meta-ads-mastery-ecommerce",
@@ -391,7 +440,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 29900,
+      "short": "Facebook & Instagram ads that convert - campaign structure, creative testing, targeting, budgets, bidding a..."
     },
     {
       "slug": "winning-product-research-bible",
@@ -405,7 +456,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 19900,
+      "short": "Find products that actually sell - demand validation, competition analysis, margin math, sourcing for India..."
     },
     {
       "slug": "ai-powered-ecommerce-playbook",
@@ -419,7 +472,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 19900,
+      "short": "Run your store with AI - listings, ads, support, content, research, analytics"
     },
     {
       "slug": "shopify-liquid-mastery",
@@ -433,7 +488,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 29900,
+      "short": "Theme customization from the inside out - how Liquid works, OS 2"
     },
     {
       "slug": "ecommerce-india-playbook",
@@ -447,7 +504,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 19900,
+      "short": "Amazon, Flipkart, Meesho, ONDC & Shopify for Indian sellers - COD, UPI, GST, INR pricing, WhatsApp commerce..."
     },
     {
       "slug": "ai-prompts-ecommerce",
@@ -461,7 +520,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-12"
+      "added": "2026-11-12",
+      "pricePaise": 19900,
+      "short": "70+ copy-paste prompts plus prompting strategy for listings, ads, emails, WhatsApp, social, SEO and support..."
     },
     {
       "slug": "ai-tools-beginners",
@@ -475,7 +536,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 29900,
+      "short": "The beginner complete guide to ChatGPT, Claude, Gemini, Copilot and more - plain-English AI, prompt formula..."
     },
     {
       "slug": "freelance-income-playbook",
@@ -489,7 +552,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 19900,
+      "short": "Land your first clients and price your work right - niche picking, zero-client portfolios, hourly vs projec..."
     },
     {
       "slug": "digital-products-empire",
@@ -503,7 +568,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 19900,
+      "short": "Create, sell and resell printables, templates, planners and ebooks - niche validation, Canva creation, Etsy..."
     },
     {
       "slug": "money-basics-playbook",
@@ -517,7 +584,9 @@
         "book.md",
         "book.pdf"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 29900,
+      "short": "Budget, save, invest and build wealth for beginners - 50/30/20 budgeting with INR and USD examples, emergen..."
     },
     {
       "slug": "ecom-profit-pricing-system",
@@ -530,7 +599,9 @@
         "README.md",
         "Ecommerce-Profit-Pricing-System.xlsx"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 119900,
+      "short": "A 3-tab Excel/Google Sheets workbook that shows your real margins: product cost sheet, pricing calculator (..."
     },
     {
       "slug": "etsy-dropshipping-business-toolkit",
@@ -543,7 +614,9 @@
         "README.md",
         "Etsy-Dropshipping-Business-Toolkit.xlsx"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 139900,
+      "short": "Every number your shop runs on in one workbook: real Etsy fee calculator (transaction, payment, offsite ads..."
     },
     {
       "slug": "ad-copy-swipe-file-vol1",
@@ -558,7 +631,9 @@
         "book.pdf",
         "hooks.csv"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 49900,
+      "short": "200+ proven ad copy swipes for Meta, Google and TikTok - hooks by angle, headline and description banks, 70..."
     },
     {
       "slug": "shopify-store-launch-doc-pack",
@@ -578,7 +653,9 @@
         "faq-template.md",
         "email-templates.md"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 79900,
+      "short": "Every document a new Shopify store needs on day one: privacy policy, refund policy, shipping policy, terms ..."
     },
     {
       "slug": "resume-freelance-proposal-kit",
@@ -600,7 +677,9 @@
         "resume-05-content-writer-copywriter.md",
         "resume-06-ecommerce-dropshipping-operator.md"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 89900,
+      "short": "6 tailored resume templates (dev, Shopify, ads, design, writing, ecommerce), 8 freelance proposal templates..."
     },
     {
       "slug": "wedding-planner-spreadsheet",
@@ -613,7 +692,9 @@
         "README.md",
         "Wedding-Planner-Spreadsheet-System.xlsx"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 79900,
+      "short": "The spreadsheet that out-sold every printable wedding planner on Etsy: budget vs actual, guest list with RS..."
     },
     {
       "slug": "freelance-business-planner",
@@ -626,7 +707,9 @@
         "README.md",
         "Freelance-Business-Planner.xlsx"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 119900,
+      "short": "Run your freelance business like a business: income tracker, client CRM, automatic tax set-aside, sales pip..."
     },
     {
       "slug": "etsy-seller-business-planner",
@@ -639,7 +722,9 @@
         "README.md",
         "Etsy-Seller-Business-Planner.xlsx"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 139900,
+      "short": "Treat your Etsy shop like a business: monthly dashboard with real margin, listing tracker with conversion r..."
     },
     {
       "slug": "real-estate-agent-toolkit",
@@ -659,7 +744,9 @@
         "lead-followup.md",
         "cma-guide.md"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 129900,
+      "short": "The agent operating system: CMA pricing calculator, commission/net calculator, lead tracker, open house log..."
     },
     {
       "slug": "social-media-content-kit-vol1",
@@ -677,7 +764,9 @@
         "hashtags.csv",
         "calendar.csv"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 59900,
+      "short": "A complete 30-day content system for Shopify/DTC brands: caption formulas, 350+ hooks, hashtag banks, conte..."
     },
     {
       "slug": "digital-product-empire-bundle",
@@ -699,7 +788,9 @@
         "resume-freelance-proposal-kit",
         "shopify-store-launch-doc-pack"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 399900,
+      "short": "Six ready-to-sell digital product systems in one zip: profit & pricing workbook, Etsy toolkit, ad copy swip..."
     },
     {
       "slug": "shopify-store-in-a-box",
@@ -720,7 +811,9 @@
         "ad-copy-swipe-file-vol1",
         "resume-freelance-proposal-kit"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 349900,
+      "short": "Everything a new Shopify store needs on day one: launch document pack, profit & pricing workbook, 30-day so..."
     },
     {
       "slug": "life-os-kit",
@@ -743,7 +836,9 @@
         "journal.md",
         "contacts-crm.md"
       ],
-      "added": "2026-11-13"
+      "added": "2026-11-13",
+      "pricePaise": 79900,
+      "short": "A complete life operating system in Markdown: dashboard, goals, weekly review, habits, budget, projects, re..."
     }
   ]
 }

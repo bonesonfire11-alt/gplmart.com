@@ -70,7 +70,7 @@ export default async function EditSnippet({ params }: { params: Promise<{ id: st
             </div>
           </div>
           <label htmlFor="is_demo" className="flex items-center gap-2.5 text-sm">
-            <input id="is_demo" name="is_demo" type="checkbox" defaultChecked={s.is_demo} className="size-4 accent-[#c8f542]" />
+            <input id="is_demo" name="is_demo" type="checkbox" defaultChecked={s.is_demo} className="size-4 accent-[#16a34a]" />
             Demo example (GPLMart&apos;s own teaching content; excluded from the public paid catalogue)
           </label>
           <Button type="submit">Save snippet</Button>
@@ -78,7 +78,7 @@ export default async function EditSnippet({ params }: { params: Promise<{ id: st
         {!isNew && (
           <form action={deleteSnippetAction} className="mt-6 border-t border-line pt-4">
             <input type="hidden" name="id" value={id} />
-            <Button type="submit" variant="ghost" className="text-rose-300">Delete snippet</Button>
+            <Button type="submit" variant="ghost" className="text-rose-700">Delete snippet</Button>
           </form>
         )}
       </Card>

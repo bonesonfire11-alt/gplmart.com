@@ -14,12 +14,11 @@ import {
 import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { GeoPrice } from "@/components/ui/geo-price";
 import { freeExampleIds } from "@/lib/playground/examples";
 
 export const metadata = infoMetadata(
   "How it works",
-  "Step-by-step: preview components in the sandbox, pay once, unlock the members library and digital products.",
+  "Step-by-step: browse the store, add products to your cart, pay once and get instant downloads or license keys.",
   "/how-it-works",
 );
 
@@ -31,33 +30,33 @@ const steps = [
   },
   {
     icon: CreditCard,
-    title: "One-time payment",
-    text: "Checkout is a single secure payment in your local currency - enter your name, email and WhatsApp number. No account, no signup, no subscription. Your card details never touch our servers.",
+    title: "Fill your cart & pay once",
+    text: "Add any software licenses and digital products to your cart, then check out with a single secure payment in INR - UPI, cards, netbanking. No account, no subscription, card details never touch our servers.",
   },
   {
     icon: MessageCircle,
-    title: "WhatsApp handoff",
-    text: "After payment you're sent to WhatsApp with your order reference. We confirm your purchase and point you to the access page - usually within business hours.",
+    title: "Instant digital delivery",
+    text: "Digital products unlock the moment payment confirms - an account is created automatically and downloads appear in your downloads area (credentials arrive by email).",
   },
   {
     icon: KeyRound,
-    title: "Unlock the members area",
-    text: "Open the access page, enter the email you paid with, and a one-time code lands in your inbox. Verify it once and you get 12 months of access - no password to remember, no account to manage.",
+    title: "License keys on WhatsApp",
+    text: "Software licenses are delivered to your WhatsApp number and email, usually within minutes of payment. Keep your order reference for support.",
   },
 ];
 
 const inside = [
   {
     icon: Code2,
-    tag: "Member library",
-    title: "Shopify Liquid snippets",
-    text: "212 conversion-focused sections and snippets plus 6 curated zip packs - product pages, cart, collections, trust and urgency. Full Liquid, CSS and JS source, install guides, copy and download buttons.",
+    tag: "Bundle",
+    title: "Shopify Liquid bundle",
+    text: "The complete Liquid library as one zip - 200+ snippets & sections, curated packs and install guides. Unlocked instantly after purchase.",
   },
   {
     icon: Download,
     tag: "Agent skills",
     title: "AI skill packs & ebooks",
-    text: "17 installable AI-agent skill packs for ecommerce workflows, plus 11 in-depth PDF ebooks with resell rights - instant downloads from your dashboard.",
+    text: "17 installable AI-agent skill packs for ecommerce workflows, plus in-depth PDF ebooks with resell rights - instant downloads from your dashboard.",
   },
   {
     icon: KeyRound,
@@ -106,7 +105,7 @@ export default function HowItWorksPage() {
       <div className="not-prose mt-6 grid gap-4 sm:grid-cols-2">
         {steps.map(({ icon: Icon, title, text }, i) => (
           <div key={title} className="relative rounded-2xl border border-line bg-ink-900/60 p-5">
-            <span aria-hidden className="absolute right-5 top-5 font-display text-3xl font-semibold text-white/10">
+            <span aria-hidden className="absolute right-5 top-5 font-display text-3xl font-semibold text-fg/10">
               {i + 1}
             </span>
             <Icon aria-hidden className="size-5 text-accent" />
@@ -132,13 +131,13 @@ export default function HowItWorksPage() {
 
       <h2 className="mt-12">Installing a snippet on your store</h2>
       <p className="mt-2 text-sm text-muted">
-        Members install components the same way every Shopify developer does - no apps, no external scripts, just
+        You install components the same way every Shopify developer does - no apps, no external scripts, just
         theme code.
       </p>
       <div className="not-prose mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {install.map(({ icon: Icon, title, text }, i) => (
           <div key={title} className="relative rounded-2xl border border-line bg-ink-900/60 p-5">
-            <span aria-hidden className="absolute right-4 top-4 font-display text-2xl font-semibold text-white/10">
+            <span aria-hidden className="absolute right-4 top-4 font-display text-2xl font-semibold text-fg/10">
               {i + 1}
             </span>
             <Icon aria-hidden className="size-5 text-accent" />
@@ -159,11 +158,11 @@ export default function HowItWorksPage() {
           no nulled software, no scraped content - the page always says exactly what you get.
         </li>
         <li>
-          <strong>Access after payment</strong> - the members area opens through your paid email with a one-time
-          code, valid for 12 months.
+          <strong>Instant access after payment</strong> - digital downloads unlock automatically and an account
+          is created for you; software keys arrive on WhatsApp and email.
         </li>
         <li>
-          <strong>Not a subscription</strong> - <GeoPrice fallback="₹499" /> once, in your local currency. No renewal, no monthly charge.
+          <strong>Not a subscription</strong> - every product is a one-time purchase in INR. No renewal, no monthly charge.
         </li>
       </ul>
 
@@ -174,8 +173,8 @@ export default function HowItWorksPage() {
         <ButtonLink href="/playground" variant="secondary">
           Try the free playground <ArrowRight aria-hidden className="size-4" />
         </ButtonLink>
-        <ButtonLink href="/checkout">
-          Get all-access &mdash; <GeoPrice fallback="₹499" /> <ArrowRight aria-hidden className="size-4" />
+        <ButtonLink href="/software">
+          Shop the store <ArrowRight aria-hidden className="size-4" />
         </ButtonLink>
       </div>
     </InfoPage>

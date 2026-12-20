@@ -12,8 +12,8 @@ export default function PrivacyPolicyPage() {
       <h2>1. Who we are</h2>
       <p>
         GPLMart is an independent digital-resource platform operated from Bengaluru, India with a US mailing
-        address. This policy explains what personal data we collect when you visit gplmart.com, purchase a
-        membership or use the members area - and what you can do about it.
+        address. This policy explains what personal data we collect when you visit gplmart.com, make a
+        purchase or use your account area - and what you can do about it.
       </p>
 
       <h2>2. Data we collect</h2>
@@ -32,9 +32,9 @@ export default function PrivacyPolicyPage() {
           payment status and reference IDs.
         </li>
       </ul>
-      <p><strong>When you use the members area:</strong></p>
+      <p><strong>When you use your account area:</strong></p>
       <ul>
-        <li>Access records - whether your membership is active, sign-in method, and basic audit events (for example password usage and download activity) for security and abuse prevention.</li>
+        <li>Access records - which products you own, sign-in method, and basic audit events (for example password usage and download activity) for security and abuse prevention.</li>
       </ul>
       <p><strong>When you contact us:</strong></p>
       <ul>
@@ -43,9 +43,9 @@ export default function PrivacyPolicyPage() {
 
       <h2>3. How we use data</h2>
       <ul>
-        <li>To create and verify your payment and deliver membership access</li>
+        <li>To create and verify your payment and deliver your purchases</li>
         <li>To send your access details on WhatsApp and by email</li>
-        <li>To run the members area - authentication, download delivery and abuse prevention</li>
+        <li>To run your account area - authentication, download delivery and abuse prevention</li>
         <li>To answer support requests</li>
         <li>To display pricing in your local currency</li>
         <li>To prevent fraud, spam and unauthorised access to the library</li>
@@ -83,7 +83,7 @@ export default function PrivacyPolicyPage() {
       <h2>7. Retention</h2>
       <ul>
         <li>Order and payment records - kept for the period required by tax and accounting law.</li>
-        <li>Access and audit records - kept while your membership is active and for a reasonable period after.</li>
+        <li>Access and audit records - kept while your account is active and for a reasonable period after.</li>
         <li>Support conversations - kept until the matter is resolved plus a short follow-up window.</li>
       </ul>
 

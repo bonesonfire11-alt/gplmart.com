@@ -32,7 +32,7 @@ export function MobileNav() {
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-10 place-items-center rounded-lg border border-line-strong text-fg hover:bg-white/[0.06]"
+        className="grid size-10 place-items-center rounded-lg border border-line-strong text-fg hover:bg-ink-800"
       >
         {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
       </button>
@@ -43,11 +43,11 @@ export function MobileNav() {
           className="absolute inset-x-0 top-full border-b border-line bg-ink-950/95 px-4 py-4 shadow-2xl backdrop-blur"
         >
           <ul className="space-y-1">
-            {[...mainNav, { href: "/access", label: "Members area" }, { href: "/checkout", label: "Get access" }].map((item) => (
+            {[...mainNav, { href: "/cart", label: "Cart" }, { href: "/access", label: "My downloads" }].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href} onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-3 text-base font-medium text-fg hover:bg-white/[0.06]"
+                  className="block rounded-lg px-3 py-3 text-base font-medium text-fg hover:bg-ink-800"
                   aria-current={pathname === item.href ? "page" : undefined}
                 >
                   {item.label}

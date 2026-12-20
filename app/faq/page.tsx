@@ -2,15 +2,13 @@ import { ArrowRight, FlaskConical, MessageCircle } from "lucide-react";
 import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 import { FaqList } from "@/components/ui/faq";
 import { ButtonLink } from "@/components/ui/button";
-import { GeoPrice } from "@/components/ui/geo-price";
-import { formatOfferPrice } from "@/lib/offer";
 import { faqs } from "@/lib/faq";
 import { freeExampleIds } from "@/lib/playground/examples";
 import { faqJsonLd, jsonLdPayload } from "@/lib/seo";
 
 export const metadata = infoMetadata(
   "Frequently asked questions",
-  "Answers about GPLMart: what members get, licensing, installing snippets, access and payment.",
+  "Answers about GPLMart: what you get with each purchase, licensing, installing snippets, access and payment.",
   "/faq",
 );
 
@@ -52,12 +50,15 @@ export default function FaqPage() {
 
       <h2 className="mt-12">Ready when you are</h2>
       <p>
-        One-time <GeoPrice fallback={formatOfferPrice()} /> - the full Liquid library, template bundles and plugin pack. No subscription,
-        no renewal.
+        Browse the store - software licenses, the Liquid bundle and digital tools, each priced individually.
+        No subscription, no renewal.
       </p>
-      <ButtonLink href="/checkout" className="mt-5">
-        Get all-access &mdash; <GeoPrice fallback={formatOfferPrice()} /> <ArrowRight aria-hidden className="size-4" />
-      </ButtonLink>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <ButtonLink href="/software">Browse software</ButtonLink>
+        <ButtonLink href="/products/shopify-liquid-code-bundle" variant="secondary">
+          Get the Liquid bundle <ArrowRight aria-hidden className="size-4" />
+        </ButtonLink>
+      </div>
     </InfoPage>
     </>
   );

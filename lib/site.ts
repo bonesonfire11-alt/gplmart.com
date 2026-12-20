@@ -21,8 +21,8 @@ export const footerLinks = {
     { href: "/tools/liquid-check", label: "Free Liquid checker" },
     { href: "/prompts", label: "Free prompts" },
     { href: "/install", label: "Install guide" },
-    { href: "/checkout", label: "Get access" },
-    { href: "/access", label: "Members area" },
+    { href: "/cart", label: "Cart" },
+    { href: "/access", label: "My downloads" },
     { href: "/dashboard", label: "Dashboard" },
   ],
   Company: [

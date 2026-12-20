@@ -29,8 +29,8 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
   const view =
     status === "paid"
       ? softwareOrder
-        ? { Icon: CheckCircle2, color: "text-emerald-400", title: "Payment verified", text: `Your payment for ${softwareName ?? "your software license"} is confirmed. Your license key or login will be sent to your WhatsApp number and email within minutes - keep this order reference handy.` }
-        : { Icon: CheckCircle2, color: "text-emerald-400", title: "Payment verified", text: "Your payment is confirmed and your all-access account has been created. Check your email for login credentials, then open your dashboard." }
+        ? { Icon: CheckCircle2, color: "text-emerald-600", title: "Payment verified", text: `Your payment for ${softwareName ?? "your software license"} is confirmed. Your license key or login will be sent to your WhatsApp number and email within minutes - keep this order reference handy.` }
+        : { Icon: CheckCircle2, color: "text-emerald-600", title: "Payment verified", text: "Your payment is confirmed and your downloads are unlocked. Check your email for login credentials, then open your dashboard." }
       : status === "created"
         ? { Icon: Clock, color: "text-mint", title: "Confirming your payment", text: "We are waiting for confirmation from the payment processor. This usually takes a few seconds - you can safely continue to WhatsApp; we will verify your order there." }
         : { Icon: XCircle, color: "text-rose-400", title: "We could not confirm this payment", text: "If money was deducted, it will be reconciled automatically or reversed by your bank. Message us on WhatsApp with your order reference and we will sort it out." };

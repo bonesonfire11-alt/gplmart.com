@@ -46,7 +46,7 @@ export default function GuidesPage() {
           <Link href="/contact" className="text-accent underline">
             the contact page
           </Link>{" "}
-          - we write what members actually ask about.
+          - we write what customers actually ask about.
         </p>
       </div>
     </InfoPage>

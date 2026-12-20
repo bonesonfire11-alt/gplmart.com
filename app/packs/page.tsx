@@ -8,7 +8,7 @@ import { packs, packSnippetCount } from "@/lib/packs";
 export const metadata: Metadata = {
   title: "Snippet packs",
   description:
-    "Curated bundles of GPLMart Shopify Liquid snippets by use-case - product page, cart upsells, trust, marketing and navigation. Included in all-access.",
+    "Curated bundles of GPLMart Shopify Liquid snippets by use-case - product page, cart upsells, trust, marketing and navigation. Part of the Liquid bundle.",
   alternates: { canonical: "/packs" },
 };
 
@@ -50,7 +50,10 @@ export default function PacksPage() {
           })}
         </ul>
         <p className="mt-8 text-center text-sm text-muted">
-          Packs are included in all-access membership - one payment unlocks every snippet in every pack.
+          Every pack is included in the{" "}
+          <Link href="/products/shopify-liquid-code-bundle" className="text-accent underline">Shopify Liquid bundle</Link>{" "}
+          - one purchase unlocks all snippets and packs.{" "}
+          <Link href="/playground" className="text-accent underline">Preview them free</Link> first.
         </p>
       </Container>
     </>

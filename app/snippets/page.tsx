@@ -43,7 +43,7 @@ export default async function SnippetsPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <PageHeader
         title="Shopify Liquid codes & snippets"
-        description={`${examples.length} copy-paste components - preview live, tweak the controls, copy the code. All snippets unlock with all-access.`}
+        description={`${examples.length} copy-paste components - preview live, tweak the controls, copy the code. Full source inside the Liquid bundle.`}
         crumbs={[{ label: "Library", href: "/library" }, { label: "Snippets" }]}
       />
       <Container className="py-10">

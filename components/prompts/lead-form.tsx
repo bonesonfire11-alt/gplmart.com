@@ -70,7 +70,7 @@ export function LeadForm() {
         </form>
       )}
       {error && (
-        <p role="alert" className="mt-3 rounded-lg border border-rose-400/30 bg-rose-400/10 p-3 text-sm text-rose-100">
+        <p role="alert" className="mt-3 rounded-lg border border-rose-400/30 bg-rose-400/10 p-3 text-sm text-rose-700">
           {error}
         </p>
       )}

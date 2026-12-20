@@ -20,7 +20,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ fontSize: 96, fontWeight: 700, display: "flex" }}>
-          GPL<span style={{ color: "#c8f542" }}>Mart</span>
+          GPL<span style={{ color: "#16a34a" }}>Mart</span>
         </div>
         <div style={{ fontSize: 40, color: "#a3aad1", marginTop: 24 }}>
           Shopify Liquid code and storefront components

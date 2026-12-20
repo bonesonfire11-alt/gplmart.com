@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { KeyRound } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { formatINR } from "@/lib/store";
 
 interface RazorpayInstance {
   open(): void;
@@ -20,7 +21,6 @@ interface OrderResponse {
   amountPaise: number;
   currency: string;
   keyId: string;
-  item?: string;
   error?: string;
 }
 
@@ -41,17 +41,28 @@ const messages: Record<string, string> = {
   invalid_details: "Please check your name, email and phone number.",
   not_open: "Checkout is unavailable right now - please try again shortly.",
   rate_limited: "Too many attempts. Please wait a few minutes.",
-  unknown_item: "This product is no longer available.",
+  empty_cart: "Your cart is empty - add a product first.",
+  unknown_item: "One of the items is no longer available.",
 };
 
 const fieldCls =
   "w-full rounded-lg border border-line-strong bg-ink-950/70 px-3.5 py-2.5 text-sm text-fg placeholder:text-subtle focus:border-accent/60 focus:outline-none";
 
-export function SoftwareCheckoutForm({ slug, name, price }: { slug: string; name: string; price: string }) {
+export interface CheckoutLine {
+  kind: "sw" | "dp";
+  slug: string;
+  name: string;
+  pricePaise: number;
+  qty: number;
+}
+
+export function StoreCheckoutForm({ lines, totalPaise }: { lines: CheckoutLine[]; totalPaise: number }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
+
+  const summary = lines.map((l) => `${l.name}${l.qty > 1 ? ` ×${l.qty}` : ""}`).join(", ");
 
   async function start(e: React.FormEvent) {
     e.preventDefault();
@@ -62,7 +73,7 @@ export function SoftwareCheckoutForm({ slug, name, price }: { slug: string; name
       const res = await fetch("/api/checkout/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, item: slug }),
+        body: JSON.stringify({ ...form, items: lines.map((l) => ({ kind: l.kind, slug: l.slug, qty: l.qty })) }),
       });
       const order = (await res.json()) as OrderResponse;
       if (!res.ok) throw new Error(messages[order.error ?? ""] ?? "Could not start the payment. Please try again.");
@@ -73,9 +84,9 @@ export function SoftwareCheckoutForm({ slug, name, price }: { slug: string; name
         amount: order.amountPaise,
         currency: order.currency,
         name: "GPLMart",
-        description: name,
+        description: summary.slice(0, 200),
         prefill: { name: form.name, email: form.email, contact: form.phone },
-        theme: { color: "#c8f542" },
+        theme: { color: "#16a34a" },
         handler: async (r: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           await fetch("/api/checkout/verify", {
             method: "POST",
@@ -96,6 +107,26 @@ export function SoftwareCheckoutForm({ slug, name, price }: { slug: string; name
 
   return (
     <form onSubmit={start} className="grid gap-3.5">
+      <div className="rounded-xl border border-line bg-ink-950/60 px-4 py-3">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-subtle">Order summary</p>
+        <ul className="space-y-1.5">
+          {lines.map((l) => (
+            <li key={`${l.kind}:${l.slug}`} className="flex items-baseline justify-between gap-3 text-sm">
+              <span className="min-w-0 truncate text-muted">
+                {l.name}
+                {l.qty > 1 && <span className="text-subtle"> ×{l.qty}</span>}
+              </span>
+              <span className="shrink-0 font-medium">{formatINR(l.pricePaise * l.qty)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-2.5 flex items-center justify-between border-t border-line pt-2.5">
+          <span className="font-medium">Total</span>
+          <span className="font-display text-lg font-semibold text-accent">{formatINR(totalPaise)}</span>
+        </div>
+        <p className="mt-2 text-xs text-subtle">Delivery: software keys via WhatsApp/email · digital products unlock instantly</p>
+      </div>
+
       <div className="grid gap-3.5 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1 block text-xs font-medium text-muted">Full name</span>
@@ -110,28 +141,15 @@ export function SoftwareCheckoutForm({ slug, name, price }: { slug: string; name
         <span className="mb-1 block text-xs font-medium text-muted">Email</span>
         <input required type="email" className={fieldCls} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} maxLength={120} autoComplete="email" placeholder="you@example.com" />
       </label>
-      <div className="rounded-xl border border-line bg-ink-950/60 px-4 py-3">
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-muted">{name}</span>
-          <span className="font-semibold">{price}</span>
-        </div>
-        <div className="mt-2 flex items-center justify-between border-t border-line pt-2 text-sm">
-          <span className="text-muted">Delivery</span>
-          <span className="text-subtle">WhatsApp + email</span>
-        </div>
-        <div className="mt-2 flex items-center justify-between border-t border-line pt-2">
-          <span className="font-medium">Total</span>
-          <span className="font-display text-lg font-semibold text-accent">{price}</span>
-        </div>
-      </div>
+
       <Button size="lg" className="mt-1 w-full" type="submit" disabled={busy}>
-        <KeyRound aria-hidden className="size-4" /> {busy ? "Opening secure checkout…" : `Pay ${price} securely`}
+        <ShoppingCart aria-hidden className="size-4" /> {busy ? "Opening secure checkout…" : `Pay ${formatINR(totalPaise)} securely`}
       </Button>
       <p className="text-center text-[0.7rem] text-subtle">
         UPI · cards · netbanking · wallets — powered by Razorpay
       </p>
       {error && (
-        <p role="alert" className="rounded-lg border border-rose-400/30 bg-rose-400/10 p-3 text-sm text-rose-100">
+        <p role="alert" className="rounded-lg border border-rose-400/30 bg-rose-400/10 p-3 text-sm text-rose-700">
           {error}
         </p>
       )}

@@ -6,12 +6,13 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { getCatalog } from "@/lib/products";
-import { formatOfferPrice } from "@/lib/offer";
+import { AddToCartButton } from "@/components/cart/add-to-cart";
+import { formatINR } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Ebooks - Ecommerce guides & playbooks | GPLMart",
   description:
-    "In-depth GPLMart ebooks on high-demand ecommerce topics - Shopify launches, Meta ads, product research, AI-powered selling. Downloadable PDFs, members only.",
+    "In-depth GPLMart ebooks on high-demand ecommerce topics - Shopify launches, Meta ads, product research, AI-powered selling. Downloadable PDFs, priced per book.",
   alternates: { canonical: "/ebooks" },
 };
 
@@ -21,14 +22,14 @@ export default function EbooksPage() {
     <>
       <PageHeader
         title="Ebooks"
-        description="In-depth playbooks across ecommerce, AI, freelancing, money and digital products - downloadable PDFs, members only. Every ebook includes resell rights: sell them as your own."
+        description="In-depth playbooks across ecommerce, AI, freelancing, money and digital products - downloadable PDFs, priced per book. Every ebook includes resell rights: sell them as your own."
         crumbs={[{ label: "Library", href: "/library" }, { label: "Ebooks" }]}
       />
       <Container className="py-10">
         <div className="mb-10 grid gap-4 rounded-2xl border border-line bg-ink-900/60 p-6 sm:grid-cols-4">
           {[
-            { n: "1", t: "Get all-access", d: "One payment unlocks every ebook - no per-book fees." },
-            { n: "2", t: "Sign in", d: "Your member account is created automatically after payment." },
+            { n: "1", t: "Add to cart", d: "Pick the ebooks you want - pay for each book individually." },
+            { n: "2", t: "Check out once", d: "Your account is created automatically after payment." },
             { n: "3", t: "Download the PDF", d: "Instant download from this page or your dashboard." },
             { n: "4", t: "Read anywhere", d: "Works offline in any PDF reader - phone, tablet, desktop." },
           ].map((s) => (
@@ -60,12 +61,17 @@ export default function EbooksPage() {
                 </h2>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{e.description}</p>
                 <p className="mt-3 text-xs text-subtle">
-                  {e.files.length} file{e.files.length === 1 ? "" : "s"} - v{e.version} - members only
+                  {e.files.length} file{e.files.length === 1 ? "" : "s"} - v{e.version}
+                  {e.pricePaise ? ` - ${formatINR(e.pricePaise)}` : ""}
                 </p>
                 <div className="mt-5 flex gap-2.5">
-                  <ButtonLink href={`/access/products/${e.slug}/download?file=book.pdf`} className="flex-1">
-                    <Download aria-hidden className="size-4" /> Download PDF
-                  </ButtonLink>
+                  {e.pricePaise ? (
+                    <AddToCartButton kind="dp" slug={e.slug} pricePaise={e.pricePaise} className="flex-1" label={`Buy - ${formatINR(e.pricePaise)}`} />
+                  ) : (
+                    <ButtonLink href={`/access/products/${e.slug}/download?file=book.pdf`} className="flex-1">
+                      <Download aria-hidden className="size-4" /> Download PDF
+                    </ButtonLink>
+                  )}
                   <ButtonLink href={`/products/${e.slug}`} variant="secondary">
                     <FileText aria-hidden className="size-4" /> Details
                   </ButtonLink>
@@ -78,9 +84,8 @@ export default function EbooksPage() {
           <span className="font-semibold text-fg">Resell rights included:</span> every GPLMart ebook can be resold as your own digital product - list it on Etsy, Gumroad or your store and keep 100% of the profit. See the <Link href="/products/digital-products-empire" className="text-accent underline">Digital Products Empire</Link> ebook for the full reselling playbook.
         </p>
         <p className="mt-4 text-sm text-muted">
-          All ebooks are included in the{" "}
-          <Link href="/checkout" className="text-accent underline">all-access membership ({formatOfferPrice()} once)</Link>{" "}
-          - sign in with your member account to download.
+          Every ebook is priced individually - add to cart and check out once.{" "}
+          Already bought? Sign in to download from your account.
         </p>
       </Container>
     </>

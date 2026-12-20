@@ -84,12 +84,12 @@ export function HomeSandbox() {
 
   return (
     <div>
-      {/* Component chips - free vs members */}
+      {/* Component chips - free vs bundle */}
       <div className="mb-7 grid gap-5 sm:grid-cols-2" role="tablist" aria-label="Sandbox components">
         {(
           [
             { title: "Free - full code", items: items.filter((i) => freeExampleIds.has(i.id)), members: false },
-            { title: "Members - preview, source locked", items: items.filter((i) => !freeExampleIds.has(i.id)), members: true },
+            { title: "Bundle - preview, source locked", items: items.filter((i) => !freeExampleIds.has(i.id)), members: true },
           ] as const
         ).map(({ title, items: group, members }) => (
           <div key={title} className="rounded-2xl border border-line bg-ink-900/50 p-4">
@@ -100,7 +100,7 @@ export function HomeSandbox() {
                   href="/playground"
                   className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1.5 text-xs font-semibold text-accent transition hover:bg-accent/20"
                 >
-                  Access {examples.length}+ snippets
+                  Get the Liquid bundle
                 </Link>
               )}
             </div>
@@ -116,7 +116,7 @@ export function HomeSandbox() {
                     "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition",
                     cid === id
                       ? "border-accent/60 bg-accent/15 text-fg"
-                      : "border-line-strong bg-white/[0.03] text-muted hover:border-line hover:text-fg",
+                      : "border-line-strong bg-ink-800 text-muted hover:border-line hover:text-fg",
                   )}
                 >
                   <Icon aria-hidden className={cn("size-4", cid === id ? "text-accent" : "text-subtle")} />
@@ -169,16 +169,16 @@ export function HomeSandbox() {
               <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-accent/30 bg-accent/10">
                 <Lock aria-hidden className="size-5 text-accent" />
               </span>
-              <h3 className="mt-4 font-display text-lg font-semibold">Members-only code</h3>
+              <h3 className="mt-4 font-display text-lg font-semibold">Bundle-only code</h3>
               <p className="mt-2 text-sm text-muted">
-                Preview freely - the source unlocks with all-access along with {examples.length}+ more snippets.
+                Preview freely - the full source ships in the Liquid bundle along with {examples.length}+ more snippets.
               </p>
-              <a
-                href="/checkout"
-                className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-accent-strong"
+              <Link
+                href="/products/shopify-liquid-code-bundle"
+                className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-strong"
               >
-                Unlock all snippets
-              </a>
+                Get the Liquid bundle
+              </Link>
             </div>
           </div>
         ) : view === "preview" ? (
@@ -200,7 +200,7 @@ export function HomeSandbox() {
                     onClick={() => setFile(t.id)}
                     className={cn(
                       "rounded-md px-3 py-1.5 text-xs font-medium transition",
-                      active.id === t.id ? "bg-white/10 text-fg" : "text-muted hover:text-fg",
+                      active.id === t.id ? "bg-ink-800 text-fg" : "text-muted hover:text-fg",
                     )}
                   >
                     {t.label}

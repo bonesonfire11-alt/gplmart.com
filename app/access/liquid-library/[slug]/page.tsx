@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
 import { SnippetViewer } from "@/components/library/snippet-viewer";
+import { SnippetGate } from "@/components/access/snippet-gate";
 import { getPublishedSnippet, listCategories } from "@/lib/snippets";
 import { buildPreviewDoc } from "@/lib/snippet-utils";
 
@@ -16,6 +17,7 @@ export default async function SnippetPage({ params }: { params: Promise<{ slug: 
   const category = categories.find((c) => c.slug === snippet.category_slug)?.name ?? snippet.category_slug;
 
   return (
+    <SnippetGate>
     <>
       <PageHeader
         title={snippet.title}
@@ -53,5 +55,6 @@ export default async function SnippetPage({ params }: { params: Promise<{ slug: 
         {snippet.source && <p className="mt-4 text-xs text-subtle">Source: {snippet.source}</p>}
       </Container>
     </>
+    </SnippetGate>
   );
 }

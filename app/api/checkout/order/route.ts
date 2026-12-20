@@ -2,9 +2,9 @@ import { isLiveCheckoutEnabled, isRazorpayTestMode, isSupabaseConfigured, razorp
 import { checkoutOpen } from "@/lib/checkout-gate";
 import { json, sameOrigin } from "@/lib/http";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { createOrderForCustomer, createSoftwareOrderForCustomer } from "@/lib/payments/service";
-import { countryFromHeaders } from "@/lib/geo";
+import { createSoftwareOrderForCustomer, createStoreOrderForCustomer } from "@/lib/payments/service";
 import { getSoftware } from "@/lib/software";
+import { resolveCartItems } from "@/lib/store";
 import { isContentReady } from "@/lib/settings";
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -31,14 +31,18 @@ export async function POST(req: Request) {
 
   const item = text(body?.item, 80);
   try {
-    // Any amount/currency in the request body is deliberately ignored.
+    // Cart checkout: items are re-priced from the server catalog - any amount
+    // or currency in the request body is deliberately ignored.
+    if (Array.isArray(body?.items)) {
+      const cart = resolveCartItems(body.items);
+      if (cart.length === 0) return json({ error: "empty_cart" }, 400);
+      return json(await createStoreOrderForCustomer(customer, cart));
+    }
     if (item) {
       if (!getSoftware(item)) return json({ error: "unknown_item" }, 400);
       return json(await createSoftwareOrderForCustomer(customer, item));
     }
-    return json(
-      await createOrderForCustomer(customer, { country: countryFromHeaders(req.headers) }),
-    );
+    return json({ error: "empty_cart" }, 400);
   } catch (e) {
     console.error("order creation failed", e instanceof Error ? e.message : e);
     return json({ error: "order_failed" }, 502);

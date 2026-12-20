@@ -1,4 +1,4 @@
-import { hasAccess } from "@/lib/access-gate";
+import { hasSnippetAccess } from "@/lib/access-gate";
 import { isSupabaseConfigured } from "@/lib/env";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { getPublishedSnippet } from "@/lib/snippets";
@@ -6,7 +6,7 @@ import { safeFilename } from "@/lib/snippet-utils";
 
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   if (!isSupabaseConfigured()) return new Response("Not configured", { status: 503 });
-  if (!(await hasAccess())) return new Response("Forbidden", { status: 403, headers: { "Cache-Control": "no-store" } });
+  if (!(await hasSnippetAccess())) return new Response("Forbidden", { status: 403, headers: { "Cache-Control": "no-store" } });
   if (!rateLimit(`dl:${clientIp(req.headers)}`, 60, 10 * 60_000)) return new Response("Too many requests", { status: 429 });
 
   const snippet = await getPublishedSnippet((await params).slug);

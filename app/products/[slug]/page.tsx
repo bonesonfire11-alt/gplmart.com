@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Download, FileCode2, LockKeyhole } from "lucide-react";
+import { Download, FileCode2, KeyRound, ShoppingCart, Zap } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
+import { AddToCartButton, BuyNowButton } from "@/components/cart/add-to-cart";
 import { getCatalog, getProduct } from "@/lib/products";
 import { catalogProductJsonLd, jsonLdPayload } from "@/lib/seo";
-import { formatOfferPrice } from "@/lib/offer";
+import { formatINR } from "@/lib/store";
 
 export function generateStaticParams() {
   return getCatalog().items.map((p) => ({ slug: p.slug }));
@@ -55,14 +57,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const usageSteps: Record<string, string[]> = {
   "skill-pack": [
-    "Download the zip from the members download box (right side).",
+    "Download the zip right after checkout - it's also in your account downloads anytime.",
     "Unzip it - inside you'll find a skill folder with SKILL.md and USAGE.md.",
     "Upload the skill folder to your AI agent - Claude Code Desktop/CLI, Devin, Cursor or any skill-compatible agent.",
     "Open USAGE.md inside the skill - it walks you through every step for your first run.",
     "Text skills need nothing extra. Video and image skills need a free Higgsfield or fal.ai account for generation.",
   ],
   ebook: [
-    "Click Download PDF above - the file is generated fresh, always the latest version.",
+    "Click Buy now - after payment your account is created and the PDF download unlocks instantly (also in your dashboard).",
     "Open it in any PDF reader (Adobe, browser, phone) - works fully offline.",
     "Work through the chapters in order; each ends with checklists and templates you can copy.",
     "Re-download anytime from your dashboard - updates are free.",
@@ -127,9 +129,19 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <Container className="py-10">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdPayload(catalogProductJsonLd(p)) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdPayload(catalogProductJsonLd({ ...p, pricePaise: p.pricePaise })) }}
         />
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="relative mb-8 aspect-[21/9] overflow-hidden rounded-2xl border border-line bg-ink-950">
+          <Image
+            src={`/img/products/${p.slug}.svg`}
+            alt={p.title}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 896px"
+            className="object-cover"
+          />
+        </div>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0">
             <div className="flex flex-wrap gap-2">
               <Badge>{label(p.category)}</Badge>
@@ -178,23 +190,34 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </ol>
           </div>
           <aside className="h-fit rounded-2xl border border-line-strong bg-ink-900 p-6 lg:sticky lg:top-24">
-            <LockKeyhole aria-hidden className="size-6 text-accent" />
-            <h2 className="mt-3 font-display text-lg font-semibold">Members download</h2>
-            <p className="mt-2 text-sm text-muted">
-              Included in all-access - one payment unlocks every product, snippet and guide.
-            </p>
-            {p.category === "ebook" && p.files.includes("book.pdf") ? (
-              <ButtonLink href={`/access/products/${p.slug}/download?file=book.pdf`} className="mt-5 w-full">
-                <Download aria-hidden className="size-4" /> Download PDF
-              </ButtonLink>
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <p className="font-display text-3xl font-semibold">
+                  {p.pricePaise ? formatINR(p.pricePaise) : "—"}
+                </p>
+                <p className="mt-1 text-sm text-muted">one-time purchase - yours forever</p>
+              </div>
+              <Badge className="border-mint/40 bg-mint/10 text-mint">Instant download</Badge>
+            </div>
+            {p.pricePaise ? (
+              <div className="mt-5 grid gap-2.5">
+                <BuyNowButton kind="dp" slug={p.slug} pricePaise={p.pricePaise} label={`Buy now · ${formatINR(p.pricePaise)}`} />
+                <AddToCartButton kind="dp" slug={p.slug} pricePaise={p.pricePaise} variant="secondary" label="Add to cart" className="w-full" />
+              </div>
             ) : (
-              <ButtonLink href={`/access/products/${p.slug}/download`} className="mt-5 w-full">
-                <Download aria-hidden className="size-4" /> Download zip
+              <ButtonLink href="/checkout" className="mt-5 w-full">
+                <ShoppingCart aria-hidden className="size-4" /> Get access
               </ButtonLink>
             )}
-            <ButtonLink href="/checkout" variant="secondary" className="mt-2.5 w-full">
-              Get all-access - {formatOfferPrice()}
-            </ButtonLink>
+            <ul className="mt-4 space-y-1.5 text-xs text-subtle">
+              <li className="flex items-center gap-2"><Zap aria-hidden className="size-3.5 text-mint" /> Download unlocks instantly after payment</li>
+              <li className="flex items-center gap-2"><KeyRound aria-hidden className="size-3.5 text-mint" /> Account created automatically - credentials by email</li>
+              <li className="flex items-center gap-2"><Download aria-hidden className="size-3.5 text-mint" /> Re-download anytime from your dashboard</li>
+            </ul>
+            <p className="mt-4 text-xs text-subtle">
+              Also need software licenses?{" "}
+              <Link href="/software" className="text-accent underline">Browse software</Link> - priced per product.
+            </p>
           </aside>
         </div>
       </Container>

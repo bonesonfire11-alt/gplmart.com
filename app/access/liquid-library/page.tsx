@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { listCategories, listPublishedSummaries } from "@/lib/snippets";
 import { filterSnippets } from "@/lib/snippet-utils";
+import { SnippetGate } from "@/components/access/snippet-gate";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = { title: "Liquid code library", robots: { index: false } };
@@ -20,9 +21,10 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const items = filterSnippets(all, categories, q, category);
   const href = (cat: string) => `/access/liquid-library?${new URLSearchParams({ ...(q && { q }), ...(cat && { category: cat }) })}`;
   const chip = (on: boolean) =>
-    cn("rounded-full border px-3.5 py-1.5 text-sm font-medium transition", on ? "border-accent bg-accent/20" : "border-line-strong text-muted hover:bg-white/[0.06] hover:text-fg");
+    cn("rounded-full border px-3.5 py-1.5 text-sm font-medium transition", on ? "border-accent bg-accent/20" : "border-line-strong text-muted hover:bg-ink-800 hover:text-fg");
 
   return (
+    <SnippetGate>
     <>
       <PageHeader
         title="Shopify Liquid library"
@@ -108,5 +110,6 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         )}
       </Container>
     </>
+    </SnippetGate>
   );
 }

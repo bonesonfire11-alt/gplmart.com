@@ -68,7 +68,7 @@ export function ThemeChecker() {
           {result.status === "vintage" && result.theme && (
             <div>
               <p className="flex items-center gap-2 text-sm font-semibold">
-                <TriangleAlert aria-hidden className="size-4 text-amber-400" />
+                <TriangleAlert aria-hidden className="size-4 text-amber-500" />
                 {result.theme.name} - older vintage theme, install still works but the path is different
               </p>
               {result.theme.note && <p className="mt-2 text-xs text-muted">{result.theme.note}</p>}

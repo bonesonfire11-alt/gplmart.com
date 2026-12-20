@@ -41,7 +41,7 @@ const productSteps = [
   {
     icon: Download,
     title: "Download the zip",
-    text: "Members area > Digital products > pick an item > Download zip. The archive contains the complete product - every file it needs.",
+    text: "Your downloads > Digital products > pick an item > Download zip. The archive contains the complete product - every file it needs.",
   },
   {
     icon: FileCode2,
@@ -96,7 +96,7 @@ export default function InstallPage() {
       <div className="not-prose mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shopifySteps.map(({ icon: Icon, title, text }, i) => (
           <div key={title} className="relative rounded-2xl border border-line bg-ink-900/60 p-5">
-            <span aria-hidden className="absolute right-4 top-4 font-display text-2xl font-semibold text-white/10">
+            <span aria-hidden className="absolute right-4 top-4 font-display text-2xl font-semibold text-fg/10">
               {i + 1}
             </span>
             <Icon aria-hidden className="size-5 text-accent" />
@@ -120,8 +120,8 @@ export default function InstallPage() {
       <div className="not-prose mt-10 flex items-start gap-3 rounded-xl border border-line bg-ink-900/60 p-4 text-sm text-muted">
         <Package aria-hidden className="mt-0.5 size-5 shrink-0" />
         <p>
-          Stuck mid-install? The library item&apos;s install notes cover its specific quirks, and members can reach
-          support on WhatsApp from the resource hub. For anything else, the FAQ covers the common cases.
+          Stuck mid-install? The library item&apos;s install notes cover its specific quirks, and buyers can reach
+          support on WhatsApp from the downloads hub. For anything else, the FAQ covers the common cases.
         </p>
       </div>
 

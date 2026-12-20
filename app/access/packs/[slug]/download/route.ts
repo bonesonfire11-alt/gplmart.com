@@ -1,10 +1,10 @@
 import { zipSync, strToU8 } from "fflate";
-import { hasAccess } from "@/lib/access-gate";
+import { hasSnippetAccess } from "@/lib/access-gate";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { getPack, packSnippets } from "@/lib/packs";
 
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
-  if (!(await hasAccess())) return new Response("Forbidden", { status: 403, headers: { "Cache-Control": "no-store" } });
+  if (!(await hasSnippetAccess())) return new Response("Forbidden", { status: 403, headers: { "Cache-Control": "no-store" } });
   if (!rateLimit(`pck:${clientIp(req.headers)}`, 30, 10 * 60_000)) return new Response("Too many requests", { status: 429 });
 
   const pack = getPack((await params).slug);

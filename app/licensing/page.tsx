@@ -1,28 +1,28 @@
 import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 
 export const metadata = infoMetadata(
-  "Licensing - GPLMart Member Licence & GPL Items",
-  "Licensing information for GPLMart all-access resources: the member licence covering our original Liquid code, digital products and ebooks.",
+  "Licensing - GPLMart Purchase Licence & GPL Items",
+  "Licensing information for GPLMart purchases: the licence covering our original Liquid code, digital products and ebooks.",
   "/licensing",
 );
 
 export default function LicensingPage() {
   return (
-    <InfoPage title="Licensing" description="How licensing applies to GPLMart all-access resources.">
-      <h2>1. Your access is personal</h2>
+    <InfoPage title="Licensing" description="How licensing applies to GPLMart purchases.">
+      <h2>1. Your purchases are personal</h2>
       <p>
-        All-access membership is linked to your account and contact details. Do not assume it lets you
+        Each product is linked to your account and contact details. Do not assume it lets you
         redistribute, resell or share the downloads or the code library. Terms for specific
         resources may differ and are stated with them.
       </p>
       <p>
-        The licence below explains what membership actually grants - the uses it covers, and the few things it
+        The licence below explains what a purchase actually grants - the uses it covers, and the few things it
         does not.
       </p>
 
       <h2>2. GPLMart-original code (Liquid snippets and sections)</h2>
       <p>
-        Snippets and sections marked as GPLMart-original are written by or for GPLMart. Under your membership
+        Snippets and sections marked as GPLMart-original are written by or for GPLMart. Under your purchase
         licence you may:
       </p>
       <ul>
@@ -40,7 +40,7 @@ export default function LicensingPage() {
       <h2>3. Digital products (HTML templates, PHP scripts)</h2>
       <p>
         Products in the catalogue are GPLMart-original code released under GPL-3.0-or-later. Under your
-        membership licence you may:
+        purchase licence you may:
       </p>
       <ul>
         <li>Use them on unlimited sites, stores and projects you own or manage</li>
@@ -55,8 +55,8 @@ export default function LicensingPage() {
 
       <h2>4. Ebooks and guides</h2>
       <p>
-        Ebooks and written guides are GPLMart-original content licensed for personal and team use under your
-        membership. You may read, follow and share them inside your organisation. You may not republish,
+        Ebooks and written guides are GPLMart-original content licensed for personal and team use with your
+        purchase. You may read, follow and share them inside your organisation. You may not republish,
         resell or redistribute the text itself.
       </p>
 

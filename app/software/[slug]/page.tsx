@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BadgeCheck, Check, Headset, KeyRound, MonitorSmartphone, ShieldCheck, Zap } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
-import { SoftwareCheckoutForm } from "@/components/checkout/software-checkout-form";
+import { AddToCartButton, BuyNowButton } from "@/components/cart/add-to-cart";
 import { getSoftware, software } from "@/lib/software";
 import { softwareJsonLd, jsonLdPayload } from "@/lib/seo";
-import { formatOfferPrice } from "@/lib/offer";
+import { formatINR } from "@/lib/store";
 import { whatsappNumber } from "@/lib/env";
 
 export function generateStaticParams() {
@@ -39,7 +40,7 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
   const { slug } = await params;
   const p = getSoftware(slug);
   if (!p) notFound();
-  const price = formatOfferPrice(p.pricePaise);
+  const price = formatINR(p.pricePaise);
   const related = software.filter((s) => s.category === p.category && s.slug !== p.slug).slice(0, 3);
   const wa = whatsappNumber();
   const waUrl = wa
@@ -60,6 +61,9 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
         <div className="relative overflow-hidden rounded-2xl border border-line-strong bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 p-6 sm:p-8">
           <div aria-hidden className="bg-grid absolute inset-0 opacity-60" />
           <div aria-hidden className="absolute -right-16 -top-16 size-56 rounded-full bg-accent/15 blur-3xl" />
+          <div className="pointer-events-none absolute bottom-0 right-0 hidden h-full w-1/3 min-w-40 sm:block">
+            <Image src={`/img/products/${p.slug}.svg`} alt="" fill sizes="30vw" className="object-cover object-left opacity-90 [mask-image:linear-gradient(to_left,black_55%,transparent)]" />
+          </div>
           <div className="relative flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <span className="grid size-14 shrink-0 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent">
@@ -136,7 +140,7 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
                   {related.map((r) => (
                     <Link key={r.slug} href={`/software/${r.slug}`} className="rounded-xl border border-line bg-ink-900/60 p-4 transition hover:border-accent/50">
                       <p className="font-display text-sm font-semibold">{r.name}</p>
-                      <p className="mt-1 text-sm text-accent">{formatOfferPrice(r.pricePaise)}</p>
+                      <p className="mt-1 text-sm text-accent">{formatINR(r.pricePaise)}</p>
                     </Link>
                   ))}
                 </div>
@@ -152,8 +156,9 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
               </div>
               <Badge className="border-mint/40 bg-mint/10 text-mint">In stock</Badge>
             </div>
-            <div className="mt-4">
-              <SoftwareCheckoutForm slug={p.slug} name={p.name} price={price} />
+            <div className="mt-4 grid gap-2.5">
+              <BuyNowButton kind="sw" slug={p.slug} pricePaise={p.pricePaise} label={`Buy now · ${price}`} />
+              <AddToCartButton kind="sw" slug={p.slug} pricePaise={p.pricePaise} variant="secondary" label="Add to cart" className="w-full" />
             </div>
             <ul className="mt-4 space-y-1.5 text-xs text-subtle">
               <li className="flex items-center gap-2"><Check aria-hidden className="size-3.5 text-mint" /> UPI, cards, netbanking & wallets via Razorpay</li>
@@ -162,8 +167,8 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
             </ul>
             <p className="mt-4 text-xs text-subtle">
               Also need digital tools?{" "}
-              <Link href="/products" className="text-accent underline">Browse digital products</Link> - all included in{" "}
-              <Link href="/checkout" className="text-accent underline">all-access</Link>.
+              <Link href="/products" className="text-accent underline">Browse digital products</Link> - skill packs,
+              ebooks, templates and the Shopify Liquid bundle, all priced per item.
             </p>
           </aside>
         </div>

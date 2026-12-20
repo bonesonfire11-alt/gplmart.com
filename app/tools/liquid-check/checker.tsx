@@ -43,9 +43,9 @@ export function LiquidChecker({ member }: { member: boolean }) {
   }
 
   const icons = {
-    error: <XCircle aria-hidden className="mt-0.5 size-4 shrink-0 text-red-400" />,
-    warning: <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-amber-400" />,
-    info: <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-sky-400" />,
+    error: <XCircle aria-hidden className="mt-0.5 size-4 shrink-0 text-red-600" />,
+    warning: <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-amber-500" />,
+    info: <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-sky-600" />,
   };
 
   return (
@@ -81,13 +81,13 @@ export function LiquidChecker({ member }: { member: boolean }) {
                 Load sample
               </button>
               <span className="ml-auto text-xs text-subtle">
-                {member ? "Member limits" : "Free limits"}: {member ? "120 checks/hour" : "20 checks/hour"}
+                {member ? "Account limits" : "Free limits"}: {member ? "120 checks/hour" : "20 checks/hour"}
               </span>
             </div>
           </div>
 
           {err && (
-            <p className="mt-6 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-300">{err}</p>
+            <p className="mt-6 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-700">{err}</p>
           )}
 
           {result && (
@@ -95,7 +95,7 @@ export function LiquidChecker({ member }: { member: boolean }) {
               <div className="flex items-center gap-3">
                 {result.ok ? (
                   <>
-                    <CheckCircle2 aria-hidden className="size-6 text-emerald-400" />
+                    <CheckCircle2 aria-hidden className="size-6 text-emerald-600" />
                     <div>
                       <p className="font-display text-lg font-semibold text-emerald-300">No syntax errors</p>
                       <p className="text-sm text-muted">The Liquid parses cleanly{result.findings.length ? ` - ${result.findings.length} suggestion${result.findings.length === 1 ? "" : "s"} below` : ""}.</p>
@@ -103,9 +103,9 @@ export function LiquidChecker({ member }: { member: boolean }) {
                   </>
                 ) : (
                   <>
-                    <XCircle aria-hidden className="size-6 text-red-400" />
+                    <XCircle aria-hidden className="size-6 text-red-600" />
                     <div>
-                      <p className="font-display text-lg font-semibold text-red-300">Syntax error found</p>
+                      <p className="font-display text-lg font-semibold text-red-700">Syntax error found</p>
                       <p className="text-sm text-muted">Fix the error below - the rest of the file may still parse after it.</p>
                     </div>
                   </>
@@ -128,7 +128,7 @@ export function LiquidChecker({ member }: { member: boolean }) {
           )}
 
           <p className="mt-8 text-center text-xs text-subtle">
-            Checks run server-side with LiquidJS - your code is parsed, never stored or logged. Members get 6x the
+            Checks run server-side with LiquidJS - your code is parsed, never stored or logged. Signed-in customers get 6x the
             hourly limit. Want deeper checks? The{" "}
             <a href="/playground" className="text-accent hover:underline">playground</a> renders snippets live.
           </p>

@@ -26,7 +26,7 @@ const pillars = [
     icon: FileText,
     tag: "PDF downloads",
     title: "Ebooks & guides",
-    text: "11 in-depth PDF ebooks spanning ecommerce, AI tools, freelancing, digital products and personal finance - every title includes resell rights so members can resell or bundle them. New titles ship weekly.",
+    text: "In-depth PDF ebooks spanning ecommerce, AI tools, freelancing, digital products and personal finance - every title includes resell rights so buyers can resell or bundle them. New titles ship weekly.",
   },
   {
     icon: KeyRound,
@@ -38,7 +38,7 @@ const pillars = [
     icon: Globe2,
     tag: "Worldwide",
     title: "Built for everyone",
-    text: "Merchants, freelancers, agencies and creators - one membership works for a solo store owner in Mumbai and a dev shop in California alike.",
+    text: "Merchants, freelancers, agencies and creators - one store works for a solo store owner in Mumbai and a dev shop in California alike.",
   },
 ];
 
@@ -65,25 +65,25 @@ export default function AboutPage() {
   return (
     <InfoPage
       title="About GPLMart"
-      description="One payment for a Shopify Liquid code library plus original digital products and ebooks - built for merchants, developers and agencies worldwide."
+      description="A store for software licenses, Shopify Liquid code and original digital products - built for merchants, developers and agencies worldwide."
     >
       <h2>What GPLMart is</h2>
       <p>
-        GPLMart sells two simple offers: software licenses priced per product, and a one-time all-access
-        membership with 12 months of access to the digital library. Membership is not a subscription and it
-        does not renew. Members get a protected library of Shopify Liquid code - 212 sections and snippets
-        plus 6 curated packs - alongside 17 AI skill packs, 11 resell-rights PDF ebooks, spreadsheets, swipe
-        files, template kits and AI prompt packs, all downloadable instantly.
+        GPLMart is a store, not a subscription club. Every product is priced individually: genuine
+        software licenses at reseller prices (Filmora, Canva, Microsoft, VPNs, AI tools) and a digital
+        catalogue - the complete Shopify Liquid bundle, AI skill packs, resell-rights PDF ebooks,
+        spreadsheets, swipe files, template kits and AI prompt packs. Add anything to your cart and
+        check out once; digital downloads unlock instantly and license keys arrive on WhatsApp and email.
       </p>
       <p>
         The platform exists because of a gap we kept running into: the components that actually move conversion
-        are either locked inside expensive themes, sold per-item for more than the whole membership, or scattered
+        are either locked inside expensive themes, sold per-item for more than they are worth, or scattered
         across low-quality GPL-club sites with no provenance, no previews and no install guidance. GPLMart is the
         version of that resource built the way we would want it as buyers - previewable, documented, original
-        code, honestly licensed and priced once.
+        code, honestly licensed and priced per item.
       </p>
 
-      <h2>Five product lines, one payment</h2>
+      <h2>What we sell</h2>
       <div className="not-prose mt-5 grid gap-4 sm:grid-cols-2">
         {pillars.map(({ icon: Icon, tag, title, text }) => (
           <div key={title} className="rounded-2xl border border-line bg-ink-900/60 p-5">
@@ -109,7 +109,7 @@ export default function AboutPage() {
         </li>
         <li>
           <strong>Agencies</strong> - teams building client stores who can reuse the library across projects
-          under the membership licence.
+          under the store licence.
         </li>
       </ul>
 
@@ -168,7 +168,7 @@ export default function AboutPage() {
       <div className="not-prose mt-8 flex gap-3 rounded-xl border border-accent/30 bg-accent/10 p-4 text-sm">
         <Handshake aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
         <p>
-          The catalogue keeps growing - new components ship weekly, driven by member requests. The library page
+          The catalogue keeps growing - new products ship weekly, driven by customer requests. The library page
           always shows the real, current inventory.
         </p>
       </div>

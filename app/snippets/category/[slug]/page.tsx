@@ -85,8 +85,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       <Container className="py-10">
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="/playground">Preview in playground</ButtonLink>
-          <ButtonLink href="/checkout" variant="secondary">
-            <LockKeyhole aria-hidden className="size-4" /> Get all-access
+          <ButtonLink href="/products/shopify-liquid-code-bundle" variant="secondary">
+            <LockKeyhole aria-hidden className="size-4" /> Get the Liquid bundle
           </ButtonLink>
         </div>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

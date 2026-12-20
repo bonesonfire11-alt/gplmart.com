@@ -75,8 +75,8 @@ export default async function PackPage({ params }: Props) {
 
         <p className="mt-8 text-sm text-muted">
           The zip contains every snippet as a ready-to-paste one-file install (Liquid with embedded CSS/JS) plus a README
-          with install notes. Members download instantly -{" "}
-          <Link href="/access/packs" className="text-accent hover:underline">open the members area</Link> if you have access.
+          with install notes. Owners download instantly -{" "}
+          <Link href="/access/packs" className="text-accent hover:underline">open your downloads</Link> if you have access.
         </p>
         <div className="mt-4">
           <ButtonLink href="/packs" variant="secondary">All packs</ButtonLink>

@@ -7,6 +7,7 @@ import { razorpayCreds } from "@/lib/env";
 import { OFFER } from "@/lib/offer";
 import { geoPrice } from "@/lib/geo";
 import { getSoftware, isSoftwarePlan, softwarePlan } from "@/lib/software";
+import type { CartKind } from "@/lib/store";
 import { createRazorpayOrder, fetchOrderPayments, fetchRazorpayPayment } from "./razorpay";
 import type { Fulfil, FulfilResult, WebhookStore } from "./fulfil";
 
@@ -31,33 +32,45 @@ export const fulfil: Fulfil = async (a) => {
     try {
       const { data: order } = await db
         .from("orders")
-        .select("user_id, customer_email, status, plan")
+        .select("id, user_id, customer_email, status, plan, addon")
         .eq("razorpay_order_id", a.razorpayOrderId)
         .maybeSingle();
       if (order && order.status === "paid") {
-        // Guest checkout: the RPC marks the order paid but can't grant an
-        // entitlement (no user_id). Provision the member account here so
-        // verify, webhook and admin reconcile all converge on the same account.
-        // Software orders (plan sw_*) skip member provisioning - the license
-        // key/account is delivered manually instead.
-        const softwareOrder = isSoftwarePlan(order.plan as string);
+        // Store orders (plan "store") may contain digital products that need
+        // per-product entitlements plus a member account for downloads.
+        const storeOrder = order.plan === "store";
+        const swOrder = isSoftwarePlan(order.plan as string);
+        const cartItems = storeOrder ? parseStoreItems(order.addon as string | null) : [];
+        const hasDigital = cartItems.some((i) => i.kind === "dp");
         let prov = { userId: null as string | null, created: false, emailed: false };
-        if (!softwareOrder && !order.user_id && order.customer_email) {
+        const needsAccount = !swOrder && (!storeOrder || hasDigital || cartItems.length === 0);
+        if (needsAccount && !order.user_id && order.customer_email) {
           prov = await provisionMemberAccount(order.customer_email as string);
           console.log(`member provisioned for ${order.customer_email}: created=${prov.created} emailed=${prov.emailed}`);
         }
+        // Grant per-product entitlements for digital items in store orders.
+        if (storeOrder && cartItems.length > 0) {
+          try {
+            const userId = (order.user_id as string | null) ?? prov.userId;
+            if (userId) await grantStoreEntitlements(cartItems, userId, order.id as string);
+          } catch (e) {
+            console.error("store entitlement grant failed", e instanceof Error ? e.message : e);
+          }
+        }
         const { data: full } = await db
           .from("orders")
-          .select("customer_name, customer_email, customer_phone, plan, amount_paise, currency, addon, razorpay_order_id")
+          .select("id, customer_name, customer_email, customer_phone, plan, amount_paise, currency, addon, razorpay_order_id")
           .eq("razorpay_order_id", a.razorpayOrderId)
           .maybeSingle();
-        await notifyAdmin(softwareOrder ? "New software order - deliver key" : "New purchase", {
-          "Type": softwareOrder ? "software license" : "membership",
+        const itemsSummary = storeOrder ? describeStoreItems(full?.addon as string | null) : null;
+        await notifyAdmin(storeOrder || swOrder ? "New store order - fulfill items" : "New purchase", {
+          "Type": storeOrder ? "store order" : swOrder ? "software license" : "membership",
+          "Items": itemsSummary,
           "Customer": full?.customer_name,
           "Email": full?.customer_email,
           "Phone": full?.customer_phone,
           "Plan": full?.plan,
-          "Software": softwareOrder ? (getSoftware((full?.plan as string).replace(/^sw_/, ""))?.name ?? null) : null,
+          "Software": swOrder ? (getSoftware((full?.plan as string).replace(/^sw_/, ""))?.name ?? null) : null,
           "Addon": full?.addon,
           "Amount": full ? `${(full.amount_paise as number) / 100} ${full.currency}` : null,
           "Order": full?.razorpay_order_id,
@@ -198,6 +211,91 @@ export function webhookStore(): WebhookStore {
     },
     fulfil,
   };
+}
+
+// ---- Store (cart) orders -------------------------------------------------
+
+interface StoreCartEntry {
+  kind: CartKind;
+  slug: string;
+  qty: number;
+}
+
+/** addon column payload for store orders: "cart:" + compact JSON. */
+function encodeStoreItems(items: { item: { kind: CartKind; slug: string }; qty: number }[]): string {
+  const payload = items.map((i) => ({ k: i.item.kind, s: i.item.slug, q: i.qty }));
+  return `cart:${JSON.stringify(payload)}`;
+}
+
+function parseStoreItems(addon: string | null): StoreCartEntry[] {
+  if (!addon?.startsWith("cart:")) return [];
+  try {
+    const raw = JSON.parse(addon.slice(5)) as { k?: string; s?: string; q?: number }[];
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .filter((e) => (e.k === "sw" || e.k === "dp") && typeof e.s === "string")
+      .map((e) => ({ kind: e.k as CartKind, slug: e.s as string, qty: Math.min(Math.max(e.q || 1, 1), 10) }));
+  } catch {
+    return [];
+  }
+}
+
+function describeStoreItems(addon: string | null): string | null {
+  const items = parseStoreItems(addon);
+  if (items.length === 0) return null;
+  return items
+    .map((i) => {
+      const name = i.kind === "sw" ? getSoftware(i.slug)?.name : undefined;
+      const label = name ?? i.slug;
+      return `${label}${i.qty > 1 ? ` x${i.qty}` : ""}`;
+    })
+    .join("; ");
+}
+
+/** Grants prod_<slug> entitlements for digital products in a paid store order. */
+async function grantStoreEntitlements(items: StoreCartEntry[], userId: string, orderId: string) {
+  const db = createServiceClient();
+  for (const i of items) {
+    if (i.kind !== "dp") continue;
+    const { error } = await db.from("entitlements").upsert(
+      { user_id: userId, plan: `prod_${i.slug}`, order_id: orderId, source: "payment", status: "active", updated_at: new Date().toISOString() },
+      { onConflict: "user_id,plan" },
+    );
+    if (error) console.error(`entitlement prod_${i.slug} failed:`, error.message);
+  }
+}
+
+/** Cart checkout: prices are resolved from the server catalog, never the browser. */
+export async function createStoreOrderForCustomer(
+  customer: { name: string; email: string; phone: string },
+  cart: { item: { kind: CartKind; slug: string; name: string; pricePaise: number }; qty: number }[],
+) {
+  const creds = requireCreds();
+  const db = createServiceClient();
+  const total = cart.reduce((s, i) => s + i.item.pricePaise * i.qty, 0);
+  const order = await createRazorpayOrder(creds, {
+    amountPaise: total,
+    currency: OFFER.currency,
+    receipt: `gpl_${randomUUID().replace(/-/g, "").slice(0, 30)}`,
+    notes: {
+      plan: "store",
+      customer_email: customer.email,
+      customer_phone: customer.phone,
+      items: cart.map((i) => `${i.item.kind}:${i.item.slug}`).join(","),
+    },
+  });
+  const { error } = await db.from("orders").insert({
+    plan: "store",
+    razorpay_order_id: order.id,
+    amount_paise: total,
+    currency: OFFER.currency,
+    customer_name: customer.name,
+    customer_email: customer.email,
+    customer_phone: customer.phone,
+    addon: encodeStoreItems(cart),
+  });
+  if (error) throw new Error("could not record order");
+  return { orderId: order.id, amountPaise: total, currency: OFFER.currency, keyId: creds.keyId };
 }
 
 /** Admin reconciliation: asks Razorpay for the order's payments and fulfils a captured one. */

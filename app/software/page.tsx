@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Check, KeyRound, ShieldCheck, Zap } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
 import { FaqList } from "@/components/ui/faq";
+import { AddToCartButton } from "@/components/cart/add-to-cart";
 import { software, softwareByCategory } from "@/lib/software";
-import { formatOfferPrice } from "@/lib/offer";
+import { formatINR } from "@/lib/store";
 import { faqJsonLd, jsonLdPayload } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -55,9 +57,9 @@ const faqs = [
       "Yes - WhatsApp support for activation help and delivery questions. Product usage questions are covered by the software vendor's own support where applicable.",
   },
   {
-    question: "Is software included in all-access membership?",
+    question: "Can I buy software and digital products together?",
     answer:
-      "No - software licenses are priced per product so you only pay for what you need. The all-access membership covers the digital library: Liquid snippets, AI skills, ebooks, spreadsheets and template kits.",
+      "Yes - add anything to your cart and check out once. Software licenses are delivered to your WhatsApp/email; digital products unlock instantly in your account.",
   },
 ];
 
@@ -115,34 +117,46 @@ export default function SoftwarePage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((p) => (
-                <Link
+                <div
                   key={p.slug}
-                  href={`/software/${p.slug}`}
-                  className="group flex flex-col rounded-2xl border border-line bg-ink-900/60 p-5 transition hover:border-accent/50"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-900/60 transition hover:border-accent/50"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge>{p.category}</Badge>
-                    {p.badge && <Badge className="border-accent/40 bg-accent/10 text-accent">{p.badge}</Badge>}
+                  <Link href={`/software/${p.slug}`} className="block">
+                    <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-ink-950">
+                      <Image
+                        src={`/img/products/${p.slug}.svg`}
+                        alt={p.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </Link>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge>{p.category}</Badge>
+                      {p.badge && <Badge className="border-accent/40 bg-accent/10 text-accent">{p.badge}</Badge>}
+                    </div>
+                    <Link href={`/software/${p.slug}`}>
+                      <h3 className="mt-3 font-display text-base font-semibold group-hover:text-accent">{p.name}</h3>
+                    </Link>
+                    <p className="mt-1 text-sm text-accent">{p.tagline}</p>
+                    <p className="mt-2 line-clamp-2 flex-1 text-sm text-muted">{p.description}</p>
+                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3">
+                      <span className="font-display text-lg font-semibold">{formatINR(p.pricePaise)}</span>
+                      <AddToCartButton kind="sw" slug={p.slug} pricePaise={p.pricePaise} size="md" label="Add" />
+                    </div>
                   </div>
-                  <h3 className="mt-3 font-display text-base font-semibold group-hover:text-accent">{p.name}</h3>
-                  <p className="mt-1 text-sm text-accent">{p.tagline}</p>
-                  <p className="mt-2 line-clamp-3 text-sm text-muted">{p.description}</p>
-                  <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
-                    <span className="font-display text-lg font-semibold text-fg">{formatOfferPrice(p.pricePaise)}</span>
-                    <span className="flex items-center gap-1 text-sm text-accent">
-                      View <span aria-hidden>→</span>
-                    </span>
-                  </div>
-                </Link>
+                </div>
               ))}
             </div>
           </section>
         ))}
 
         <p className="mt-10 rounded-xl border border-line-strong bg-ink-900/60 px-5 py-4 text-sm text-muted">
-          Looking for digital tools instead? Every software purchase is separate from{" "}
-          <Link href="/products" className="text-accent underline">digital products</Link>, which are all included in{" "}
-          <Link href="/checkout" className="text-accent underline">all-access membership ({formatOfferPrice()})</Link>.
+          Looking for digital tools instead? Browse{" "}
+          <Link href="/products" className="text-accent underline">digital products</Link> - skill packs,
+          ebooks, spreadsheets, templates and the complete Shopify Liquid bundle, all priced per item.
         </p>
 
         <section className="mt-12 border-t border-line pt-10">

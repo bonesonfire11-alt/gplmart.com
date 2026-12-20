@@ -9,12 +9,11 @@ import { examples } from "@/lib/playground/examples";
 import { packs } from "@/lib/packs";
 import { software } from "@/lib/software";
 import { getCatalog } from "@/lib/products";
-import { formatOfferPrice } from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "Resource library",
   description:
-    "Everything included in GPLMart all-access: Shopify Liquid snippets and packs, AI skill packs, ebooks and prompts - plus software licenses sold per product.",
+    "Browse the GPLMart store: software licenses, the Shopify Liquid bundle, digital products, ebooks and free AI prompts - every item priced individually.",
   alternates: { canonical: "/library" },
 };
 
@@ -46,7 +45,7 @@ const sections = [
     icon: Download,
     title: "Digital products",
     tag: `${productCount} products`,
-    text: "AI skill packs for ecommerce agents plus code products - every download is a zip, included in all-access.",
+    text: "AI skill packs for ecommerce agents plus code products - every download is a zip, unlocked instantly after purchase.",
     href: "/products",
     cta: "Browse products",
   },
@@ -54,7 +53,7 @@ const sections = [
     icon: BookOpen,
     title: "Ebooks",
     tag: `${ebookCount} titles`,
-    text: "In-depth playbooks on high-demand topics - Shopify launches, Meta ads, product research and AI-powered selling. Downloadable PDFs, members only.",
+    text: "In-depth playbooks on high-demand topics - Shopify launches, Meta ads, product research and AI-powered selling. Downloadable PDFs, instant after purchase.",
     href: "/ebooks",
     cta: "Browse ebooks",
     accent: true,
@@ -75,10 +74,21 @@ export default function LibraryPage() {
     <>
       <PageHeader
         title="Resource library"
-        description="Everything included in GPLMart all-access - pick a category to browse."
+        description="The whole GPLMart store in one place - pick a category to browse."
         crumbs={[{ label: "Library" }]}
       />
       <Container className="py-10">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-accent/40 bg-accent/10 p-5">
+          <div>
+            <h2 className="font-display text-lg font-semibold">Pay per product - no subscriptions</h2>
+            <p className="mt-1 text-sm text-muted">
+              Add anything to your cart and check out once. Software keys arrive on WhatsApp/email; digital downloads unlock instantly.
+            </p>
+          </div>
+          <ButtonLink href="/products/shopify-liquid-code-bundle" className="shrink-0">
+            Liquid bundle - ₹1,499
+          </ButtonLink>
+        </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {sections.map((s) => (
             <Link
@@ -108,12 +118,13 @@ export default function LibraryPage() {
                 <FileCode2 aria-hidden className="size-5" />
               </span>
             </div>
-            <h2 className="mt-4 font-display text-lg font-semibold">One payment. Everything.</h2>
+            <h2 className="mt-4 font-display text-lg font-semibold">One cart. Everything.</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-              All-access unlocks every snippet, pack, skill pack, ebook and future drop - {formatOfferPrice()} once, 30-day money-back guarantee. Software licenses are sold per product.
+              Software licenses, the Liquid bundle, skill packs, ebooks and template kits - all priced per
+              item. Add to cart, pay once, get everything instantly. 30-day money-back guarantee.
             </p>
-            <ButtonLink href="/checkout" className="mt-5 w-full">
-              Get all-access - {formatOfferPrice()}
+            <ButtonLink href="/cart" className="mt-5 w-full">
+              View cart
             </ButtonLink>
           </div>
         </div>

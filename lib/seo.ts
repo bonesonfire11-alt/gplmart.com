@@ -71,30 +71,14 @@ export function websiteJsonLd() {
   };
 }
 
-export function productJsonLd() {
+export function storeJsonLd() {
   return {
-    "@type": "Product",
-    name: "GPLMart All-Access Membership",
+    "@type": "Store",
+    name: "GPLMart",
+    url: absoluteUrl("/"),
     description:
-      "One-time membership for 12 months: 200+ Shopify Liquid snippets and sections, snippet packs, AI skill packs, resell-rights ebooks, spreadsheet systems, swipe files, template kits and AI prompt packs. Software licenses sold separately per product.",
+      "Software licenses at reseller prices, the complete Shopify Liquid bundle, AI skill packs, ebooks, spreadsheets, swipe files and template kits - each product priced individually, no subscription.",
     brand: { "@type": "Brand", name: "GPLMart" },
-    offers: [
-      {
-        "@type": "Offer",
-        price: "499",
-        priceCurrency: "INR",
-        availability: "https://schema.org/InStock",
-        url: absoluteUrl("/checkout"),
-        eligibleRegion: "IN",
-      },
-      {
-        "@type": "Offer",
-        price: "4.99",
-        priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
-        url: absoluteUrl("/checkout"),
-      },
-    ],
   };
 }
 
@@ -103,30 +87,25 @@ export function catalogProductJsonLd(input: {
   slug: string;
   title: string;
   description: string;
+  pricePaise?: number;
 }) {
+  const price = input.pricePaise ? (input.pricePaise / 100).toFixed(2) : undefined;
   return {
     "@type": "Product",
     name: input.title,
     description: input.description,
     brand: { "@type": "Brand", name: "GPLMart" },
     url: absoluteUrl(`/products/${input.slug}`),
-    offers: [
-      {
-        "@type": "Offer",
-        price: "499",
-        priceCurrency: "INR",
-        availability: "https://schema.org/InStock",
-        url: absoluteUrl("/checkout"),
-        eligibleRegion: "IN",
-      },
-      {
-        "@type": "Offer",
-        price: "4.99",
-        priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
-        url: absoluteUrl("/checkout"),
-      },
-    ],
+    offers: price
+      ? {
+          "@type": "Offer",
+          price,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: absoluteUrl(`/products/${input.slug}`),
+          eligibleRegion: "IN",
+        }
+      : undefined,
   };
 }
 

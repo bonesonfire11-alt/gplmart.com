@@ -22,9 +22,9 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            GPLMart sells genuine software licenses at reseller prices plus an all-access digital library -
-            Liquid snippets, AI skill packs, resell-rights ebooks and prompt packs. One payment for the
-            library, per-product pricing for software - no subscriptions, no vendor lock-in.
+            GPLMart is a store for genuine software licenses at reseller prices plus digital products -
+            the Shopify Liquid bundle, AI skill packs, resell-rights ebooks and prompt packs. Every item
+            priced individually - no subscriptions, no vendor lock-in.
           </p>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {addresses.map((a) => (

@@ -11,7 +11,7 @@ const inputCls =
 function Err({ msg }: { msg?: string }) {
   if (!msg) return null;
   return (
-    <p role="alert" className="rounded-lg border border-rose-400/30 bg-rose-400/10 p-2.5 text-xs text-rose-100">
+    <p role="alert" className="rounded-lg border border-rose-400/30 bg-rose-400/10 p-2.5 text-xs text-rose-700">
       {msg}
     </p>
   );

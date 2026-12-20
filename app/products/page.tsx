@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Clapperboard, Code2 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
+import { AddToCartButton } from "@/components/cart/add-to-cart";
 import { getCatalog, type ProductItem } from "@/lib/products";
-import { formatOfferPrice } from "@/lib/offer";
+import { formatINR } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Digital products - skills, ebooks, templates & tools",
   description:
-    "GPLMart digital products: AI skill packs for ecommerce agents, PDF ebooks with resell rights, spreadsheet systems, swipe files and business template kits. Every download is included in all-access.",
+    "GPLMart digital products: AI skill packs for ecommerce agents, PDF ebooks with resell rights, spreadsheet systems, swipe files, template kits and the complete Shopify Liquid bundle. Buy individually - instant download.",
   alternates: { canonical: "/products" },
 };
 
@@ -33,21 +35,39 @@ const categories = [
 ] as const;
 
 function ProductCard({ p }: { p: ProductItem }) {
+  const price = p.pricePaise ? formatINR(p.pricePaise) : null;
   return (
-    <Link
-      href={`/products/${p.slug}`}
-      className="group rounded-2xl border border-line bg-ink-900/60 p-5 transition hover:border-accent/50"
-    >
-      <div className="flex items-center justify-between gap-2">
-        <Badge>{kindLabel[p.category] ?? p.category}</Badge>
-        <span className="font-mono text-xs text-subtle">v{p.version}</span>
+    <div className="group flex flex-col rounded-2xl border border-line bg-ink-900/60 transition hover:border-accent/50">
+      <Link href={`/products/${p.slug}`} className="block">
+        <div className="relative aspect-[8/5] overflow-hidden rounded-t-2xl border-b border-line bg-ink-950">
+          <Image
+            src={`/img/products/${p.slug}.svg`}
+            alt={p.title}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition duration-300 group-hover:scale-[1.03]"
+          />
+        </div>
+      </Link>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center justify-between gap-2">
+          <Badge>{kindLabel[p.category] ?? p.category}</Badge>
+          <span className="font-mono text-xs text-subtle">v{p.version}</span>
+        </div>
+        <Link href={`/products/${p.slug}`}>
+          <h3 className="mt-3 font-display text-base font-semibold group-hover:text-accent">{p.title}</h3>
+        </Link>
+        <p className="mt-1.5 line-clamp-2 flex-1 text-sm text-muted">{p.short ?? p.description}</p>
+        <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3">
+          <span className="font-display text-lg font-semibold">{price ?? "—"}</span>
+          {p.pricePaise ? (
+            <AddToCartButton kind="dp" slug={p.slug} pricePaise={p.pricePaise} size="md" label="Add" />
+          ) : (
+            <Link href={`/products/${p.slug}`} className="text-sm text-accent underline">View</Link>
+          )}
+        </div>
       </div>
-      <h3 className="mt-3 font-display text-base font-semibold group-hover:text-accent">{p.title}</h3>
-      <p className="mt-2 line-clamp-3 text-sm text-muted">{p.description}</p>
-      <p className="mt-3 text-xs text-subtle">
-        {p.files.length} file{p.files.length === 1 ? "" : "s"} - GPL - members download
-      </p>
-    </Link>
+    </div>
   );
 }
 
@@ -62,7 +82,7 @@ export default function ProductsPage() {
     <>
       <PageHeader
         title="Digital products"
-        description="AI skill packs, ebooks, spreadsheet systems, swipe files and template kits - every download is included in all-access membership."
+        description="AI skill packs, ebooks, spreadsheet systems, swipe files, template kits and the complete Shopify Liquid bundle - buy individually, download instantly."
         crumbs={[{ label: "Home", href: "/" }, { label: "Products" }]}
       />
       <Container className="py-10">
@@ -143,9 +163,9 @@ export default function ProductsPage() {
           </>
         )}
         <p className="mt-8 text-sm text-muted">
-          All products are included in the{" "}
-          <Link href="/checkout" className="text-accent underline">all-access membership ({formatOfferPrice()} once)</Link>{" "}
-          - no per-item fees.
+          Every product is priced individually - pay only for what you need.{" "}
+          <Link href="/cart" className="text-accent underline">View your cart</Link> or{" "}
+          <Link href="/checkout" className="text-accent underline">check out</Link> when ready.
         </p>
       </Container>
     </>

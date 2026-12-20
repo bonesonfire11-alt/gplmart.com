@@ -1,19 +1,19 @@
 import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 
 export const metadata = infoMetadata(
-  "Terms of Service - GPLMart All-Access Membership",
-  "The terms of service governing GPLMart's one-time all-access membership: what you receive, licensing, payments, refunds, acceptable use and liability.",
+  "Terms of Service - GPLMart Store",
+  "The terms of service governing purchases on GPLMart: software licenses, digital products, the Shopify Liquid bundle, payments, refunds, acceptable use and liability.",
   "/terms",
 );
 
 export default function TermsPage() {
   return (
-    <InfoPage title="Terms of service" description="The agreement between you and GPLMart for the all-access membership.">
+    <InfoPage title="Terms of service" description="The agreement between you and GPLMart for store purchases.">
       <h2>1. Agreement to these terms</h2>
       <p>
-        These Terms of Service govern your use of gplmart.com and the purchase and use of the GPLMart all-access
-        membership. By accessing the site or completing a purchase you agree to these terms. If you do not agree,
-        do not use the site or purchase.
+        These Terms of Service govern your use of gplmart.com and the purchase and use of products sold on
+        GPLMart - software licenses, digital downloads and the Shopify Liquid bundle. By accessing the site or
+        completing a purchase you agree to these terms. If you do not agree, do not use the site or purchase.
       </p>
       <p>
         GPLMart is an independent digital-resource platform operated from Bengaluru, India, with a US mailing
@@ -21,18 +21,18 @@ export default function TermsPage() {
         third-party theme or plugin vendor.
       </p>
 
-      <h2>2. What the offer is</h2>
+      <h2>2. What we sell</h2>
       <p>
-        GPLMart offers a single product: a one-time <strong>all-access membership</strong>. It is not a
-        subscription and does not automatically renew. The membership includes:
+        GPLMart is a store. Every product is priced individually and purchased once - there are no
+        subscriptions and nothing renews automatically. The catalogue includes:
       </p>
       <ul>
-        <li>Access to the GPLMart Shopify Liquid code library (sections and snippets)</li>
-        <li>Access to original digital products - HTML templates, PHP scripts and ebooks</li>
-        <li>New components, products and guides added during your access period</li>
+        <li>Genuine software licenses at reseller prices (video, design, office, VPN, AI, PDF and cloud tools)</li>
+        <li>The Shopify Liquid bundle - the complete snippet &amp; section library as one zip</li>
+        <li>Original digital products - AI skill packs, ebooks, spreadsheets, swipe files and template kits</li>
       </ul>
       <p>
-        What is included is described on the home page and the resource library at the time of purchase.
+        What each product contains is described on its product page at the time of purchase.
       </p>
 
       <h2>3. Pricing and payment</h2>
@@ -58,12 +58,12 @@ export default function TermsPage() {
 
       <h2>4. Delivery and access</h2>
       <p>
-        Membership access is delivered digitally - there is no physical shipment. After payment you receive your
-        access details on WhatsApp and by email, and the checkout flow links directly to the members area.
+        Everything is delivered digitally - there is no physical shipment.
       </p>
       <ul>
-        <li>All-access provides 12 months of members-area access from the purchase date.</li>
-        <li>Content you have legitimately downloaded remains yours to use under the licence in section 6.</li>
+        <li>Digital products unlock instantly after payment; an account is created automatically and downloads live in your members area.</li>
+        <li>Software licenses are delivered to your WhatsApp number and email, usually within minutes of payment confirmation.</li>
+        <li>Downloaded files remain yours to use under the licence in section 6.</li>
       </ul>
       <p>
         If access details are not delivered automatically, contact support and we will resolve it - usually the
@@ -71,9 +71,9 @@ export default function TermsPage() {
       </p>
 
       <h2>5. Acceptable use</h2>
-      <p>Your membership is personal. You agree not to:</p>
+      <p>Your purchases are personal. You agree not to:</p>
       <ul>
-        <li>Share your account, access password or members-area access with anyone else</li>
+        <li>Share your account or download access with anyone else</li>
         <li>Republish, resell or redistribute the raw code library, product files or ebook content as a competing product</li>
         <li>Claim GPLMart resources as official Shopify or WordPress products</li>
         <li>Use the resources to build phishing, spam, deceptive or otherwise unlawful storefronts</li>
@@ -83,7 +83,7 @@ export default function TermsPage() {
         Breaching these terms may result in access being withdrawn without refund where the breach is material.
       </p>
 
-      <h2>6. Licence granted to members</h2>
+      <h2>6. Licence granted to buyers</h2>
       <p>Subject to these terms, GPLMart grants you a non-exclusive, non-transferable licence to:</p>
       <ul>
         <li>Install GPLMart-original snippets and sections on Shopify stores you own or manage, including stores you build for clients</li>
@@ -125,7 +125,7 @@ export default function TermsPage() {
       <h2>10. Limitation of liability</h2>
       <p>
         To the maximum extent permitted by law, GPLMart&apos;s total liability for any claim arising from the
-        service or a purchase is limited to the amount you paid for the membership. We are not liable for
+        service or a purchase is limited to the amount you paid for that purchase. We are not liable for
         indirect, incidental or consequential damages, lost profits, or losses from third-party services
         (hosting, payment processors, WhatsApp) outside our reasonable control.
       </p>

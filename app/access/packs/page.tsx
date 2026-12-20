@@ -3,11 +3,13 @@ import { Download, Package } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { packs, packSnippetCount } from "@/lib/packs";
+import { SnippetGate } from "@/components/access/snippet-gate";
 
 export const metadata: Metadata = { title: "Snippet packs", robots: { index: false } };
 
 export default function MemberPacksPage() {
   return (
+    <SnippetGate>
     <>
       <PageHeader
         title="Snippet packs"
@@ -35,5 +37,6 @@ export default function MemberPacksPage() {
         </ul>
       </Container>
     </>
+    </SnippetGate>
   );
 }

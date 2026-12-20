@@ -22,7 +22,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <Container className="py-8">
       <nav aria-label="Admin" className="mb-8 flex flex-wrap gap-2 border-b border-line pb-4">
         {links.map(([href, label]) => (
-          <Link key={href} href={href} className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:bg-white/[0.06] hover:text-fg">
+          <Link key={href} href={href} className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:bg-ink-800 hover:text-fg">
             {label}
           </Link>
         ))}

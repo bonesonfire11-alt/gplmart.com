@@ -2,7 +2,7 @@ import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 
 export const metadata = infoMetadata(
   "Refund policy - 30-day money-back guarantee",
-  "GPLMart refund policy: 30-day money-back guarantee on the all-access membership, how to request a refund on WhatsApp or email, and what is and is not refundable for digital downloads.",
+  "GPLMart refund policy: 30-day money-back guarantee on digital products and software licenses, how to request a refund on WhatsApp or email, and what is and is not refundable.",
   "/refund-policy",
 );
 
@@ -11,8 +11,8 @@ export default function RefundPolicyPage() {
     <InfoPage title="Refund policy" description="How refunds work for GPLMart digital products.">
       <h2>1. The 30-day money-back guarantee</h2>
       <p>
-        Every all-access purchase is covered by a 30-day money-back guarantee. If the library does not work for
-        your store, message us on WhatsApp or email within 30 days of purchase and we will refund the payment.
+        Every purchase is covered by a 30-day money-back guarantee. If what you bought does not work for
+        you, message us on WhatsApp or email within 30 days of purchase and we will refund the payment.
       </p>
       <p>
         The guarantee exists because digital resources can only be evaluated after download. We would rather
@@ -21,8 +21,13 @@ export default function RefundPolicyPage() {
 
       <h2>2. What is refundable</h2>
       <ul>
-        <li>The all-access membership fee, in full, within 30 days of purchase</li>
+        <li>Digital products (skill packs, ebooks, spreadsheets, template kits, the Liquid bundle) - in full, within 30 days of purchase, if you have not downloaded the files</li>
+        <li>Software licenses - refundable within 24 hours of purchase, before the license key is delivered</li>
       </ul>
+      <p>
+        Software keys that have already been delivered cannot be refunded - once a key is issued it cannot be
+        returned to the supplier. Digital downloads that have already been downloaded are also not refundable.
+      </p>
       <p>
         Refunds are returned to the original payment method (card, UPI, wallet or net-banking) through our
         payment processor.
@@ -51,9 +56,9 @@ export default function RefundPolicyPage() {
 
       <h2>5. After a refund</h2>
       <ul>
-        <li>Members-area access ends when the refund is processed</li>
-        <li>Items already downloaded remain usable under the personal licence, except where a refund was issued for non-delivery or a material mis-description</li>
-        <li>The shared members password may rotate - access will not continue after refund</li>
+        <li>Product download access for the refunded item ends when the refund is processed</li>
+        <li>Other purchases on your account are not affected</li>
+        <li>Software keys that were already delivered remain valid</li>
       </ul>
 
       <h2>6. Chargebacks</h2>

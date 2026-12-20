@@ -14,7 +14,7 @@ const areas = [
   { href: "/access/liquid-library", icon: Code2, title: "Shopify Liquid library", text: "Search, preview, copy and download Liquid snippets." },
   { href: "/access/packs", icon: Layers, title: "Snippet packs", text: "Curated bundles by use-case - download each pack as a zip." },
   { href: "/skills", icon: Wand2, title: "AI skill packs", text: "17 ready-to-use agent skills - video, copy, ads, SEO, pricing, reviews. Download zips from Digital products." },
-  { href: "/access/products", icon: Download, title: "Digital products & ebooks", text: "Skill packs, HTML templates, PHP scripts and PDF ebooks - instant downloads." },
+  { href: "/access/products", icon: Download, title: "Digital products & ebooks", text: "Skill packs, HTML templates, PHP scripts and PDF ebooks - instant downloads for products you own." },
   { href: "/software", icon: KeyRound, title: "Software licenses", text: "Filmora, Canva, Office, VPN & AI tools - keys delivered to your WhatsApp/email after payment." },
   { href: "/prompts", icon: Sparkles, title: "AI prompt pack", text: "Free AI prompts for product copy, ads, emails and more - plus the prompt builder." },
 ];
@@ -25,7 +25,7 @@ export default async function AccessHub() {
 
   return (
     <>
-      <PageHeader title="Your resource hub" description="Everything included in your all-access membership. No further payment is required." />
+      <PageHeader title="Your downloads" description="Everything you've purchased. Download links unlock per product." />
       <Container className="py-10">
         <ul className="grid gap-5 md:grid-cols-3">
           {areas.map(({ href, icon: Icon, title, text }) => (
@@ -42,22 +42,22 @@ export default async function AccessHub() {
           ))}
         </ul>
 
-        {/* Member perks */}
-        <h2 className="mt-12 font-display text-xl font-semibold">Member perks</h2>
+        {/* Customer perks */}
+        <h2 className="mt-12 font-display text-xl font-semibold">Customer perks</h2>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
           {[
             {
               icon: Lightbulb,
               title: "Request a snippet",
-              text: "Need a component we don't have yet? Members' requests are what get built next.",
+              text: "Need a component we don't have yet? Customer requests are what get built next.",
               href: requestWa,
               cta: "Request on WhatsApp",
               external: true,
             },
             {
               icon: Users,
-              title: "Members community",
-              text: "Join the WhatsApp community for early access to new drops and member votes on what we build.",
+              title: "Customer community",
+              text: "Join the WhatsApp community for early access to new drops and votes on what we build next.",
               href: communityWa,
               cta: "Join on WhatsApp",
               external: true,

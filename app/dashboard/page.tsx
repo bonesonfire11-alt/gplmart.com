@@ -5,9 +5,10 @@ import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
-import { getAccessState, requireUser } from "@/lib/auth";
+import { getAccessState, getProductEntitlements, requireUser } from "@/lib/auth";
 import { signOutAction } from "@/app/auth-actions";
-import { formatOfferPrice } from "@/lib/offer";
+import { getProduct } from "@/lib/products";
+import { formatINR } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false } };
 
@@ -23,13 +24,18 @@ const areas = [
 
 export default async function DashboardPage() {
   const user = await requireUser("/dashboard");
-  const state = await getAccessState(user);
+  const [state, ownedSlugs] = await Promise.all([getAccessState(user), getProductEntitlements(user.id)]);
+  const owned = ownedSlugs
+    .map((slug) => getProduct(slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const hasPurchases = state !== "no_entitlement" || owned.length > 0;
+  const allAccess = state === "granted";
 
   return (
     <>
       <PageHeader
         title="Your dashboard"
-        description={state === "granted" ? "Your all-access membership is active. Everything below is unlocked." : undefined}
+        description={hasPurchases ? "Your purchases and downloads - everything you own is below." : undefined}
       />
       <Container className="py-10">
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-ink-900/60 p-5">
@@ -38,12 +44,12 @@ export default async function DashboardPage() {
             <p className="mt-1 font-display text-lg font-semibold">{user.email}</p>
           </div>
           <div className="flex items-center gap-3">
-            {state === "granted" ? (
+            {allAccess ? (
               <Badge>All-access active</Badge>
-            ) : state === "content_pending" ? (
-              <Badge>Membership pending content</Badge>
+            ) : hasPurchases ? (
+              <Badge>{owned.length} product{owned.length === 1 ? "" : "s"} owned</Badge>
             ) : (
-              <Badge>No active membership</Badge>
+              <Badge>No purchases yet</Badge>
             )}
             <form action={signOutAction}>
               <button className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3.5 py-2 text-sm font-medium text-muted transition hover:border-accent/50 hover:text-accent">
@@ -53,22 +59,42 @@ export default async function DashboardPage() {
           </div>
         </div>
 
-        {state === "no_entitlement" ? (
+        {!hasPurchases ? (
           <div className="mt-8 rounded-2xl border border-accent/30 bg-accent/[0.06] p-8 text-center">
-            <h2 className="font-display text-xl font-semibold">No active membership on this account</h2>
+            <h2 className="font-display text-xl font-semibold">No purchases on this account yet</h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-              If you paid with a different email, sign out and use the email from your order. Otherwise grab
-              all-access to unlock everything.
+              If you paid with a different email, sign out and use the email from your order. Otherwise browse
+              the store - every product is priced individually.
             </p>
-            <ButtonLink href="/checkout" className="mt-5">
-              Get all-access &mdash; {formatOfferPrice()}
-            </ButtonLink>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <ButtonLink href="/software">Browse software</ButtonLink>
+              <ButtonLink href="/products" variant="secondary">Browse products</ButtonLink>
+            </div>
           </div>
         ) : (
           <>
+            {owned.length > 0 && (
+              <div className="mt-8">
+                <h2 className="font-display text-xl font-semibold">Your purchases</h2>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {owned.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/access/products/${p.slug}/download`} className="group flex items-center gap-3 rounded-xl border border-line bg-ink-900/70 p-4 transition hover:border-accent/50">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`/img/products/${p.slug}.svg`} alt="" className="size-10 rounded-lg border border-line object-cover" />
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-semibold">{p.title}</span>
+                          <span className="block text-xs text-muted">{formatINR(p.pricePaise ?? 0)} · Download</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {state === "content_pending" && (
               <p className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
-                Your membership is active - content is being prepared. Check back shortly or browse the{" "}
+                Your account is being set up - content is being prepared. Check back shortly or browse the{" "}
                 <Link href="/updates" className="underline">updates page</Link>.
               </p>
             )}

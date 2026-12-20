@@ -7,9 +7,9 @@ type Size = "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-ink-950 shadow-[0_8px_28px_-10px_rgb(200_245_66/0.7)] hover:brightness-105 hover:shadow-[0_10px_32px_-8px_rgb(200_245_66/0.8)]",
-  secondary: "border border-line-strong bg-white/[0.03] text-fg hover:bg-white/[0.08]",
-  ghost: "text-muted hover:text-fg hover:bg-white/[0.06]",
+    "bg-accent text-white shadow-[0_8px_24px_-10px_rgb(22_163_74/0.5)] hover:bg-accent-strong hover:shadow-[0_10px_28px_-8px_rgb(22_163_74/0.55)]",
+  secondary: "border border-line-strong bg-ink-800 text-fg hover:bg-ink-700",
+  ghost: "text-muted hover:text-fg hover:bg-ink-800",
 };
 const sizes: Record<Size, string> = { md: "h-10 px-4 text-sm", lg: "h-12 px-6 text-base" };
 

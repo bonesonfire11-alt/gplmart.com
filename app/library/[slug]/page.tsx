@@ -10,7 +10,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { isSupabaseConfigured } from "@/lib/env";
 import { getPublicSnippet, listCategories } from "@/lib/snippets";
 import { buildPreviewDoc } from "@/lib/snippet-utils";
-import { formatOfferPrice } from "@/lib/offer";
+
 
 export const dynamic = "force-dynamic";
 
@@ -92,13 +92,13 @@ export default async function PublicResourcePage({ params }: { params: Promise<{
                 <Badge className="border-mint/40 bg-mint/10 text-mint">Free sample</Badge>
                 <h2 className="mt-3 font-display text-lg font-semibold">Open source sample</h2>
                 <p className="mt-2 text-sm text-muted">
-                  This snippet is fully free - copy it above, use it in your theme. The rest of the library is in the members area.
+                  This snippet is fully free - copy it above, use it in your theme. The rest of the library ships in the Liquid bundle.
                 </p>
                 <ButtonLink href="/library" variant="secondary" className="mt-5 w-full">
                   Back to the library
                 </ButtonLink>
-                <ButtonLink href="/checkout" className="mt-2.5 w-full">
-                  Get all-access &mdash; {formatOfferPrice()}
+                <ButtonLink href="/products/shopify-liquid-code-bundle" className="mt-5 w-full">
+                  Get the Liquid bundle
                 </ButtonLink>
               </>
             ) : (
@@ -108,13 +108,13 @@ export default async function PublicResourcePage({ params }: { params: Promise<{
                 <p className="mt-2 text-sm text-muted">
                   The Liquid source, file name and download are available to members in the Liquid library.
                 </p>
-                <ButtonLink href="/checkout" className="mt-5 w-full">
-                  Unlock with all-access &mdash; {formatOfferPrice()}
+                <ButtonLink href="/products/shopify-liquid-code-bundle" className="mt-5 w-full">
+                  Unlock with the Liquid bundle
                 </ButtonLink>
                 <ButtonLink href={`/access/liquid-library/${snippet.slug}`} variant="secondary" className="mt-2.5 w-full">
-                  Already a member? Open it <ArrowRight aria-hidden className="size-4" />
+                  Already bought it? Open it <ArrowRight aria-hidden className="size-4" />
                 </ButtonLink>
-                <p className="mt-4 text-xs text-subtle">One-time payment. Access link delivered via WhatsApp.</p>
+                <p className="mt-4 text-xs text-subtle">One-time purchase. Instant download after payment.</p>
               </>
             )}
           </aside>

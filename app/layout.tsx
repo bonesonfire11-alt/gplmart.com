@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Inter, JetBrains_Mono, Roboto, Roboto_Condensed } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { CartProvider } from "@/components/cart/cart-provider";
 import { Analytics } from "@vercel/analytics/react";
 import { siteConfig } from "@/lib/site";
 import { SEO_KEYWORDS, jsonLdPayload, orgJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -16,7 +17,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", 
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: "GPLMart - Shopify Liquid Code, Snippets & Sections", template: "%s | GPLMart" },
+  title: { default: "GPLMart - Software Licenses, Digital Products & Shopify Liquid", template: "%s | GPLMart" },
   description: siteConfig.description,
   keywords: [...SEO_KEYWORDS],
   applicationName: siteConfig.name,
@@ -29,14 +30,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: siteConfig.name,
-    title: "GPLMart - Shopify Liquid Code, Snippets & Sections",
+    title: "GPLMart - Software Licenses & Digital Products",
     description: siteConfig.description,
     url: siteConfig.url,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GPLMart - Shopify Liquid code library" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GPLMart - Shopify Liquid Code, Snippets & Sections",
+    title: "GPLMart - Software Licenses & Digital Products",
     description: siteConfig.description,
     images: ["/opengraph-image"],
   },
@@ -47,16 +48,18 @@ export const metadata: Metadata = {
 
 const globalJsonLd = jsonLdPayload(orgJsonLd(), websiteJsonLd());
 
-export const viewport: Viewport = { themeColor: "#070b14", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#f6f7f5", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${roboto.variable} ${robotoCondensed.variable} ${mono.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: globalJsonLd }} />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <CartProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </CartProvider>
         <Analytics />
         <Script
           id="jivosite-widget"
