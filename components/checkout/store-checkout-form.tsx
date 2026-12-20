@@ -49,7 +49,7 @@ const fieldCls =
   "w-full rounded-lg border border-line-strong bg-ink-950/70 px-3.5 py-2.5 text-sm text-fg placeholder:text-subtle focus:border-accent/60 focus:outline-none";
 
 export interface CheckoutLine {
-  kind: "sw" | "dp";
+  kind: "dp";
   slug: string;
   name: string;
   pricePaise: number;

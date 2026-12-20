@@ -50,11 +50,11 @@ export default function FaqPage() {
 
       <h2 className="mt-12">Ready when you are</h2>
       <p>
-        Browse the store - software licenses, the Liquid bundle and digital tools, each priced individually.
+        Browse the store - the Liquid bundle and digital tools, each priced individually.
         No subscription, no renewal.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
-        <ButtonLink href="/software">Browse software</ButtonLink>
+        <ButtonLink href="/products">Browse products</ButtonLink>
         <ButtonLink href="/products/shopify-liquid-code-bundle" variant="secondary">
           Get the Liquid bundle <ArrowRight aria-hidden className="size-4" />
         </ButtonLink>

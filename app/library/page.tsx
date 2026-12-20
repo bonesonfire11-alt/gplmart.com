@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Code2, Download, FileCode2, KeyRound, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Code2, Download, FileCode2, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { examples } from "@/lib/playground/examples";
 import { packs } from "@/lib/packs";
-import { software } from "@/lib/software";
 import { getCatalog } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -20,18 +19,9 @@ export const metadata: Metadata = {
 const catalog = getCatalog().items;
 const ebookCount = catalog.filter((p) => p.category === "ebook").length;
 const productCount = catalog.filter((p) => p.category !== "ebook").length;
-const softwareCount = software.length;
+
 
 const sections = [
-  {
-    icon: KeyRound,
-    title: "Software licenses",
-    tag: `${softwareCount} products`,
-    text: "Licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro, CapCut, NordVPN, ChatGPT Plus, Perplexity and more. Pay per product, delivered instantly.",
-    href: "/software",
-    cta: "Browse software",
-    accent: true,
-  },
   {
     icon: Code2,
     title: "Shopify Liquid codes & snippets",

@@ -1,13 +1,12 @@
 import catalog from "@/products/catalog.json";
-import { software } from "@/lib/software-data";
 
 /**
- * Client-safe store catalog: unified lookup for cart UI across software
- * licenses and digital products. Prices are INR paise and must be re-validated
+ * Client-safe store catalog: unified lookup for the cart UI across GPLMart's
+ * own digital products. Prices are INR paise and must be re-validated
  * server-side at order time (lib/payments/service.ts).
  */
 
-export type CartKind = "sw" | "dp";
+export type CartKind = "dp";
 
 export interface CartItem {
   kind: CartKind;
@@ -38,34 +37,19 @@ interface CatalogProduct {
 const products = (catalog as { items: CatalogProduct[] }).items;
 
 const dpMap = new Map(products.map((p) => [p.slug, p]));
-const swMap = new Map(software.map((p) => [p.slug, p]));
 
 export function cartKey(kind: CartKind, slug: string): string {
   return `${kind}:${slug}`;
 }
 
 export function getStoreItem(kind: CartKind, slug: string): StoreItem | undefined {
-  if (kind === "sw") {
-    const p = swMap.get(slug);
-    if (!p) return undefined;
-    return {
-      kind,
-      slug,
-      name: p.name,
-      short: p.tagline,
-      category: p.category,
-      pricePaise: p.pricePaise,
-      image: `/img/products/${slug}.svg`,
-      href: `/software/${slug}`,
-    };
-  }
   const p = dpMap.get(slug);
-  if (!p?.pricePaise) return undefined;
+  if (!p || !p.pricePaise) return undefined;
   return {
     kind,
     slug,
     name: p.title,
-    short: p.short ?? p.description.slice(0, 110),
+    short: p.short ?? p.description.slice(0, 90),
     category: p.category,
     pricePaise: p.pricePaise,
     image: `/img/products/${slug}.svg`,
@@ -73,37 +57,43 @@ export function getStoreItem(kind: CartKind, slug: string): StoreItem | undefine
   };
 }
 
-/** Server-side: resolve a raw cart payload into priced items, dropping unknowns. */
-export function resolveCartItems(raw: unknown): { item: StoreItem; qty: number }[] {
-  if (!Array.isArray(raw)) return [];
-  const seen = new Map<string, { item: StoreItem; qty: number }>();
-  for (const entry of raw.slice(0, 50)) {
-    if (typeof entry !== "object" || entry === null) continue;
-    const e = entry as Record<string, unknown>;
-    const kind = e.kind === "sw" || e.kind === "dp" ? (e.kind as CartKind) : null;
-    const slug = typeof e.slug === "string" ? e.slug.slice(0, 120) : "";
-    if (!kind || !slug) continue;
-    const item = getStoreItem(kind, slug);
-    if (!item) continue;
-    const key = cartKey(kind, slug);
-    const qty = Math.min(Math.max(Number(e.qty) || 1, 1), 10);
-    const prev = seen.get(key);
-    if (prev) prev.qty = Math.min(prev.qty + qty, 10);
-    else seen.set(key, { item, qty });
+export function getStoreItems(lines: CartItem[]): (StoreItem & { qty: number })[] {
+  const out: (StoreItem & { qty: number })[] = [];
+  for (const line of lines) {
+    const item = getStoreItem(line.kind, line.slug);
+    if (item) out.push({ ...item, qty: Math.max(1, Math.min(10, line.qty || 1)) });
   }
-  return [...seen.values()];
+  return out;
 }
 
-export function cartTotalPaise(items: { item: StoreItem; qty: number }[]): number {
-  return items.reduce((sum, i) => sum + i.item.pricePaise * i.qty, 0);
+export function totalPaise(lines: CartItem[]): number {
+  return getStoreItems(lines).reduce((acc, i) => acc + i.pricePaise * i.qty, 0);
 }
 
 export function formatINR(paise: number): string {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: paise % 100 ? 2 : 0,
-  }).format(paise / 100);
+  const rupees = paise / 100;
+  return `\u20B9${rupees.toLocaleString("en-IN", { maximumFractionDigits: rupees % 1 === 0 ? 0 : 2 })}`;
+}
+
+/** Re-price a client-submitted cart entirely server-side. Unknown/unpriced
+ *  items are dropped; quantities are clamped. Returns the shape the order
+ *  service expects. */
+export function resolveCartItems(raw: unknown): { item: StoreItem; qty: number }[] {
+  if (!Array.isArray(raw)) return [];
+  const out: { item: StoreItem; qty: number }[] = [];
+  for (const line of raw) {
+    if (!line || typeof line !== "object") continue;
+    const { kind, slug, qty } = line as { kind?: string; slug?: string; qty?: number };
+    if (kind !== "dp" || typeof slug !== "string") continue;
+    const item = getStoreItem("dp", slug);
+    if (!item) continue;
+    out.push({ item, qty: Math.min(Math.max(Math.floor(qty ?? 1), 1), 10) });
+  }
+  return out;
 }
 
 export const cartStorageKey = "gplmart_cart_v1";
+
+export function cartTotalPaise(lines: CartItem[]): number {
+  return totalPaise(lines);
+}

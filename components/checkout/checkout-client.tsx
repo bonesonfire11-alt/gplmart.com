@@ -14,23 +14,16 @@ function CheckoutInner({ open, testMode }: { open: boolean; testMode: boolean })
   const params = useSearchParams();
   const [paramHandled, setParamHandled] = useState(false);
 
-  // Deep links: /checkout?product=<dp-slug> (gated downloads) or ?sw=<slug>.
+  // Deep links: /checkout?product=<dp-slug> (gated downloads).
   useEffect(() => {
     if (paramHandled || !hydrated) return;
     const id = requestAnimationFrame(() => {
       const dp = params.get("product");
-      const sw = params.get("sw");
       if (dp) {
         const item = getStoreItem("dp", dp.slice(0, 120));
         if (item) {
           clear();
           add("dp", item.slug);
-        }
-      } else if (sw) {
-        const item = getStoreItem("sw", sw.slice(0, 120));
-        if (item) {
-          clear();
-          add("sw", item.slug);
         }
       }
       setParamHandled(true);
@@ -49,7 +42,7 @@ function CheckoutInner({ open, testMode }: { open: boolean; testMode: boolean })
   );
   const totalPaise = checkoutLines.reduce((s, l) => s + l.pricePaise * l.qty, 0);
 
-  if (!hydrated || (!paramHandled && (params.get("product") || params.get("sw")))) {
+  if (!hydrated || (!paramHandled && params.get("product"))) {
     return <p className="py-16 text-center text-sm text-muted">Loading checkout…</p>;
   }
 
@@ -58,14 +51,11 @@ function CheckoutInner({ open, testMode }: { open: boolean; testMode: boolean })
       <div className="grid place-items-center rounded-2xl border border-dashed border-line-strong px-6 py-16 text-center">
         <h2 className="font-display text-xl font-semibold">Nothing to check out</h2>
         <p className="mt-2 max-w-sm text-sm text-muted">
-          Your cart is empty. Browse the store to add software licenses or digital products.
+          Your cart is empty. Browse the store to add digital products.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/software" className="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-sm font-medium text-white">
-            Browse software
-          </Link>
-          <Link href="/products" className="inline-flex h-10 items-center rounded-xl border border-line-strong bg-ink-800 px-4 text-sm font-medium text-fg">
-            Digital products
+          <Link href="/products" className="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-sm font-medium text-white">
+            Browse products
           </Link>
         </div>
       </div>

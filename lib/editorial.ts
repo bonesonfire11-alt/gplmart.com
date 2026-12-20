@@ -4,17 +4,17 @@ export const topics = [
   {
     slug: "ai-tools",
     name: "AI Tools",
-    description: "ChatGPT, Perplexity, Midjourney and the fast-moving world of AI software - tested, compared and explained for Indian users.",
+    description: "ChatGPT, Claude, Gemini, Perplexity, Midjourney and the fast-moving world of AI software - tested, compared and explained.",
   },
   {
     slug: "vpn-privacy",
     name: "VPN & Privacy",
-    description: "VPN reviews, speed tests on Indian broadband, streaming unblocking and privacy guides.",
+    description: "VPN reviews, speed tests, streaming unblocking and no-nonsense privacy guides.",
   },
   {
     slug: "security",
     name: "Security & Antivirus",
-    description: "Antivirus, password managers and online safety - with a focus on the threats Indian users actually face, like UPI fraud.",
+    description: "Antivirus, password managers and online safety - what actually protects you and what is marketing noise.",
   },
   {
     slug: "video-creativity",
@@ -24,12 +24,12 @@ export const topics = [
   {
     slug: "office-productivity",
     name: "Office & Productivity",
-    description: "Microsoft Office, Microsoft 365, PDF tools, note-taking and productivity software - licences explained honestly.",
+    description: "Microsoft 365, Google Workspace, PDF tools, note-taking and productivity software - pricing and licenses explained honestly.",
   },
   {
     slug: "streaming-entertainment",
     name: "Streaming & Entertainment",
-    description: "OTT subscriptions, music streaming and gaming services - what is worth paying for in India.",
+    description: "Streaming services, music platforms and gaming subscriptions - what is actually worth paying for.",
   },
   {
     slug: "developer-tools",
@@ -39,7 +39,27 @@ export const topics = [
   {
     slug: "ecommerce-business",
     name: "E-commerce & Business",
-    description: "Shopify, e-commerce tools, and the software behind running an online business in India.",
+    description: "Shopify, ecommerce platforms and the software behind running an online business.",
+  },
+  {
+    slug: "ai-video",
+    name: "AI Video & Image Generation",
+    description: "AI video generators, image models, avatar and voice tools - tested output quality, real pricing and honest use cases.",
+  },
+  {
+    slug: "hosting-web",
+    name: "Hosting & Websites",
+    description: "Web hosting, domains, WordPress and site builders - speed tests, uptime, renewal pricing traps and setup guides.",
+  },
+  {
+    slug: "mobile-apps",
+    name: "Mobile & Apps",
+    description: "iOS and Android apps, productivity tools and mobile utilities - what is worth installing and paying for.",
+  },
+  {
+    slug: "tech-guides",
+    name: "Tech How-Tos & Explainers",
+    description: "Practical how-to guides, explainers and troubleshooting for everyday software and internet life.",
   },
 ] as const;
 

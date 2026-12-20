@@ -2,13 +2,11 @@ import Link from "next/link";
 import { ArrowRight, FolderOpen } from "lucide-react";
 import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 import { topics } from "@/lib/editorial";
-import { reviews } from "@/lib/reviews";
-import { comparisons } from "@/lib/compare";
-import { roundups } from "@/lib/roundups";
+import { articlesByTopic } from "@/lib/articles";
 
 export const metadata = infoMetadata(
-  "Topics - Software Categories We Cover",
-  "Browse reviews, comparisons and roundups by category - AI tools, VPNs, security, video editing, productivity, streaming and more.",
+  "Topics - Software & Tech Categories We Cover",
+  "Browse reviews, comparisons, guides and analysis by category - AI tools, AI video, hosting, VPN, security, streaming and more.",
   "/topics",
 );
 
@@ -16,14 +14,11 @@ export default function TopicsHub() {
   return (
     <InfoPage
       title="What we cover"
-      description="Every category of software we test - pick a topic for reviews, comparisons and ranked roundups."
+      description="Every category of software and tech we test - pick a topic for guides, reviews, comparisons and ranked roundups."
     >
       <div className="not-prose mt-6 grid gap-4 sm:grid-cols-2">
         {topics.map((t) => {
-          const count =
-            reviews.filter((r) => r.topic === t.slug).length +
-            comparisons.filter((c) => c.topic === t.slug).length +
-            roundups.filter((r) => r.topic === t.slug).length;
+          const count = articlesByTopic(t.slug).length;
           return (
             <Link
               key={t.slug}
@@ -38,7 +33,7 @@ export default function TopicsHub() {
               </div>
               <h2 className="font-display text-lg font-semibold transition group-hover:text-accent">{t.name}</h2>
               <p className="text-sm text-muted">{t.description}</p>
-              <p className="text-xs text-subtle">{count} {count === 1 ? "article" : "articles"}</p>
+              <p className="text-xs text-subtle">{count > 0 ? `${count} ${count === 1 ? "article" : "articles"}` : "Coverage in progress"}</p>
             </Link>
           );
         })}

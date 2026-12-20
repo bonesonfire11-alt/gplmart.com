@@ -1,24 +1,21 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Medal, Scale, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { InfoPage } from "@/components/ui/info-page";
 import { Badge } from "@/components/ui/badge";
-import { topics, getTopic } from "@/lib/editorial";
-import { reviews } from "@/lib/reviews";
-import { comparisons } from "@/lib/compare";
-import { roundups } from "@/lib/roundups";
+import { getTopic } from "@/lib/editorial";
+import { articlesByTopic, articleTypeLabels, formatArticleDate } from "@/lib/articles";
 
-export function generateStaticParams() {
-  return topics.map((t) => ({ topic: t.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }): Promise<Metadata> {
   const { topic } = await params;
   const t = getTopic(topic);
   if (!t) return {};
   return {
-    title: `${t.name} - Reviews, Comparisons & Rankings`,
+    title: `${t.name} - Reviews, Guides & Comparisons`,
     description: t.description,
     alternates: { canonical: `/topics/${t.slug}` },
   };
@@ -28,58 +25,38 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
   const { topic } = await params;
   const t = getTopic(topic);
   if (!t) notFound();
-
-  const topicReviews = reviews.filter((r) => r.topic === t.slug);
-  const topicComparisons = comparisons.filter((c) => c.topic === t.slug);
-  const topicRoundups = roundups.filter((r) => r.topic === t.slug);
-
-  const sections = [
-    {
-      label: "Reviews",
-      icon: <Star aria-hidden className="size-3.5" />,
-      items: topicReviews.map((r) => ({ href: `/reviews/${r.slug}`, title: r.title, excerpt: r.excerpt })),
-    },
-    {
-      label: "Comparisons",
-      icon: <Scale aria-hidden className="size-3.5" />,
-      items: topicComparisons.map((c) => ({ href: `/compare/${c.slug}`, title: c.title, excerpt: c.excerpt })),
-    },
-    {
-      label: "Ranked roundups",
-      icon: <Medal aria-hidden className="size-3.5" />,
-      items: topicRoundups.map((r) => ({ href: `/best/${r.slug}`, title: r.title, excerpt: r.excerpt })),
-    },
-  ].filter((s) => s.items.length > 0);
+  const items = articlesByTopic(t.slug);
 
   return (
     <InfoPage title={t.name} description={t.description}>
-      <div className="not-prose mt-6 space-y-10">
-        {sections.length === 0 && (
-          <p className="text-sm text-muted">Coverage of this topic is in progress - check back soon.</p>
+      <div className="not-prose mt-6">
+        {items.length === 0 && (
+          <p className="text-sm text-muted">Coverage of this topic is in progress - new articles are published daily.</p>
         )}
-        {sections.map((section) => (
-          <section key={section.label}>
-            <h2 className="font-display text-xl font-semibold">{section.label}</h2>
-            <div className="mt-4 grid gap-3">
-              {section.items.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-ink-900/60 p-5 transition hover:border-accent/50"
-                >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <Badge>{section.label.slice(0, -1)}</Badge>
-                    </div>
-                    <p className="mt-1.5 font-display text-base font-semibold transition group-hover:text-accent">{item.title}</p>
-                    <p className="mt-0.5 text-sm text-muted line-clamp-2">{item.excerpt}</p>
-                  </div>
-                  <ArrowRight aria-hidden className="size-5 shrink-0 text-subtle transition group-hover:translate-x-1 group-hover:text-accent" />
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {items.map((a) => (
+            <Link
+              key={a.slug}
+              href={`/blog/${a.slug}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-900/60 transition hover:border-accent/50"
+            >
+              <div className="relative aspect-[1200/630] w-full overflow-hidden border-b border-line">
+                <Image src={`/img/articles/${a.slug}.svg`} alt={a.title} fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
+              </div>
+              <div className="flex flex-1 flex-col gap-2 p-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge>{articleTypeLabels[a.type]}</Badge>
+                  <span className="text-xs text-subtle">{formatArticleDate(a.publishedAt)} &middot; {a.readMin} min</span>
+                </div>
+                <h2 className="font-display text-base font-semibold leading-snug transition group-hover:text-accent">{a.title}</h2>
+                <p className="text-sm text-muted line-clamp-2">{a.excerpt}</p>
+                <span className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent">
+                  Read <ArrowRight aria-hidden className="size-3.5" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </InfoPage>
   );

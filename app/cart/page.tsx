@@ -31,10 +31,10 @@ export default function CartPage() {
             <ShoppingCart aria-hidden className="size-10 text-subtle" />
             <h2 className="mt-4 font-display text-xl font-semibold">Your cart is empty</h2>
             <p className="mt-2 max-w-sm text-sm text-muted">
-              Browse software licenses and digital products - everything is priced per item, no subscriptions.
+              Browse digital products - everything is priced per item, no subscriptions.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <ButtonLink href="/software">Browse software</ButtonLink>
+              <ButtonLink href="/products">Browse products</ButtonLink>
               <ButtonLink href="/products" variant="secondary">Digital products</ButtonLink>
             </div>
           </div>
@@ -87,7 +87,7 @@ export default function CartPage() {
                           </button>
                         </div>
                         <div className="flex items-center gap-3">
-                          <Badge>{l.kind === "sw" ? "Software" : "Digital"}</Badge>
+                          <Badge>Digital</Badge>
                           <span className="font-display text-base font-semibold">{formatINR(it.pricePaise * l.qty)}</span>
                         </div>
                       </div>
@@ -124,7 +124,7 @@ export default function CartPage() {
                 Clear cart
               </button>
               <p className="mt-4 text-xs leading-relaxed text-subtle">
-                Software licenses are delivered to your WhatsApp/email after payment. Digital products unlock
+                Digital products unlock
                 instantly in your account downloads.
               </p>
             </aside>

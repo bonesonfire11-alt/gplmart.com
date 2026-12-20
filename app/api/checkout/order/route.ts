@@ -2,8 +2,7 @@ import { isLiveCheckoutEnabled, isRazorpayTestMode, isSupabaseConfigured, razorp
 import { checkoutOpen } from "@/lib/checkout-gate";
 import { json, sameOrigin } from "@/lib/http";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { createSoftwareOrderForCustomer, createStoreOrderForCustomer } from "@/lib/payments/service";
-import { getSoftware } from "@/lib/software";
+import { createStoreOrderForCustomer } from "@/lib/payments/service";
 import { resolveCartItems } from "@/lib/store";
 import { isContentReady } from "@/lib/settings";
 
@@ -29,7 +28,6 @@ export async function POST(req: Request) {
     return json({ error: "invalid_details" }, 400);
   }
 
-  const item = text(body?.item, 80);
   try {
     // Cart checkout: items are re-priced from the server catalog - any amount
     // or currency in the request body is deliberately ignored.
@@ -37,10 +35,6 @@ export async function POST(req: Request) {
       const cart = resolveCartItems(body.items);
       if (cart.length === 0) return json({ error: "empty_cart" }, 400);
       return json(await createStoreOrderForCustomer(customer, cart));
-    }
-    if (item) {
-      if (!getSoftware(item)) return json({ error: "unknown_item" }, 400);
-      return json(await createSoftwareOrderForCustomer(customer, item));
     }
     return json({ error: "empty_cart" }, 400);
   } catch (e) {

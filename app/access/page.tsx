@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Code2, Download, KeyRound, Layers, Lightbulb, MessageCircle, Sparkles, Users, Wand2 } from "lucide-react";
+import { ArrowRight, Code2, Download, Layers, Lightbulb, MessageCircle, Sparkles, Users, Wand2 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 
@@ -15,7 +15,6 @@ const areas = [
   { href: "/access/packs", icon: Layers, title: "Snippet packs", text: "Curated bundles by use-case - download each pack as a zip." },
   { href: "/skills", icon: Wand2, title: "AI skill packs", text: "17 ready-to-use agent skills - video, copy, ads, SEO, pricing, reviews. Download zips from Digital products." },
   { href: "/access/products", icon: Download, title: "Digital products & ebooks", text: "Skill packs, HTML templates, PHP scripts and PDF ebooks - instant downloads for products you own." },
-  { href: "/software", icon: KeyRound, title: "Software licenses", text: "Filmora, Canva, Office, VPN & AI tools - keys delivered to your WhatsApp/email after payment." },
   { href: "/prompts", icon: Sparkles, title: "AI prompt pack", text: "Free AI prompts for product copy, ads, emails and more - plus the prompt builder." },
 ];
 

@@ -83,7 +83,7 @@ export default function ContactPage() {
         ))}
       </div>
       <p>
-        GPLMart sells worldwide - pricing is shown in your local currency (INR in India, USD everywhere else).
+        GPLMart publishes for a worldwide audience and ships digital products worldwide - every purchase is a one-time payment with instant delivery.
         The payment processor handles the card charge in your currency.
       </p>
 

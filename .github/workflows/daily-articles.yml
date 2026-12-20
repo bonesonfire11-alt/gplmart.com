@@ -1,0 +1,45 @@
+name: daily-articles
+
+on:
+  schedule:
+    # 3 staggered runs x 2 articles = 6 articles/day at different times
+    # 13:30 UTC = 08:30 US Eastern (morning batch)
+    - cron: "30 13 * * *"
+    # 17:30 UTC = 12:30 US Eastern (midday batch)
+    - cron: "30 17 * * *"
+    # 21:30 UTC = 16:30 US Eastern (afternoon batch)
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Generate articles
+        run: node scripts/generate-articles.mjs
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS || secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash' }}
+          ARTICLES_PER_RUN: ${{ vars.ARTICLES_PER_RUN || '2' }}
+
+      - name: Commit generated articles
+        run: |
+          git config user.name "gplmart-content-bot"
+          git config user.email "content-bot@gplmart.com"
+          git add content/articles content/article-plan.json public/img/articles article-report.json
+          if git diff --cached --quiet; then
+            echo "No new articles - nothing to commit."
+            exit 0
+          fi
+          git commit -m "Daily articles: $(node -e "const r=require('./article-report.json');console.log(r.generated+' new long-form articles published')")"
+          git push

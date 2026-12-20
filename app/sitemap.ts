@@ -8,17 +8,13 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 import { guides } from "@/lib/guides";
 import { getCatalog } from "@/lib/products";
 import { packs } from "@/lib/packs";
-import { software } from "@/lib/software";
-import { comparisons } from "@/lib/compare";
-import { reviews } from "@/lib/reviews";
-import { roundups } from "@/lib/roundups";
 import { topics } from "@/lib/editorial";
+import { getArticles } from "@/lib/articles";
 
 export const dynamic = "force-dynamic";
 
 const staticRoutes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
-  { path: "/software", priority: 0.9 },
   { path: "/playground", priority: 0.9 },
   { path: "/products", priority: 0.8 },
   { path: "/skills", priority: 0.8 },
@@ -32,6 +28,7 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/reviews", priority: 0.8 },
   { path: "/best", priority: 0.8 },
   { path: "/topics", priority: 0.75 },
+  { path: "/blog", priority: 0.8 },
   { path: "/install", priority: 0.7 },
   { path: "/prompts", priority: 0.7 },
   { path: "/tools/liquid-check", priority: 0.7 },
@@ -72,11 +69,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
   }));
 
-  const softwarePages: MetadataRoute.Sitemap = software.map((p) => ({
-    url: absoluteUrl(`/software/${p.slug}`),
-    priority: 0.8,
-    changeFrequency: "weekly",
-  }));
 
   const packPages: MetadataRoute.Sitemap = packs.map((p) => ({
     url: absoluteUrl(`/packs/${p.slug}`),
@@ -90,23 +82,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
   }));
 
-  const comparePages: MetadataRoute.Sitemap = comparisons.map((c) => ({
-    url: absoluteUrl(`/compare/${c.slug}`),
-    priority: 0.7,
-    changeFrequency: "monthly",
-  }));
 
-  const reviewPages: MetadataRoute.Sitemap = reviews.map((r) => ({
-    url: absoluteUrl(`/reviews/${r.slug}`),
-    priority: 0.8,
-    changeFrequency: "monthly",
-  }));
 
-  const roundupPages: MetadataRoute.Sitemap = roundups.map((r) => ({
-    url: absoluteUrl(`/best/${r.slug}`),
-    priority: 0.8,
-    changeFrequency: "monthly",
-  }));
 
   const topicPages: MetadataRoute.Sitemap = topics.map((t) => ({
     url: absoluteUrl(`/topics/${t.slug}`),
@@ -114,7 +91,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
   }));
 
-  const tail = [...reviewPages, ...roundupPages, ...topicPages, ...comparePages, ...snippetPages, ...categoryPages, ...productPages, ...softwarePages, ...packPages, ...guidePages];
+  const articlePages: MetadataRoute.Sitemap = getArticles().map((a) => ({
+    url: absoluteUrl(`/blog/${a.slug}`),
+    priority: 0.8,
+    changeFrequency: "monthly",
+  }));
+
+  const tail = [...articlePages, ...topicPages, ...snippetPages, ...categoryPages, ...productPages, ...packPages, ...guidePages];
   if (!isSupabaseConfigured()) return [...base, ...tail];
   try {
     const items = await listPublicSummaries();

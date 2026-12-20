@@ -2,29 +2,21 @@ import { absoluteUrl } from "./site";
 
 /** Primary + related keyword set used across page metadata and structured data. */
 export const SEO_KEYWORDS = [
-  "shopify liquid code",
-  "shopify liquid snippets",
-  "shopify sections code",
-  "free shopify snippets",
-  "shopify liquid code examples",
-  "shopify theme code snippets",
-  "dawn theme snippets",
-  "shopify os 2.0 sections",
-  "shopify product page snippets",
-  "shopify cart page code",
-  "copy paste shopify sections",
-  "shopify liquid tutorial",
-  "shopify theme customization code",
-  "etsy spreadsheet templates",
-  "google sheets budget template",
-  "printable planner pdf",
-  "digital planner printable",
-  "ad copy swipe file",
-  "social media content templates",
-  "freelance proposal templates",
-  "resume templates",
-  "wedding planner spreadsheet",
-  "shopify store policy templates",
+  "software reviews",
+  "ai tools comparison",
+  "best vpn 2026",
+  "ai video generators",
+  "web hosting reviews",
+  "best antivirus software",
+  "chatgpt vs claude",
+  "streaming services compared",
+  "best ai coding assistant",
+  "tech guides",
+  "software roundups",
+  "productivity apps ranked",
+  "video editing software comparison",
+  "password manager reviews",
+  "best free ai tools",
 ] as const;
 
 const orgBase = {
@@ -34,7 +26,7 @@ const orgBase = {
   url: absoluteUrl("/"),
   logo: absoluteUrl("/logo-gpl.png"),
   description:
-    "GPLMart is an independent software review and comparison publication for India - tested reviews, comparisons and ranked roundups - plus a store of software licenses, digital products, ebooks and Shopify Liquid code at reseller prices.",
+    "GPLMart is an independent technology publication for US and international readers - long-form software reviews, AI tool comparisons, ranked roundups and practical guides - plus a store of original digital products.",
   email: "info@gplmart.com",
   address: [
     {
@@ -106,31 +98,6 @@ export function catalogProductJsonLd(input: {
           eligibleRegion: "IN",
         }
       : undefined,
-  };
-}
-
-/** Product schema for a software license page (/software/[slug]) with real price. */
-export function softwareJsonLd(input: {
-  slug: string;
-  name: string;
-  description: string;
-  pricePaise: number;
-}) {
-  const price = (input.pricePaise / 100).toFixed(2);
-  return {
-    "@type": "Product",
-    name: input.name,
-    description: input.description,
-    brand: { "@type": "Brand", name: "GPLMart" },
-    url: absoluteUrl(`/software/${input.slug}`),
-    offers: {
-      "@type": "Offer",
-      price,
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      url: absoluteUrl(`/software/${input.slug}`),
-      eligibleRegion: "IN",
-    },
   };
 }
 

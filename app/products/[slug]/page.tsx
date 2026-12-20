@@ -216,7 +216,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </ul>
             <p className="mt-4 text-xs text-subtle">
               Also need software licenses?{" "}
-              <Link href="/software" className="text-accent underline">Browse software</Link> - priced per product.
+              <Link href="/products" className="text-accent underline">Browse all products</Link> - priced per item.
             </p>
           </aside>
         </div>

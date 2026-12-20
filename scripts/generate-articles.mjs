@@ -1,0 +1,338 @@
+/**
+ * Article generator - produces long-form informational articles via Gemini.
+ *
+ * Reads content/article-plan.json, picks N pending articles round-robin across topics,
+ * generates each with type-aware prompts (guide/review/comparison/roundup/explainer/news),
+ * validates quality, writes content/articles/<slug>.json + public/img/articles/<slug>.svg.
+ *
+ * Publish times are staggered: each article in a run gets publishedAt ~75 minutes apart
+ * starting from now, so the feed looks naturally spaced.
+ *
+ * Env:
+ *   GEMINI_API_KEY / GEMINI_API_KEYS - comma-separated keys, rotated per call
+ *   GEMINI_MODEL     - default gemini-3.5-flash
+ *   ARTICLES_PER_RUN - default 2
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+const API_KEYS = (process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "")
+  .split(",").map((k) => k.trim()).filter(Boolean);
+let keyIdx = 0;
+const nextKey = () => API_KEYS[keyIdx++ % API_KEYS.length];
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-lite";
+const PER_RUN = Number(process.env.ARTICLES_PER_RUN || 2);
+
+const PLAN_PATH = "content/article-plan.json";
+const OUT_DIR = "content/articles";
+const IMG_DIR = "public/img/articles";
+
+const TOPIC_COLORS = {
+  "ai-tools": ["#10a37f", "#043728"],
+  "ai-video": ["#d946ef", "#4a044e"],
+  "hosting-web": ["#f59e0b", "#451a03"],
+  "vpn-privacy": ["#3b82f6", "#172554"],
+  security: ["#ef4444", "#450a0a"],
+  "video-creativity": ["#8b5cf6", "#2e1065"],
+  "office-productivity": ["#0ea5e9", "#082f49"],
+  "streaming-entertainment": ["#e50914", "#2d0a0a"],
+  "developer-tools": ["#64748b", "#0f172a"],
+  "ecommerce-business": ["#c8f542", "#1a2e05"],
+  "mobile-apps": ["#14b8a6", "#042f2e"],
+  "tech-guides": ["#f97316", "#431407"],
+};
+const TOPIC_LABELS = {
+  "ai-tools": "AI Tools",
+  "ai-video": "AI Video & Image",
+  "hosting-web": "Hosting & Websites",
+  "vpn-privacy": "VPN & Privacy",
+  security: "Security",
+  "video-creativity": "Video & Creativity",
+  "office-productivity": "Software & Productivity",
+  "streaming-entertainment": "Streaming",
+  "developer-tools": "Developer Tools",
+  "ecommerce-business": "E-commerce",
+  "mobile-apps": "Mobile & Apps",
+  "tech-guides": "Tech Guides",
+};
+
+async function llmOnce(prompt, key, { maxTokens = 24000, model = MODEL } = {}) {
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.85, maxOutputTokens: maxTokens, responseMimeType: "application/json" },
+      }),
+    },
+  );
+  if (!res.ok) {
+    const body = await res.text();
+    const err = new Error(`LLM ${res.status}: ${body.slice(0, 300)}`);
+    err.status = res.status;
+    throw err;
+  }
+  const data = await res.json();
+  return data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+}
+
+async function llm(prompt, opts = {}) {
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return await llmOnce(prompt, nextKey(), opts);
+    } catch (e) {
+      lastErr = e;
+      if (![429, 500, 502, 503, 504].includes(e.status)) throw e;
+      await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+    }
+  }
+  if (lastErr && (lastErr.status === 503 || lastErr.status === 429)) {
+    return await llmOnce(prompt, nextKey(), { ...opts, model: FALLBACK_MODEL });
+  }
+  throw lastErr;
+}
+
+function escapeXml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function wrapTitle(title, maxChars = 24) {
+  const words = title.split(" ");
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    if ((cur + " " + w).trim().length > maxChars) {
+      if (cur) lines.push(cur);
+      cur = w;
+    } else {
+      cur = (cur + " " + w).trim();
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines.slice(0, 4);
+}
+
+function makeCover(title, topic, typeLabel) {
+  const [c1, c2] = TOPIC_COLORS[topic] || ["#8b5cf6", "#1e1b4b"];
+  const label = (TOPIC_LABELS[topic] || "Guide") + (typeLabel ? ` / ${typeLabel}` : "");
+  const lines = wrapTitle(title);
+  const lineHeight = lines.length > 2 ? 54 : 64;
+  const startY = lines.length > 2 ? 320 - ((lines.length - 1) * lineHeight) / 2 : 310 - ((lines.length - 1) * lineHeight) / 2;
+  const tspans = lines
+    .map((ln, i) => `<tspan x="80" y="${startY + i * lineHeight}">${escapeXml(ln)}</tspan>`)
+    .join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+    </linearGradient>
+    <pattern id="diag" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="36" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#diag)"/>
+  <rect x="0" y="0" width="1200" height="630" fill="rgba(0,0,0,0.18)"/>
+  <rect x="80" y="86" width="${Math.min(label.length * 11 + 44, 700)}" height="40" rx="20" fill="rgba(255,255,255,0.14)"/>
+  <text x="102" y="112" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="2.5" fill="rgba(255,255,255,0.92)">${escapeXml(label.toUpperCase().slice(0, 48))}</text>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="bold" fill="#ffffff">${tspans}</text>
+  <text x="80" y="576" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" letter-spacing="4" fill="rgba(255,255,255,0.65)">GPLMART</text>
+</svg>`;
+}
+
+const BANNED_PHRASES = [
+  "in today's fast-paced world", "delve into", "game-changer", "game changer", "unlock the power",
+  "navigate the landscape", "in the digital age", "ever-evolving", "look no further", "dive in",
+];
+
+function validateArticle(data, item) {
+  const problems = [];
+  if (!data.title || data.title.length < 20) problems.push("title missing/short");
+  if (!data.excerpt || data.excerpt.length < 80) problems.push("excerpt missing/short");
+  if (!Array.isArray(data.sections) || data.sections.length < 5) problems.push("need >=5 sections");
+  else {
+    const words = data.sections.reduce(
+      (acc, s) => acc + (s.paras || []).join(" ").split(/\s+/).length + (s.list || []).join(" ").split(/\s+/).length + (s.h || "").split(/\s+/).length,
+      0,
+    );
+    if (words < 1600) problems.push(`too short (${words} body words - need 1600+)`);
+    data._words = words;
+    for (const s of data.sections) {
+      if (!s.h || !Array.isArray(s.paras) || s.paras.length === 0) problems.push("section missing h/paras");
+    }
+  }
+  if (!Array.isArray(data.faq) || data.faq.length < 3) problems.push("need >=3 faq");
+  if (!data.bottomLine || data.bottomLine.length < 60) problems.push("bottomLine missing/short");
+  if (item.type === "review") {
+    if (typeof data.rating !== "number" || data.rating < 1 || data.rating > 5) problems.push("review needs numeric rating 1-5");
+    if (!Array.isArray(data.pros) || data.pros.length < 4) problems.push("review needs >=4 pros");
+    if (!Array.isArray(data.cons) || data.cons.length < 3) problems.push("review needs >=3 cons");
+  }
+  if (item.type === "comparison") {
+    if (!Array.isArray(data.pros) || data.pros.length < 3) problems.push("comparison needs pros list");
+    if (!Array.isArray(data.cons) || data.cons.length < 3) problems.push("comparison needs cons list");
+  }
+  const allText = JSON.stringify(data).toLowerCase();
+  for (const phrase of BANNED_PHRASES) {
+    if (allText.includes(phrase)) problems.push(`banned cliche: "${phrase}"`);
+  }
+  return problems;
+}
+
+const TYPE_INSTRUCTIONS = {
+  guide: `TYPE: How-To Guide. Teach the reader to accomplish something specific, step by step. Structure around the process: what you need, the steps in order, common mistakes, troubleshooting. Every claim should be actionable.`,
+  review: `TYPE: Product Review. This is a full editorial review. REQUIRED extra JSON fields: "rating" (number 1-5, be honest - not everything is 4.5), "pros" (5-6 specific strengths), "cons" (4-5 honest weaknesses). Structure: what it is, what using it is actually like, the standout features, the honest weaknesses, pricing analysis at official US prices, who should buy it, who should skip it.`,
+  comparison: `TYPE: Head-to-Head Comparison. Compare the products honestly and declare winners per category. REQUIRED extra JSON fields: "pros" (4-5 strengths of the FIRST/left product or winner), "cons" (4-5 weaknesses of the first product or trade-offs). Structure: quick verdict, pricing compared at official US prices, feature-by-feature analysis, where each wins, final verdict per user type.`,
+  roundup: `TYPE: Ranked Roundup ("best of" list). Rank 5-7 options with clear positions. Structure: how we tested/chose, then one section per pick covering why it ranks where it does, its pricing, and who it's best for. Be opinionated - ranked lists require real positions.`,
+  explainer: `TYPE: Explainer. Demystify a topic, technology or question for intelligent non-experts. Structure: what it is, how it actually works, why it matters, common misconceptions, what the reader should do with this knowledge. Accuracy over hype.`,
+  news: `TYPE: News Analysis. Cover a current development or trend with context. Structure: what happened, the background a reader needs, why it matters, what experts/our analysis says, what to watch next. Write as ongoing analysis, not breaking news with a specific date stamp.`,
+};
+
+function buildPrompt(item) {
+  const year = new Date().getFullYear();
+  return `You are a senior staff writer at a major technology publication (think PCMag, The Verge, Tom's Guide). Write a complete, long-form article for a US/international audience. The current year is ${year} - if you mention a year in the title or body, use ${year} (never 2024 or 2025).
+
+TOPIC SEED: "${item.seed}"
+ANGLE TO COVER: ${item.angle}
+CATEGORY: ${TOPIC_LABELS[item.topic] || item.topic}
+${TYPE_INSTRUCTIONS[item.type] || TYPE_INSTRUCTIONS.guide}
+
+STRICT REQUIREMENTS:
+- LENGTH IS NON-NEGOTIABLE: exactly 8 sections, each with exactly 3 substantial paragraphs (4-6 sentences each). At ~90 words per paragraph that yields 2,100+ words. Short, thin or compressed output will be rejected and regenerated - do not summarize, do not compress, write the full-length article.
+- 2,000+ words of body content (sections only, excluding FAQ) is a HARD minimum.
+- Audience: US and international readers. Use US dollar pricing at official prices (e.g. "$20/month", "$119/year"). NEVER mention India, rupees, or India-specific services.
+- Write like an experienced human journalist: direct, opinionated, specific. Use contractions. Address the reader as "you". Vary sentence rhythm. Zero filler.
+- BANNED phrases (never use): "in today's fast-paced world", "delve", "game-changer", "unlock the power", "navigate the landscape", "in the digital age", "ever-evolving", "look no further", "dive in".
+- Be genuinely useful: specific steps, real numbers, exact official prices, concrete examples, honest downsides. Include real criticism of every product discussed.
+- At least 3 sections should include a bullet list of 4-6 items.
+- 100% original writing.
+
+OUTPUT STRICT JSON (no markdown fences, no commentary):
+{
+  "title": "compelling SEO title, 50-65 chars, natural not clickbait",
+  "excerpt": "1-2 sentence meta description, 140-160 chars",
+  "keywords": "comma-separated seo keywords, primary first",
+  "sections": [
+    { "h": "H2 heading", "paras": ["paragraph 1", "paragraph 2", "paragraph 3"], "list": ["optional bullet 1", "bullet 2"] }
+  ],
+  "faq": [ { "q": "real question searchers ask", "a": "2-3 sentence direct answer" } ],
+  "bottomLine": "2-3 sentence practical verdict",
+  "rating": 4.2,
+  "pros": ["only if review/comparison type"],
+  "cons": ["only if review/comparison type"]
+}
+Sections need exactly 8 entries, each with exactly 3 substantial paragraphs. FAQ needs 4-6 entries. Output ONLY the JSON object.`;
+}
+
+async function generateOne(item) {
+  let lastProblems = [];
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const prompt =
+      attempt === 0
+        ? buildPrompt(item)
+        : buildPrompt(item) +
+          `\n\nPREVIOUS ATTEMPT FAILED VALIDATION: ${lastProblems.join("; ")}. Fix ALL of these problems. If too short, expand every section substantially with more specific detail, examples and analysis.`;
+    try {
+      const raw = await llm(prompt, { maxTokens: 24000 });
+      const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
+      const data = JSON.parse(cleaned);
+      const problems = validateArticle(data, item);
+      if (problems.length === 0) return data;
+      lastProblems = problems;
+      console.log(`  attempt ${attempt + 1} invalid for ${item.slug}: ${problems.join("; ")}`);
+    } catch (e) {
+      lastProblems = [`error: ${String(e).slice(0, 120)}`];
+      console.log(`  attempt ${attempt + 1} error for ${item.slug}: ${String(e).slice(0, 160)}`);
+    }
+  }
+  return null;
+}
+
+const TYPE_COVER_LABELS = {
+  guide: "How-To",
+  review: "Review",
+  comparison: "Versus",
+  roundup: "Best Of",
+  explainer: "Explainer",
+  news: "Analysis",
+};
+
+async function main() {
+  if (!API_KEYS.length) {
+    console.log("GEMINI_API_KEY(S) not set - skipping article generation.");
+    return;
+  }
+  const plan = JSON.parse(fs.readFileSync(PLAN_PATH, "utf8"));
+  const pending = plan.filter((p) => p.status === "pending" && !fs.existsSync(path.join(OUT_DIR, `${p.slug}.json`)));
+  if (!pending.length) {
+    console.log("article plan exhausted - all articles generated.");
+    return;
+  }
+
+  // Round-robin across topics for category diversity
+  const byTopic = {};
+  for (const p of pending) (byTopic[p.topic] ||= []).push(p);
+  const topicsList = Object.keys(byTopic);
+  const picked = [];
+  let ti = 0;
+  while (picked.length < PER_RUN && topicsList.some((t) => byTopic[t].length)) {
+    const t = topicsList[ti % topicsList.length];
+    if (byTopic[t].length) picked.push(byTopic[t].shift());
+    ti++;
+    if (ti > 1000) break;
+  }
+
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.mkdirSync(IMG_DIR, { recursive: true });
+
+  const now = Date.now();
+  const report = { generated: [], failed: [] };
+  for (let idx = 0; idx < picked.length; idx++) {
+    const item = picked[idx];
+    console.log(`generating: ${item.slug} [${item.topic}/${item.type}]`);
+    const data = await generateOne(item);
+    if (!data) {
+      report.failed.push(item.slug);
+      continue;
+    }
+    // Stagger publish times ~75 minutes apart starting from now.
+    const publishedAt = new Date(now + idx * 75 * 60_000).toISOString();
+    const article = {
+      slug: item.slug,
+      type: item.type,
+      title: data.title,
+      excerpt: data.excerpt,
+      keywords: data.keywords || "",
+      topic: item.topic,
+      publishedAt,
+      readMin: Math.max(6, Math.round((data._words || 2000) / 220)),
+      sections: data.sections,
+      faq: data.faq,
+      bottomLine: data.bottomLine,
+      ...(typeof data.rating === "number" ? { rating: data.rating } : {}),
+      ...(Array.isArray(data.pros) ? { pros: data.pros } : {}),
+      ...(Array.isArray(data.cons) ? { cons: data.cons } : {}),
+    };
+    fs.writeFileSync(path.join(OUT_DIR, `${item.slug}.json`), JSON.stringify(article, null, 2));
+    fs.writeFileSync(path.join(IMG_DIR, `${item.slug}.svg`), makeCover(article.title, item.topic, TYPE_COVER_LABELS[item.type]));
+    item.status = "done";
+    report.generated.push({ slug: item.slug, words: data._words, type: item.type });
+    console.log(`  ok - ${data._words} words, ${data.sections.length} sections, type=${item.type}`);
+  }
+
+  fs.writeFileSync(PLAN_PATH, JSON.stringify(plan, null, 2));
+  fs.writeFileSync(
+    "article-report.json",
+    JSON.stringify({ date: new Date(now).toISOString(), generated: report.generated.length, failed: report.failed, detail: report }, null, 2),
+  );
+  console.log(`done: ${report.generated.length} generated, ${report.failed.length} failed`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

@@ -1,9 +1,8 @@
 name: daily-content
 
 on:
-  schedule:
-    # 06:30 UTC = 12:00 IST daily
-    - cron: "30 6 * * *"
+  # Schedule disabled - the publication is now the focus and daily auto-generated
+  # products/snippets would conflict with editorial positioning. Run manually if needed.
   workflow_dispatch:
 
 permissions:

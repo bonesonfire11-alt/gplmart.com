@@ -35,7 +35,7 @@ function load(): CartItem[] {
     const parsed = JSON.parse(raw) as CartItem[];
     if (!Array.isArray(parsed)) return [];
     return parsed
-      .filter((e) => (e.kind === "sw" || e.kind === "dp") && typeof e.slug === "string")
+      .filter((e) => e.kind === "dp" && typeof e.slug === "string")
       .map((e) => ({ kind: e.kind, slug: e.slug, qty: Math.min(Math.max(e.qty || 1, 1), 10) }));
   } catch {
     return [];
@@ -93,7 +93,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     () => ({
       lines,
       count: lines.reduce((n, l) => n + l.qty, 0),
-      totalPaise: cartTotalPaise(lines.flatMap((l) => (l.item ? [{ item: l.item, qty: l.qty }] : []))),
+      totalPaise: cartTotalPaise(lines),
       hydrated,
       add,
       setQty,

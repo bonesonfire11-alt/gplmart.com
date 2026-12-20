@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-20T21:28:19.978Z",
+  "generated": 3,
+  "failed": [],
+  "detail": {
+    "generated": [
+      {
+        "slug": "what-is-chatgpt-complete-beginner-guide",
+        "words": 2356,
+        "type": "explainer"
+      },
+      {
+        "slug": "best-ai-video-generators-tested-ranked",
+        "words": 2372,
+        "type": "roundup"
+      },
+      {
+        "slug": "hostinger-review-honest-look-cheap-hosting",
+        "words": 2177,
+        "type": "review"
+      }
+    ],
+    "failed": []
+  }
+}

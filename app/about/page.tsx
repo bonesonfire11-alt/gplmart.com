@@ -1,63 +1,57 @@
 import Link from "next/link";
-import { Code2, Download, FileText, Globe2, Handshake, KeyRound, MapPin } from "lucide-react";
+import { Download, Globe2, MapPin, Newspaper, Scale, SearchCheck } from "lucide-react";
 import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata = infoMetadata(
   "About GPLMart",
-  "GPLMart is a digital resource platform for Shopify merchants and developers - a Liquid code library, original digital products and ebooks under one payment.",
+  "GPLMart is an independent technology publication - long-form software reviews, AI tool comparisons, ranked roundups and practical guides - plus a store for original digital products.",
   "/about",
 );
 
 const pillars = [
   {
-    icon: Code2,
-    tag: "Core product",
-    title: "Shopify Liquid snippets & sections",
-    text: "212 original, conversion-focused components for the product page, cart, checkout, collections, trust and navigation. Every item ships with readable source, a live playground preview and an install guide - no apps, no monthly fees.",
+    icon: SearchCheck,
+    tag: "Editorial",
+    title: "Reviews & comparisons",
+    text: "In-depth, scored reviews and head-to-head comparisons of software, AI tools, hosting, VPNs and more - written at official US pricing, with honest weaknesses and no sponsored scores.",
+  },
+  {
+    icon: Newspaper,
+    tag: "Daily",
+    title: "Guides, explainers & analysis",
+    text: "New long-form articles every day across twelve categories - AI tools and models, AI video, hosting, security, streaming, developer tools and everyday tech. Minimum 2,000 words, written to actually help.",
+  },
+  {
+    icon: Scale,
+    tag: "Ranked",
+    title: "Best-of roundups",
+    text: "Ranked picks per category with a clear testing methodology - why each product ranks where it does, what it costs, and who it is genuinely best for.",
   },
   {
     icon: Download,
-    tag: "Agent skills",
-    title: "AI skill packs",
-    text: "17 installable skill packs that teach AI agents real ecommerce workflows - product videos, photoshoots, ad creative, SEO audits, listing copy, email and WhatsApp sequences. SKILL.md bundles with references and scripts, zipped for download.",
-  },
-  {
-    icon: FileText,
-    tag: "PDF downloads",
-    title: "Ebooks & guides",
-    text: "In-depth PDF ebooks spanning ecommerce, AI tools, freelancing, digital products and personal finance - every title includes resell rights so buyers can resell or bundle them. New titles ship weekly.",
-  },
-  {
-    icon: KeyRound,
-    tag: "Per-product pricing",
-    title: "Software licenses",
-    text: "Software licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro, CapCut, NordVPN, ChatGPT Plus, Perplexity, Midjourney and more. Pay per product via Razorpay; keys and logins are delivered to WhatsApp and email right after payment.",
-  },
-  {
-    icon: Globe2,
-    tag: "Worldwide",
-    title: "Built for everyone",
-    text: "Merchants, freelancers, agencies and creators - one store works for a solo store owner in Mumbai and a dev shop in California alike.",
+    tag: "Store",
+    title: "Original digital products",
+    text: "Tools we build ourselves: spreadsheet systems, ebooks with resell rights, template kits, swipe files, AI skill packs and the Shopify Liquid code bundle. Instant download, priced per item, no subscriptions.",
   },
 ];
 
 const principles = [
   {
-    title: "Honesty first",
-    text: "We publish only what we have the right to distribute, and we say plainly where each resource comes from. No \u201Cofficial\u201D claims, no fake scarcity, no promises of inventory we do not have yet. If a component needs a metafield or a theme feature, the listing says so.",
+    title: "Independence first",
+    text: "No vendor input on verdicts, no paid placements, no sponsored scores. When we review a product we cover what it does well and where it falls short - including pricing practices we think are unfair to buyers.",
   },
   {
-    title: "Original code, always",
-    text: "Everything on GPLMart is content we wrote or license we resell transparently - the Liquid library, the skill packs, the ebooks, the software licenses. There is no third-party bundle, no nulled software, no scraped content. What you download is exactly what the page says it is.",
+    title: "Long-form or nothing",
+    text: "Every article is at least 2,000 words of substance: specific steps, real numbers, official prices and concrete examples. We would rather publish six strong articles a day than sixty thin ones.",
   },
   {
-    title: "Original code where it matters",
-    text: "The Liquid library is written for GPLMart, so quality and licensing are unambiguous. Every snippet is reviewed for theme compatibility, performance and accessibility before it ships.",
+    title: "Written for real users",
+    text: "We write for people deciding what to buy and how to use it - not for other journalists. Every guide ends with something you can act on, and every review ends with who should buy and who should skip.",
   },
   {
-    title: "Value over volume",
-    text: "We would rather ship 200 components that actually install than 2,000 filler files. Items are added after market research - what merchants genuinely pay for and request.",
+    title: "Transparent about money",
+    text: "GPLMart earns through advertising and, where noted, affiliate links and our own digital products. Editorial conclusions are never for sale, and advertising never changes a score or a ranking.",
   },
 ];
 
@@ -65,25 +59,24 @@ export default function AboutPage() {
   return (
     <InfoPage
       title="About GPLMart"
-      description="A store for software licenses, Shopify Liquid code and original digital products - built for merchants, developers and agencies worldwide."
+      description="An independent technology publication - reviews, comparisons, roundups and guides - plus a store for original digital products."
     >
       <h2>What GPLMart is</h2>
       <p>
-        GPLMart is a store, not a subscription club. Every product is priced individually:
-        software licenses at reseller prices (Filmora, Canva, CapCut, VPNs, AI tools) and a digital
-        catalogue - the complete Shopify Liquid bundle, AI skill packs, resell-rights PDF ebooks,
-        spreadsheets, swipe files, template kits and AI prompt packs. Add anything to your cart and
-        check out once; digital downloads unlock instantly and license keys arrive on WhatsApp and email.
+        GPLMart is an independent technology publication for US and international readers. We cover the
+        software, AI tools and services people actually use - what they cost at official prices, what they do
+        well, where they fall short, and which one is right for which kind of user. New long-form articles are
+        published every day: reviews with honest scores, head-to-head comparisons, ranked roundups, practical
+        how-to guides and clear-eyed analysis of where technology is heading.
       </p>
       <p>
-        The platform exists because of a gap we kept running into: the components that actually move conversion
-        are either locked inside expensive themes, sold per-item for more than they are worth, or scattered
-        across low-quality GPL-club sites with no provenance, no previews and no install guidance. GPLMart is the
-        version of that resource built the way we would want it as buyers - previewable, documented, original
-        code, honestly licensed and priced per item.
+        Alongside the publication, GPLMart sells a small catalog of original digital products we build
+        ourselves - spreadsheet systems, ebooks, template kits, AI skill packs and the Shopify Liquid code
+        bundle. Every item is a one-time purchase with instant delivery. The store funds the publication; it
+        never influences it.
       </p>
 
-      <h2>What we sell</h2>
+      <h2>What we publish</h2>
       <div className="not-prose mt-5 grid gap-4 sm:grid-cols-2">
         {pillars.map(({ icon: Icon, tag, title, text }) => (
           <div key={title} className="rounded-2xl border border-line bg-ink-900/60 p-5">
@@ -96,22 +89,6 @@ export default function AboutPage() {
           </div>
         ))}
       </div>
-
-      <h2>Who it is for</h2>
-      <ul>
-        <li>
-          <strong>Merchants</strong> - store owners who want the features premium themes and apps charge for,
-          installed once, with real install guides instead of a forum thread.
-        </li>
-        <li>
-          <strong>Shopify developers</strong> - freelancers and agencies who need production patterns - cart API,
-          metafields, order attributes, variant objects - already wired correctly.
-        </li>
-        <li>
-          <strong>Agencies</strong> - teams building client stores who can reuse the library across projects
-          under the store licence.
-        </li>
-      </ul>
 
       <h2>How we work</h2>
       <div className="not-prose mt-5 grid gap-4 sm:grid-cols-2">
@@ -147,31 +124,15 @@ export default function AboutPage() {
       </div>
       <p className="mt-4 flex items-center gap-2 text-sm text-muted">
         <Globe2 aria-hidden className="size-4 text-accent" />
-        GPLMart sells worldwide - pricing is shown in your local currency (INR in India, USD everywhere else).
+        GPLMart publishes for a worldwide audience - all pricing in articles is official US pricing.
       </p>
 
       <h2>Independence</h2>
       <p>
-        GPLMart is an independent project. It is not affiliated with, endorsed by or sponsored by Shopify Inc.,
-        Automattic, WordPress or any theme/plugin vendor. Product and platform names belong to their
-        respective owners. See the <Link href="/disclaimer">disclaimer</Link>.
+        GPLMart is an independent publication. It is not affiliated with, endorsed by or sponsored by
+        Microsoft, Google, OpenAI, Adobe, Shopify or any other vendor we cover. Product and platform names
+        belong to their respective owners. See the <Link href="/disclaimer">disclaimer</Link>.
       </p>
-
-      <h2>Rights and licensing</h2>
-      <p>
-        Resources are released to customers only after distribution rights are confirmed and recorded. The full
-        picture - including what GPL redistribution does and does not include - is on the{" "}
-        <Link href="/licensing">licensing page</Link>. Concerns about any listing can be raised through the{" "}
-        <Link href="/copyright">copyright &amp; takedowns</Link> page.
-      </p>
-
-      <div className="not-prose mt-8 flex gap-3 rounded-xl border border-accent/30 bg-accent/10 p-4 text-sm">
-        <Handshake aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
-        <p>
-          The catalogue keeps growing - new products ship weekly, driven by customer requests. The library page
-          always shows the real, current inventory.
-        </p>
-      </div>
     </InfoPage>
   );
 }

@@ -13,13 +13,13 @@ Verified January 2026. Organized by where to apply first. Legend: payout type, a
 | **PartnerStack** | B2B SaaS specialist | Notion-style SaaS, B2B tools, recurring commissions 20-40% | partnerstack.com — free |
 | **Rakuten Advertising** | Big-brand network | Larger retail/software brands | rakutenadvertising.com — free |
 | **FlexOffers** | Aggregator | Wide long-tail of software merchants | flexoffers.com — free |
-| **Amazon Associates India** | Retail giant | Physical/software box products, low commission (1-5%) but high conversion; good fallback link for anything | affiliate-program.amazon.in — free, needs 3 sales in 180 days to stay active |
+| **Amazon Associates (US)** | Retail giant | Physical/software box products, low commission (1-5%) but high conversion; good fallback link for anything | affiliate-program.amazon.com — free, needs 3 sales in 180 days to stay active |
 
 ## 2. Direct software programs — apply individually, highest value for our niche
 
 | Product | Commission | Where | Notes |
 |---|---|---|---|
-| **Filmora / Wondershare** | 30-50% tiered | Impact (search "Filmora") | Our #1 priority — video editing is high volume in India |
+| **Filmora / Wondershare** | 30-50% tiered | Impact (search "Filmora") | High priority — video editing is high-volume content |
 | **NordVPN** | 100% monthly / 40% yearly + 30% recurring | nordvpn.com/affiliate | Best VPN payouts in industry |
 | **Surfshark** | 40% rev share | surfshark.com/affiliate or Impact/CJ/Awin | — |
 | **ExpressVPN** | $13-36 flat/sale | expressvpn.com (CJ / in-house) | — |
@@ -72,8 +72,8 @@ These networks distribute **info-products** (courses, "systems", PLR software) m
 
 ## 5. Recommended sequence
 
-1. **Today (30 min each):** Impact, ShareASale, Amazon Associates IN accounts. Inside Impact: apply to Filmora + Surfshark. Direct: NordVPN, Kaspersky IN, Grammarly.
+1. **Today (30 min each):** Impact, ShareASale, Amazon Associates accounts. Inside Impact: apply to Filmora + Surfshark. Direct: NordVPN, Kaspersky, Grammarly.
 2. **This week:** CJ Affiliate, PartnerStack, Awin. Inside them: Adobe, ExpressVPN, Norton/McAfee, AI writer tools.
-3. **Ongoing:** as each approval lands, paste the link into `lib/software-data.ts` (`affiliateUrl` field) — the store and review/comparison pages light up automatically.
+3. **Ongoing:** as each approval lands, paste the links into article drafts and review pages — we will wire a centralized affiliate-link system once approvals land.
 4. **Later:** ClickBank/WarriorPlus experiments in the software categories only, with genuine-review treatment.
-5. **Parallel:** Microsoft CSP enrollment — convert Microsoft catalog to genuine wholesale sourcing.
+5. **Parallel:** decide whether to pursue reseller programs at all - the publication model monetizes through affiliate links and ads, not resale.

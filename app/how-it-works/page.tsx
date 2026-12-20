@@ -31,7 +31,7 @@ const steps = [
   {
     icon: CreditCard,
     title: "Fill your cart & pay once",
-    text: "Add any software licenses and digital products to your cart, then check out with a single secure payment in INR - UPI, cards, netbanking. No account, no subscription, card details never touch our servers.",
+    text: "Add any digital products to your cart, then check out with a single secure payment in INR - UPI, cards, netbanking. No account, no subscription, card details never touch our servers.",
   },
   {
     icon: MessageCircle,
@@ -41,7 +41,7 @@ const steps = [
   {
     icon: KeyRound,
     title: "License keys on WhatsApp",
-    text: "Software licenses are delivered to your WhatsApp number and email, usually within minutes of payment. Keep your order reference for support.",
+    text: "Your download links are unlocked immediately after payment and emailed to you as a backup. Keep your order reference for support.",
   },
 ];
 
@@ -173,7 +173,7 @@ export default function HowItWorksPage() {
         <ButtonLink href="/playground" variant="secondary">
           Try the free playground <ArrowRight aria-hidden className="size-4" />
         </ButtonLink>
-        <ButtonLink href="/software">
+        <ButtonLink href="/products">
           Shop the store <ArrowRight aria-hidden className="size-4" />
         </ButtonLink>
       </div>

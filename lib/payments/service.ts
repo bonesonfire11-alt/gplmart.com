@@ -6,7 +6,6 @@ import { notifyAdmin } from "@/lib/notify";
 import { razorpayCreds } from "@/lib/env";
 import { OFFER } from "@/lib/offer";
 import { geoPrice } from "@/lib/geo";
-import { getSoftware, isSoftwarePlan, softwarePlan } from "@/lib/software";
 import type { CartKind } from "@/lib/store";
 import { createRazorpayOrder, fetchOrderPayments, fetchRazorpayPayment } from "./razorpay";
 import type { Fulfil, FulfilResult, WebhookStore } from "./fulfil";
@@ -39,11 +38,10 @@ export const fulfil: Fulfil = async (a) => {
         // Store orders (plan "store") may contain digital products that need
         // per-product entitlements plus a member account for downloads.
         const storeOrder = order.plan === "store";
-        const swOrder = isSoftwarePlan(order.plan as string);
         const cartItems = storeOrder ? parseStoreItems(order.addon as string | null) : [];
         const hasDigital = cartItems.some((i) => i.kind === "dp");
         let prov = { userId: null as string | null, created: false, emailed: false };
-        const needsAccount = !swOrder && (!storeOrder || hasDigital || cartItems.length === 0);
+        const needsAccount = !storeOrder || hasDigital || cartItems.length === 0;
         if (needsAccount && !order.user_id && order.customer_email) {
           prov = await provisionMemberAccount(order.customer_email as string);
           console.log(`member provisioned for ${order.customer_email}: created=${prov.created} emailed=${prov.emailed}`);
@@ -63,14 +61,13 @@ export const fulfil: Fulfil = async (a) => {
           .eq("razorpay_order_id", a.razorpayOrderId)
           .maybeSingle();
         const itemsSummary = storeOrder ? describeStoreItems(full?.addon as string | null) : null;
-        await notifyAdmin(storeOrder || swOrder ? "New store order - fulfill items" : "New purchase", {
-          "Type": storeOrder ? "store order" : swOrder ? "software license" : "membership",
+        await notifyAdmin(storeOrder ? "New store order - fulfill items" : "New purchase", {
+          "Type": storeOrder ? "store order" : "membership",
           "Items": itemsSummary,
           "Customer": full?.customer_name,
           "Email": full?.customer_email,
           "Phone": full?.customer_phone,
           "Plan": full?.plan,
-          "Software": swOrder ? (getSoftware((full?.plan as string).replace(/^sw_/, ""))?.name ?? null) : null,
           "Addon": full?.addon,
           "Amount": full ? `${(full.amount_paise as number) / 100} ${full.currency}` : null,
           "Order": full?.razorpay_order_id,
@@ -147,36 +144,6 @@ export async function createOrderForCustomer(
   return { orderId: order.id, amountPaise: amountUnits, currency: tier.currency, keyId: creds.keyId };
 }
 
-/** Per-product software license order: price comes from the server catalog, never the browser. */
-export async function createSoftwareOrderForCustomer(
-  customer: { name: string; email: string; phone: string },
-  slug: string,
-) {
-  const product = getSoftware(slug);
-  if (!product) throw new Error("unknown software product");
-  const creds = requireCreds();
-  const db = createServiceClient();
-  const plan = softwarePlan(slug);
-  const order = await createRazorpayOrder(creds, {
-    amountPaise: product.pricePaise,
-    currency: OFFER.currency,
-    receipt: `gpl_${randomUUID().replace(/-/g, "").slice(0, 30)}`,
-    notes: { plan, customer_email: customer.email, customer_phone: customer.phone, software: slug },
-  });
-  const { error } = await db.from("orders").insert({
-    plan,
-    razorpay_order_id: order.id,
-    amount_paise: product.pricePaise,
-    currency: OFFER.currency,
-    customer_name: customer.name,
-    customer_email: customer.email,
-    customer_phone: customer.phone,
-    addon: null,
-  });
-  if (error) throw new Error("could not record order");
-  return { orderId: order.id, amountPaise: product.pricePaise, currency: OFFER.currency, keyId: creds.keyId, item: slug };
-}
-
 export async function getOrderForVerification(razorpayOrderId: string) {
   const { data } = await createServiceClient()
     .from("orders")
@@ -233,7 +200,7 @@ function parseStoreItems(addon: string | null): StoreCartEntry[] {
     const raw = JSON.parse(addon.slice(5)) as { k?: string; s?: string; q?: number }[];
     if (!Array.isArray(raw)) return [];
     return raw
-      .filter((e) => (e.k === "sw" || e.k === "dp") && typeof e.s === "string")
+      .filter((e) => e.k === "dp" && typeof e.s === "string")
       .map((e) => ({ kind: e.k as CartKind, slug: e.s as string, qty: Math.min(Math.max(e.q || 1, 1), 10) }));
   } catch {
     return [];
@@ -245,8 +212,7 @@ function describeStoreItems(addon: string | null): string | null {
   if (items.length === 0) return null;
   return items
     .map((i) => {
-      const name = i.kind === "sw" ? getSoftware(i.slug)?.name : undefined;
-      const label = name ?? i.slug;
+      const label = i.slug;
       return `${label}${i.qty > 1 ? ` x${i.qty}` : ""}`;
     })
     .join("; ");

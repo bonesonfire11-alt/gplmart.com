@@ -1,19 +1,18 @@
 export const siteConfig = {
   name: "GPLMart",
   description:
-    "GPLMart is an independent software review and comparison publication for India - in-depth tested reviews, head-to-head comparisons and ranked roundups of VPNs, AI tools, editors, antivirus and productivity software - plus a store of software licenses, digital products and Shopify Liquid code at reseller prices.",
+    "GPLMart is an independent technology publication for US and international readers - in-depth software reviews, AI tool comparisons, ranked roundups and practical guides across AI, hosting, VPN, security, streaming and more - plus a store of original digital products.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gplmart.com").replace(/\/$/, ""),
   announcement: process.env.NEXT_PUBLIC_ANNOUNCEMENT || "",
   contactEmail: null as string | null,
 } as const;
 
 export const mainNav = [
+  { href: "/blog", label: "Articles" },
   { href: "/reviews", label: "Reviews" },
   { href: "/compare", label: "Compare" },
   { href: "/best", label: "Best Of" },
   { href: "/topics", label: "Topics" },
-  { href: "/software", label: "Software" },
-  { href: "/playground", label: "Liquid Codes" },
   { href: "/products", label: "Products" },
 ] as const;
 

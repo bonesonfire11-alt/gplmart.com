@@ -1,0 +1,947 @@
+[
+  {
+    "id": 1,
+    "slug": "what-is-chatgpt-complete-beginner-guide",
+    "type": "explainer",
+    "topic": "ai-tools",
+    "seed": "what is chatgpt complete beginner guide",
+    "angle": "What ChatGPT is, how it works in plain language, free vs Plus vs Pro tiers at official US pricing, real use cases, mistakes beginners make.",
+    "status": "done"
+  },
+  {
+    "id": 2,
+    "slug": "chatgpt-vs-claude-vs-gemini-which-ai-assistant-wins",
+    "type": "comparison",
+    "topic": "ai-tools",
+    "seed": "chatgpt vs claude vs gemini which ai assistant wins",
+    "angle": "The big three compared: reasoning, writing, coding, context windows, pricing ($20 tier each), ecosystem. Clear verdicts per use case with pros/cons of each.",
+    "status": "pending"
+  },
+  {
+    "id": 3,
+    "slug": "chatgpt-plus-review-worth-20-dollars",
+    "type": "review",
+    "topic": "ai-tools",
+    "seed": "chatgpt plus review worth 20 dollars",
+    "angle": "In-depth review with rating: what Plus actually unlocks, usage caps reality, who should pay, who should stay free. Include pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 4,
+    "slug": "best-ai-tools-2026-worth-paying-for",
+    "type": "roundup",
+    "topic": "ai-tools",
+    "seed": "best ai tools 2026 worth paying for",
+    "angle": "Ranked roundup of AI subscriptions that justify their cost: chatbots, image, video, coding, research. Each with pricing and best-for verdicts.",
+    "status": "pending"
+  },
+  {
+    "id": 5,
+    "slug": "ai-agents-explained-what-they-mean-for-work",
+    "type": "news",
+    "topic": "ai-tools",
+    "seed": "ai agents explained what they mean for work",
+    "angle": "The AI agent wave: what agents actually do today vs hype, major players (OpenAI, Anthropic, Google), real examples, what it means for knowledge work.",
+    "status": "pending"
+  },
+  {
+    "id": 6,
+    "slug": "what-are-large-language-models-explained-simply",
+    "type": "explainer",
+    "topic": "ai-tools",
+    "seed": "what are large language models explained simply",
+    "angle": "LLMs for normal people: how they learn, why they hallucinate, what tokens are, why they cost money. Accurate but accessible.",
+    "status": "pending"
+  },
+  {
+    "id": 7,
+    "slug": "gemini-vs-chatgpt-which-ai-is-better",
+    "type": "comparison",
+    "topic": "ai-tools",
+    "seed": "gemini vs chatgpt which ai is better",
+    "angle": "Google vs OpenAI head-to-head: ecosystem integration, reasoning, multimodal, pricing. Verdict by user type with pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 8,
+    "slug": "how-to-write-ai-prompts-that-work-complete-guide",
+    "type": "guide",
+    "topic": "ai-tools",
+    "seed": "how to write ai prompts that work complete guide",
+    "angle": "Prompt engineering for everyone: structure, context, examples, iteration. Before/after examples that show the difference.",
+    "status": "pending"
+  },
+  {
+    "id": 9,
+    "slug": "best-free-ai-tools-that-are-actually-useful",
+    "type": "roundup",
+    "topic": "ai-tools",
+    "seed": "best free ai tools that are actually useful",
+    "angle": "Genuinely free tier tools (not crippled trials): what each does, limits, upgrade triggers. High value, no filler.",
+    "status": "pending"
+  },
+  {
+    "id": 10,
+    "slug": "what-is-perplexity-ai-research-assistant-explained",
+    "type": "explainer",
+    "topic": "ai-tools",
+    "seed": "what is perplexity ai research assistant explained",
+    "angle": "How answer engines differ from chatbots, citation-first design, free vs Pro, who benefits most.",
+    "status": "pending"
+  },
+  {
+    "id": 11,
+    "slug": "openai-anthropic-google-ai-model-releases-what-matters",
+    "type": "news",
+    "topic": "ai-tools",
+    "seed": "openai anthropic google ai model releases what matters",
+    "angle": "The frontier model race explained: what the latest flagship models actually improve, benchmarks in plain language, what it means for users.",
+    "status": "pending"
+  },
+  {
+    "id": 12,
+    "slug": "perplexity-pro-review-honest-assessment",
+    "type": "review",
+    "topic": "ai-tools",
+    "seed": "perplexity pro review honest assessment",
+    "angle": "Review with rating: Pro Search, model switching, citations quality, $20/mo value verdict. Pros/cons included.",
+    "status": "pending"
+  },
+  {
+    "id": 13,
+    "slug": "best-ai-video-generators-tested-ranked",
+    "type": "roundup",
+    "topic": "ai-video",
+    "seed": "best ai video generators tested ranked",
+    "angle": "Tested ranking: Sora-class models, Runway, Kling, Pika, HeyGen, InVideo. Output quality, pricing, watermark rules, best use case each.",
+    "status": "done"
+  },
+  {
+    "id": 14,
+    "slug": "sora-and-the-text-to-video-revolution-explained",
+    "type": "news",
+    "topic": "ai-video",
+    "seed": "sora and the text to video revolution explained",
+    "angle": "What modern text-to-video can actually do, the quality leap, content implications, deepfake concerns, costs.",
+    "status": "pending"
+  },
+  {
+    "id": 15,
+    "slug": "heygen-vs-synthesia-ai-avatar-platforms-compared",
+    "type": "comparison",
+    "topic": "ai-video",
+    "seed": "heygen vs synthesia ai avatar platforms compared",
+    "angle": "Avatar video platforms head-to-head: realism, language support, pricing tiers, enterprise vs creator fit. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 16,
+    "slug": "how-to-make-videos-with-ai-complete-workflow",
+    "type": "guide",
+    "topic": "ai-video",
+    "seed": "how to make videos with ai complete workflow",
+    "angle": "End-to-end: AI script, voiceover, visuals, editing, captions, thumbnails. Tool stack at every budget.",
+    "status": "pending"
+  },
+  {
+    "id": 17,
+    "slug": "best-ai-image-generators-midjourney-dalle-ideogram-compared",
+    "type": "roundup",
+    "topic": "ai-video",
+    "seed": "best ai image generators midjourney dalle ideogram compared",
+    "angle": "Image generation compared: quality, prompt adherence, text rendering, pricing, commercial rights.",
+    "status": "pending"
+  },
+  {
+    "id": 18,
+    "slug": "ai-voice-cloning-what-it-can-do-and-the-risks",
+    "type": "explainer",
+    "topic": "ai-video",
+    "seed": "ai voice cloning what it can do and the risks",
+    "angle": "Voice synthesis state of the art: quality reality, legitimate uses, scam risks, detection, regulation.",
+    "status": "pending"
+  },
+  {
+    "id": 19,
+    "slug": "invideo-vs-pictory-vs-canva-ai-video-editors",
+    "type": "comparison",
+    "topic": "ai-video",
+    "seed": "invideo vs pictory vs canva ai video editors",
+    "angle": "Creator-focused comparison: templates, AI automation, export quality, pricing, watermark rules. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 20,
+    "slug": "faceless-youtube-channel-with-ai-realistic-guide",
+    "type": "guide",
+    "topic": "ai-video",
+    "seed": "faceless youtube channel with ai realistic guide",
+    "angle": "Honest playbook: niche selection, AI stack, monetization requirements, realistic income expectations, common failure modes.",
+    "status": "pending"
+  },
+  {
+    "id": 21,
+    "slug": "midjourney-review-is-it-still-the-best",
+    "type": "review",
+    "topic": "ai-video",
+    "seed": "midjourney review is it still the best",
+    "angle": "Review with rating: output quality vs newer rivals, the Discord/web workflow, pricing tiers, who it's for. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 22,
+    "slug": "best-ai-voice-generators-comparison",
+    "type": "roundup",
+    "topic": "ai-video",
+    "seed": "best ai voice generators comparison",
+    "angle": "ElevenLabs, Murf, PlayHT compared: realism, accents/languages, pricing, commercial licensing.",
+    "status": "pending"
+  },
+  {
+    "id": 23,
+    "slug": "best-web-hosting-tested-and-ranked",
+    "type": "roundup",
+    "topic": "hosting-web",
+    "seed": "best web hosting tested and ranked",
+    "angle": "Tested ranking: Hostinger, SiteGround, Cloudways, Bluehost, WP Engine. Real speed/uptime data framing, support quality, renewal traps.",
+    "status": "done"
+  },
+  {
+    "id": 24,
+    "slug": "hostinger-review-honest-look-cheap-hosting",
+    "type": "review",
+    "topic": "hosting-web",
+    "seed": "hostinger review honest look cheap hosting",
+    "angle": "Review with rating: performance, ease, support, the renewal price catch, who should buy. Pros/cons.",
+    "status": "done"
+  },
+  {
+    "id": 25,
+    "slug": "how-to-start-a-blog-complete-beginner-guide",
+    "type": "guide",
+    "topic": "hosting-web",
+    "seed": "how to start a blog complete beginner guide",
+    "angle": "Zero to launch: domain, hosting, WordPress, first posts, SEO basics, monetization. Real costs in dollars, honest timeline.",
+    "status": "pending"
+  },
+  {
+    "id": 26,
+    "slug": "shared-vs-vps-vs-cloud-hosting-explained",
+    "type": "explainer",
+    "topic": "hosting-web",
+    "seed": "shared vs vps vs cloud hosting explained",
+    "angle": "Hosting types decoded: what you actually get, who needs what, when cheap hosting costs you customers.",
+    "status": "pending"
+  },
+  {
+    "id": 27,
+    "slug": "wordpress-vs-wix-vs-squarespace-which-platform",
+    "type": "comparison",
+    "topic": "hosting-web",
+    "seed": "wordpress vs wix vs squarespace which platform",
+    "angle": "Platform wars honest comparison: flexibility, costs over 3 years, SEO, lock-in. Verdict by site type with pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 28,
+    "slug": "how-to-choose-a-domain-name-guide",
+    "type": "guide",
+    "topic": "hosting-web",
+    "seed": "how to choose a domain name guide",
+    "angle": "Naming strategy: brandable vs keyword, TLD choices, mistakes that hurt, where to register.",
+    "status": "pending"
+  },
+  {
+    "id": 29,
+    "slug": "cheap-hosting-traps-renewal-pricing-exposed",
+    "type": "explainer",
+    "topic": "hosting-web",
+    "seed": "cheap hosting traps renewal pricing exposed",
+    "angle": "The real cost structure: intro vs renewal pricing, upsells, migration locks. How to calculate true multi-year cost.",
+    "status": "pending"
+  },
+  {
+    "id": 30,
+    "slug": "cloudways-vs-hostinger-wordpress-hosting-compared",
+    "type": "comparison",
+    "topic": "hosting-web",
+    "seed": "cloudways vs hostinger wordpress hosting compared",
+    "angle": "Head-to-head: speed, complexity, pricing structure, support quality. Clear verdict by user type.",
+    "status": "pending"
+  },
+  {
+    "id": 31,
+    "slug": "website-speed-optimization-complete-guide",
+    "type": "guide",
+    "topic": "hosting-web",
+    "seed": "website speed optimization complete guide",
+    "angle": "Core Web Vitals in practice: images, caching, CDN, hosting. Tools to test, fixes in priority order.",
+    "status": "pending"
+  },
+  {
+    "id": 32,
+    "slug": "siteground-review-premium-shared-hosting-tested",
+    "type": "review",
+    "topic": "hosting-web",
+    "seed": "siteground review premium shared hosting tested",
+    "angle": "Review with rating: performance, support quality, pricing structure, who should pay the premium. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 33,
+    "slug": "best-vpn-services-tested-and-ranked",
+    "type": "roundup",
+    "topic": "vpn-privacy",
+    "seed": "best vpn services tested and ranked",
+    "angle": "Tested ranking: NordVPN, Surfshark, ExpressVPN, Proton. Speeds, streaming, audits, pricing. Winner per use case.",
+    "status": "done"
+  },
+  {
+    "id": 34,
+    "slug": "nordvpn-review-tested-speed-streaming-privacy",
+    "type": "review",
+    "topic": "vpn-privacy",
+    "seed": "nordvpn review tested speed streaming privacy",
+    "angle": "In-depth review with rating: speeds, streaming reliability, audit evidence, threat protection, renewal pricing catch. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 35,
+    "slug": "nordvpn-vs-surfshark-which-vpn-wins",
+    "type": "comparison",
+    "topic": "vpn-privacy",
+    "seed": "nordvpn vs surfshark which vpn wins",
+    "angle": "The two most popular VPNs compared: speed, devices, streaming, price. Verdict with pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 36,
+    "slug": "what-is-a-vpn-do-you-need-one-honest-answer",
+    "type": "explainer",
+    "topic": "vpn-privacy",
+    "seed": "what is a vpn do you need one honest answer",
+    "angle": "What VPNs do and don't protect, who genuinely needs one, free vs paid, common misconceptions.",
+    "status": "pending"
+  },
+  {
+    "id": 37,
+    "slug": "are-free-vpns-safe-hidden-costs-explained",
+    "type": "explainer",
+    "topic": "vpn-privacy",
+    "seed": "are free vpns safe hidden costs explained",
+    "angle": "How free VPNs monetize: data, ads, bandwidth. Which free tiers are safe, red flags to avoid.",
+    "status": "pending"
+  },
+  {
+    "id": 38,
+    "slug": "expressvpn-vs-nordvpn-premium-vpn-compared",
+    "type": "comparison",
+    "topic": "vpn-privacy",
+    "seed": "expressvpn vs nordvpn premium vpn compared",
+    "angle": "Is the premium worth it: speed, apps, router support, price. Clear verdict with pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 39,
+    "slug": "how-to-set-up-vpn-on-router-complete-guide",
+    "type": "guide",
+    "topic": "vpn-privacy",
+    "seed": "how to set up vpn on router complete guide",
+    "angle": "Whole-home VPN: compatible routers, setup walkthrough, covering smart TVs and consoles.",
+    "status": "pending"
+  },
+  {
+    "id": 40,
+    "slug": "best-vpn-for-streaming-netflix-hulu-tested",
+    "type": "roundup",
+    "topic": "vpn-privacy",
+    "seed": "best vpn for streaming netflix hulu tested",
+    "angle": "Streaming-focused ranking: unblocking reliability for Netflix, Hulu, BBC iPlayer, speeds for 4K.",
+    "status": "pending"
+  },
+  {
+    "id": 41,
+    "slug": "best-antivirus-software-tested-ranked",
+    "type": "roundup",
+    "topic": "security",
+    "seed": "best antivirus software tested ranked",
+    "angle": "Ranked: Bitdefender, Norton, Kaspersky, McAfee. Lab scores, system impact, pricing. Winner per user type.",
+    "status": "done"
+  },
+  {
+    "id": 42,
+    "slug": "do-you-need-antivirus-windows-defender-enough",
+    "type": "explainer",
+    "topic": "security",
+    "seed": "do you need antivirus windows defender enough",
+    "angle": "What built-in protection covers, who needs more, when paying makes sense. Honest assessment.",
+    "status": "pending"
+  },
+  {
+    "id": 43,
+    "slug": "how-to-protect-elderly-parents-from-online-scams",
+    "type": "guide",
+    "topic": "security",
+    "seed": "how to protect elderly parents from online scams",
+    "angle": "Family protection playbook: settings, conversations, tools, common scams targeting seniors.",
+    "status": "pending"
+  },
+  {
+    "id": 44,
+    "slug": "best-password-managers-compared",
+    "type": "roundup",
+    "topic": "security",
+    "seed": "best password managers compared",
+    "angle": "Bitwarden, 1Password, NordPass, Dashlane ranked: security model, features, pricing, family plans.",
+    "status": "pending"
+  },
+  {
+    "id": 45,
+    "slug": "data-breaches-what-to-do-when-your-data-leaks",
+    "type": "news",
+    "topic": "security",
+    "seed": "data breaches what to do when your data leaks",
+    "angle": "Breach response playbook: how to check exposure, priority actions, monitoring, credit freezes explained.",
+    "status": "pending"
+  },
+  {
+    "id": 46,
+    "slug": "phishing-scams-how-they-work-protection-guide",
+    "type": "explainer",
+    "topic": "security",
+    "seed": "phishing scams how they work protection guide",
+    "angle": "Modern phishing anatomy: AI-written lures, fake sites, smishing. Verification habits that actually work.",
+    "status": "pending"
+  },
+  {
+    "id": 47,
+    "slug": "two-factor-authentication-complete-setup-guide",
+    "type": "guide",
+    "topic": "security",
+    "seed": "two factor authentication complete setup guide",
+    "angle": "2FA done right: authenticator apps vs SMS vs keys, setup on major accounts, backup codes.",
+    "status": "pending"
+  },
+  {
+    "id": 48,
+    "slug": "bitdefender-total-security-review",
+    "type": "review",
+    "topic": "security",
+    "seed": "bitdefender total security review",
+    "angle": "Review with rating: protection scores, system impact, features, pricing. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 49,
+    "slug": "best-video-editing-software-ranked",
+    "type": "roundup",
+    "topic": "video-creativity",
+    "seed": "best video editing software ranked",
+    "angle": "Ranked for every level: CapCut, Filmora, Resolve, Premiere, Final Cut. Learning curve vs power, pricing.",
+    "status": "pending"
+  },
+  {
+    "id": 50,
+    "slug": "davinci-resolve-vs-premiere-pro-which-editor",
+    "type": "comparison",
+    "topic": "video-creativity",
+    "seed": "davinci resolve vs premiere pro which editor",
+    "angle": "Pro editor head-to-head: capability, pricing models, hardware demands, industry usage. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 51,
+    "slug": "davinci-resolve-free-vs-studio-is-free-enough",
+    "type": "explainer",
+    "topic": "video-creativity",
+    "seed": "davinci resolve free vs studio is free enough",
+    "angle": "What free Resolve includes, what Studio adds, who never needs to pay.",
+    "status": "pending"
+  },
+  {
+    "id": 52,
+    "slug": "filmora-review-beginner-friendly-editor-tested",
+    "type": "review",
+    "topic": "video-creativity",
+    "seed": "filmora review beginner friendly editor tested",
+    "angle": "Review with rating: ease vs capability balance, AI features, pricing, who outgrows it. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 53,
+    "slug": "canva-free-vs-pro-what-you-actually-get",
+    "type": "comparison",
+    "topic": "video-creativity",
+    "seed": "canva free vs pro what you actually get",
+    "angle": "Feature-by-feature: what Pro unlocks, who benefits, workarounds for free users.",
+    "status": "pending"
+  },
+  {
+    "id": 54,
+    "slug": "youtube-video-editing-complete-beginner-workflow",
+    "type": "guide",
+    "topic": "video-creativity",
+    "seed": "youtube video editing complete beginner workflow",
+    "angle": "The full process: organize, rough cut, pacing, music, captions, export settings.",
+    "status": "pending"
+  },
+  {
+    "id": 55,
+    "slug": "best-photo-editing-software-free-and-paid",
+    "type": "roundup",
+    "topic": "video-creativity",
+    "seed": "best photo editing software free and paid",
+    "angle": "Photoshop, Affinity, GIMP, Photopea, Lightroom ranked by use case and budget.",
+    "status": "pending"
+  },
+  {
+    "id": 56,
+    "slug": "youtube-starter-equipment-guide-every-budget",
+    "type": "guide",
+    "topic": "video-creativity",
+    "seed": "youtube starter equipment guide every budget",
+    "angle": "Priority order: audio first, lighting, camera, editing machine. What to buy at $100/$500/$2000.",
+    "status": "pending"
+  },
+  {
+    "id": 57,
+    "slug": "canva-pro-review-worth-upgrading",
+    "type": "review",
+    "topic": "video-creativity",
+    "seed": "canva pro review worth upgrading",
+    "angle": "Review with rating: background remover, brand kit, resize, content planner value assessment. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 58,
+    "slug": "microsoft-office-free-legal-ways-to-use-it",
+    "type": "explainer",
+    "topic": "office-productivity",
+    "seed": "microsoft office free legal ways to use it",
+    "angle": "All legitimate free routes: web versions, mobile, education, trials. What each covers, when you must pay.",
+    "status": "done"
+  },
+  {
+    "id": 59,
+    "slug": "microsoft-365-vs-office-2024-which-to-buy",
+    "type": "comparison",
+    "topic": "office-productivity",
+    "seed": "microsoft 365 vs office 2024 which to buy",
+    "angle": "Subscription vs perpetual honest maths: 5-year cost, OneDrive value, update policy. Verdict by user type with pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 60,
+    "slug": "google-workspace-vs-microsoft-365-compared",
+    "type": "comparison",
+    "topic": "office-productivity",
+    "seed": "google workspace vs microsoft 365 compared",
+    "angle": "Suite wars: collaboration, offline, compatibility, pricing per user. Verdict by team type.",
+    "status": "pending"
+  },
+  {
+    "id": 61,
+    "slug": "best-pdf-editors-free-and-paid-compared",
+    "type": "roundup",
+    "topic": "office-productivity",
+    "seed": "best pdf editors free and paid compared",
+    "angle": "PDF editing ranked: free tools, PDFelement, Acrobat, Foxit. What requires payment, conversion tricks.",
+    "status": "pending"
+  },
+  {
+    "id": 62,
+    "slug": "notion-vs-obsidian-vs-onenote-notes-apps",
+    "type": "comparison",
+    "topic": "office-productivity",
+    "seed": "notion vs obsidian vs onenote notes apps",
+    "angle": "Note-taking philosophies compared: databases vs plain text vs freeform. Who each suits with pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 63,
+    "slug": "libreoffice-vs-microsoft-office-can-free-replace-paid",
+    "type": "explainer",
+    "topic": "office-productivity",
+    "seed": "libreoffice vs microsoft office can free replace paid",
+    "angle": "Honest compatibility assessment, missing features, who can switch entirely.",
+    "status": "pending"
+  },
+  {
+    "id": 64,
+    "slug": "best-productivity-apps-tested-ranked",
+    "type": "roundup",
+    "topic": "office-productivity",
+    "seed": "best productivity apps tested ranked",
+    "angle": "Task managers, note apps, calendars, focus tools ranked: what each does best, free vs paid.",
+    "status": "pending"
+  },
+  {
+    "id": 65,
+    "slug": "excel-essential-skills-complete-guide",
+    "type": "guide",
+    "topic": "office-productivity",
+    "seed": "excel essential skills complete guide",
+    "angle": "The skills tier list: formulas, pivots, lookups, charts, shortcuts. Learning path with free resources.",
+    "status": "pending"
+  },
+  {
+    "id": 66,
+    "slug": "best-streaming-services-ranked-by-value",
+    "type": "roundup",
+    "topic": "streaming-entertainment",
+    "seed": "best streaming services ranked by value",
+    "angle": "Netflix, Max, Disney+, Hulu, Prime Video, Apple TV+ ranked: content value per dollar, bundles, who should subscribe to what.",
+    "status": "done"
+  },
+  {
+    "id": 67,
+    "slug": "netflix-vs-hbo-max-vs-disney-plus-compared",
+    "type": "comparison",
+    "topic": "streaming-entertainment",
+    "seed": "netflix vs hbo max vs disney plus compared",
+    "angle": "The big three compared: content libraries, pricing tiers, ads vs ad-free, sharing rules. Verdict with pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 68,
+    "slug": "streaming-prices-keep-rising-how-to-save-money",
+    "type": "explainer",
+    "topic": "streaming-entertainment",
+    "seed": "streaming prices keep rising how to save money",
+    "angle": "Legitimate savings: annual plans, bundles, rotation strategy, ad tiers assessed honestly.",
+    "status": "pending"
+  },
+  {
+    "id": 69,
+    "slug": "spotify-vs-apple-music-vs-youtube-music",
+    "type": "comparison",
+    "topic": "streaming-entertainment",
+    "seed": "spotify vs apple music vs youtube music",
+    "angle": "Music streaming compared: discovery, quality, ecosystem, pricing. Verdict by listener type with pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 70,
+    "slug": "youtube-premium-worth-it-honest-cost-benefit",
+    "type": "explainer",
+    "topic": "streaming-entertainment",
+    "seed": "youtube premium worth it honest cost benefit",
+    "angle": "What Premium includes, the ads maths, family value, who should subscribe.",
+    "status": "pending"
+  },
+  {
+    "id": 71,
+    "slug": "best-free-streaming-services-legal",
+    "type": "roundup",
+    "topic": "streaming-entertainment",
+    "seed": "best free streaming services legal",
+    "angle": "Tubi, Pluto, Freevee, YouTube, library services (Kanopy/Hoopla): what's genuinely free and legal.",
+    "status": "pending"
+  },
+  {
+    "id": 72,
+    "slug": "xbox-game-pass-vs-playstation-plus-compared",
+    "type": "comparison",
+    "topic": "streaming-entertainment",
+    "seed": "xbox game pass vs playstation plus compared",
+    "angle": "Gaming subscriptions head-to-head: libraries, day-one releases, cloud gaming, pricing tiers. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 73,
+    "slug": "streaming-bundling-trend-what-it-means",
+    "type": "news",
+    "topic": "streaming-entertainment",
+    "seed": "streaming bundling trend what it means",
+    "angle": "The re-bundling of streaming: consolidation, bundle economics, what subscribers should expect next.",
+    "status": "pending"
+  },
+  {
+    "id": 74,
+    "slug": "best-ai-coding-assistants-compared",
+    "type": "roundup",
+    "topic": "developer-tools",
+    "seed": "best ai coding assistants compared",
+    "angle": "Copilot, Cursor, Claude Code, free alternatives ranked: capability, pricing, workflow fit. Honest assessment.",
+    "status": "done"
+  },
+  {
+    "id": 75,
+    "slug": "cursor-vs-github-copilot-which-ai-coder",
+    "type": "comparison",
+    "topic": "developer-tools",
+    "seed": "cursor vs github copilot which ai coder",
+    "angle": "The two leaders compared: agentic capability, editor experience, pricing, who each suits. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 76,
+    "slug": "github-copilot-review-worth-it-for-developers",
+    "type": "review",
+    "topic": "developer-tools",
+    "seed": "github copilot review worth it for developers",
+    "angle": "Review with rating: suggestion quality, agent mode, pricing tiers, who benefits most. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 77,
+    "slug": "how-to-learn-coding-complete-roadmap",
+    "type": "guide",
+    "topic": "developer-tools",
+    "seed": "how to learn coding complete roadmap",
+    "angle": "Zero-to-job: what to learn in order, free resources that work, portfolio, honest timeline, avoiding tutorial hell.",
+    "status": "pending"
+  },
+  {
+    "id": 78,
+    "slug": "best-code-editors-ranked",
+    "type": "roundup",
+    "topic": "developer-tools",
+    "seed": "best code editors ranked",
+    "angle": "VS Code, Cursor, Zed, JetBrains IDEs ranked: performance, extensions, AI features, cost.",
+    "status": "pending"
+  },
+  {
+    "id": 79,
+    "slug": "what-ai-coding-tools-can-and-cannot-do",
+    "type": "explainer",
+    "topic": "developer-tools",
+    "seed": "what ai coding tools can and cannot do",
+    "angle": "Capabilities vs hype: where assistants shine, where they fail, how professionals actually use them.",
+    "status": "pending"
+  },
+  {
+    "id": 80,
+    "slug": "git-and-github-beginner-guide-with-examples",
+    "type": "guide",
+    "topic": "developer-tools",
+    "seed": "git and github beginner guide with examples",
+    "angle": "Version control explained simply: why it matters, core commands, first repository walkthrough.",
+    "status": "pending"
+  },
+  {
+    "id": 81,
+    "slug": "vercel-vs-netlify-vs-cloudflare-pages-compared",
+    "type": "comparison",
+    "topic": "developer-tools",
+    "seed": "vercel vs netlify vs cloudflare pages compared",
+    "angle": "Frontend hosting platforms: performance, pricing, DX, edge features. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 82,
+    "slug": "how-to-start-an-online-store-complete-guide",
+    "type": "guide",
+    "topic": "ecommerce-business",
+    "seed": "how to start an online store complete guide",
+    "angle": "All paths compared: Shopify, marketplaces, WooCommerce. Real costs, first-sale timeline, common mistakes.",
+    "status": "done"
+  },
+  {
+    "id": 83,
+    "slug": "shopify-review-honest-assessment",
+    "type": "review",
+    "topic": "ecommerce-business",
+    "seed": "shopify review honest assessment",
+    "angle": "Review with rating: real monthly cost, ecosystem strength, when it's right vs alternatives. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 84,
+    "slug": "shopify-vs-woocommerce-vs-squarespace-commerce",
+    "type": "comparison",
+    "topic": "ecommerce-business",
+    "seed": "shopify vs woocommerce vs squarespace commerce",
+    "angle": "Store platforms compared: cost over time, flexibility, ecosystem, maintenance. Verdict by seller type.",
+    "status": "pending"
+  },
+  {
+    "id": 85,
+    "slug": "best-ecommerce-platforms-ranked",
+    "type": "roundup",
+    "topic": "ecommerce-business",
+    "seed": "best ecommerce platforms ranked",
+    "angle": "Platforms ranked for different seller types: beginners, scaling brands, digital products, marketplaces.",
+    "status": "pending"
+  },
+  {
+    "id": 86,
+    "slug": "how-to-price-products-complete-guide",
+    "type": "guide",
+    "topic": "ecommerce-business",
+    "seed": "how to price products complete guide",
+    "angle": "Pricing maths: costs, fees, margins that survive returns, psychological pricing, mistakes.",
+    "status": "pending"
+  },
+  {
+    "id": 87,
+    "slug": "dropshipping-in-2026-honest-reality-check",
+    "type": "explainer",
+    "topic": "ecommerce-business",
+    "seed": "dropshipping in 2026 honest reality check",
+    "angle": "What still works, what doesn't, margins reality, platform policies, honest income expectations.",
+    "status": "pending"
+  },
+  {
+    "id": 88,
+    "slug": "best-print-on-demand-services-compared",
+    "type": "roundup",
+    "topic": "ecommerce-business",
+    "seed": "best print on demand services compared",
+    "angle": "Printful, Printify, Gelato compared: quality, pricing, shipping, integrations.",
+    "status": "pending"
+  },
+  {
+    "id": 89,
+    "slug": "email-marketing-for-small-business-complete-guide",
+    "type": "guide",
+    "topic": "ecommerce-business",
+    "seed": "email marketing for small business complete guide",
+    "angle": "List building, welcome sequences, campaigns that convert, platform choice (Klaviyo/Mailchimp/etc), costs.",
+    "status": "pending"
+  },
+  {
+    "id": 90,
+    "slug": "best-productivity-apps-iphone-android-ranked",
+    "type": "roundup",
+    "topic": "mobile-apps",
+    "seed": "best productivity apps iphone android ranked",
+    "angle": "Tested picks: notes, tasks, scanning, focus. Free tier reality, upgrade worth.",
+    "status": "done"
+  },
+  {
+    "id": 91,
+    "slug": "iphone-vs-android-honest-comparison",
+    "type": "comparison",
+    "topic": "mobile-apps",
+    "seed": "iphone vs android honest comparison",
+    "angle": "Ecosystems compared: longevity, resale, customization, services. No fanboying, verdict by user type.",
+    "status": "pending"
+  },
+  {
+    "id": 92,
+    "slug": "apps-draining-battery-privacy-what-to-remove",
+    "type": "explainer",
+    "topic": "mobile-apps",
+    "seed": "apps draining battery privacy what to remove",
+    "angle": "App categories that harm battery/privacy, permission red flags, how to audit your phone.",
+    "status": "pending"
+  },
+  {
+    "id": 93,
+    "slug": "best-photo-editing-apps-mobile-ranked",
+    "type": "roundup",
+    "topic": "mobile-apps",
+    "seed": "best photo editing apps mobile ranked",
+    "angle": "Snapseed, Lightroom, Picsart, VSCO compared: capability, pricing, who needs paid tiers.",
+    "status": "pending"
+  },
+  {
+    "id": 94,
+    "slug": "phone-storage-full-complete-fix-guide",
+    "type": "guide",
+    "topic": "mobile-apps",
+    "seed": "phone storage full complete fix guide",
+    "angle": "Systematic cleanup: what eats storage, backup strategy, app data management.",
+    "status": "pending"
+  },
+  {
+    "id": 95,
+    "slug": "google-pixel-vs-iphone-vs-samsung-compared",
+    "type": "comparison",
+    "topic": "mobile-apps",
+    "seed": "google pixel vs iphone vs samsung compared",
+    "angle": "Flagship comparison: cameras, AI features, updates policy, ecosystem lock-in. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 96,
+    "slug": "best-budgeting-apps-ranked",
+    "type": "roundup",
+    "topic": "mobile-apps",
+    "seed": "best budgeting apps ranked",
+    "angle": "YNAB, Monarch, Copilot, free alternatives ranked: sync quality, methodology, pricing.",
+    "status": "pending"
+  },
+  {
+    "id": 97,
+    "slug": "wifi-slow-at-home-complete-troubleshooting",
+    "type": "guide",
+    "topic": "tech-guides",
+    "seed": "wifi slow at home complete troubleshooting",
+    "angle": "Systematic diagnosis: placement, bands, interference, ISP issues, mesh vs single router.",
+    "status": "done"
+  },
+  {
+    "id": 98,
+    "slug": "laptop-buying-guide-how-to-choose-right-one",
+    "type": "guide",
+    "topic": "tech-guides",
+    "seed": "laptop buying guide how to choose right one",
+    "angle": "Framework: use case first, specs decoded, budget tiers, what matters vs marketing.",
+    "status": "pending"
+  },
+  {
+    "id": 99,
+    "slug": "speed-up-slow-windows-laptop-free-methods",
+    "type": "guide",
+    "topic": "tech-guides",
+    "seed": "speed up slow windows laptop free methods",
+    "angle": "No-cost optimization: startup, bloatware, storage, settings, when hardware is the answer.",
+    "status": "pending"
+  },
+  {
+    "id": 100,
+    "slug": "cloud-storage-compared-google-onedrive-icloud-dropbox",
+    "type": "comparison",
+    "topic": "tech-guides",
+    "seed": "cloud storage compared google onedrive icloud dropbox",
+    "angle": "Google One, OneDrive, iCloud, Dropbox: free tiers, pricing, ecosystem fit. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 101,
+    "slug": "transfer-data-old-phone-to-new-complete-guide",
+    "type": "guide",
+    "topic": "tech-guides",
+    "seed": "transfer data old phone to new complete guide",
+    "angle": "Every path: iOS, Android, cross-platform, what transfers and what doesn't.",
+    "status": "pending"
+  },
+  {
+    "id": 102,
+    "slug": "printer-buying-guide-inkjet-laser-ink-tank",
+    "type": "explainer",
+    "topic": "tech-guides",
+    "seed": "printer buying guide inkjet laser ink tank",
+    "angle": "The real cost calculation: cartridge economics, ink tanks, who should buy what.",
+    "status": "pending"
+  },
+  {
+    "id": 103,
+    "slug": "backup-your-computer-complete-guide",
+    "type": "guide",
+    "topic": "tech-guides",
+    "seed": "backup your computer complete guide",
+    "angle": "3-2-1 backup simply explained, free tools, automation, testing restores.",
+    "status": "pending"
+  },
+  {
+    "id": 104,
+    "slug": "macbook-air-vs-windows-laptops-honest-comparison",
+    "type": "comparison",
+    "topic": "tech-guides",
+    "seed": "macbook air vs windows laptops honest comparison",
+    "angle": "The real comparison: performance per dollar, longevity, ecosystem, repair costs. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 105,
+    "slug": "best-mesh-wifi-systems-ranked",
+    "type": "roundup",
+    "topic": "tech-guides",
+    "seed": "best mesh wifi systems ranked",
+    "angle": "Eero, Deco, Orbi, Google Wifi ranked: coverage, speed, ease, pricing.",
+    "status": "pending"
+  }
+]
