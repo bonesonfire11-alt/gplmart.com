@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Code2, Download, FileText, Globe2, GraduationCap, Handshake, MapPin } from "lucide-react";
+import { Code2, Download, FileText, Globe2, Handshake, KeyRound, MapPin } from "lucide-react";
 import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 import { Badge } from "@/components/ui/badge";
 
@@ -29,10 +29,10 @@ const pillars = [
     text: "11 in-depth PDF ebooks spanning ecommerce, AI tools, freelancing, digital products and personal finance - every title includes resell rights so members can resell or bundle them. New titles ship weekly.",
   },
   {
-    icon: GraduationCap,
-    tag: "Structured courses",
-    title: "Courses & prompts",
-    text: "6 step-by-step courses with 32 lessons - Shopify Basic to Advanced, Liquid Snippets, India and international dropshipping, Facebook ads - plus copy-paste AI prompt packs for listings, ads, email and support.",
+    icon: KeyRound,
+    tag: "Per-product pricing",
+    title: "Software licenses",
+    text: "Genuine software licenses at reseller prices - Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe and more. Pay per product via Razorpay; keys and logins are delivered to WhatsApp and email right after payment.",
   },
   {
     icon: Globe2,
@@ -49,7 +49,7 @@ const principles = [
   },
   {
     title: "Original code, always",
-    text: "Everything on GPLMart is content we wrote - the Liquid library, the skill packs, the ebooks, the courses. There is no third-party bundle, no nulled software, no scraped content. What you download is exactly what the page says it is.",
+    text: "Everything on GPLMart is content we wrote or license we resell transparently - the Liquid library, the skill packs, the ebooks, the software licenses. There is no third-party bundle, no nulled software, no scraped content. What you download is exactly what the page says it is.",
   },
   {
     title: "Original code where it matters",
@@ -69,10 +69,11 @@ export default function AboutPage() {
     >
       <h2>What GPLMart is</h2>
       <p>
-        GPLMart sells a single, simple offer: a one-time all-access membership with 12 months of access. It is
-        not a subscription and it does not renew. Members get a protected library of Shopify Liquid code - 212
-        sections and snippets plus 6 curated packs - alongside 17 AI skill packs, 11 resell-rights PDF ebooks,
-        6 courses and AI prompt packs, all downloadable instantly.
+        GPLMart sells two simple offers: software licenses priced per product, and a one-time all-access
+        membership with 12 months of access to the digital library. Membership is not a subscription and it
+        does not renew. Members get a protected library of Shopify Liquid code - 212 sections and snippets
+        plus 6 curated packs - alongside 17 AI skill packs, 11 resell-rights PDF ebooks, spreadsheets, swipe
+        files, template kits and AI prompt packs, all downloadable instantly.
       </p>
       <p>
         The platform exists because of a gap we kept running into: the components that actually move conversion

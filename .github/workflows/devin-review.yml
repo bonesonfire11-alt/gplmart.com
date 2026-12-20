@@ -33,7 +33,7 @@ jobs:
           DEVIN_API_KEY: ${{ secrets.DEVIN_API_KEY }}
           DEVIN_MAX_ACU: ${{ vars.DEVIN_MAX_ACU || '10' }}
         run: |
-          PROMPT='You are reviewing AI-generated content in the GPLMart repo (github.com/gotraveled/gplmart). Audit everything committed in the last 7 days under: lib/playground/generated-examples.json, lib/guides-generated.json, lib/course-lessons.json, products/catalog.json and products/src/. Check for: Liquid/PHP/HTML syntax errors, logic bugs, near-duplicate or plagiarized content, SEO problems (title/description length, missing headings), policy risks (third-party code presented as original, external trackers), and missing files referenced by the catalog. Fix real problems directly and open a PR titled "weekly content review". If everything is clean, just report that - do not open an empty PR.'
+          PROMPT='You are reviewing AI-generated content in the GPLMart repo (github.com/gotraveled/gplmart). Audit everything committed in the last 7 days under: lib/playground/generated-examples.json, lib/guides-generated.json, products/catalog.json and products/src/. Check for: Liquid/PHP/HTML syntax errors, logic bugs, near-duplicate or plagiarized content, SEO problems (title/description length, missing headings), policy risks (third-party code presented as original, external trackers), and missing files referenced by the catalog. Fix real problems directly and open a PR titled "weekly content review". If everything is clean, just report that - do not open an empty PR.'
           curl -sf -X POST "https://api.devin.ai/v1/sessions" \
             -H "Authorization: Bearer $DEVIN_API_KEY" \
             -H "Content-Type: application/json" \

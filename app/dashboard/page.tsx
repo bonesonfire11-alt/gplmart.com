@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Code2, Download, Layers, LogOut, Sparkles, Wand2 } from "lucide-react";
+import { ArrowRight, Code2, Download, KeyRound, Layers, LogOut, Sparkles, Wand2 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -16,7 +16,7 @@ const areas = [
   { href: "/access/packs", icon: Layers, title: "Snippet packs", text: "Curated bundles by use-case - download each pack as a zip." },
   { href: "/access/products", icon: Download, title: "Digital products & ebooks", text: "Skill packs, templates, scripts and PDF ebooks - instant downloads." },
   { href: "/skills", icon: Wand2, title: "AI skill packs", text: "17 agent skills for video, copy, ads, SEO, pricing and reviews - download zips via Digital products." },
-  { href: "/courses", icon: BookOpen, title: "Courses", text: "Full lesson content across every course - Shopify, Liquid, dropshipping, ads." },
+  { href: "/software", icon: KeyRound, title: "Software licenses", text: "Filmora, Canva, Office, VPN & AI tools - keys delivered to your WhatsApp/email after payment." },
   { href: "/playground", icon: Sparkles, title: "Playground", text: "Preview and customise snippets live before installing." },
   { href: "/updates", icon: ArrowRight, title: "What's new", text: "Weekly drops - new snippets, products, guides and lessons." },
 ];

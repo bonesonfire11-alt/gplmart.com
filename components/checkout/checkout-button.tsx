@@ -129,7 +129,7 @@ export function CheckoutForm({ label }: { label: string }) {
         <input required type="email" className={fieldCls} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} maxLength={120} autoComplete="email" placeholder="you@example.com" />
       </label>
       <p className="rounded-xl border border-line-strong bg-ink-950/60 px-4 py-3 text-center text-xs text-muted">
-        1 year of full access - every snippet, pack, course, skill pack, ebook and future drop included.
+        1 year of full access - every snippet, pack, skill pack, ebook and future drop included.
       </p>
       <Button size="lg" className="mt-1 w-full" type="submit" disabled={busy}>
         <Lock aria-hidden className="size-4" /> {busy ? "Opening secure checkout…" : label}

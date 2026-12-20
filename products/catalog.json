@@ -642,32 +642,6 @@
       "added": "2026-11-13"
     },
     {
-      "slug": "planner-bundle-2026",
-      "title": "The Minimalist 2026 Planner Bundle",
-      "description": "20 printable PDF pages: real 2026 calendar months, annual goals, habit tracker, budget summary and quarterly reviews - minimalist design, print-and-use.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "Planner-Bundle-2026.pdf"
-      ],
-      "added": "2026-11-13"
-    },
-    {
-      "slug": "adhd-daily-planner",
-      "title": "The ADHD-Friendly Daily Planner",
-      "description": "14 undated daily pages built for ADHD brains: energy check, top-3 priorities, time blocks, body-double pomodoro timer, shutdown ritual, weekly reset and overwhelm page.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "ADHD-Daily-Planner.pdf"
-      ],
-      "added": "2026-11-13"
-    },
-    {
       "slug": "real-estate-agent-toolkit",
       "title": "Real Estate Agent Business Toolkit",
       "description": "The agent operating system: CMA pricing calculator, commission/net calculator, lead tracker, open house log, listing presentation framework, client onboarding packet and lead follow-up scripts - xlsx + document pack.",
@@ -684,32 +658,6 @@
         "client-onboarding.md",
         "lead-followup.md",
         "cma-guide.md"
-      ],
-      "added": "2026-11-13"
-    },
-    {
-      "slug": "party-game-bundle",
-      "title": "The Party Game Bundle",
-      "description": "45-page printable party pack: 30 unique bingo cards with caller sheets, Would You Rather cards, 40 trivia questions, 3 scavenger hunts, baby shower games and 6 party signs.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "Party-Game-Bundle.pdf"
-      ],
-      "added": "2026-11-13"
-    },
-    {
-      "slug": "airbnb-host-welcome-kit",
-      "title": "The Airbnb Host Welcome Kit",
-      "description": "The printed touches that earn 5-star reviews: welcome note, guest book, complete house manual template, local guide, review request card and emergency card.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "Airbnb-Host-Welcome-Kit.pdf"
       ],
       "added": "2026-11-13"
     },
@@ -771,100 +719,6 @@
         "social-media-content-kit-vol1",
         "ad-copy-swipe-file-vol1",
         "resume-freelance-proposal-kit"
-      ],
-      "added": "2026-11-13"
-    },
-    {
-      "slug": "fitness-habit-tracker",
-      "title": "The Fitness Habit Tracker",
-      "description": "Printable habit system: monthly habit grids, weekly reviews, streak tracking and SMART goal setting - built to form habits that last.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "Fitness-Habit-Tracker.pdf"
-      ],
-      "added": "2026-11-13"
-    },
-    {
-      "slug": "teacher-activity-pack",
-      "title": "The Teacher Activity Pack",
-      "description": "Print-and-go classroom activities for grades K-5: 3 word searches, math drill sheets, handwriting practice and a reward chart.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "Teacher-Activity-Pack.pdf"
-      ],
-      "added": "2026-11-13"
-    },
-    {
-      "slug": "coloring-book-mandalas",
-      "title": "The Mandala Coloring Book",
-      "description": "15 hand-drawn-style coloring pages: mandalas, flowers, geometric patterns, sun faces and butterflies - pure line art for stress relief and creativity.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "Coloring-Book-Mandalas.pdf"
-      ],
-      "added": "2026-11-13"
-    },
-    {
-      "slug": "affirmation-card-deck",
-      "title": "The Affirmation Card Deck",
-      "description": "30 printable affirmation cards for daily confidence and calm - cut, place, repeat. A mindfulness ritual in your pocket.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "Affirmation-Card-Deck.pdf"
-      ],
-      "added": "2026-11-13"
-    },
-    {
-      "slug": "wedding-signage-suite",
-      "title": "The Wedding Signage Suite",
-      "description": "18 printable wedding signs: welcome, table numbers, menu, hashtag, directions and thank-you cards - elegant minimal design.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "Wedding-Signage-Suite.pdf"
-      ],
-      "added": "2026-11-13"
-    },
-    {
-      "slug": "meal-planner-grocery-bundle",
-      "title": "The Meal Planner & Grocery Bundle",
-      "description": "4 weekly meal plan templates, store-section grocery list and budget tracker - feed your family well without the mental load.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "Meal-Planner-Grocery-Bundle.pdf"
-      ],
-      "added": "2026-11-13"
-    },
-    {
-      "slug": "faith-devotional-journal",
-      "title": "The 30-Day Faith Journal",
-      "description": "A guided 30-day devotional journal: daily scripture, reflections and 90 writing prompts across gratitude, prayer, scripture memory and rest - KJV verses, print-friendly.",
-      "category": "planner-pack",
-      "version": "1.0.0",
-      "license": "GPL-3.0-or-later",
-      "files": [
-        "README.md",
-        "book.md",
-        "book.pdf",
-        "verses.csv",
-        "prompts.csv"
       ],
       "added": "2026-11-13"
     },

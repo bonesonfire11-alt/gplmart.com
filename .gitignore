@@ -20,3 +20,4 @@ skeleton-theme-main/
 starter-theme-master/
 shopify-theme-lab-main/
 *.zip
+.env*

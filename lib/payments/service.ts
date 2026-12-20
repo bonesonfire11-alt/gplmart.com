@@ -6,6 +6,7 @@ import { notifyAdmin } from "@/lib/notify";
 import { razorpayCreds } from "@/lib/env";
 import { OFFER } from "@/lib/offer";
 import { geoPrice } from "@/lib/geo";
+import { getSoftware, isSoftwarePlan, softwarePlan } from "@/lib/software";
 import { createRazorpayOrder, fetchOrderPayments, fetchRazorpayPayment } from "./razorpay";
 import type { Fulfil, FulfilResult, WebhookStore } from "./fulfil";
 
@@ -30,15 +31,18 @@ export const fulfil: Fulfil = async (a) => {
     try {
       const { data: order } = await db
         .from("orders")
-        .select("user_id, customer_email, status")
+        .select("user_id, customer_email, status, plan")
         .eq("razorpay_order_id", a.razorpayOrderId)
         .maybeSingle();
       if (order && order.status === "paid") {
         // Guest checkout: the RPC marks the order paid but can't grant an
         // entitlement (no user_id). Provision the member account here so
         // verify, webhook and admin reconcile all converge on the same account.
+        // Software orders (plan sw_*) skip member provisioning - the license
+        // key/account is delivered manually instead.
+        const softwareOrder = isSoftwarePlan(order.plan as string);
         let prov = { userId: null as string | null, created: false, emailed: false };
-        if (!order.user_id && order.customer_email) {
+        if (!softwareOrder && !order.user_id && order.customer_email) {
           prov = await provisionMemberAccount(order.customer_email as string);
           console.log(`member provisioned for ${order.customer_email}: created=${prov.created} emailed=${prov.emailed}`);
         }
@@ -47,11 +51,13 @@ export const fulfil: Fulfil = async (a) => {
           .select("customer_name, customer_email, customer_phone, plan, amount_paise, currency, addon, razorpay_order_id")
           .eq("razorpay_order_id", a.razorpayOrderId)
           .maybeSingle();
-        await notifyAdmin("New purchase", {
+        await notifyAdmin(softwareOrder ? "New software order - deliver key" : "New purchase", {
+          "Type": softwareOrder ? "software license" : "membership",
           "Customer": full?.customer_name,
           "Email": full?.customer_email,
           "Phone": full?.customer_phone,
           "Plan": full?.plan,
+          "Software": softwareOrder ? (getSoftware((full?.plan as string).replace(/^sw_/, ""))?.name ?? null) : null,
           "Addon": full?.addon,
           "Amount": full ? `${(full.amount_paise as number) / 100} ${full.currency}` : null,
           "Order": full?.razorpay_order_id,
@@ -126,6 +132,36 @@ export async function createOrderForCustomer(
   });
   if (error) throw new Error("could not record order");
   return { orderId: order.id, amountPaise: amountUnits, currency: tier.currency, keyId: creds.keyId };
+}
+
+/** Per-product software license order: price comes from the server catalog, never the browser. */
+export async function createSoftwareOrderForCustomer(
+  customer: { name: string; email: string; phone: string },
+  slug: string,
+) {
+  const product = getSoftware(slug);
+  if (!product) throw new Error("unknown software product");
+  const creds = requireCreds();
+  const db = createServiceClient();
+  const plan = softwarePlan(slug);
+  const order = await createRazorpayOrder(creds, {
+    amountPaise: product.pricePaise,
+    currency: OFFER.currency,
+    receipt: `gpl_${randomUUID().replace(/-/g, "").slice(0, 30)}`,
+    notes: { plan, customer_email: customer.email, customer_phone: customer.phone, software: slug },
+  });
+  const { error } = await db.from("orders").insert({
+    plan,
+    razorpay_order_id: order.id,
+    amount_paise: product.pricePaise,
+    currency: OFFER.currency,
+    customer_name: customer.name,
+    customer_email: customer.email,
+    customer_phone: customer.phone,
+    addon: null,
+  });
+  if (error) throw new Error("could not record order");
+  return { orderId: order.id, amountPaise: product.pricePaise, currency: OFFER.currency, keyId: creds.keyId, item: slug };
 }
 
 export async function getOrderForVerification(razorpayOrderId: string) {

@@ -9,7 +9,7 @@ export const faqs: FAQ[] = [
   {
     question: "What exactly do members get?",
     answer:
-      "Access to the members-only Liquid code library (full source, previews, copy and downloads), six step-by-step courses (Shopify Basic to Advanced, Liquid, India & international dropshipping, Facebook ads), plus original digital products - HTML templates, PHP scripts and ebooks - all included with one payment and delivered right after checkout.",
+      "Access to the members-only Liquid code library (full source, previews, copy and downloads), plus original digital products - AI skill packs, ebooks, spreadsheets, swipe files and template kits - all included with one payment and delivered right after checkout. Software licenses (Filmora, Canva, Office, VPN, AI tools) are sold separately per product.",
   },
   {
     question: "Is this a subscription?",
@@ -48,7 +48,7 @@ export const faqs: FAQ[] = [
   {
     question: "How long does access last?",
     answer:
-      "All-access runs for 12 months from purchase - including every new snippet, product, ebook, course and skill pack published in that period. Downloaded files remain usable under the licence after access ends.",
+      "All-access runs for 12 months from purchase - including every new snippet, product, ebook and skill pack published in that period. Downloaded files remain usable under the licence after access ends.",
   },
   {
     question: "Can I resell the ebooks?",

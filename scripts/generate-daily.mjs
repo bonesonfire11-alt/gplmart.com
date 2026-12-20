@@ -36,7 +36,7 @@ const DAILY = {
 const WEEKLY = {
   products: Number(process.env.WEEKLY_PRODUCTS ?? 3),
   ebooks: Number(process.env.WEEKLY_EBOOKS ?? 1),
-  lessons: Number(process.env.WEEKLY_LESSONS ?? 1),
+  lessons: Number(process.env.WEEKLY_LESSONS ?? 0),
   php: Number(process.env.PRODUCTS_PHP ?? 2),
   html: Number(process.env.PRODUCTS_HTML ?? 1),
 };

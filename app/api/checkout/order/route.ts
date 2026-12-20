@@ -2,8 +2,9 @@ import { isLiveCheckoutEnabled, isRazorpayTestMode, isSupabaseConfigured, razorp
 import { checkoutOpen } from "@/lib/checkout-gate";
 import { json, sameOrigin } from "@/lib/http";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { createOrderForCustomer } from "@/lib/payments/service";
+import { createOrderForCustomer, createSoftwareOrderForCustomer } from "@/lib/payments/service";
 import { countryFromHeaders } from "@/lib/geo";
+import { getSoftware } from "@/lib/software";
 import { isContentReady } from "@/lib/settings";
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -28,8 +29,13 @@ export async function POST(req: Request) {
     return json({ error: "invalid_details" }, 400);
   }
 
+  const item = text(body?.item, 80);
   try {
     // Any amount/currency in the request body is deliberately ignored.
+    if (item) {
+      if (!getSoftware(item)) return json({ error: "unknown_item" }, 400);
+      return json(await createSoftwareOrderForCustomer(customer, item));
+    }
     return json(
       await createOrderForCustomer(customer, { country: countryFromHeaders(req.headers) }),
     );

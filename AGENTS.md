@@ -12,17 +12,17 @@ Next.js App Router + TypeScript + Tailwind v4. Deploys to Vercel via `vercel dep
 
 ## Information architecture
 
-- `/library` = the hub: 6 cards (5 categories + all-access CTA), each linking to a category page.
-- Category pages: `/snippets` (Liquid workbench), `/courses`, `/products`, `/ebooks`, `/prompts`, `/skills`.
+- `/library` = the hub: category cards (software, snippets, products, ebooks, prompts) + all-access CTA.
+- Category pages: `/software` (license catalog), `/snippets` (Liquid workbench), `/products`, `/ebooks`, `/prompts`, `/skills`.
 - `/snippets` and `/playground` share `components/playground/workbench.tsx` — pass `basePath` and `freeTier` props; never fork it.
-- Nav (`mainNav` in `lib/site.ts`): Liquid Codes, Courses, Library, AI Skills, Install guide, FAQ. Products is intentionally NOT in nav.
+- Nav (`mainNav` in `lib/site.ts`): Software, Liquid Codes, Library, Products, AI Skills, FAQ.
 - Footer GPLMart column = utility links only (checker, prompts, install, checkout, members, dashboard). Category links live in Library.
 
 ## Content rules
 
 - Snippets/examples live in `lib/playground/examples.ts` (203 components, category field drives grouping).
 - Products/ebooks/skills live in `products/catalog.json` + `products/src/<slug>/` — keep them in sync.
-- Courses live in `lib/course.ts` + `lib/course-lessons.json`.
+- Software licenses live in `lib/software.ts` (INR paise prices, `sw_<slug>` order plans). Per-product checkout posts `item: <slug>` to `/api/checkout/order`; keys are fulfilled manually via WhatsApp/email — do NOT auto-provision member accounts for `sw_*` plans.
 - Ebooks must have `book.md` + generated `book.pdf` (run `node scripts/md-to-pdf.mjs` after editing).
 - Never claim official Shopify/WP status, ownership, or licensing provenance we can't verify.
 

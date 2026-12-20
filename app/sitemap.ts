@@ -8,13 +8,13 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 import { guides } from "@/lib/guides";
 import { getCatalog } from "@/lib/products";
 import { packs } from "@/lib/packs";
-import { courses } from "@/lib/course";
-import { courseLessons } from "@/lib/course-lessons";
+import { software } from "@/lib/software";
 
 export const dynamic = "force-dynamic";
 
 const staticRoutes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
+  { path: "/software", priority: 0.9 },
   { path: "/playground", priority: 0.9 },
   { path: "/products", priority: 0.8 },
   { path: "/skills", priority: 0.8 },
@@ -27,7 +27,6 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/install", priority: 0.7 },
   { path: "/prompts", priority: 0.7 },
   { path: "/tools/liquid-check", priority: 0.7 },
-  { path: "/courses", priority: 0.8 },
   { path: "/faq", priority: 0.7 },
   { path: "/about", priority: 0.6 },
   { path: "/contact", priority: 0.6 },
@@ -65,18 +64,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
   }));
 
+  const softwarePages: MetadataRoute.Sitemap = software.map((p) => ({
+    url: absoluteUrl(`/software/${p.slug}`),
+    priority: 0.8,
+    changeFrequency: "weekly",
+  }));
+
   const packPages: MetadataRoute.Sitemap = packs.map((p) => ({
     url: absoluteUrl(`/packs/${p.slug}`),
     priority: 0.75,
     changeFrequency: "weekly",
   }));
-
-  const liveCourses = courses.filter((c) => c.status === "live");
-  const coursePages: MetadataRoute.Sitemap = [
-    ...liveCourses.map((c) => ({ url: absoluteUrl(`/course/${c.slug}`), priority: 0.8 })),
-    ...liveCourses.flatMap((c) => c.modules.map((m) => ({ url: absoluteUrl(`/course/${c.slug}/${m.slug}`), priority: 0.7 }))),
-    ...courseLessons.map((l) => ({ url: absoluteUrl(`/course/${l.course}/${l.module}/${l.slug}`), priority: 0.6 })),
-  ];
 
   const guidePages: MetadataRoute.Sitemap = guides.map((g) => ({
     url: absoluteUrl(`/guides/${g.slug}`),
@@ -84,20 +82,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
   }));
 
-  if (!isSupabaseConfigured()) return [...base, ...snippetPages, ...categoryPages, ...productPages, ...packPages, ...coursePages, ...guidePages];
+  const tail = [...snippetPages, ...categoryPages, ...productPages, ...softwarePages, ...packPages, ...guidePages];
+  if (!isSupabaseConfigured()) return [...base, ...tail];
   try {
     const items = await listPublicSummaries();
-    return [
-      ...base,
-      ...snippetPages,
-      ...categoryPages,
-      ...productPages,
-      ...packPages,
-      ...coursePages,
-      ...guidePages,
-      ...items.map((s) => ({ url: absoluteUrl(`/library/${s.slug}`), priority: 0.5 })),
-    ];
+    return [...base, ...tail, ...items.map((s) => ({ url: absoluteUrl(`/library/${s.slug}`), priority: 0.5 }))];
   } catch {
-    return [...base, ...snippetPages, ...categoryPages, ...productPages, ...packPages, ...coursePages, ...guidePages];
+    return [...base, ...tail];
   }
 }

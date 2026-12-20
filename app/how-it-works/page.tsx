@@ -6,9 +6,9 @@ import {
   CreditCard,
   Download,
   Eye,
-  GraduationCap,
   KeyRound,
   MessageCircle,
+  Sparkles,
   Store,
 } from "lucide-react";
 import { InfoPage, infoMetadata } from "@/components/ui/info-page";
@@ -60,10 +60,16 @@ const inside = [
     text: "17 installable AI-agent skill packs for ecommerce workflows, plus 11 in-depth PDF ebooks with resell rights - instant downloads from your dashboard.",
   },
   {
-    icon: GraduationCap,
-    tag: "Learning",
-    title: "Courses & AI prompts",
-    text: "6 step-by-step courses with 32 lessons - Shopify, Liquid, dropshipping, ads - plus copy-paste AI prompt packs for listings, ads, email and support.",
+    icon: KeyRound,
+    tag: "Licenses",
+    title: "Software licenses",
+    text: "Filmora, Canva, Office, Windows, VPNs and AI tools at reseller prices - pay per product, keys delivered to WhatsApp and email right after payment.",
+  },
+  {
+    icon: Sparkles,
+    tag: "Prompts",
+    title: "AI prompts",
+    text: "Copy-paste AI prompt packs for listings, ads, email and support - free for everyone, plus the prompt builder tool.",
   },
 ];
 

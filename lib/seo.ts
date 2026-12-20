@@ -34,7 +34,7 @@ const orgBase = {
   url: absoluteUrl("/"),
   logo: absoluteUrl("/logo-gpl.png"),
   description:
-    "Independent library of Shopify Liquid snippets and sections, step-by-step ecommerce courses, plus original digital products and ebooks for merchants, developers and agencies.",
+    "GPLMart sells genuine software licenses at reseller prices - Filmora, Canva, Microsoft 365, Windows, VPNs and AI tools - plus a library of Shopify Liquid snippets, AI skills, ebooks and digital products for merchants, developers and agencies.",
   email: "info@gplmart.com",
   address: [
     {
@@ -76,7 +76,7 @@ export function productJsonLd() {
     "@type": "Product",
     name: "GPLMart All-Access Membership",
     description:
-      "One-time membership for 12 months: 200+ Shopify Liquid snippets and sections, snippet packs, 6 ecommerce courses, 17 AI skill packs, 11 resell-rights ebooks, spreadsheet systems, printable planners, swipe files, template kits and AI prompt packs.",
+      "One-time membership for 12 months: 200+ Shopify Liquid snippets and sections, snippet packs, AI skill packs, resell-rights ebooks, spreadsheet systems, swipe files, template kits and AI prompt packs. Software licenses sold separately per product.",
     brand: { "@type": "Brand", name: "GPLMart" },
     offers: [
       {
@@ -127,6 +127,31 @@ export function catalogProductJsonLd(input: {
         url: absoluteUrl("/checkout"),
       },
     ],
+  };
+}
+
+/** Product schema for a software license page (/software/[slug]) with real price. */
+export function softwareJsonLd(input: {
+  slug: string;
+  name: string;
+  description: string;
+  pricePaise: number;
+}) {
+  const price = (input.pricePaise / 100).toFixed(2);
+  return {
+    "@type": "Product",
+    name: input.name,
+    description: input.description,
+    brand: { "@type": "Brand", name: "GPLMart" },
+    url: absoluteUrl(`/software/${input.slug}`),
+    offers: {
+      "@type": "Offer",
+      price,
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl(`/software/${input.slug}`),
+      eligibleRegion: "IN",
+    },
   };
 }
 

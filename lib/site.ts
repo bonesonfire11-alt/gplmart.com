@@ -1,18 +1,18 @@
 export const siteConfig = {
   name: "GPLMart",
   description:
-    "GPLMart is a library of reusable Shopify Liquid snippets and sections, step-by-step ecommerce courses, plus original digital products and ebooks, for merchants, developers and agencies.",
+    "GPLMart sells genuine software licenses at reseller prices - Filmora, Canva, Microsoft 365, Windows, VPNs and AI tools - plus a library of digital products, AI skills, ebooks and Shopify Liquid code for creators and sellers.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gplmart.com").replace(/\/$/, ""),
   announcement: process.env.NEXT_PUBLIC_ANNOUNCEMENT || "",
   contactEmail: null as string | null,
 } as const;
 
 export const mainNav = [
+  { href: "/software", label: "Software" },
   { href: "/playground", label: "Shopify Liquid Codes" },
-  { href: "/courses", label: "Courses" },
   { href: "/library", label: "Library" },
+  { href: "/products", label: "Products" },
   { href: "/skills", label: "AI Skills" },
-  { href: "/install", label: "Install guide" },
   { href: "/faq", label: "FAQ" },
 ] as const;
 

@@ -1,29 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Code2, Download, FileCode2, GraduationCap, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Code2, Download, FileCode2, KeyRound, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { examples } from "@/lib/playground/examples";
 import { packs } from "@/lib/packs";
-import { courses } from "@/lib/course";
+import { software } from "@/lib/software";
 import { getCatalog } from "@/lib/products";
 import { formatOfferPrice } from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "Resource library",
   description:
-    "Everything included in GPLMart all-access: Shopify Liquid snippets and packs, courses, AI skill packs, ebooks and prompts - all in one place.",
+    "Everything included in GPLMart all-access: Shopify Liquid snippets and packs, AI skill packs, ebooks and prompts - plus software licenses sold per product.",
   alternates: { canonical: "/library" },
 };
 
 const catalog = getCatalog().items;
 const ebookCount = catalog.filter((p) => p.category === "ebook").length;
 const productCount = catalog.filter((p) => p.category !== "ebook").length;
-const liveCourseCount = courses.filter((c) => c.status === "live").length;
+const softwareCount = software.length;
 
 const sections = [
+  {
+    icon: KeyRound,
+    title: "Software licenses",
+    tag: `${softwareCount} products`,
+    text: "Genuine licenses at reseller prices - Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe and more. Pay per product, delivered instantly.",
+    href: "/software",
+    cta: "Browse software",
+    accent: true,
+  },
   {
     icon: Code2,
     title: "Shopify Liquid codes & snippets",
@@ -31,15 +40,6 @@ const sections = [
     text: "Original sections, snippets and curated packs - product pages, cart, checkout, trust, marketing and navigation. Preview live, copy clean Liquid, download packs as zips.",
     href: "/snippets",
     cta: "Browse snippets",
-    accent: true,
-  },
-  {
-    icon: GraduationCap,
-    title: "Courses",
-    tag: `${liveCourseCount} courses`,
-    text: "Structured courses with full lessons - Shopify Basic to Advanced, Liquid snippets, dropshipping and Facebook ads. Preview free, members get everything.",
-    href: "/courses",
-    cta: "Browse courses",
     accent: true,
   },
   {
@@ -110,7 +110,7 @@ export default function LibraryPage() {
             </div>
             <h2 className="mt-4 font-display text-lg font-semibold">One payment. Everything.</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-              All-access unlocks every snippet, pack, course, skill pack, ebook and future drop - {formatOfferPrice()} once, 30-day money-back guarantee.
+              All-access unlocks every snippet, pack, skill pack, ebook and future drop - {formatOfferPrice()} once, 30-day money-back guarantee. Software licenses are sold per product.
             </p>
             <ButtonLink href="/checkout" className="mt-5 w-full">
               Get all-access - {formatOfferPrice()}

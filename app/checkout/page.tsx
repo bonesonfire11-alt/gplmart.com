@@ -8,6 +8,7 @@ import { formatOfferPrice } from "@/lib/offer";
 import { GeoPrice } from "@/components/ui/geo-price";
 import { isContentReady } from "@/lib/settings";
 import { getProduct, getCatalog } from "@/lib/products";
+import { software } from "@/lib/software";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
@@ -15,14 +16,15 @@ const catalogItems = getCatalog().items;
 const ebookCount = catalogItems.filter((p) => p.category === "ebook").length;
 const skillPackCount = catalogItems.filter((p) => p.category === "skill-pack").length;
 const toolPackCount = catalogItems.length - ebookCount - skillPackCount;
+const softwareCount = software.length;
 
 const included = [
   "200+ Shopify Liquid snippets & sections",
   "6 curated snippet packs (zip downloads)",
-  "6 full courses - Shopify, Liquid, dropshipping, ads",
+  `${softwareCount} software licenses sold separately - Filmora, Canva, Office, VPN, AI tools`,
   `${skillPackCount} AI skill packs for ecommerce agents`,
   `${ebookCount} in-depth PDF ebooks with resell rights`,
-  `${toolPackCount} spreadsheets, printable planners, swipe files & template kits`,
+  `${toolPackCount} spreadsheets, swipe files, template kits & bundles`,
   "Free AI prompts + Liquid checker tool",
   "New drops every week - membership keeps growing",
 ];

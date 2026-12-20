@@ -7,8 +7,8 @@ import {
   Eye,
   FileCode2,
   FolderDown,
-  GraduationCap,
   Handshake,
+  KeyRound,
   Layers,
   LayoutTemplate,
   LockKeyhole,
@@ -28,9 +28,10 @@ import { CodeBlock } from "@/components/ui/code-block";
 import { FaqList } from "@/components/ui/faq";
 import { HomeSandbox } from "@/components/home/sandbox";
 import { faqs } from "@/lib/faq";
-import { examples, freeExampleIds, getExample } from "@/lib/playground/examples";
+import { examples, getExample } from "@/lib/playground/examples";
 import { faqJsonLd, jsonLdPayload, productJsonLd } from "@/lib/seo";
 import { getCatalog } from "@/lib/products";
+import { software } from "@/lib/software";
 import { formatOfferPrice } from "@/lib/offer";
 import { GeoPrice } from "@/components/ui/geo-price";
 
@@ -38,29 +39,29 @@ const catalogItems = getCatalog().items;
 const ebookCount = catalogItems.filter((p) => p.category === "ebook").length;
 const skillPackCount = catalogItems.filter((p) => p.category === "skill-pack").length;
 const toolPackCount = catalogItems.length - ebookCount - skillPackCount;
+const softwareCount = software.length;
 
 export const metadata: Metadata = {
-  title: { absolute: "GPLMart - Shopify Liquid Code, AI Skills, Ebooks & Courses" },
+  title: { absolute: "GPLMart - Software Licenses, Digital Tools & Shopify Liquid Code" },
   description:
-    "Shopify Liquid snippets & sections, AI skill packs, PDF ebooks with resell rights, spreadsheet systems, printable planners, swipe files, template kits, 6 courses and AI prompts - one payment, 12 months access.",
+    "Genuine software licenses at reseller prices - Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe - plus AI skill packs, PDF ebooks, spreadsheets, planners & Shopify Liquid code. Instant delivery.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "GPLMart",
-    title: "GPLMart - Shopify Liquid Code, AI Skills, Ebooks & Courses",
+    title: "GPLMart - Software Licenses, Digital Tools & Shopify Liquid Code",
     description:
-      "The all-access library for Shopify sellers: Liquid snippets with live preview, AI skill packs, PDF ebooks with resell rights, courses and prompt packs. One payment, 12 months access.",
+      "Software licenses at reseller prices plus a full library of digital tools for creators and sellers: AI skills, ebooks, spreadsheets, planners and Shopify Liquid code.",
     url: "/",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GPLMart - Shopify Liquid code library" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GPLMart - software licenses and digital tools" }],
   },
 };
 
 const numbers = [
+  { k: String(softwareCount), v: "Software licenses at reseller prices" },
   { k: String(examples.length), v: "Liquid components in the sandbox" },
-  { k: String(freeExampleIds.size), v: "Free examples live in the sandbox" },
-  { k: String(skillPackCount), v: "AI skill packs for agents" },
   { k: `${catalogItems.length}`, v: "Digital products & template kits" },
-  { k: "12 mo", v: "Full access per one-time payment" },
+  { k: String(skillPackCount), v: "AI skill packs for agents" },
 ];
 
 const themes = ["Dawn", "Sense", "Craft", "Refresh", "Spotlight", "Studio", "Crave", "Origin"];
@@ -77,47 +78,54 @@ const chips = [
 
 const resources = [
   {
+    icon: KeyRound,
+    tag: "Per-product pricing",
+    title: "Software licenses",
+    text: `${softwareCount} genuine licenses - Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe and more. Pay per product, key delivered instantly.`,
+    accent: true,
+    href: "/software",
+  },
+  {
     icon: Code2,
     tag: "Member library",
     title: "Shopify Liquid code",
     text: `${examples.length} snippets & sections for the product page, cart, collections and promotions - full source, live previews, copy and downloads.`,
-    accent: true,
+    href: "/playground",
   },
   {
     icon: Puzzle,
     tag: "Agent skills",
     title: "AI skill packs",
     text: `${skillPackCount} installable skill packs that teach AI agents ecommerce workflows - product videos, photoshoots, ads, SEO, listings, email & more.`,
+    href: "/skills",
   },
   {
     icon: FileCode2,
     tag: "Prompt library",
     title: "AI prompts",
     text: "Copy-paste prompt packs for listings, ads, emails, WhatsApp, SEO and support - plus a free prompt generator on the site.",
+    href: "/prompts",
   },
   {
     icon: ShoppingBag,
     tag: "PDF downloads",
     title: "Ebooks & guides",
     text: `${ebookCount} in-depth PDF ebooks across ecommerce, AI, freelancing, digital products and money - every ebook includes resell rights.`,
-  },
-  {
-    icon: GraduationCap,
-    tag: "Structured courses",
-    title: "Courses",
-    text: "6 step-by-step courses with 32 lessons - Shopify Basic to Advanced, Liquid Snippets, India & international dropshipping, Facebook ads.",
+    href: "/products",
   },
   {
     icon: Layers,
     tag: "Curated bundles",
     title: "Snippet packs",
     text: "6 themed zip packs - product page, cart upsell, trust, marketing, navigation and collections - download and paste in minutes.",
+    href: "/library",
   },
   {
     icon: ShoppingBag,
     tag: "Tools & printables",
     title: "Spreadsheets, planners & kits",
-    text: `${toolPackCount} ready-to-use systems: profit & pricing workbooks, Etsy & wedding planners, printable planner PDFs, swipe files, resume kits, store doc packs and more - all with resell rights.`,
+    text: `${toolPackCount} ready-to-use systems: profit & pricing workbooks, planners, swipe files, resume kits, store doc packs and more - all with resell rights.`,
+    href: "/products",
   },
 ];
 
@@ -252,40 +260,39 @@ export default function HomePage() {
           <div className="animate-rise max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent">
               <Zap aria-hidden className="size-3.5" />
-              Liquid code, courses + digital products
+              Software licenses + digital tools
             </p>
             <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              Shopify Liquid Codes,
+              Software Licenses &amp;
               <br />
-              <span className="text-gradient">Digital Products</span>
+              <span className="text-gradient">Digital Tools</span>
               <br />
-              Courses &amp; Ebooks in One Payment
+              at Reseller Prices
             </h1>
             <p className="mt-6 max-w-xl font-display text-lg text-pretty text-muted">
-              One payment unlocks the whole library: {examples.length} conversion-focused Liquid snippets &amp;
-              sections, 6 curated snippet packs, 6 courses with 32 lessons, {skillPackCount} AI skill packs for
-              ecommerce agents, {ebookCount} PDF ebooks with resell rights, {toolPackCount} spreadsheet systems,
-              printable planners, swipe files &amp; template kits - everything a Shopify seller, freelancer or
-              agency needs, for 12 months.
+              Genuine software licenses - Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN,
+              ChatGPT Plus, Adobe - plus {catalogItems.length} digital products: AI skill packs,
+              PDF ebooks, spreadsheets, planners &amp; template kits. Pay per product or grab
+              all-access for {examples.length} Shopify Liquid snippets &amp; sections.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/checkout" size="lg">
-                Get all-access &mdash; <GeoPrice fallback={price} /> <ArrowRight aria-hidden className="size-4" />
+              <ButtonLink href="/software" size="lg">
+                Browse software licenses <ArrowRight aria-hidden className="size-4" />
               </ButtonLink>
-              <ButtonLink href="/playground" variant="secondary" size="lg">
-                Try the free playground
+              <ButtonLink href="/checkout" variant="secondary" size="lg">
+                Get all-access — <GeoPrice fallback={price} />
               </ButtonLink>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-subtle">
               <span className="inline-flex items-center gap-1.5">
                 <Star aria-hidden className="size-4 fill-amber-400 text-amber-400" />
-                {examples.length} components in the sandbox
+                {softwareCount} software licenses in stock
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden className="size-1.5 rounded-full bg-accent" /> One payment, 12 months access
+                <span aria-hidden className="size-1.5 rounded-full bg-accent" /> Instant key delivery
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden className="size-1.5 rounded-full bg-mint" /> Ebooks include resell rights
+                <span aria-hidden className="size-1.5 rounded-full bg-mint" /> UPI, cards &amp; netbanking
               </span>
             </div>
           </div>
@@ -366,7 +373,7 @@ export default function HomePage() {
             <ul className="mt-5 space-y-3.5 text-sm text-muted">
               {[
                 `One payment - full access, zero recurring charges`,
-                "Liquid code library plus AI skills, products, courses & ebooks",
+                "Software licenses, digital products, AI skills & Shopify Liquid code",
                 "Native components - they run on Shopify's own servers",
                 "Readable source you customise in the theme editor",
                 "A live sandbox to preview before you paste anything",
@@ -412,17 +419,22 @@ export default function HomePage() {
           description="Liquid is the core. AI skill packs, digital products, ebooks and guides ship alongside it - every item labelled by exactly what you get."
         />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {resources.map(({ icon: Icon, tag, title, text, accent }) => (
-            <li
-              key={title}
-              className={accent ? "rounded-2xl border border-accent/40 bg-accent/[0.06] p-5" : "rounded-2xl border border-line bg-ink-900/60 p-5"}
-            >
-              <div className="flex items-center justify-between">
-                <Icon aria-hidden className={accent ? "size-5 text-accent" : "size-5 text-mint"} />
-                <span className="rounded-full border border-line px-2.5 py-0.5 text-[0.65rem] font-medium text-subtle">{tag}</span>
-              </div>
-              <h3 className="mt-3 font-display text-base font-semibold">{title}</h3>
-              <p className="mt-1.5 text-sm text-muted">{text}</p>
+          {resources.map(({ icon: Icon, tag, title, text, accent, href }) => (
+            <li key={title}>
+              <Link
+                href={href}
+                className={accent ? "block h-full rounded-2xl border border-accent/40 bg-accent/[0.06] p-5 transition hover:border-accent/70" : "block h-full rounded-2xl border border-line bg-ink-900/60 p-5 transition hover:border-accent/50"}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon aria-hidden className={accent ? "size-5 text-accent" : "size-5 text-mint"} />
+                  <span className="rounded-full border border-line px-2.5 py-0.5 text-[0.65rem] font-medium text-subtle">{tag}</span>
+                </div>
+                <h3 className="mt-3 font-display text-base font-semibold">{title}</h3>
+                <p className="mt-1.5 text-sm text-muted">{text}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                  Browse <ArrowRight aria-hidden className="size-3.5" />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -526,7 +538,7 @@ export default function HomePage() {
             {
               icon: FolderDown,
               title: "The whole library in one place",
-              text: "AI skill packs, PDF ebooks with resell rights, courses and prompt packs ship in the same membership - one payment, one dashboard, instant downloads.",
+              text: "AI skill packs, PDF ebooks with resell rights, software licenses and prompt packs ship in the same store - one dashboard, instant delivery.",
             },
             {
               icon: Zap,
@@ -587,7 +599,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="One payment - 12 months of everything"
             title="GPLMart All-Access"
-            description="Liquid code, AI skills, ebooks, courses, spreadsheets and printable planners - one payment unlocks all of it for a full year."
+            description="Liquid code, AI skills, ebooks, spreadsheets and template kits - one payment unlocks all of it for a full year. Software licenses are priced per product."
           />
           <div className="mx-auto max-w-xl rounded-3xl border border-accent/35 bg-gradient-to-b from-ink-800 to-ink-900 p-8 text-center shadow-card sm:p-10">
             <p className="text-sm font-medium text-mint">All-access membership</p>
@@ -596,10 +608,10 @@ export default function HomePage() {
             <ul className="mx-auto mt-7 max-w-sm space-y-3 text-left text-sm text-muted">
               {[
                 `${examples.length} Liquid snippets & sections + 6 curated snippet packs`,
-                "6 full courses with 32 lessons - Shopify, Liquid, dropshipping, ads",
+                `${softwareCount} software licenses sold separately - Filmora, Canva, Office, VPN, AI tools`,
                 `${skillPackCount} AI skill packs for ecommerce agents + AI prompt packs`,
                 `${ebookCount} PDF ebooks with resell rights - ecommerce to personal finance`,
-                `${toolPackCount} spreadsheets, printable planners, swipe files & template kits`,
+                `${toolPackCount} spreadsheets, swipe files, template kits & bundles`,
                 "Live sandbox, member dashboard & instant zip downloads",
                 "New drops every week - all included during your 12 months",
               ].map((t) => (

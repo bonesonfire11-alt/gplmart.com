@@ -121,8 +121,8 @@ export default function SkillsPage() {
         </div>
 
         <div className="mt-12 rounded-2xl border border-line-strong bg-ink-900 p-6 text-center">
-          <h2 className="font-display text-lg font-semibold">All skills + code library + courses + ebooks</h2>
-          <p className="mt-2 text-sm text-muted">One membership unlocks everything - no per-item fees.</p>
+          <h2 className="font-display text-lg font-semibold">All skills + software + code library + ebooks</h2>
+          <p className="mt-2 text-sm text-muted">One membership unlocks the digital library - software licenses are priced per product.</p>
           <ButtonLink href="/checkout" className="mt-4">
             Get all-access - {formatOfferPrice()}
           </ButtonLink>
