@@ -110,12 +110,26 @@ export function SoftwareCheckoutForm({ slug, name, price }: { slug: string; name
         <span className="mb-1 block text-xs font-medium text-muted">Email</span>
         <input required type="email" className={fieldCls} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} maxLength={120} autoComplete="email" placeholder="you@example.com" />
       </label>
-      <p className="rounded-xl border border-line-strong bg-ink-950/60 px-4 py-3 text-center text-xs text-muted">
-        {name} - {price}. Your license key or login is delivered to WhatsApp/email right after payment.
-      </p>
+      <div className="rounded-xl border border-line bg-ink-950/60 px-4 py-3">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted">{name}</span>
+          <span className="font-semibold">{price}</span>
+        </div>
+        <div className="mt-2 flex items-center justify-between border-t border-line pt-2 text-sm">
+          <span className="text-muted">Delivery</span>
+          <span className="text-subtle">WhatsApp + email</span>
+        </div>
+        <div className="mt-2 flex items-center justify-between border-t border-line pt-2">
+          <span className="font-medium">Total</span>
+          <span className="font-display text-lg font-semibold text-accent">{price}</span>
+        </div>
+      </div>
       <Button size="lg" className="mt-1 w-full" type="submit" disabled={busy}>
-        <KeyRound aria-hidden className="size-4" /> {busy ? "Opening secure checkout…" : `Buy now - ${price}`}
+        <KeyRound aria-hidden className="size-4" /> {busy ? "Opening secure checkout…" : `Pay ${price} securely`}
       </Button>
+      <p className="text-center text-[0.7rem] text-subtle">
+        UPI · cards · netbanking · wallets — powered by Razorpay
+      </p>
       {error && (
         <p role="alert" className="rounded-lg border border-rose-400/30 bg-rose-400/10 p-3 text-sm text-rose-100">
           {error}
