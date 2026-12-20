@@ -45,7 +45,7 @@ const softwareCount = software.length;
 export const metadata: Metadata = {
   title: { absolute: "GPLMart - Software Licenses, Digital Tools & Shopify Liquid Code" },
   description:
-    "Software licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro, CapCut, NordVPN, ChatGPT Plus, Perplexity - plus AI skill packs, PDF ebooks, spreadsheets, planners & Shopify Liquid code. Instant delivery.",
+    "Software licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro, Windows 11 Pro, Microsoft 365, NordVPN, ChatGPT Plus - plus AI skill packs, PDF ebooks, spreadsheets, planners & Shopify Liquid code. Instant delivery.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

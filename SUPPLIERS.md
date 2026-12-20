@@ -12,7 +12,7 @@ to the customer on WhatsApp/email within minutes.
 | Music & Audio | **AccountBot** | P-AI.world | Spotify/Apple Music family-slot accounts. |
 | Games & Learning | **P-AI.world** | AccountBot | Game Pass/PS Plus accounts. Coursera/MasterClass via education invite accounts. |
 | AI Tools | **AccountBot** / **P-AI.world** | CNM Academy | ChatGPT Plus ₹499/mo, Perplexity ₹1,500/yr, Midjourney - check live panel prices before quoting. |
-| ~~Office & OS / Windows keys~~ | removed from catalog | - | Microsoft OS/Office/Server keys, Adobe and JetBrains were removed (murky sourcing, vendor enforcement risk). Do not re-add without a verified distributor. |
+| Office & OS / Windows keys | **Prolicenses.cloud** | CNM Academy, Direct.top | Apply for partner access (B2B review ~24h, needs business registration). Sell-first-settle-later API means zero upfront stock cost. Verify key activation on first orders before scaling. Adobe/JetBrains stay removed - Prolicenses is Microsoft-only. |
 | VPN & Security | **CNM Academy** | P-AI.world | NordVPN ₹600/3mo, Kaspersky/Quick Heal keys on panel sites. |
 | Developer & Server | **P-AI.world** / AccountBot | - | GitHub Copilot accounts. JetBrains/Visual Studio removed from catalog. |
 | Utilities & Tools | **CNM Academy** | Direct.top | IDM, CCleaner, WinRAR keys are cheap and always in stock. |
