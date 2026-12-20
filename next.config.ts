@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   // sharp/@img are optional Next image-optimization natives; Vercel's image
   // optimizer handles /_next/image, so don't bundle ~10MB into every function.
   outputFileTracingExcludes: {
