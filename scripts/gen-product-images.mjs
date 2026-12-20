@@ -40,6 +40,7 @@ const PALETTES = {
   "Games & Learning": ["#16a34a", "#0ea5e9"],
   "Developer & Server": ["#334155", "#0ea5e9"],
   "Utilities & Tools": ["#65a30d", "#0d9488"],
+  "Gift Cards": ["#f59e0b", "#e11d48"],
   "Video & Photo": ["#7c3aed", "#db2777"],
   "Design & Docs": ["#ec4899", "#f97316"],
   "Office & OS": ["#2563eb", "#0ea5e9"],
