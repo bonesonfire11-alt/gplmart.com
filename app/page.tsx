@@ -33,6 +33,9 @@ import { examples, getExample } from "@/lib/playground/examples";
 import { faqJsonLd, jsonLdPayload } from "@/lib/seo";
 import { getCatalog } from "@/lib/products";
 import { software } from "@/lib/software";
+import { reviews as editorialReviews } from "@/lib/reviews";
+import { comparisons } from "@/lib/compare";
+import { roundups } from "@/lib/roundups";
 import { formatINR } from "@/lib/store";
 import { AddToCartButton } from "@/components/cart/add-to-cart";
 
@@ -43,16 +46,16 @@ const toolPackCount = catalogItems.length - ebookCount - skillPackCount;
 const softwareCount = software.length;
 
 export const metadata: Metadata = {
-  title: { absolute: "GPLMart - Software Licenses, Digital Tools & Shopify Liquid Code" },
+  title: { absolute: "GPLMart - Software Reviews, Comparisons & Deals for India" },
   description:
-    "Software licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro, Windows 11 Pro, Microsoft 365, NordVPN, ChatGPT Plus - plus AI skill packs, PDF ebooks, spreadsheets, planners & Shopify Liquid code. Instant delivery.",
+    "Independent software reviews, comparisons and ranked roundups tested for Indian users - VPNs, AI tools, editors, antivirus - plus a store of 150+ licenses and digital tools at reseller prices.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "GPLMart",
-    title: "GPLMart - Software Licenses, Digital Tools & Shopify Liquid Code",
+    title: "GPLMart - Software Reviews, Comparisons & Deals for India",
     description:
-      "Software licenses at reseller prices plus a full library of digital tools for creators and sellers: AI skills, ebooks, spreadsheets, planners and Shopify Liquid code.",
+      "Independent software reviews, comparisons and ranked roundups for Indian buyers - plus licenses and digital tools at reseller prices.",
     url: "/",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GPLMart - software licenses and digital tools" }],
   },
@@ -247,6 +250,9 @@ function StorefrontMockup() {
 export default function HomePage() {
   const jsonLd = jsonLdPayload(faqJsonLd(faqs));
   const featuredSoftware = software.filter((s) => s.popular).slice(0, 4);
+  const latestReviews = editorialReviews.slice(0, 2);
+  const latestComparisons = comparisons.slice(0, 2);
+  const latestRoundups = roundups.slice(0, 2);
   const featuredProducts = catalogItems.filter((p) => p.pricePaise).slice(0, 4);
   const popular = ["variant-swatches", "countdown-timer", "sticky-buy-bar", "trust-grid", "faq-accordion", "quick-view"]
     .map((id) => examples.find((e) => e.id === id))
@@ -262,27 +268,29 @@ export default function HomePage() {
           <div className="animate-rise max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent">
               <Zap aria-hidden className="size-3.5" />
-              Software licenses + digital tools
+              Independent reviews, comparisons &amp; deals
             </p>
             <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              Software Licenses &amp;
+              Software, tested.
               <br />
-              <span className="text-gradient">Digital Tools</span>
+              <span className="text-gradient">Reviews, comparisons</span>
               <br />
-              at Reseller Prices
+              &amp; honest picks
             </h1>
             <p className="mt-6 max-w-xl font-display text-lg text-pretty text-muted">
-              {softwareCount} software licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro,
-              CapCut, NordVPN, ChatGPT Plus, Perplexity - plus {catalogItems.length} digital
-              products: AI skill packs, PDF ebooks, spreadsheets, templates &amp; the complete Shopify
-              Liquid bundle. Pay per product, get it instantly.
+              We test VPNs, AI tools, editors, antivirus and productivity software on Indian broadband and real
+              workflows - then tell you what is worth your money, in rupees. When you are ready to buy,
+              our store stocks {softwareCount}+ licenses and digital tools at reseller prices.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/software" size="lg">
-                Shop software licenses <ArrowRight aria-hidden className="size-4" />
+              <ButtonLink href="/reviews" size="lg">
+                Read the reviews <ArrowRight aria-hidden className="size-4" />
               </ButtonLink>
-              <ButtonLink href="/products" variant="secondary" size="lg">
-                Digital products
+              <ButtonLink href="/compare" variant="secondary" size="lg">
+                Head-to-head comparisons
+              </ButtonLink>
+              <ButtonLink href="/software" variant="ghost" size="lg">
+                Shop software
               </ButtonLink>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-subtle">
@@ -344,6 +352,52 @@ export default function HomePage() {
           ))}
         </Container>
       </section>
+
+      {/* Editorial - latest reviews & comparisons */}
+      <Section className="border-b border-line">
+        <SectionHeading
+          eyebrow="From the editorial desk"
+          title="Latest reviews, comparisons & rankings"
+          description="Tested on Indian broadband, priced in rupees, no paid placements. New coverage added every week."
+        />
+        <div className="grid gap-5 lg:grid-cols-3">
+          {latestReviews.map((r) => (
+            <Link key={r.slug} href={`/reviews/${r.slug}`} className="group flex flex-col gap-2 rounded-2xl border border-line bg-ink-900/60 p-6 transition hover:border-accent/50">
+              <div className="flex items-center gap-2">
+                <Badge>Review</Badge>
+                <span className="flex items-center gap-0.5">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <Star key={i} aria-hidden className={`size-3 ${i <= Math.round(r.rating) ? "fill-accent text-accent" : "text-line-strong"}`} />
+                  ))}
+                </span>
+              </div>
+              <h3 className="font-display text-lg font-semibold leading-snug transition group-hover:text-accent">{r.title}</h3>
+              <p className="text-sm text-muted line-clamp-2">{r.excerpt}</p>
+              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-accent">Read review <ArrowRight aria-hidden className="size-3.5" /></span>
+            </Link>
+          ))}
+          {latestComparisons.map((c) => (
+            <Link key={c.slug} href={`/compare/${c.slug}`} className="group flex flex-col gap-2 rounded-2xl border border-line bg-ink-900/60 p-6 transition hover:border-accent/50">
+              <Badge>Comparison</Badge>
+              <h3 className="font-display text-lg font-semibold leading-snug transition group-hover:text-accent">{c.title}</h3>
+              <p className="text-sm text-muted line-clamp-2">{c.excerpt}</p>
+              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-accent">Read comparison <ArrowRight aria-hidden className="size-3.5" /></span>
+            </Link>
+          ))}
+          {latestRoundups.map((r) => (
+            <Link key={r.slug} href={`/best/${r.slug}`} className="group flex flex-col gap-2 rounded-2xl border border-line bg-ink-900/60 p-6 transition hover:border-accent/50">
+              <Badge>Ranked</Badge>
+              <h3 className="font-display text-lg font-semibold leading-snug transition group-hover:text-accent">{r.title}</h3>
+              <p className="text-sm text-muted line-clamp-2">{r.excerpt}</p>
+              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-accent">See the ranking <ArrowRight aria-hidden className="size-3.5" /></span>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <ButtonLink href="/topics" variant="secondary">Browse all topics</ButtonLink>
+          <ButtonLink href="/best" variant="ghost">All ranked roundups <ArrowRight aria-hidden className="size-4" /></ButtonLink>
+        </div>
+      </Section>
 
       {/* Featured products */}
       <Section>

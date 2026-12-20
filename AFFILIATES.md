@@ -1,37 +1,79 @@
-# Genuine affiliate / reseller programs for GPLMart's catalog
+# GPLMart affiliate program master list
 
-Verified Jan 2026. Tiers: (A) open signup, start today — (B) partner/reseller programs needing business registration — (C) no genuine channel exists.
+Verified January 2026. Organized by where to apply first. Legend: payout type, approval difficulty, honest notes.
 
-## A. Open affiliate programs — apply today, no cost
+## 1. Affiliate NETWORKS — join these first, they unlock hundreds of programs
 
-| Product | Program | Commission | Where to apply |
+| Network | What it is | Why join | Signup |
 |---|---|---|---|
-| Filmora / Wondershare (all) | Filmora Monetization Program | 30-50% per sale | impact.com → search "Filmora" (or filmora.wondershare.com/filmora-affiliate-program.html) |
-| NordVPN | NordVPN Affiliate | 100% on 1-mo plans, 40% on 1-2yr, 30% recurring on renewals | nordvpn.com/affiliate |
-| Surfshark | Surfshark Affiliate | 40% rev share, custom CPA at volume | surfshark.com/affiliate (also on Impact/CJ/Awin) |
-| ExpressVPN | ExpressVPN Affiliate | $13-36 flat per sale | expressvpn.com affiliate page (CJ/in-house) |
-| Kaspersky | Kaspersky India Affiliate | 20%+ per sale, 1-2 day approval | kaspersky.co.in/partners/affiliate |
-| Bitdefender | Bitdefender Affiliate | 20% consumer / 50% business, custom up to 100% | bitdefender.com/en-in/partners/affiliate-partners |
-| Grammarly | Grammarly Affiliates | per-sale + activation bonus, 90-day cookie | grammarly.com/affiliates |
-| Adobe Creative Cloud | Adobe Affiliate (via CJ) | ~85% of first month / 8.33% yearly | CJ Affiliate, search Adobe |
+| **Impact** | Top network for software/SaaS | Hosts Filmora, Wondershare, Surfshark, Canva, many SaaS brands | impact.com — free, needs a live website (gplmart.com qualifies) |
+| **CJ Affiliate** | Largest US network | Adobe, ExpressVPN, Norton, McAfee, many enterprise software brands | cj.com — free, stricter approval, needs decent content |
+| **Awin** | Global network, strong EU | VPNs, antivirus, software utilities | awin.com — free |
+| **ShareASale** | Mid-size merchants | Software utilities, smaller SaaS, niche tools | shareasale.com — free |
+| **PartnerStack** | B2B SaaS specialist | Notion-style SaaS, B2B tools, recurring commissions 20-40% | partnerstack.com — free |
+| **Rakuten Advertising** | Big-brand network | Larger retail/software brands | rakutenadvertising.com — free |
+| **FlexOffers** | Aggregator | Wide long-tail of software merchants | flexoffers.com — free |
+| **Amazon Associates India** | Retail giant | Physical/software box products, low commission (1-5%) but high conversion; good fallback link for anything | affiliate-program.amazon.in — free, needs 3 sales in 180 days to stay active |
 
-## B. Reseller / partner programs — need business registration (GST works)
+## 2. Direct software programs — apply individually, highest value for our niche
 
-| Product | Program | What you get |
-|---|---|---|
-| Microsoft (Windows/Office/M365) | **Microsoft AI Cloud Partner Program** (free) → CSP Indirect Reseller | Buy genuine licenses at wholesale from Indian distributors (Ingram Micro, Redington, TD Synnex, Savex). partner.microsoft.com → enroll → connect with distributor |
-| Kaspersky | Kaspersky United Partner Program | Reseller margins, deal registration, marketing funds. kaspersky.co.in/partners |
-| Bitdefender | Partner Advantage Network | Lifetime recurrent revenue, 40k+ partners. bitdefender.com/en-in/partners |
-| Quick Heal | Quick Heal Partner Program (Indian co.) | Dealer/distributor network, easy onboarding for Indian resellers. quickheal.com/partners |
-| K7 Computing | K7 Partner Program (Indian co., Chennai) | Dealer margins on antivirus. k7computing.com partners page |
-| Canva | Canva Reseller (Enterprise/Campus only) | NOT viable for retail single-user resale — B2B enterprise deals only. Skip for now. |
+| Product | Commission | Where | Notes |
+|---|---|---|---|
+| **Filmora / Wondershare** | 30-50% tiered | Impact (search "Filmora") | Our #1 priority — video editing is high volume in India |
+| **NordVPN** | 100% monthly / 40% yearly + 30% recurring | nordvpn.com/affiliate | Best VPN payouts in industry |
+| **Surfshark** | 40% rev share | surfshark.com/affiliate or Impact/CJ/Awin | — |
+| **ExpressVPN** | $13-36 flat/sale | expressvpn.com (CJ / in-house) | — |
+| **Proton VPN** | up to 100% in some tiers | protonvpn.com/affiliate | — |
+| **CyberGhost** | up to 100% of first month | cyberghostvpn.com/affiliates | — |
+| **Kaspersky India** | 20%+ | kaspersky.co.in/partners/affiliate | India-specific program, 1-2 day approval |
+| **Bitdefender** | 20% consumer / 50% business | bitdefender.com/en-in/partners/affiliate-partners | — |
+| **Avast/AVG** | ~30% | avast.com/affiliates (CJ) | — |
+| **Norton / McAfee** | 20-40% | via CJ Affiliate | — |
+| **Grammarly** | per-sale + activation bonus, 90-day cookie | grammarly.com/affiliates | Fast approval, converts well |
+| **Adobe Creative Cloud** | ~85% first month / 8.33% yearly | CJ Affiliate | — |
+| **Canva** | CLOSED — Canvassador program only | currently closed to new applications | Check back periodically |
+| **Microsoft 365 (affiliate)** | small per-sale bounty | via Impact/CJ when available | Real money is CSP reseller instead |
+| **Autodesk** | ~5-9% | via affiliate networks | — |
+| **Quillbot** | ~20% | quillbot.com affiliate page | — |
+| **Writesonic / Jasper / Copy.ai / Rytr** | 20-30% recurring | their sites / PartnerStack | AI writers — easy approvals |
+| **Pictory / InVideo / Veed** | 20-30% recurring | their sites | AI video — hot niche |
+| **Syllaby, Fliki, HeyGen, ElevenLabs** | 20-30% recurring | their sites | AI voice/avatar video — very hot niche |
+| **Hostinger / Bluehost / HostGator / Cloudways** | $50-150 per sale or 30-60% | their affiliate pages | Web hosting pays the highest flat bounties in all of affiliate marketing — strongly consider covering hosting reviews |
+| **Namecheap / GoDaddy** | 10-35% | CJ / direct | Domains+hosting |
 
-## C. No genuine channel exists — these can ONLY be gray-zone
+## 3. ClickBank & WarriorPlus — honest assessment
 
-No official affiliate/reseller program exists at any price for: Netflix, Prime Video, JioHotstar, Zee5, SonyLIV, Spotify, YouTube Premium, ChatGPT Plus, Perplexity, Midjourney, CapCut Pro, Xbox Game Pass, PS Plus. Anyone reselling these uses shared/panel accounts. Keep them in the store only with the current honest copy (verified access / replacement warranty) or drop them — there is no legitimate path.
+These networks distribute **info-products** (courses, "systems", PLR software) mostly in the make-money/health/self-help niches.
 
-## Recommended sequence
+**The reality:**
+- Commissions are huge (50-75%) because products are digital with zero marginal cost — and because quality is often poor
+- Many products are borderline scams: "make $10k/month" courses, repackaged PLR, hype-driven launches
+- Refund rates of 20-40% are common; ClickBank charges back commissions on refunds
+- **Google knows.** Sites heavily promoting ClickBank/WarriorPlus offers pattern-match as low-quality affiliate spam — exactly the "low value content" rejection you want to avoid for AdSense
 
-1. Today: Filmora (Impact), NordVPN, Surfshark, Kaspersky IN, Grammarly, Bitdefender — free, fast approval.
-2. This week: Microsoft AI Cloud Partner enrollment (free) → CSP indirect reseller → genuine Windows/Office/M365 at real wholesale. Once active, those products become fully legitimate with invoices.
-3. When volume justifies: Kaspersky/Bitdefender reseller tier (better than affiliate), Quick Heal dealership.
+**How to use them without poisoning the site:**
+- Do NOT spray links across reviews — one bad promoted product taints the whole site's credibility
+- If you use them at all: pick only products you can genuinely test, in the software/tools category (not make-money), and review them with the same honesty standard — including real criticism
+- Better ClickBank-adjacent categories for us: AI tools, video software, design assets — avoid "bizopp" entirely
+- Realistic verdict: treat these as opportunistic secondary income, never the backbone. The backbone is Impact/CJ/PartnerStack software programs.
+
+**Signup:** clickbank.com (free, instant), warriorplus.com (free, vendors approve individually)
+
+## 4. Reseller/partner programs (not affiliate — you become the seller)
+
+| Program | What you get |
+|---|---|
+| **Microsoft AI Cloud Partner → CSP Indirect Reseller** | Genuine Windows/Office/M365 wholesale via Indian distributors (Ingram Micro, Redington, TD Synnex, Savex). Free enrollment at partner.microsoft.com |
+| **Kaspersky United Partner** | Reseller margins, deal registration — kaspersky.co.in/partners |
+| **Bitdefender PAN** | Recurring revenue model — bitdefender.com/en-in/partners |
+| **Quick Heal partner** | Indian antivirus dealer network — quickheal.com |
+| **K7 Computing partner** | Indian AV dealer — k7computing.com |
+| **Prolicenses.cloud** | Already covered in SUPPLIERS.md — B2B key wholesale |
+
+## 5. Recommended sequence
+
+1. **Today (30 min each):** Impact, ShareASale, Amazon Associates IN accounts. Inside Impact: apply to Filmora + Surfshark. Direct: NordVPN, Kaspersky IN, Grammarly.
+2. **This week:** CJ Affiliate, PartnerStack, Awin. Inside them: Adobe, ExpressVPN, Norton/McAfee, AI writer tools.
+3. **Ongoing:** as each approval lands, paste the link into `lib/software-data.ts` (`affiliateUrl` field) — the store and review/comparison pages light up automatically.
+4. **Later:** ClickBank/WarriorPlus experiments in the software categories only, with genuine-review treatment.
+5. **Parallel:** Microsoft CSP enrollment — convert Microsoft catalog to genuine wholesale sourcing.

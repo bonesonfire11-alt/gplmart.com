@@ -13,6 +13,7 @@ export function GET() {
     `> ${siteConfig.description} Every product is priced individually - no subscriptions: ${software.length} software licenses at reseller prices, the complete Shopify Liquid bundle, ${examples.length}+ Liquid snippets and sections, AI skill packs, ebooks, spreadsheets, swipe files and template kits. INR pricing, Razorpay checkout.`,
     ``,
     `## What GPLMart offers`,
+    `- Independent editorial: in-depth reviews at /reviews, head-to-head comparisons at /compare, ranked roundups at /best, organized by category at /topics. No paid placements, no sponsored scores.`,
     `- Software licenses: ${software.length} software licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro, Microsoft 365, Office 2024, Windows 11 Pro, NordVPN, ExpressVPN, Surfshark, Kaspersky, ChatGPT Plus, Perplexity Pro, Midjourney, Grammarly. Per-product Razorpay checkout, keys/logins delivered via WhatsApp and email.`,
     `- Shopify Liquid code & snippets: ${examples.length}+ original sections and snippets - product page, cart, checkout, trust, marketing, navigation, utilities. Live previews, install guides, copy-paste source.`,
     `- Snippet packs: curated zip bundles (product page, cart upsell, trust, marketing, navigation, collections).`,

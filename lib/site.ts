@@ -1,20 +1,20 @@
 export const siteConfig = {
   name: "GPLMart",
   description:
-    "GPLMart sells software licenses and subscriptions at reseller prices - Filmora, Canva, CapCut, VPNs and AI tools - plus a library of digital products, AI skills, ebooks and Shopify Liquid code for creators and sellers.",
+    "GPLMart is an independent software review and comparison publication for India - in-depth tested reviews, head-to-head comparisons and ranked roundups of VPNs, AI tools, editors, antivirus and productivity software - plus a store of software licenses, digital products and Shopify Liquid code at reseller prices.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gplmart.com").replace(/\/$/, ""),
   announcement: process.env.NEXT_PUBLIC_ANNOUNCEMENT || "",
   contactEmail: null as string | null,
 } as const;
 
 export const mainNav = [
-  { href: "/software", label: "Software" },
-  { href: "/playground", label: "Shopify Liquid Codes" },
-  { href: "/library", label: "Library" },
-  { href: "/products", label: "Products" },
-  { href: "/skills", label: "AI Skills" },
+  { href: "/reviews", label: "Reviews" },
   { href: "/compare", label: "Compare" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/best", label: "Best Of" },
+  { href: "/topics", label: "Topics" },
+  { href: "/software", label: "Software" },
+  { href: "/playground", label: "Liquid Codes" },
+  { href: "/products", label: "Products" },
 ] as const;
 
 export const footerLinks = {

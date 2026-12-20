@@ -1,4 +1,5 @@
 import { software } from "@/lib/software-data";
+import type { TopicSlug } from "@/lib/editorial";
 
 export interface CompareRow {
   label: string;
@@ -14,6 +15,7 @@ export interface CompareSection {
 
 export interface Comparison {
   slug: string;
+  topic: TopicSlug;
   title: string;
   keywords: string;
   excerpt: string;
@@ -34,6 +36,7 @@ export interface Comparison {
 export const comparisons: readonly Comparison[] = [
   {
     slug: "nordvpn-vs-surfshark",
+    topic: "vpn-privacy",
     title: "NordVPN vs Surfshark in India: honest comparison",
     keywords: "nordvpn vs surfshark india, best vpn india, nordvpn price india, surfshark price inr",
     excerpt: "Both are excellent - but they suit different buyers. Real speeds on Indian broadband, streaming unblocking, and what the price difference actually buys you.",
@@ -68,6 +71,7 @@ export const comparisons: readonly Comparison[] = [
   },
   {
     slug: "filmora-vs-capcut",
+    topic: "video-creativity",
     title: "Filmora vs CapCut Pro for YouTube creators in India",
     keywords: "filmora vs capcut, best video editing software india, filmora price india, capcut pro price",
     excerpt: "The two editors Indian creators actually use, compared honestly - features, watermark rules, export quality, and which one suits your channel.",
@@ -100,6 +104,7 @@ export const comparisons: readonly Comparison[] = [
   },
   {
     slug: "chatgpt-plus-vs-perplexity-pro",
+    topic: "ai-tools",
     title: "ChatGPT Plus vs Perplexity Pro: which AI subscription is worth it in India",
     keywords: "chatgpt plus vs perplexity pro, best ai subscription india, chatgpt plus price india",
     excerpt: "Both cost roughly the same per month - but they do different jobs. Which one deserves your money depends on whether you create or research.",
@@ -132,6 +137,7 @@ export const comparisons: readonly Comparison[] = [
   },
   {
     slug: "microsoft-365-vs-office-2024",
+    topic: "office-productivity",
     title: "Microsoft 365 vs Office 2024: subscription or one-time, which is smarter in India",
     keywords: "microsoft 365 vs office 2024, office 2024 price india, microsoft 365 price india, office ltsc vs 365",
     excerpt: "Pay every year or pay once? The honest maths for Indian buyers - features, updates, OneDrive storage, and which licence actually suits you.",
@@ -164,6 +170,7 @@ export const comparisons: readonly Comparison[] = [
   },
   {
     slug: "windows-11-pro-vs-home",
+    topic: "office-productivity",
     title: "Windows 11 Pro vs Home: do you actually need Pro in India",
     keywords: "windows 11 pro vs home, windows 11 pro price india, do i need windows 11 pro",
     excerpt: "Pro costs more - but for most home users the extra features go unused. Who genuinely needs Pro and who should save the money.",
@@ -195,6 +202,7 @@ export const comparisons: readonly Comparison[] = [
   },
   {
     slug: "kaspersky-vs-bitdefender",
+    topic: "security",
     title: "Kaspersky vs Bitdefender in India: which antivirus actually deserves your money",
     keywords: "kaspersky vs bitdefender, best antivirus india, kaspersky price india, bitdefender total security price",
     excerpt: "The two strongest antivirus engines on independent tests, compared on protection, system impact, and what matters for Indian users.",
@@ -225,6 +233,7 @@ export const comparisons: readonly Comparison[] = [
   },
   {
     slug: "expressvpn-vs-nordvpn",
+    topic: "vpn-privacy",
     title: "ExpressVPN vs NordVPN: is the premium price ever worth it",
     keywords: "expressvpn vs nordvpn, expressvpn price india, premium vpn comparison",
     excerpt: "ExpressVPN costs noticeably more than NordVPN. We compare what the premium actually buys - and who should save the difference.",
@@ -256,6 +265,7 @@ export const comparisons: readonly Comparison[] = [
   },
   {
     slug: "spotify-vs-youtube-music",
+    topic: "streaming-entertainment",
     title: "Spotify vs YouTube Music Premium in India: the real differences",
     keywords: "spotify vs youtube music india, best music streaming india, spotify premium price india",
     excerpt: "Both cost about the same in India - but the catalogs, recommendations and extras differ more than you think. An honest comparison for Indian listeners.",
