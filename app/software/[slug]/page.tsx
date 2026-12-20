@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, Check, Headset, KeyRound, MonitorSmartphone, ShieldCheck, Zap } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Check, Headset, KeyRound, MonitorSmartphone, ShieldCheck, Zap } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -159,6 +159,16 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
             <div className="mt-4 grid gap-2.5">
               <BuyNowButton kind="sw" slug={p.slug} pricePaise={p.pricePaise} label={`Buy now · ${price}`} />
               <AddToCartButton kind="sw" slug={p.slug} pricePaise={p.pricePaise} variant="secondary" label="Add to cart" className="w-full" />
+              {p.affiliateUrl && (
+                <a
+                  href={p.affiliateUrl}
+                  target="_blank"
+                  rel="noopener sponsored"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line-strong bg-transparent px-4 py-2.5 text-sm font-medium text-muted transition hover:border-accent/50 hover:text-ink-50"
+                >
+                  Buy from official store <ArrowUpRight aria-hidden className="size-4" />
+                </a>
+              )}
             </div>
             <ul className="mt-4 space-y-1.5 text-xs text-subtle">
               <li className="flex items-center gap-2"><Check aria-hidden className="size-3.5 text-mint" /> UPI, cards, netbanking & wallets via Razorpay</li>

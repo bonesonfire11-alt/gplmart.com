@@ -11,6 +11,8 @@ export interface SoftwareProduct {
   features: string[];
   badge?: string;
   popular?: boolean;
+  /** Official-store affiliate URL - paste after program approval. When set, product pages show an official-store option. */
+  affiliateUrl?: string;
 }
 
 export const softwareCategories = [
@@ -1077,6 +1079,17 @@ export const software: readonly SoftwareProduct[] = [
     pricePaise: 13900,
     delivery: "account",
     features: ["Verified subscription access", "Instant delivery after payment", "Ad-free music + background play", "Replacement if access fails"],
+  },
+  {
+    slug: "youtube-premium-1mo",
+    name: "YouTube Premium",
+    tagline: "Ad-free YouTube + YouTube Music - 1 month",
+    description: "YouTube Premium - ad-free YouTube videos, background play, downloads plus YouTube Music Premium included. Delivered instantly after payment, at reseller pricing.",
+    category: "Music & Audio",
+    pricePaise: 17900,
+    delivery: "account",
+    features: ["Verified subscription access", "Instant delivery after payment", "Ad-free YouTube + Music bundled", "Replacement if access fails"],
+    popular: true,
   },
   {
     slug: "amazon-music-unlimited-1mo",

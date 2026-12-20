@@ -13,6 +13,7 @@ export const mainNav = [
   { href: "/library", label: "Library" },
   { href: "/products", label: "Products" },
   { href: "/skills", label: "AI Skills" },
+  { href: "/compare", label: "Compare" },
   { href: "/faq", label: "FAQ" },
 ] as const;
 
@@ -28,6 +29,7 @@ export const footerLinks = {
   Company: [
     { href: "/about", label: "About" },
     { href: "/guides", label: "Guides" },
+    { href: "/compare", label: "Comparisons" },
     { href: "/contact", label: "Contact" },
     { href: "/updates", label: "Updates" },
   ],

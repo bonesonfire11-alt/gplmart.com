@@ -9,6 +9,7 @@ import { guides } from "@/lib/guides";
 import { getCatalog } from "@/lib/products";
 import { packs } from "@/lib/packs";
 import { software } from "@/lib/software";
+import { comparisons } from "@/lib/compare";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,7 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/library", priority: 0.8 },
   { path: "/how-it-works", priority: 0.8 },
   { path: "/guides", priority: 0.7 },
+  { path: "/compare", priority: 0.75 },
   { path: "/install", priority: 0.7 },
   { path: "/prompts", priority: 0.7 },
   { path: "/tools/liquid-check", priority: 0.7 },
@@ -82,7 +84,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
   }));
 
-  const tail = [...snippetPages, ...categoryPages, ...productPages, ...softwarePages, ...packPages, ...guidePages];
+  const comparePages: MetadataRoute.Sitemap = comparisons.map((c) => ({
+    url: absoluteUrl(`/compare/${c.slug}`),
+    priority: 0.7,
+    changeFrequency: "monthly",
+  }));
+
+  const tail = [...comparePages, ...snippetPages, ...categoryPages, ...productPages, ...softwarePages, ...packPages, ...guidePages];
   if (!isSupabaseConfigured()) return [...base, ...tail];
   try {
     const items = await listPublicSummaries();
