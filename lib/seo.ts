@@ -34,7 +34,7 @@ const orgBase = {
   url: absoluteUrl("/"),
   logo: absoluteUrl("/logo-gpl.png"),
   description:
-    "GPLMart sells genuine software licenses at reseller prices - Filmora, Canva, Microsoft 365, Windows, VPNs and AI tools - plus a library of Shopify Liquid snippets, AI skills, ebooks and digital products for merchants, developers and agencies.",
+    "GPLMart sells software licenses and subscriptions at reseller prices - Filmora, Canva, CapCut, VPNs and AI tools - plus a library of Shopify Liquid snippets, AI skills, ebooks and digital products for merchants, developers and agencies.",
   email: "info@gplmart.com",
   address: [
     {

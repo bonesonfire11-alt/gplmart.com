@@ -9,7 +9,7 @@ export const faqs: FAQ[] = [
   {
     question: "What exactly do I get?",
     answer:
-      "Every product is priced individually: genuine software licenses (Filmora, Canva, Microsoft, VPNs, AI tools) plus digital products - the complete Shopify Liquid bundle, AI skill packs, ebooks, spreadsheets, swipe files and template kits. Add items to your cart and check out once.",
+      "Every product is priced individually: software licenses and subscriptions (Filmora, Canva, CapCut, VPNs, AI tools) plus digital products - the complete Shopify Liquid bundle, AI skill packs, ebooks, spreadsheets, swipe files and template kits. Add items to your cart and check out once.",
   },
   {
     question: "Is this a subscription?",

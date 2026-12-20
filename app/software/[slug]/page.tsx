@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${p.name} - ${p.tagline} | GPLMart`,
     description: p.description.slice(0, 155),
-    keywords: [p.name.toLowerCase(), p.name, p.category.toLowerCase(), "software license india", "genuine key", "cheap software", "reseller price", "instant delivery"],
+    keywords: [p.name.toLowerCase(), p.name, p.category.toLowerCase(), "software license india", "license key india", "cheap software", "reseller price", "instant delivery"],
     alternates: { canonical: `/software/${p.slug}` },
   };
 }
@@ -115,7 +115,7 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
 
             <div className="mt-6 rounded-xl border border-line-strong bg-ink-900/60 px-5 py-4 text-sm text-muted">
               <span className="font-semibold text-fg">Delivery:</span> {p.delivery === "license-key"
-                ? "a genuine license key is sent to your WhatsApp number and email within minutes of payment confirmation."
+                ? "your license key or login is sent to your WhatsApp number and email within minutes of payment confirmation."
                 : p.delivery === "account"
                   ? "login credentials for the account are sent to your WhatsApp number and email within minutes of payment confirmation."
                   : "the file is delivered to your email right after payment."}{" "}
@@ -124,7 +124,7 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
 
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-line bg-ink-900/60 px-5 py-4 text-xs text-muted">
               <span className="inline-flex items-center gap-1.5"><ShieldCheck aria-hidden className="size-4 text-mint" /> Replacement if the key fails</span>
-              <span className="inline-flex items-center gap-1.5"><BadgeCheck aria-hidden className="size-4 text-mint" /> Genuine license, invoiced</span>
+              <span className="inline-flex items-center gap-1.5"><BadgeCheck aria-hidden className="size-4 text-mint" /> Activation guaranteed</span>
               <span className="inline-flex items-center gap-1.5"><Headset aria-hidden className="size-4 text-mint" /> WhatsApp support</span>
               {waUrl && (
                 <a href={waUrl} target="_blank" rel="noopener noreferrer" className="ml-auto font-medium text-accent underline">

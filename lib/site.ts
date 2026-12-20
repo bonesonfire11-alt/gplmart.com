@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "GPLMart",
   description:
-    "GPLMart sells genuine software licenses at reseller prices - Filmora, Canva, Microsoft 365, Windows, VPNs and AI tools - plus a library of digital products, AI skills, ebooks and Shopify Liquid code for creators and sellers.",
+    "GPLMart sells software licenses and subscriptions at reseller prices - Filmora, Canva, CapCut, VPNs and AI tools - plus a library of digital products, AI skills, ebooks and Shopify Liquid code for creators and sellers.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gplmart.com").replace(/\/$/, ""),
   announcement: process.env.NEXT_PUBLIC_ANNOUNCEMENT || "",
   contactEmail: null as string | null,

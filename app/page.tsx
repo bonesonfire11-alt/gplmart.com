@@ -45,7 +45,7 @@ const softwareCount = software.length;
 export const metadata: Metadata = {
   title: { absolute: "GPLMart - Software Licenses, Digital Tools & Shopify Liquid Code" },
   description:
-    "Genuine software licenses at reseller prices - Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe - plus AI skill packs, PDF ebooks, spreadsheets, planners & Shopify Liquid code. Instant delivery.",
+    "Software licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro, CapCut, NordVPN, ChatGPT Plus, Perplexity - plus AI skill packs, PDF ebooks, spreadsheets, planners & Shopify Liquid code. Instant delivery.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -82,7 +82,7 @@ const resources = [
     icon: KeyRound,
     tag: "Per-product pricing",
     title: "Software licenses",
-    text: `${softwareCount} genuine licenses - Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe and more. Pay per product, key delivered instantly.`,
+    text: `${softwareCount} licenses and subscriptions - Filmora Pro, Canva Pro, CapCut, NordVPN, ChatGPT Plus, Perplexity and more. Pay per product, key delivered instantly.`,
     accent: true,
     href: "/software",
   },
@@ -272,8 +272,8 @@ export default function HomePage() {
               at Reseller Prices
             </h1>
             <p className="mt-6 max-w-xl font-display text-lg text-pretty text-muted">
-              {softwareCount} genuine software licenses at reseller prices - Filmora Pro, Canva Pro,
-              Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe - plus {catalogItems.length} digital
+              {softwareCount} software licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro,
+              CapCut, NordVPN, ChatGPT Plus, Perplexity - plus {catalogItems.length} digital
               products: AI skill packs, PDF ebooks, spreadsheets, templates &amp; the complete Shopify
               Liquid bundle. Pay per product, get it instantly.
             </p>
@@ -659,7 +659,7 @@ export default function HomePage() {
           />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { href: "/software", icon: KeyRound, title: "Software licenses", text: `${softwareCount} genuine licenses - video, design, office, VPN, AI, PDF & cloud`, tag: "From ₹399" },
+              { href: "/software", icon: KeyRound, title: "Software licenses", text: `${softwareCount} licenses & subscriptions - video, design, VPN, AI, PDF & cloud`, tag: "From ₹399" },
               { href: "/products/shopify-liquid-code-bundle", icon: Code2, title: "Shopify Liquid bundle", text: `${examples.length} snippets & sections + packs + install guides in one zip`, tag: "₹1,499 once" },
               { href: "/products", icon: ShoppingBag, title: "Digital products", text: `${catalogItems.length} skill packs, ebooks, spreadsheets, swipe files & template kits`, tag: "From ₹199" },
               { href: "/skills", icon: Puzzle, title: "AI skill packs", text: `${skillPackCount} installable agent skills for ecommerce workflows`, tag: "From ₹499" },

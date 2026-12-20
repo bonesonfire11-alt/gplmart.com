@@ -27,7 +27,7 @@ export default function TermsPage() {
         subscriptions and nothing renews automatically. The catalogue includes:
       </p>
       <ul>
-        <li>Genuine software licenses at reseller prices (video, design, office, VPN, AI, PDF and cloud tools)</li>
+        <li>Software licenses and subscriptions at reseller prices (video, design, VPN, AI, PDF and cloud tools)</li>
         <li>The Shopify Liquid bundle - the complete snippet &amp; section library as one zip</li>
         <li>Original digital products - AI skill packs, ebooks, spreadsheets, swipe files and template kits</li>
       </ul>

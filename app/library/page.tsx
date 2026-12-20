@@ -27,7 +27,7 @@ const sections = [
     icon: KeyRound,
     title: "Software licenses",
     tag: `${softwareCount} products`,
-    text: "Genuine licenses at reseller prices - Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe and more. Pay per product, delivered instantly.",
+    text: "Licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro, CapCut, NordVPN, ChatGPT Plus, Perplexity and more. Pay per product, delivered instantly.",
     href: "/software",
     cta: "Browse software",
     accent: true,

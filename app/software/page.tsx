@@ -14,7 +14,7 @@ import { faqJsonLd, jsonLdPayload } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Software licenses - Filmora, Canva, Office, VPN & AI tools",
   description:
-    "Genuine software licenses at reseller prices: Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe and more. Instant delivery, INR pricing.",
+    "Software licenses and subscriptions at reseller prices: Filmora Pro, Canva Pro, CapCut, NordVPN, ChatGPT Plus, Perplexity and more. Instant delivery, INR pricing.",
   keywords: [
     "filmora pro price",
     "canva pro india",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: "Are these licenses genuine?",
+    question: "Will my key or login work?",
     answer:
-      "Yes - every license is sourced through genuine channels and comes with an invoice or activation proof. If a key ever fails to activate, we replace or refund it.",
+      "Every product is verified before delivery and covered by our activation guarantee. If a key or login ever fails, we replace it or refund you - no questions.",
   },
   {
     question: "How and when do I get my license?",
@@ -77,7 +77,7 @@ export default function SoftwarePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdPayload(faqJsonLd(faqs)) }} />
       <PageHeader
         title="Software licenses"
-        description={`${software.length} genuine software licenses at reseller prices. Pay securely with Razorpay - your key or login is delivered right after payment.`}
+        description={`${software.length} software licenses and subscriptions at reseller prices. Pay securely with Razorpay - your key or login is delivered right after payment.`}
         crumbs={[{ label: "Home", href: "/" }, { label: "Software" }]}
       />
       <Container className="py-10">
@@ -94,8 +94,8 @@ export default function SoftwarePage() {
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-line bg-ink-900/60 p-5">
             <ShieldCheck aria-hidden className="size-6 text-accent" />
-            <h2 className="mt-3 font-display text-base font-semibold">Genuine licenses</h2>
-            <p className="mt-1.5 text-sm text-muted">Sourced through genuine channels - replacement or refund if a key ever fails.</p>
+            <h2 className="mt-3 font-display text-base font-semibold">Activation guarantee</h2>
+            <p className="mt-1.5 text-sm text-muted">Verified before delivery - replacement or refund if a key or login ever fails.</p>
           </div>
           <div className="rounded-2xl border border-line bg-ink-900/60 p-5">
             <Zap aria-hidden className="size-6 text-accent" />

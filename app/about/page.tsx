@@ -32,7 +32,7 @@ const pillars = [
     icon: KeyRound,
     tag: "Per-product pricing",
     title: "Software licenses",
-    text: "Genuine software licenses at reseller prices - Filmora Pro, Canva Pro, Microsoft 365, Windows, NordVPN, ChatGPT Plus, Adobe and more. Pay per product via Razorpay; keys and logins are delivered to WhatsApp and email right after payment.",
+    text: "Software licenses and subscriptions at reseller prices - Filmora Pro, Canva Pro, CapCut, NordVPN, ChatGPT Plus, Perplexity, Midjourney and more. Pay per product via Razorpay; keys and logins are delivered to WhatsApp and email right after payment.",
   },
   {
     icon: Globe2,
@@ -69,8 +69,8 @@ export default function AboutPage() {
     >
       <h2>What GPLMart is</h2>
       <p>
-        GPLMart is a store, not a subscription club. Every product is priced individually: genuine
-        software licenses at reseller prices (Filmora, Canva, Microsoft, VPNs, AI tools) and a digital
+        GPLMart is a store, not a subscription club. Every product is priced individually:
+        software licenses at reseller prices (Filmora, Canva, CapCut, VPNs, AI tools) and a digital
         catalogue - the complete Shopify Liquid bundle, AI skill packs, resell-rights PDF ebooks,
         spreadsheets, swipe files, template kits and AI prompt packs. Add anything to your cart and
         check out once; digital downloads unlock instantly and license keys arrive on WhatsApp and email.
