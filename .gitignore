@@ -21,3 +21,4 @@ starter-theme-master/
 shopify-theme-lab-main/
 *.zip
 .env*
+_gen-log.txt

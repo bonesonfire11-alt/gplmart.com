@@ -1,43 +1,33 @@
 {
-  "date": "2026-12-21T06:44:26.613Z",
-  "generated": 5,
+  "date": "2026-12-21T06:56:35.393Z",
+  "generated": 3,
   "failed": [
-    "best-ai-video-generators-tested-ranked",
-    "microsoft-office-free-legal-ways-to-use-it",
-    "chatgpt-vs-claude-vs-gemini-which-ai-assistant-wins"
+    "chatgpt-plus-review-worth-20-dollars",
+    "nordvpn-review-tested-speed-streaming-privacy",
+    "bitdefender-total-security-review"
   ],
   "detail": {
     "generated": [
       {
-        "slug": "best-ai-coding-assistants-compared",
-        "words": 2392,
-        "type": "roundup"
+        "slug": "midjourney-review-is-it-still-the-best",
+        "words": 2427,
+        "type": "review"
       },
       {
-        "slug": "how-to-start-an-online-store-complete-guide",
-        "words": 1743,
-        "type": "guide"
+        "slug": "microsoft-365-vs-office-2024-which-to-buy",
+        "words": 2149,
+        "type": "comparison"
       },
       {
-        "slug": "best-productivity-apps-iphone-android-ranked",
-        "words": 2505,
-        "type": "roundup"
-      },
-      {
-        "slug": "wifi-slow-at-home-complete-troubleshooting",
-        "words": 2368,
-        "type": "guide"
-      },
-      {
-        "slug": "best-open-source-software-free-alternatives-paid-programs",
-        "words": 2444,
-        "type": "roundup"
+        "slug": "hostinger-review-honest-look-cheap-hosting",
+        "words": 2474,
+        "type": "review"
       }
     ],
     "failed": [
-      "best-ai-video-generators-tested-ranked",
-      "microsoft-office-free-legal-ways-to-use-it",
-      "chatgpt-vs-claude-vs-gemini-which-ai-assistant-wins"
+      "chatgpt-plus-review-worth-20-dollars",
+      "nordvpn-review-tested-speed-streaming-privacy",
+      "bitdefender-total-security-review"
     ]
   }
 }

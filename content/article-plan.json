@@ -186,7 +186,7 @@
     "topic": "ai-video",
     "seed": "midjourney review is it still the best",
     "angle": "Review with rating: output quality vs newer rivals, the Discord/web workflow, pricing tiers, who it's for. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 22,
@@ -213,7 +213,7 @@
     "topic": "hosting-web",
     "seed": "hostinger review honest look cheap hosting",
     "angle": "Review with rating: performance, ease, support, the renewal price catch, who should buy. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 25,
@@ -528,7 +528,7 @@
     "topic": "office-productivity",
     "seed": "microsoft 365 vs office 2024 which to buy",
     "angle": "Subscription vs perpetual honest maths: 5-year cost, OneDrive value, update policy. Verdict by user type with pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 60,
