@@ -31,6 +31,7 @@ export const footerLinks = {
   Company: [
     { href: "/about", label: "About" },
     { href: "/how-we-test", label: "How we test" },
+    { href: "/editorial-policy", label: "Editorial policy" },
     { href: "/contact", label: "Contact" },
     { href: "/updates", label: "Updates" },
     { href: "/products", label: "Digital products" },

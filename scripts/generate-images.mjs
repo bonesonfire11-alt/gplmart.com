@@ -211,6 +211,9 @@ async function generateImage(prompt, outPath, auth, { square = false } = {}) {
         await img.resize(512, 512, { fit: "cover", position: "attention" }).jpeg({ quality: 85 }).toFile(outPath);
       } else {
         await img.resize(1200, 675, { fit: "cover", position: "attention" }).jpeg({ quality: 82 }).toFile(outPath);
+        if (outPath.endsWith(".jpg")) {
+          await sharp(Buffer.from(b64, "base64")).resize(640, 360, { fit: "cover", position: "attention" }).jpeg({ quality: 80 }).toFile(outPath.replace(/.jpg$/, "-w640.jpg"));
+        }
       }
       return "ok";
     } catch (e) {

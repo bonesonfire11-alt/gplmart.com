@@ -24,6 +24,7 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/library", priority: 0.8 },
   { path: "/how-it-works", priority: 0.8 },
   { path: "/how-we-test", priority: 0.6 },
+  { path: "/editorial-policy", priority: 0.6 },
   { path: "/tools/subscription-calculator", priority: 0.7 },
   { path: "/authors", priority: 0.5 },
   { path: "/guides", priority: 0.7 },

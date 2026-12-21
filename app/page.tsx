@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ResponsiveArt } from "@/components/ui/responsive-art";
 import Link from "next/link";
 import { ArrowRight, Star, TrendingUp, Telescope } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
@@ -89,12 +90,11 @@ export default function HomePage() {
             {/* Featured lead story */}
             <Link href={`/blog/${featured.slug}`} className="group block">
               <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-lg border border-line">
-                <Image
+                <ResponsiveArt
                   src={featured.coverImage ?? `/img/articles/${featured.slug}.svg`}
                   alt={featured.title}
-                  fill
-                  className="object-cover transition duration-300 group-hover:scale-[1.015]"
-                  unoptimized
+                  className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.015]"
+                  sizes="(max-width: 1024px) 100vw, 900px"
                   priority
                 />
               </div>
@@ -113,7 +113,7 @@ export default function HomePage() {
               {secondary.map((a) => (
                 <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex gap-4 py-4 first:pt-0 last:pb-0">
                   <div className="relative hidden aspect-[1200/630] w-32 shrink-0 overflow-hidden rounded-md border border-line sm:block">
-                    <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" fill className="object-cover" unoptimized />
+                    <ResponsiveArt src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" className="absolute inset-0 h-full w-full object-cover" sizes="(max-width: 1024px) 33vw, 300px" />
                   </div>
                   <div className="min-w-0">
                     <Eyebrow>{articleTypeLabels[a.type]}</Eyebrow>
@@ -181,7 +181,7 @@ export default function HomePage() {
               {latest.map((a) => (
                 <Link key={a.slug} href={`/blog/${a.slug}`} className="group">
                   <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-md border border-line">
-                    <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
+                    <ResponsiveArt src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" />
                   </div>
                   <Eyebrow><span className="mt-3 inline-block">{articleTypeLabels[a.type]}</span></Eyebrow>
                   <h3 className="mt-1 font-display text-base font-bold leading-snug transition group-hover:text-accent line-clamp-2">{a.title}</h3>
@@ -208,7 +208,7 @@ export default function HomePage() {
               {reviews.map((a) => (
                 <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex flex-col overflow-hidden rounded-lg border border-line bg-ink-900 transition hover:border-accent/50">
                   <div className="relative aspect-[1200/630] w-full overflow-hidden border-b border-line">
-                    <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
+                    <ResponsiveArt src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" />
                     {typeof a.rating === "number" && (
                       <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-sm font-bold text-ink-950 shadow-sm">
                         <Star aria-hidden className="size-3.5 fill-accent text-accent" /> {a.rating.toFixed(1)}
@@ -243,7 +243,7 @@ export default function HomePage() {
               {openSource.map((a) => (
                 <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex gap-4">
                   <div className="relative aspect-[1200/630] w-36 shrink-0 overflow-hidden rounded-md border border-line">
-                    <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" fill className="object-cover" unoptimized />
+                    <ResponsiveArt src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" className="absolute inset-0 h-full w-full object-cover" sizes="(max-width: 1024px) 33vw, 300px" />
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-display text-lg font-bold leading-snug transition group-hover:text-accent line-clamp-3">{a.title}</h3>

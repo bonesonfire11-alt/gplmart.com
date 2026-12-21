@@ -1,4 +1,5 @@
 import { getCatalog } from "@/lib/products";
+import { getArticles } from "@/lib/articles";
 import { siteConfig } from "@/lib/site";
 
 const catalog = getCatalog().items;
@@ -37,6 +38,9 @@ export function GET() {
     `- Digital products: ${siteConfig.url}/products`,
     `- About: ${siteConfig.url}/about`,
     `- Contact: ${siteConfig.url}/contact`,
+    ``,
+    `## Latest articles`,
+    ...getArticles().slice(0, 30).map((a) => `- [${a.title.replace(/]/g, "")}](${siteConfig.url}/blog/${a.slug}): ${a.excerpt}`),
     ``,
     `## Trust`,
     `- Independent publication - not affiliated with Microsoft, Google, OpenAI, Adobe, Shopify or any vendor covered.`,

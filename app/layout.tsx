@@ -4,6 +4,7 @@ import { Roboto, Roboto_Condensed, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CartProvider } from "@/components/cart/cart-provider";
+import { LazyJivo } from "@/components/lazy-jivo";
 import { Analytics } from "@vercel/analytics/react";
 import { siteConfig } from "@/lib/site";
 import { SEO_KEYWORDS, jsonLdPayload, orgJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -71,11 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             strategy="afterInteractive"
           />
         )}
-        <Script
-          id="jivosite-widget"
-          src="//code.jivosite.com/widget/DDqH4AQI9z"
-          strategy="afterInteractive"
-        />
+        <LazyJivo />
       </body>
     </html>
   );

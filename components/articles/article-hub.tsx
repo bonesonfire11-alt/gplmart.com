@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsiveArt } from "@/components/ui/responsive-art";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { InfoPage } from "@/components/ui/info-page";
@@ -41,12 +41,11 @@ export function ArticleCard({ a }: { a: Article }) {
   return (
     <Link href={`/blog/${a.slug}`} className="group flex flex-col">
       <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-md border border-line">
-        <Image
+        <ResponsiveArt
           src={a.coverImage ?? `/img/articles/${a.slug}.svg`}
           alt={a.title}
-          fill
-          className="object-cover transition duration-300 group-hover:scale-[1.02]"
-          unoptimized
+          className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
         />
       </div>
       <div className="mt-3 flex flex-1 flex-col">

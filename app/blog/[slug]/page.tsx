@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, ChevronRight, HelpCircle, Star, ThumbsDown, ThumbsUp, X, Zap } from "lucide-react";
@@ -9,6 +8,7 @@ import { getTopic } from "@/lib/editorial";
 import { getAuthor } from "@/lib/authors";
 import { NewsletterBox } from "@/components/articles/newsletter-box";
 import { InlineText } from "@/components/articles/inline-text";
+import { ResponsiveArt } from "@/components/ui/responsive-art";
 import { AuthorAvatar } from "@/components/articles/author-avatar";
 import { ShareLinks } from "@/components/articles/share-links";
 import { ReadingProgress } from "@/components/articles/reading-progress";
@@ -193,7 +193,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             )}
 
             <div className="relative mt-7 aspect-[1200/630] w-full overflow-hidden rounded-lg border border-line">
-              <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt={a.title} fill className="object-cover" unoptimized priority />
+              <ResponsiveArt src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt={a.title} className="absolute inset-0 h-full w-full object-cover" sizes="(max-width: 1024px) 100vw, 800px" priority />
             </div>
 
             {/* Key takeaways - the skimmable answer box, featured-snippet optimized */}
@@ -302,7 +302,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   {a.inlineImages?.[i] && (
                     <figure className="mt-7">
                       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-line">
-                        <Image src={a.inlineImages[i]!} alt={`${s.h} - editorial illustration`} fill className="object-cover" unoptimized />
+                        <ResponsiveArt src={a.inlineImages[i]!} alt={`${s.h} - editorial illustration`} className="absolute inset-0 h-full w-full object-cover" sizes="(max-width: 1024px) 100vw, 720px" />
                       </div>
                       <figcaption className="mt-2 text-center text-xs uppercase tracking-wider text-subtle">{s.h}</figcaption>
                     </figure>

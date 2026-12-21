@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { ArticleCard } from "@/components/articles/article-hub";
 import { authors, getAuthor } from "@/lib/authors";
+import { absoluteUrl } from "@/lib/site";
 import { getArticles } from "@/lib/articles";
 import { articleTypeLabels } from "@/lib/articles";
 import { AuthorAvatar } from "@/components/articles/author-avatar";
@@ -19,8 +20,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const author = authors.find((a) => a.slug === slug);
   if (!author) return {};
   return {
-    title: `${author.name} - ${author.role} | GPLMart`,
+    title: `${author.name} - ${author.role}`,
     description: author.bio,
+    alternates: { canonical: `/authors/${slug}` },
+    openGraph: {
+      type: "profile",
+      title: `${author.name} - ${author.role} | GPLMart`,
+      description: author.bio,
+      images: [{ url: `/img/authors/${slug}.jpg`, width: 512, height: 512, alt: author.name }],
+    },
   };
 }
 
@@ -32,8 +40,19 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
   const byType = new Map<string, number>();
   for (const a of articles) byType.set(a.type, (byType.get(a.type) ?? 0) + 1);
 
+  const personLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: author.name,
+    jobTitle: author.role,
+    description: author.bio,
+    image: absoluteUrl(`/img/authors/${author.slug}.jpg`),
+    url: absoluteUrl(`/authors/${author.slug}`),
+    worksFor: { "@type": "Organization", name: "GPLMart", url: absoluteUrl("/") },
+  };
   return (
     <Container className="py-10 sm:py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       <nav className="text-xs font-semibold uppercase tracking-wider text-subtle">
         <Link href="/authors" className="transition hover:text-accent">Authors</Link>
         <span className="mx-2">/</span>
