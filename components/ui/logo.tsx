@@ -1,11 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { LOCKUP_BLUE, LOCKUP_MART, LOCKUP_PL, LOCKUP_VIEWBOX, MARK_BAR_HANDLE, MARK_RIM_ARC } from "@/components/ui/logo-paths";
 
 /**
- * The G-lens brandmark as pure vector geometry: the letter G whose crossbar
- * exits through the rim gap and bends into a magnifying-glass handle - one
- * continuous stroke joining the publication's initial to its job, examining
- * products. Sources of truth: assets/logo.svg (mark), assets/logo-lockup.svg (full lockup).
+ * The G-lens vector brandmark (assets/logo.svg) - retained for small-square
+ * contexts like avatars. The primary brand lockup is the raster artwork:
+ * public/img/brand-lockup-dark.png (for light surfaces) and
+ * public/img/brand-lockup-light.png (for dark surfaces).
  */
 export function LogoMarkSvg({ className = "size-8" }: { className?: string }) {
   return (
@@ -17,31 +18,12 @@ export function LogoMarkSvg({ className = "size-8" }: { className?: string }) {
         </linearGradient>
       </defs>
       <circle cx="42" cy="42" r="20.5" fill="#dbe7fd" />
-      <path
-        d={MARK_RIM_ARC}
-        fill="none"
-        stroke="url(#logoGblue)"
-        strokeWidth="9.5"
-        strokeLinecap="round"
-      />
-      <path
-        d={MARK_BAR_HANDLE}
-        fill="none"
-        stroke="url(#logoGblue)"
-        strokeWidth="9.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d={MARK_RIM_ARC} fill="none" stroke="url(#logoGblue)" strokeWidth="9.5" strokeLinecap="round" />
+      <path d={MARK_BAR_HANDLE} fill="none" stroke="url(#logoGblue)" strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-/**
- * The complete logo as one self-contained vector image: G-lens mark + "PLMart."
- * letterforms converted from Roboto Condensed Bold. No live text - identical
- * rendering everywhere. The "PL" inherits currentColor so the same lockup
- * serves the light header and the dark footer.
- */
 export function LogoLockup({ className = "h-9" }: { className?: string }) {
   return (
     <svg viewBox={LOCKUP_VIEWBOX} aria-hidden className={`w-auto ${className}`}>
@@ -52,21 +34,8 @@ export function LogoLockup({ className = "h-9" }: { className?: string }) {
         </linearGradient>
       </defs>
       <circle cx="42" cy="42" r="20.5" fill="#dbe7fd" />
-      <path
-        d={MARK_RIM_ARC}
-        fill="none"
-        stroke="url(#lockupGblue)"
-        strokeWidth="9.5"
-        strokeLinecap="round"
-      />
-      <path
-        d={MARK_BAR_HANDLE}
-        fill="none"
-        stroke="url(#lockupGblue)"
-        strokeWidth="9.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d={MARK_RIM_ARC} fill="none" stroke="url(#lockupGblue)" strokeWidth="9.5" strokeLinecap="round" />
+      <path d={MARK_BAR_HANDLE} fill="none" stroke="url(#lockupGblue)" strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
       <path d={LOCKUP_PL} fill="currentColor" />
       <path d={LOCKUP_MART} fill={LOCKUP_BLUE} />
     </svg>
@@ -77,10 +46,31 @@ export function LogoMark({ className = "size-8" }: { className?: string }) {
   return <LogoMarkSvg className={className} />;
 }
 
+/** Header logo - dark-lettered artwork for the light header surface. */
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center text-fg" aria-label="GPLMart home">
-      <LogoLockup className="h-10 shrink-0" />
+    <Link href="/" className="flex items-center" aria-label="GPLMart home">
+      <Image
+        src="/img/brand-lockup-dark.png"
+        alt="GPLMart"
+        width={950}
+        height={223}
+        priority
+        className="h-7 w-auto"
+      />
     </Link>
+  );
+}
+
+/** Footer logo - light-lettered artwork for dark surfaces. */
+export function LogoLight() {
+  return (
+    <Image
+      src="/img/brand-lockup-light.png"
+      alt="GPLMart"
+      width={682}
+      height={145}
+      className="h-7 w-auto"
+    />
   );
 }

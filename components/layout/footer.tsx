@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { LogoLockup } from "@/components/ui/logo";
+import { LogoLight } from "@/components/ui/logo";
 import { footerLinks, mainNav } from "@/lib/site";
 
 export function Footer() {
@@ -9,8 +9,8 @@ export function Footer() {
     <footer className="mt-16 bg-[#202124] text-[#bdc1c6]">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.5fr_repeat(5,1fr)]">
         <div>
-          <Link href="/" className="flex items-center text-[#e8eaed]" aria-label="GPLMart home">
-            <LogoLockup className="h-9 shrink-0" />
+          <Link href="/" className="flex items-center" aria-label="GPLMart home">
+            <LogoLight />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#9aa0a6]">
             The software buyer&apos;s publication. Independent reviews, comparisons, open-source
