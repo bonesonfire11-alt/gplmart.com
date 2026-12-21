@@ -67,8 +67,8 @@ export default function HomePage() {
               <span className="text-gradient">reviewed like it matters</span>
             </h1>
             <p className="mx-auto mt-6 max-w-xl font-display text-lg text-pretty text-muted">
-              Long-form reviews, head-to-head comparisons and practical guides - written by people who
-              actually use the tools. No sponsored scores, no thin content, no hype.
+              The software buyer&apos;s publication: what to pay for, what to get free. Long-form reviews,
+              comparisons, open-source alternatives and practical guides - no sponsored scores, no thin content, no hype.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <ButtonLink href="/blog" size="lg">

@@ -2,6 +2,11 @@
 
 export const topics = [
   {
+    slug: "open-source",
+    name: "Open Source & Free Alternatives",
+    description: "Free and open-source software that replaces expensive subscriptions - honest comparisons, licensing explained, and what you actually give up.",
+  },
+  {
     slug: "ai-tools",
     name: "AI Tools",
     description: "ChatGPT, Claude, Gemini, Perplexity, Midjourney and the fast-moving world of AI software - tested, compared and explained.",

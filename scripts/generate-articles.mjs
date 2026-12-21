@@ -29,6 +29,7 @@ const OUT_DIR = "content/articles";
 const IMG_DIR = "public/img/articles";
 
 const TOPIC_COLORS = {
+  "open-source": ["#4f46e5", "#1e1b4b"],
   "ai-tools": ["#10a37f", "#043728"],
   "ai-video": ["#d946ef", "#4a044e"],
   "hosting-web": ["#f59e0b", "#451a03"],
@@ -43,6 +44,7 @@ const TOPIC_COLORS = {
   "tech-guides": ["#f97316", "#431407"],
 };
 const TOPIC_LABELS = {
+  "open-source": "Open Source",
   "ai-tools": "AI Tools",
   "ai-video": "AI Video & Image",
   "hosting-web": "Hosting & Websites",
@@ -273,10 +275,14 @@ async function main() {
     return;
   }
 
-  // Round-robin across topics for category diversity
+  // Round-robin across topics for category diversity. Topics with the fewest
+  // published articles go first, so small runs still diversify instead of
+  // draining the first two categories in plan order.
+  const doneCount = {};
+  for (const p of plan) if (p.status === "done") doneCount[p.topic] = (doneCount[p.topic] || 0) + 1;
   const byTopic = {};
   for (const p of pending) (byTopic[p.topic] ||= []).push(p);
-  const topicsList = Object.keys(byTopic);
+  const topicsList = Object.keys(byTopic).sort((a, b) => (doneCount[a] || 0) - (doneCount[b] || 0));
   const picked = [];
   let ti = 0;
   while (picked.length < PER_RUN && topicsList.some((t) => byTopic[t].length)) {

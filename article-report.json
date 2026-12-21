@@ -1,23 +1,28 @@
 {
-  "date": "2026-12-20T21:28:19.978Z",
-  "generated": 3,
+  "date": "2026-12-21T06:08:00.351Z",
+  "generated": 4,
   "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "what-is-chatgpt-complete-beginner-guide",
-        "words": 2356,
-        "type": "explainer"
-      },
-      {
-        "slug": "best-ai-video-generators-tested-ranked",
-        "words": 2372,
+        "slug": "best-video-editing-software-ranked",
+        "words": 2536,
         "type": "roundup"
       },
       {
-        "slug": "hostinger-review-honest-look-cheap-hosting",
-        "words": 2177,
-        "type": "review"
+        "slug": "best-open-source-software-free-alternatives-paid-programs",
+        "words": 2215,
+        "type": "roundup"
+      },
+      {
+        "slug": "chatgpt-vs-claude-vs-gemini-which-ai-assistant-wins",
+        "words": 2482,
+        "type": "comparison"
+      },
+      {
+        "slug": "sora-and-the-text-to-video-revolution-explained",
+        "words": 2410,
+        "type": "news"
       }
     ],
     "failed": []

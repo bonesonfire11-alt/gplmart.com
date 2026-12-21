@@ -15,7 +15,7 @@
     "topic": "ai-tools",
     "seed": "chatgpt vs claude vs gemini which ai assistant wins",
     "angle": "The big three compared: reasoning, writing, coding, context windows, pricing ($20 tier each), ecosystem. Clear verdicts per use case with pros/cons of each.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 3,
@@ -123,7 +123,7 @@
     "topic": "ai-video",
     "seed": "sora and the text to video revolution explained",
     "angle": "What modern text-to-video can actually do, the quality leap, content implications, deepfake concerns, costs.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 15,
@@ -438,7 +438,7 @@
     "topic": "video-creativity",
     "seed": "best video editing software ranked",
     "angle": "Ranked for every level: CapCut, Filmora, Resolve, Premiere, Final Cut. Learning curve vs power, pricing.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 50,
@@ -600,7 +600,7 @@
     "topic": "streaming-entertainment",
     "seed": "netflix vs hbo max vs disney plus compared",
     "angle": "The big three compared: content libraries, pricing tiers, ads vs ad-free, sharing rules. Verdict with pros/cons.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 68,
@@ -609,7 +609,7 @@
     "topic": "streaming-entertainment",
     "seed": "streaming prices keep rising how to save money",
     "angle": "Legitimate savings: annual plans, bundles, rotation strategy, ad tiers assessed honestly.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 69,
@@ -618,7 +618,7 @@
     "topic": "streaming-entertainment",
     "seed": "spotify vs apple music vs youtube music",
     "angle": "Music streaming compared: discovery, quality, ecosystem, pricing. Verdict by listener type with pros/cons.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 70,
@@ -627,7 +627,7 @@
     "topic": "streaming-entertainment",
     "seed": "youtube premium worth it honest cost benefit",
     "angle": "What Premium includes, the ads maths, family value, who should subscribe.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 71,
@@ -636,7 +636,7 @@
     "topic": "streaming-entertainment",
     "seed": "best free streaming services legal",
     "angle": "Tubi, Pluto, Freevee, YouTube, library services (Kanopy/Hoopla): what's genuinely free and legal.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 72,
@@ -645,7 +645,7 @@
     "topic": "streaming-entertainment",
     "seed": "xbox game pass vs playstation plus compared",
     "angle": "Gaming subscriptions head-to-head: libraries, day-one releases, cloud gaming, pricing tiers. Pros/cons.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 73,
@@ -654,7 +654,7 @@
     "topic": "streaming-entertainment",
     "seed": "streaming bundling trend what it means",
     "angle": "The re-bundling of streaming: consolidation, bundle economics, what subscribers should expect next.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 74,
@@ -816,7 +816,7 @@
     "topic": "mobile-apps",
     "seed": "iphone vs android honest comparison",
     "angle": "Ecosystems compared: longevity, resale, customization, services. No fanboying, verdict by user type.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 92,
@@ -852,7 +852,7 @@
     "topic": "mobile-apps",
     "seed": "google pixel vs iphone vs samsung compared",
     "angle": "Flagship comparison: cameras, AI features, updates policy, ecosystem lock-in. Pros/cons.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 96,
@@ -879,7 +879,7 @@
     "topic": "tech-guides",
     "seed": "laptop buying guide how to choose right one",
     "angle": "Framework: use case first, specs decoded, budget tiers, what matters vs marketing.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 99,
@@ -906,7 +906,7 @@
     "topic": "tech-guides",
     "seed": "transfer data old phone to new complete guide",
     "angle": "Every path: iOS, Android, cross-platform, what transfers and what doesn't.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 102,
@@ -915,7 +915,7 @@
     "topic": "tech-guides",
     "seed": "printer buying guide inkjet laser ink tank",
     "angle": "The real cost calculation: cartridge economics, ink tanks, who should buy what.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 103,
@@ -933,7 +933,7 @@
     "topic": "tech-guides",
     "seed": "macbook air vs windows laptops honest comparison",
     "angle": "The real comparison: performance per dollar, longevity, ecosystem, repair costs. Pros/cons.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 105,
@@ -942,6 +942,258 @@
     "topic": "tech-guides",
     "seed": "best mesh wifi systems ranked",
     "angle": "Eero, Deco, Orbi, Google Wifi ranked: coverage, speed, ease, pricing.",
+    "status": "dropped"
+  },
+  {
+    "id": 106,
+    "slug": "best-open-source-software-free-alternatives-paid-programs",
+    "type": "roundup",
+    "topic": "open-source",
+    "seed": "best open source software free alternatives paid programs",
+    "angle": "The definitive ranked list: free open-source replacements for expensive software - office, design, video, audio, dev tools. Each with what it replaces, what you give up, who should switch.",
+    "status": "done"
+  },
+  {
+    "id": 107,
+    "slug": "gimp-vs-photoshop-can-free-replace-paid",
+    "type": "comparison",
+    "topic": "open-source",
+    "seed": "gimp vs photoshop can free replace paid",
+    "angle": "Honest head-to-head: capability gap, learning curve, plugin ecosystem, what professionals actually need. Verdict per user type with pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 108,
+    "slug": "libreoffice-vs-microsoft-365-honest-comparison",
+    "type": "comparison",
+    "topic": "open-source",
+    "seed": "libreoffice vs microsoft 365 honest comparison",
+    "angle": "Feature parity reality, file compatibility gotchas, collaboration gap, when free is enough and when it costs you. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 109,
+    "slug": "what-is-gpl-license-explained-simply",
+    "type": "explainer",
+    "topic": "open-source",
+    "seed": "what is gpl license explained simply",
+    "angle": "The GNU General Public License in plain language: what it allows, what copyleft means, what you can and cannot do with GPL software, why it matters commercially.",
+    "status": "pending"
+  },
+  {
+    "id": 110,
+    "slug": "open-source-vs-proprietary-software-what-difference-makes",
+    "type": "explainer",
+    "topic": "open-source",
+    "seed": "open source vs proprietary software what difference makes",
+    "angle": "What open source actually means for users: security, longevity, cost, support. Honest trade-offs, no ideology.",
+    "status": "pending"
+  },
+  {
+    "id": 111,
+    "slug": "best-free-video-editing-software-open-source",
+    "type": "roundup",
+    "topic": "open-source",
+    "seed": "best free video editing software open source",
+    "angle": "Open-source editors ranked: Kdenlive, Shotcut, OpenShot, Olive - plus DaVinci Resolve free tier compared. Real capability assessment.",
+    "status": "pending"
+  },
+  {
+    "id": 112,
+    "slug": "inkscape-vs-illustrator-free-vector-software-compared",
+    "type": "comparison",
+    "topic": "open-source",
+    "seed": "inkscape vs illustrator free vector software compared",
+    "angle": "Vector design head-to-head: capability, workflow, file compatibility, who can switch entirely. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 113,
+    "slug": "is-open-source-software-safe-security-honest-answer",
+    "type": "explainer",
+    "topic": "open-source",
+    "seed": "is open source software safe security honest answer",
+    "angle": "The security question honestly answered: many-eyes theory vs reality, supply chain risks, how to vet projects, maintenance signals.",
+    "status": "pending"
+  },
+  {
+    "id": 114,
+    "slug": "best-open-source-alternatives-for-small-business",
+    "type": "roundup",
+    "topic": "open-source",
+    "seed": "best open source alternatives for small business",
+    "angle": "Business software stack for zero budget: CRM, accounting, project management, email, file sync. What each replaces, hidden costs of free.",
+    "status": "pending"
+  },
+  {
+    "id": 115,
+    "slug": "open-source-ai-models-explained-llama-mistral",
+    "type": "explainer",
+    "topic": "open-source",
+    "seed": "open source ai models explained llama mistral",
+    "angle": "What open-weight AI models are, why they matter, running them locally vs cloud APIs, cost and privacy trade-offs. The other AI revolution.",
+    "status": "pending"
+  },
+  {
+    "id": 116,
+    "slug": "best-self-hosted-software-replace-subscriptions",
+    "type": "roundup",
+    "topic": "open-source",
+    "seed": "best self hosted software replace subscriptions",
+    "angle": "Self-hosted replacements for monthly subscriptions: file sync, photos, notes, passwords, analytics. Honest assessment of effort vs savings.",
+    "status": "pending"
+  },
+  {
+    "id": 117,
+    "slug": "bitwarden-vs-1password-open-source-password-manager",
+    "type": "comparison",
+    "topic": "open-source",
+    "seed": "bitwarden vs 1password open source password manager",
+    "angle": "Open-source vs commercial password management: security model, features, pricing. Why the free option might be the better one. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 118,
+    "slug": "switching-to-free-software-complete-migration-guide",
+    "type": "guide",
+    "topic": "open-source",
+    "seed": "switching to free software complete migration guide",
+    "angle": "Practical migration playbook: audit what you pay for, map open-source replacements, transition without losing data or workflow.",
+    "status": "pending"
+  },
+  {
+    "id": 119,
+    "slug": "best-free-photo-editing-software-open-source",
+    "type": "roundup",
+    "topic": "open-source",
+    "seed": "best free photo editing software open source",
+    "angle": "GIMP, Krita, darktable, RawTherapee ranked: what each does best, who can skip paid software entirely.",
+    "status": "pending"
+  },
+  {
+    "id": 120,
+    "slug": "why-free-software-costs-money-open-source-business-models",
+    "type": "explainer",
+    "topic": "open-source",
+    "seed": "why free software costs money open source business models",
+    "angle": "How open-source companies actually make money: support, hosting, open-core, dual licensing. Why 'free' software has paid tiers.",
+    "status": "pending"
+  },
+  {
+    "id": 121,
+    "slug": "blender-vs-paid-3d-software-can-free-compete",
+    "type": "comparison",
+    "topic": "open-source",
+    "seed": "blender vs paid 3d software can free compete",
+    "angle": "Blender against Maya/3ds Max/Cinema 4D: capability, industry adoption, learning resources. The open-source success story honestly assessed. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 122,
+    "slug": "open-source-licenses-explained-mit-apache-gpl",
+    "type": "guide",
+    "topic": "open-source",
+    "seed": "open source licenses explained mit apache gpl",
+    "angle": "The license landscape in plain language: MIT, Apache, GPL, BSD - what each permits, commercial use rules, why it matters when using or distributing software.",
+    "status": "pending"
+  },
+  {
+    "id": 123,
+    "slug": "best-open-source-windows-software-you-should-install",
+    "type": "roundup",
+    "topic": "open-source",
+    "seed": "best open source windows software you should install",
+    "angle": "Essential free open-source Windows tools: utilities, media, productivity, security. The install list that replaces paid software.",
+    "status": "pending"
+  },
+  {
+    "id": 124,
+    "slug": "what-happened-when-open-source-projects-get-abandoned",
+    "type": "explainer",
+    "topic": "open-source",
+    "seed": "what happened when open source projects get abandoned",
+    "angle": "Abandonware risk: how to tell if a project is healthy, what happens to users when maintenance stops, fork culture, bus factor explained.",
+    "status": "pending"
+  },
+  {
+    "id": 125,
+    "slug": "nextcloud-vs-dropbox-google-drive-self-hosted-compared",
+    "type": "comparison",
+    "topic": "open-source",
+    "seed": "nextcloud vs dropbox google drive self hosted compared",
+    "angle": "Self-hosted cloud storage vs commercial: real cost including effort, privacy benefits, who should bother. Pros/cons.",
+    "status": "pending"
+  },
+  {
+    "id": 126,
+    "slug": "subscription-vs-lifetime-software-licenses-which-saves-money",
+    "type": "explainer",
+    "topic": "office-productivity",
+    "seed": "subscription vs lifetime software licenses which saves money",
+    "angle": "The maths honestly done: break-even analysis on subscription vs perpetual licenses, when each wins, how vendors push subscriptions.",
+    "status": "pending"
+  },
+  {
+    "id": 127,
+    "slug": "software-student-discounts-complete-guide",
+    "type": "guide",
+    "topic": "office-productivity",
+    "seed": "software student discounts complete guide",
+    "angle": "Every major student discount on software: verification requirements, what you save, what happens after graduation.",
+    "status": "pending"
+  },
+  {
+    "id": 128,
+    "slug": "why-software-renewal-prices-cost-more-exposed",
+    "type": "explainer",
+    "topic": "hosting-web",
+    "seed": "why software renewal prices cost more exposed",
+    "angle": "The intro-price playbook across hosting, VPNs, antivirus: real renewal maths, which vendors do it, how to avoid the trap.",
+    "status": "pending"
+  },
+  {
+    "id": 129,
+    "slug": "software-worth-paying-for-vs-free-alternatives",
+    "type": "roundup",
+    "topic": "office-productivity",
+    "seed": "software worth paying for vs free alternatives",
+    "angle": "When paid software genuinely beats free: category-by-category verdicts on where money is well spent vs wasted.",
+    "status": "pending"
+  },
+  {
+    "id": 130,
+    "slug": "antivirus-renewal-pricing-tricks-what-vendors-do",
+    "type": "explainer",
+    "topic": "security",
+    "seed": "antivirus renewal pricing tricks what vendors do",
+    "angle": "Auto-renewal pricing in security software: the markup reality, how to disable it, buying new licenses vs renewing.",
+    "status": "pending"
+  },
+  {
+    "id": 131,
+    "slug": "ai-subscription-stacking-how-much-is-too-much",
+    "type": "guide",
+    "topic": "ai-tools",
+    "seed": "ai subscription stacking how much is too much",
+    "angle": "The AI subscription sprawl: what ChatGPT/Claude/Gemini/Midjourney cost stacked, overlap analysis, what to cut.",
+    "status": "pending"
+  },
+  {
+    "id": 132,
+    "slug": "cheaper-alternatives-to-adobe-creative-cloud",
+    "type": "roundup",
+    "topic": "video-creativity",
+    "seed": "cheaper alternatives to adobe creative cloud",
+    "angle": "The post-Adobe toolkit: Affinity, DaVinci, Canva, open-source options - what the full switch costs and saves.",
+    "status": "pending"
+  },
+  {
+    "id": 133,
+    "slug": "free-tiers-real-limits-developer-tools-exposed",
+    "type": "explainer",
+    "topic": "developer-tools",
+    "seed": "free tiers real limits developer tools exposed",
+    "angle": "What free tiers of dev tools actually include: the limits designed to convert you, which are usable long-term.",
     "status": "pending"
   }
 ]
