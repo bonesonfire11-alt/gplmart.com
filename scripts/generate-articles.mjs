@@ -207,6 +207,7 @@ function validateArticle(data, item, sources = "") {
     }
   }
   if (!Array.isArray(data.faq) || data.faq.length < 3) problems.push("need >=3 faq");
+  if (!Array.isArray(data.takeaways) || data.takeaways.length < 3) problems.push("need >=3 takeaways");
   if (!data.bottomLine || data.bottomLine.length < 60) problems.push("bottomLine missing/short");
   if (item.type === "review") {
     if (typeof data.rating !== "number" || data.rating < 1 || data.rating > 5) problems.push("review needs numeric rating 1-5");
@@ -281,11 +282,103 @@ async function gatherSources(item) {
   return texts.map((txt, i) => "SOURCE " + (i + 1) + ":\n" + txt).join("\n\n").slice(0, 6000);
 }
 
-function buildPrompt(item, sources = "", linkCatalog = []) {
+/* ================= SEO intelligence layer =================
+ * Real keyword + competitor data, gathered free before writing:
+ * 1. Google autocomplete - what searchers actually type around this topic
+ * 2. DuckDuckGo lite SERP - which competitor articles currently rank, and
+ *    how their coverage is structured (so we match depth and beat angles)
+ * Everything degrades gracefully - generation never blocks on SEO data.
+ */
+
+async function autocomplete(query) {
+  try {
+    const res = await fetch(
+      `https://suggestqueries.google.com/complete/search?client=firefox&q=${encodeURIComponent(query)}`,
+      { signal: AbortSignal.timeout(8_000) },
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data[1]) ? data[1].slice(0, 8) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function harvestKeywords(item) {
+  const seed = item.seed || item.slug.replace(/-/g, " ");
+  const queries = [seed];
+  // Question modifiers surface the long-tail FAQ/searcher intent.
+  if (item.type === "review") queries.push(`${seed} worth it`);
+  else if (item.type === "comparison" || item.type === "roundup") queries.push(`${seed} 2026`);
+  else queries.push(`how to ${seed.replace(/^(best|top) /, "")}`);
+  const batches = await Promise.all(queries.map(autocomplete));
+  const all = [...new Set(batches.flat())].filter((q) => q.length > 8 && q.length < 80);
+  return all.slice(0, 12);
+}
+
+async function ddgSerpUrls(query) {
+  try {
+    const res = await fetch(`https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(query)}`, {
+      headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36" },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) return [];
+    const html = await res.text();
+    const urls = [];
+    for (const m of html.matchAll(/uddg=([^&"]+)/g)) {
+      try {
+        const u = decodeURIComponent(m[1]);
+        if (/^https?:/.test(u) && !u.includes("gplmart.com") && !u.includes("duckduckgo.com")) urls.push(u);
+      } catch {}
+    }
+    return [...new Set(urls)].slice(0, 5);
+  } catch {
+    return [];
+  }
+}
+
+/** Scrape a competitor article for its structural skeleton: title + H2 headings. */
+async function competitorSkeleton(url) {
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36" },
+      signal: AbortSignal.timeout(12_000),
+      redirect: "follow",
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const title = (html.match(/<title[^>]*>([^<]+)</i)?.[1] || "").replace(/\s+/g, " ").trim().slice(0, 120);
+    const h2s = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)]
+      .map((m) => m[1].replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ").trim())
+      .filter((h) => h.length > 8 && h.length < 110)
+      .slice(0, 12);
+    if (!title && h2s.length < 2) return null;
+    const domain = new URL(url).hostname.replace(/^www\./, "");
+    return { domain, title, h2s };
+  } catch {
+    return null;
+  }
+}
+
+async function analyzeCompetitors(item) {
+  const seed = item.seed || item.slug.replace(/-/g, " ");
+  const urls = await ddgSerpUrls(seed);
+  if (!urls.length) return [];
+  const skeletons = await Promise.all(urls.slice(0, 3).map(competitorSkeleton));
+  return skeletons.filter(Boolean);
+}
+
+/* ================ end SEO intelligence layer ================ */
+
+function buildPrompt(item, sources = "", linkCatalog = [], seo = { keywords: [], competitors: [] }) {
   const year = new Date().getFullYear();
   const linkLines = linkCatalog
     .slice(0, 45)
     .map((l) => `- [${l.title}](/blog/${l.slug})`)
+    .join("\n");
+  const kwLines = seo.keywords.map((k) => `- ${k}`).join("\n");
+  const compLines = seo.competitors
+    .map((c) => `- ${c.domain}: "${c.title}"${c.h2s.length ? `\n  their section structure: ${c.h2s.slice(0, 8).join(" | ")}` : ""}`)
     .join("\n");
   return `You are a senior staff writer at a major technology publication (think PCMag, The Verge, Tom's Guide). Write a complete, long-form article for a US/international audience. The current year is ${year} - if you mention a year in the title or body, use ${year} (never 2024 or 2025).
 
@@ -296,6 +389,16 @@ ${TYPE_INSTRUCTIONS[item.type] || TYPE_INSTRUCTIONS.guide}
 ${sources ? `
 VERIFIED RESEARCH MATERIAL (from live coverage of this story - use it for facts, chronology, names and numbers. NEVER copy sentences or phrases from it - synthesize everything in your own words; verbatim overlap is checked and rejected):
 ${sources}
+` : ""}
+${kwLines ? `
+KEYWORD INTELLIGENCE (real Google autocomplete data - what searchers actually type):
+${kwLines}
+SEO REQUIREMENTS: the article title MUST contain the primary search phrase "${item.seed}" (natural wording, not stuffed). Section headings should mirror searcher language where natural. At least 3 of the FAQ questions must be phrased close to these real queries. Weave related phrases naturally into the body - never keyword-stuff, readability always wins.
+` : ""}
+${compLines ? `
+COMPETITOR ANALYSIS (articles currently ranking for this query - their titles and coverage structure):
+${compLines}
+COMPETITIVE REQUIREMENTS: your article must cover everything important they cover (same depth floor) AND beat them with what they lack - more honest pricing detail, clearer structure, more specific recommendations, real criticism. Do not copy their angles; outflank them. If their coverage is thin on pricing or downsides, make yours definitive there.
 ` : ""}
 ${linkLines ? `
 INTERNAL LINKING (required): weave 3-5 inline links to our existing articles into the body paragraphs, exactly where a reader would naturally want them. Use markdown format: [descriptive anchor text](/blog/slug). Anchor text must be natural descriptive phrases (never "click here" or the bare article title). Only link where genuinely relevant to the sentence - do not force them. NEVER link to an article not in this list, never invent URLs, never use external links. Distribute links across different sections, maximum one per paragraph.
@@ -331,6 +434,7 @@ OUTPUT STRICT JSON (no markdown fences, no commentary):
     { "h": "H2 heading", "paras": ["paragraph 1", "paragraph 2", "paragraph 3"], "list": ["optional bullet 1", "bullet 2"] }
   ],
   "faq": [ { "q": "real question searchers ask", "a": "2-3 sentence direct answer" } ],
+  "takeaways": ["3-5 crisp bullet points answering the article's core question in plain language - the skimmable answer box a reader in a hurry needs. Each one sentence, each self-contained, no fluff"],
   "bottomLine": "2-3 sentence practical verdict",
   "rating": 4.2,
   "pros": ["only if review/comparison type"],
@@ -366,13 +470,20 @@ function sanitizeLinks(data, validSlugs) {
 async function generateOne(item, linkCatalog = []) {
   let lastProblems = [];
   const validSlugs = new Set(linkCatalog.map((l) => l.slug));
-  const sources = item.sourceUrls?.length ? await gatherSources(item) : "";
+  // Research + SEO intelligence gather in parallel - neither blocks generation.
+  const [sources, keywords, competitors] = await Promise.all([
+    item.sourceUrls?.length ? gatherSources(item) : Promise.resolve(""),
+    harvestKeywords(item),
+    item.type === "news" ? Promise.resolve([]) : analyzeCompetitors(item),
+  ]);
   if (sources) console.log("  research: gathered " + sources.length + " chars of source material");
+  if (keywords.length) console.log(`  seo: ${keywords.length} autocomplete keywords, ${competitors.length} competitor skeletons`);
+  const seo = { keywords, competitors };
   for (let attempt = 0; attempt < 2; attempt++) {
     const prompt =
       attempt === 0
-        ? buildPrompt(item, sources, linkCatalog)
-        : buildPrompt(item, sources, linkCatalog) +
+        ? buildPrompt(item, sources, linkCatalog, seo)
+        : buildPrompt(item, sources, linkCatalog, seo) +
           `\n\nPREVIOUS ATTEMPT FAILED VALIDATION: ${lastProblems.join("; ")}. Fix ALL of these problems. If too short, expand every section substantially with more specific detail, examples and analysis.`;
     try {
       const raw = await llm(prompt, { maxTokens: 24000 });
@@ -512,6 +623,7 @@ async function main() {
       topic: item.topic,
       author: authorFor(item.topic),
       publishedAt,
+      ...(Array.isArray(data.takeaways) ? { takeaways: data.takeaways.filter((t) => typeof t === "string" && t.length > 20).slice(0, 5) } : {}),
       readMin: Math.max(6, Math.round((data._words || 2000) / 220)),
       sections: data.sections,
       faq: data.faq,

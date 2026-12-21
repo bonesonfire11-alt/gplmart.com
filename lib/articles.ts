@@ -41,6 +41,8 @@ export interface Article {
   cons?: string[];
   /** At-a-glance comparison rows for reviews/comparisons/roundups - the PCMag-style table. */
   compareRows?: { name: string; price: string; rating?: number; bestFor: string }[];
+  /** Key takeaways box - the skimmable answer summary near the article top. */
+  takeaways?: string[];
   /** Generated photographic cover (falls back to the SVG when absent). Attached at load time. */
   coverImage?: string;
   /** Generated inline images keyed by the section index they follow. Attached at load time. */

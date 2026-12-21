@@ -60,3 +60,7 @@ jobs:
           fi
           git commit -m "Daily articles: $(node -e "const r=require('./article-report.json');console.log(r.generated+' new long-form articles published')")"
           git push
+
+      - name: Ping IndexNow (Bing instant indexing)
+        if: always()
+        run: node scripts/indexnow.mjs

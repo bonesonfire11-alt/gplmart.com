@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, ChevronRight, HelpCircle, Star, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { Check, ChevronRight, HelpCircle, Star, ThumbsDown, ThumbsUp, X, Zap } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { getArticles, getArticle, articleTypeLabels, formatArticleDate } from "@/lib/articles";
 import { getTopic } from "@/lib/editorial";
@@ -62,6 +62,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     publisher: { "@type": "Organization", name: "GPLMart" },
     image: absoluteUrl(a.coverImage ?? `/img/articles/${a.slug}.svg`),
     mainEntityOfPage: absoluteUrl(`/blog/${a.slug}`),
+    articleSection: topic?.name ?? a.topic,
+    inLanguage: "en-US",
+    keywords: a.keywords,
+    wordCount: a.sections.reduce((acc, s) => acc + s.paras.join(" ").split(/\s+/).length, 0),
+  };
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: topic?.name ?? a.topic, item: absoluteUrl(`/topics/${a.topic}`) },
+      { "@type": "ListItem", position: 3, name: a.title, item: absoluteUrl(`/blog/${a.slug}`) },
+    ],
   };
   if (a.type === "review" && typeof a.rating === "number") {
     articleLd.itemReviewed = { "@type": "SoftwareApplication", name: a.title.replace(/\s+review.*$/i, ""), applicationCategory: a.topic };
@@ -81,6 +94,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     <>
       <ReadingProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <Container className="py-8 sm:py-12">
@@ -177,6 +191,23 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <div className="relative mt-7 aspect-[1200/630] w-full overflow-hidden rounded-lg border border-line">
               <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt={a.title} fill className="object-cover" unoptimized priority />
             </div>
+
+            {/* Key takeaways - the skimmable answer box, featured-snippet optimized */}
+            {a.takeaways && a.takeaways.length > 0 && (
+              <div className="mt-8 rounded-lg border border-accent/25 bg-accent/5 p-6">
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-accent">
+                  <Zap aria-hidden className="size-4 fill-accent" /> Key takeaways
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  {a.takeaways.map((t) => (
+                    <li key={t.slice(0, 40)} className="flex gap-2.5 text-[0.95rem] leading-relaxed text-fg">
+                      <Check aria-hidden className="mt-1 size-4 shrink-0 text-accent" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* At-a-glance comparison table - the data visual readers scan first */}
             {a.compareRows && a.compareRows.length > 1 && (
