@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { LogoMarkSvg } from "@/components/ui/logo";
 import { footerLinks, mainNav } from "@/lib/site";
 
 export function Footer() {
@@ -9,8 +9,8 @@ export function Footer() {
     <footer className="mt-16 bg-[#202124] text-[#bdc1c6]">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.5fr_repeat(5,1fr)]">
         <div>
-          <Link href="/" className="flex items-center gap-2 font-display text-2xl font-bold tracking-tight text-[#e8eaed]">
-            <Image src="/img/logo.png" alt="" width={96} height={84} aria-hidden className="size-8 object-contain" />
+          <Link href="/" className="flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-[#e8eaed]">
+            <LogoMarkSvg className="size-8 shrink-0" />
             <span>
               GPL<span className="text-[#8ab4f8]">Mart</span>.
             </span>
