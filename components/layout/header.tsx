@@ -35,7 +35,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="px-3 py-2 text-[0.82rem] font-bold uppercase tracking-[0.08em] text-muted transition hover:text-accent"
+                    className="px-3 py-2 font-display text-[0.95rem] font-bold uppercase tracking-[0.06em] text-muted transition hover:text-accent"
                   >
                     {item.label}
                   </Link>

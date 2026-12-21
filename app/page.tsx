@@ -56,15 +56,21 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
-      {/* Tagline strip - compact, newspaper style. No marketing hero. */}
+      {/* Dateline strip - newspaper front-page chrome. No marketing hero. */}
       <div className="border-b border-line bg-ink-900">
-        <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
-          <p className="font-display text-sm font-semibold text-fg">
-            The software buyer&apos;s publication — <span className="text-accent">what to pay for, what to get free.</span>
-          </p>
-          <nav className="hidden flex-wrap items-center gap-x-4 gap-y-1 md:flex">
-            {topics.slice(0, 7).map((t) => (
-              <Link key={t.slug} href={`/topics/${t.slug}`} className="text-xs font-semibold uppercase tracking-wider text-muted transition hover:text-accent">
+        <Container className="py-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line/60 pb-2.5">
+            <p className="font-display text-base font-bold tracking-tight text-fg">
+              The software buyer&apos;s publication — <span className="text-accent">what to pay for, what to get free.</span>
+            </p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-subtle">
+              {new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })} · International edition
+            </p>
+          </div>
+          <nav className="mt-2.5 hidden flex-wrap items-center gap-x-4 gap-y-1.5 md:flex" aria-label="Coverage areas">
+            {topics.slice(0, 8).map((t) => (
+              <Link key={t.slug} href={`/topics/${t.slug}`} className="group inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted transition hover:text-fg">
+                <span className="size-1.5 rounded-full transition group-hover:scale-125" style={{ backgroundColor: t.color }} />
                 {t.name}
               </Link>
             ))}
