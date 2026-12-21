@@ -16,7 +16,7 @@ export default function TermsPage() {
         completing a purchase you agree to these terms. If you do not agree, do not use the site or purchase.
       </p>
       <p>
-        GPLMart is an independent digital-resource platform operated from Bengaluru, India, with a US mailing
+        GPLMart is an independent digital-resource platform operated from the United States, with a mailing
         address in Wasco, Oregon. We are not affiliated with Shopify Inc., Automattic Inc. or any
         third-party theme or plugin vendor.
       </p>
@@ -38,8 +38,7 @@ export default function TermsPage() {
       <h2>3. Pricing and payment</h2>
       <ul>
         <li>
-          Prices are displayed in your local currency - Indian rupees (INR) for visitors in India and US dollars
-          (USD) elsewhere. The price shown on the checkout page is the amount charged.
+          Prices are displayed in US dollars (USD). The price shown on the checkout page is the amount charged.
         </li>
         <li>
           Payment is collected once through our payment processor (Razorpay and/or Stripe, depending on your
@@ -139,15 +138,13 @@ export default function TermsPage() {
 
       <h2>12. Governing law</h2>
       <p>
-        These terms are governed by the laws of India, and disputes are subject to the jurisdiction of the
-        courts of Bengaluru, Karnataka, without prejudice to any non-waivable consumer rights you hold in your
-        own jurisdiction.
+        These terms are governed by the laws of the State of Oregon, United States, without prejudice to any
+        non-waivable consumer rights you hold in your own jurisdiction.
       </p>
 
       <h2>13. Contact</h2>
       <p>Questions about these terms:</p>
       <ul>
-        <li>India: Ramanashree Arcade, 18, Mahatma Gandhi Rd, Craig Park Layout, Ashok Nagar, Bengaluru, Karnataka 560001</li>
         <li>USA: 202 Main Street, Wasco, Oregon 97065</li>
       </ul>
       <p>You can also reach us through the <a href="/contact">contact page</a>.</p>

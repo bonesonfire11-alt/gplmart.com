@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
     <InfoPage title="Privacy policy" description="What data GPLMart collects, why, and your choices.">
       <h2>1. Who we are</h2>
       <p>
-        GPLMart is an independent digital-resource platform operated from Bengaluru, India with a US mailing
+        GPLMart is an independent digital-resource platform operated from the United States, with a mailing
         address. This policy explains what personal data we collect when you visit gplmart.com, make a
         purchase or use your account area - and what you can do about it.
       </p>
@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
       <p><strong>When you browse:</strong></p>
       <ul>
         <li>Standard server logs - IP address, browser, device type, pages visited - kept by our hosting provider for security and performance.</li>
-        <li>Approximate country derived from your IP address, used only to display pricing in your local currency (INR in India, USD elsewhere). No precise location is stored.</li>
+        <li>Approximate country derived from your IP address, used only for aggregate audience analytics. No precise location is stored.</li>
       </ul>
       <p><strong>When you purchase:</strong></p>
       <ul>
@@ -125,7 +125,6 @@ export default function PrivacyPolicyPage() {
 
       <h2>13. Contact</h2>
       <ul>
-        <li>India: Ramanashree Arcade, 18, Mahatma Gandhi Rd, Craig Park Layout, Ashok Nagar, Bengaluru, Karnataka 560001</li>
         <li>USA: 202 Main Street, Wasco, Oregon 97065</li>
       </ul>
       <p>Or reach us through the <a href="/contact">contact page</a>.</p>

@@ -101,17 +101,7 @@ export default function AboutPage() {
       </div>
 
       <h2>Where we are</h2>
-      <div className="not-prose mt-5 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-line bg-ink-900/60 p-5">
-          <p className="flex items-center gap-1.5 font-display text-base font-semibold">
-            <MapPin aria-hidden className="size-4 text-accent" /> India
-          </p>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted">
-            Ramanashree Arcade, 18, Mahatma Gandhi Rd,<br />
-            Craig Park Layout, Ashok Nagar,<br />
-            Bengaluru, Karnataka 560001
-          </p>
-        </div>
+      <div className="not-prose mt-5 grid gap-4">
         <div className="rounded-2xl border border-line bg-ink-900/60 p-5">
           <p className="flex items-center gap-1.5 font-display text-base font-semibold">
             <MapPin aria-hidden className="size-4 text-accent" /> United States

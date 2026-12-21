@@ -28,16 +28,7 @@ const orgBase = {
   description:
     "GPLMart is an independent technology publication for US and international readers - long-form software reviews, AI tool comparisons, ranked roundups and practical guides - plus a store of original digital products.",
   email: "info@gplmart.com",
-  address: [
-    {
-      "@type": "PostalAddress",
-      streetAddress: "Ramanashree Arcade, 18, Mahatma Gandhi Rd, Craig Park Layout, Ashok Nagar",
-      addressLocality: "Bengaluru",
-      addressRegion: "Karnataka",
-      postalCode: "560001",
-      addressCountry: "IN",
-    },
-    {
+  address: {
       "@type": "PostalAddress",
       streetAddress: "202 Main Street",
       addressLocality: "Wasco",
@@ -45,7 +36,6 @@ const orgBase = {
       postalCode: "97065",
       addressCountry: "US",
     },
-  ],
 };
 
 export function orgJsonLd() {

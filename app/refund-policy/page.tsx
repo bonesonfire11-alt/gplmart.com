@@ -70,13 +70,11 @@ export default function RefundPolicyPage() {
 
       <h2>7. Currency of refunds</h2>
       <p>
-        Refunds are issued in the currency you were charged - INR for India purchases, USD elsewhere. Your bank
-        may apply its own conversion rate if your account currency differs.
+        Refunds are issued in US dollars to the original payment method. Your bank may apply its own conversion rate if your account currency differs.
       </p>
 
       <h2>8. Contact</h2>
       <ul>
-        <li>India: Ramanashree Arcade, 18, Mahatma Gandhi Rd, Craig Park Layout, Ashok Nagar, Bengaluru, Karnataka 560001</li>
         <li>USA: 202 Main Street, Wasco, Oregon 97065</li>
       </ul>
       <p>Or through the <a href="/contact">contact page</a>.</p>
