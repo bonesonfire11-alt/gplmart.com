@@ -22,3 +22,4 @@ shopify-theme-lab-main/
 *.zip
 .env*
 _gen-log.txt
+_dev-log.txt
