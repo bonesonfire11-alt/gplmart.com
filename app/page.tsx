@@ -100,7 +100,7 @@ export default function HomePage() {
             <div className="flex flex-col divide-y divide-line lg:border-l lg:border-line lg:pl-8">
               {secondary.map((a) => (
                 <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex gap-4 py-4 first:pt-0 last:pb-0">
-                  <div className="relative hidden aspect-square w-24 shrink-0 overflow-hidden rounded-md border border-line sm:block">
+                  <div className="relative hidden aspect-[1200/630] w-32 shrink-0 overflow-hidden rounded-md border border-line sm:block">
                     <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" fill className="object-cover" unoptimized />
                   </div>
                   <div className="min-w-0">
@@ -188,7 +188,7 @@ export default function HomePage() {
             <div className="grid gap-6 lg:grid-cols-3">
               {openSource.map((a) => (
                 <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex gap-4">
-                  <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-md border border-line">
+                  <div className="relative aspect-[1200/630] w-36 shrink-0 overflow-hidden rounded-md border border-line">
                     <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" fill className="object-cover" unoptimized />
                   </div>
                   <div className="min-w-0">

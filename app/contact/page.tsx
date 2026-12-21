@@ -32,11 +32,7 @@ const topics = [
 
 const addresses = [
   {
-    label: "India (registered)",
-    lines: ["Ramanashree Arcade, 18, Mahatma Gandhi Rd,", "Craig Park Layout, Ashok Nagar,", "Bengaluru, Karnataka 560001"],
-  },
-  {
-    label: "United States (mailing)",
+    label: "United States",
     lines: ["202 Main Street,", "Wasco, Oregon 97065"],
   },
 ];
@@ -46,7 +42,7 @@ export default function ContactPage() {
     <InfoPage title="Contact" description="Reach GPLMart for support, sales or licensing questions.">
       <h2>Fastest: WhatsApp</h2>
       <p>
-        The quickest way to reach us is WhatsApp - we reply during Indian business hours (10am-7pm IST, Mon-Sat).
+        The quickest way to reach us is WhatsApp - we reply within one business day, Monday to Saturday.
         Paying customers get the same channel after checkout, so you already know the number.
       </p>
       {waUrl && (

@@ -75,7 +75,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <Container className="py-8 sm:py-12">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
           {/* ===== Article body column ===== */}
-          <article className="min-w-0 max-w-[720px]">
+          <article className="min-w-0">
             {/* Breadcrumb */}
             <nav className="flex items-center gap-1.5 text-xs text-subtle" aria-label="Breadcrumb">
               <Link href="/" className="transition hover:text-accent">Home</Link>
