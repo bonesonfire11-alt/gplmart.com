@@ -59,7 +59,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       image: absoluteUrl(`/img/authors/${author.slug}.jpg`),
       url: absoluteUrl(`/authors/${author.slug}`),
     },
-    publisher: { "@type": "Organization", name: "GPLMart" },
+    publisher: {
+      "@type": "Organization",
+      name: "GPLMart",
+      logo: { "@type": "ImageObject", url: absoluteUrl("/img/logo.png"), width: 512, height: 449 },
+    },
     image: absoluteUrl(a.coverImage ?? `/img/articles/${a.slug}.svg`),
     mainEntityOfPage: absoluteUrl(`/blog/${a.slug}`),
     articleSection: topic?.name ?? a.topic,

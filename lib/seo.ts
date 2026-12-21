@@ -24,7 +24,12 @@ const orgBase = {
   "@id": absoluteUrl("/#org"),
   name: "GPLMart",
   url: absoluteUrl("/"),
-  logo: absoluteUrl("/logo-gpl.png"),
+  logo: {
+    "@type": "ImageObject",
+    url: absoluteUrl("/img/logo.png"),
+    width: 512,
+    height: 449,
+  },
   description:
     "GPLMart is an independent technology publication for US and international readers - long-form software reviews, AI tool comparisons, ranked roundups and practical guides - plus a store of original digital products.",
   email: "info@gplmart.com",

@@ -1,21 +1,30 @@
+import Image from "next/image";
 import Link from "next/link";
 
-/** Typographic wordmark - editorial publications use type, not mascots. */
+/** The G-lens brandmark: the letter G formed by a magnifying glass - examining products is the publication's job. */
 export function LogoMark({ className = "size-8" }: { className?: string }) {
   return (
-    <span aria-hidden className={`inline-flex items-center justify-center rounded-md bg-accent font-display text-sm font-bold text-white ${className}`}>
-      G
-    </span>
+    <Image
+      src="/img/logo.png"
+      alt=""
+      width={96}
+      height={84}
+      aria-hidden
+      className={`object-contain ${className}`}
+    />
   );
 }
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-baseline gap-px" aria-label="GPLMart home">
-      <span className="font-display text-[1.65rem] font-bold leading-none tracking-tight text-fg">
-        GPL<span className="text-accent">Mart</span>
+    <Link href="/" className="flex items-center gap-2" aria-label="GPLMart home">
+      <Image src="/img/logo.png" alt="" width={96} height={84} priority aria-hidden className="size-8 object-contain" />
+      <span className="flex items-baseline gap-px">
+        <span className="font-display text-[1.65rem] font-bold leading-none tracking-tight text-fg">
+          GPL<span className="text-accent">Mart</span>
+        </span>
+        <span className="font-display text-[1.65rem] font-bold leading-none text-accent">.</span>
       </span>
-      <span className="font-display text-[1.65rem] font-bold leading-none text-accent">.</span>
     </Link>
   );
 }

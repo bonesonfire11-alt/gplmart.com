@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -8,8 +9,11 @@ export function Footer() {
     <footer className="mt-16 bg-[#202124] text-[#bdc1c6]">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.5fr_repeat(5,1fr)]">
         <div>
-          <Link href="/" className="font-display text-2xl font-bold tracking-tight text-[#e8eaed]">
-            GPL<span className="text-[#8ab4f8]">Mart</span>.
+          <Link href="/" className="flex items-center gap-2 font-display text-2xl font-bold tracking-tight text-[#e8eaed]">
+            <Image src="/img/logo.png" alt="" width={96} height={84} aria-hidden className="size-8 object-contain" />
+            <span>
+              GPL<span className="text-[#8ab4f8]">Mart</span>.
+            </span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#9aa0a6]">
             The software buyer&apos;s publication. Independent reviews, comparisons, open-source
