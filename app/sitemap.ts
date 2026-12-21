@@ -31,6 +31,8 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/reviews", priority: 0.8 },
   { path: "/best", priority: 0.8 },
   { path: "/topics", priority: 0.75 },
+  { path: "/trending", priority: 0.8 },
+  { path: "/shopify", priority: 0.7 },
   { path: "/blog", priority: 0.8 },
   { path: "/install", priority: 0.7 },
   { path: "/prompts", priority: 0.7 },

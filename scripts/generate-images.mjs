@@ -114,7 +114,15 @@ async function resolveAuth() {
   return { token: creds.token, account: process.env.CF_ACCOUNT_ID || "551d3e17731b014c17c698dcbe23ea54" };
 }
 
-async function generateImage(prompt, outPath, auth) {
+/** Editorial team portraits - generated once, then skipped (files exist). */
+const AUTHOR_PORTRAITS = [
+  { slug: "marcus-reed", prompt: "Professional editorial headshot portrait of a man in his early 40s, software reviewer, short brown hair, light stubble, wearing a casual dark blue button-down shirt, warm confident slight smile, soft studio lighting, plain neutral warm gray background, photorealistic, sharp focus on eyes, shallow depth of field, magazine quality photography, head and shoulders only" },
+  { slug: "elena-vargas", prompt: "Professional editorial headshot portrait of a latina woman in her early 30s, creative tech writer, dark wavy shoulder-length hair, wearing a black top, confident friendly expression, soft studio lighting, plain neutral warm gray background, photorealistic, sharp focus on eyes, shallow depth of field, magazine quality photography, head and shoulders only" },
+  { slug: "david-okenfor", prompt: "Professional editorial headshot portrait of a Black man in his mid 40s, technology editor, short hair, thin rectangular glasses, wearing a charcoal henley shirt, thoughtful warm expression, soft studio lighting, plain neutral warm gray background, photorealistic, sharp focus on eyes, shallow depth of field, magazine quality photography, head and shoulders only" },
+  { slug: "priya-nandakumar", prompt: "Professional editorial headshot portrait of a South Asian woman in her mid 30s, how-to guides writer, dark hair pulled back, wearing a rust colored blouse, approachable confident smile, soft studio lighting, plain neutral warm gray background, photorealistic, sharp focus on eyes, shallow depth of field, magazine quality photography, head and shoulders only" },
+];
+
+async function generateImage(prompt, outPath, auth, { square = false } = {}) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${auth.account}/ai/run/${MODEL}`, {
@@ -144,11 +152,13 @@ async function generateImage(prompt, outPath, auth) {
         console.error("  no image in response");
         return "fail";
       }
-      // Square source -> wide editorial crop, compressed for the web.
-      await sharp(Buffer.from(b64, "base64"))
-        .resize(1200, 675, { fit: "cover", position: "attention" })
-        .jpeg({ quality: 82 })
-        .toFile(outPath);
+      // Square source -> wide editorial crop (or square for portraits), compressed for the web.
+      const img = sharp(Buffer.from(b64, "base64"));
+      if (square) {
+        await img.resize(512, 512, { fit: "cover", position: "attention" }).jpeg({ quality: 85 }).toFile(outPath);
+      } else {
+        await img.resize(1200, 675, { fit: "cover", position: "attention" }).jpeg({ quality: 82 }).toFile(outPath);
+      }
       return "ok";
     } catch (e) {
       console.error(`  fetch error: ${String(e).slice(0, 120)}`);
@@ -190,6 +200,20 @@ async function main() {
       // Gentle pacing.
       await new Promise((r) => setTimeout(r, 1500));
     }
+  }
+  // Author portraits - one-time generation, run after article images so articles win the daily quota.
+  const authorDir = "public/img/authors";
+  fs.mkdirSync(authorDir, { recursive: true });
+  for (const a of AUTHOR_PORTRAITS) {
+    if (quotaStop) break;
+    const out = path.join(authorDir, `${a.slug}.jpg`);
+    if (!FORCE && fs.existsSync(out)) { skipped++; continue; }
+    console.log(`generating author portrait: ${a.slug}`);
+    const result = await generateImage(a.prompt, out, auth, { square: true });
+    if (result === "ok") { made++; console.log(`  ok - ${out}`); }
+    else if (result === "quota") { quotaStop = true; console.log("  rate limited - free tier resets daily"); }
+    else failed++;
+    await new Promise((r) => setTimeout(r, 1500));
   }
   console.log(`done: ${made} images generated, ${skipped} already existed, ${failed} failed${quotaStop ? " - stopped on rate limit" : ""}`);
 }

@@ -8,6 +8,8 @@ import { getArticles, getArticle, articleTypeLabels, formatArticleDate } from "@
 import { getTopic } from "@/lib/editorial";
 import { getAuthor } from "@/lib/authors";
 import { NewsletterBox } from "@/components/articles/newsletter-box";
+import { InlineText } from "@/components/articles/inline-text";
+import { AuthorAvatar } from "@/components/articles/author-avatar";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -95,9 +97,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
             {/* Byline - the human signal */}
             <div className="mt-6 flex items-center gap-3 border-y border-line py-4">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ink-800 font-display text-sm font-bold text-accent">
-                {author.initials}
-              </span>
+              <AuthorAvatar slug={author.slug} initials={author.initials} name={author.name} size={44} />
               <div>
                 <p className="text-sm font-semibold text-fg">
                   <Link href={`/authors/${author.slug}`} className="transition hover:text-accent">{author.name}</Link>
@@ -176,13 +176,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                       key={j}
                       className="mt-4 text-[1.05rem] leading-[1.75] text-fg/90"
                     >
-                      {p}
+                      <InlineText text={p} />
                     </p>
                   ))}
                   {s.list && s.list.length > 0 && (
                     <ul className="mt-5 space-y-2.5 border-l-2 border-accent/30 pl-5">
                       {s.list.map((li) => (
-                        <li key={li.slice(0, 40)} className="leading-relaxed text-fg/90">{li}</li>
+                        <li key={li.slice(0, 40)} className="leading-relaxed text-fg/90"><InlineText text={li} /></li>
                       ))}
                     </ul>
                   )}
@@ -207,7 +207,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 {a.faq.map((f) => (
                   <div key={f.q}>
                     <p className="font-semibold text-fg">{f.q}</p>
-                    <p className="mt-1.5 leading-relaxed text-muted">{f.a}</p>
+                    <p className="mt-1.5 leading-relaxed text-muted"><InlineText text={f.a} /></p>
                   </div>
                 ))}
               </div>
@@ -221,14 +221,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
             {/* Author bio - human trust signal */}
             <div className="mt-10 flex gap-4 rounded-lg border border-line bg-ink-800/40 p-6">
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-ink-700 font-display text-lg font-bold text-accent">
-                {author.initials}
-              </span>
+              <AuthorAvatar slug={author.slug} initials={author.initials} name={author.name} size={56} />
               <div>
                 <p className="font-display text-base font-bold">
                   <Link href={`/authors/${author.slug}`} className="transition hover:text-accent">{author.name}</Link>
                 </p>
                 <p className="text-xs font-semibold uppercase tracking-wider text-accent">{author.role}</p>
+                <p className="mt-1 text-xs text-subtle">{author.credentials}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{author.bio}</p>
               </div>
             </div>

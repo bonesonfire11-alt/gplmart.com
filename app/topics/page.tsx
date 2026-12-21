@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight, FolderOpen } from "lucide-react";
 import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 import { topics } from "@/lib/editorial";
 import { articlesByTopic } from "@/lib/articles";
@@ -16,24 +15,23 @@ export default function TopicsHub() {
       title="What we cover"
       description="Every category of software and tech we test - pick a topic for guides, reviews, comparisons and ranked roundups."
     >
-      <div className="not-prose mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="not-prose mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {topics.map((t) => {
           const count = articlesByTopic(t.slug).length;
           return (
             <Link
               key={t.slug}
               href={`/topics/${t.slug}`}
-              className="group flex flex-col gap-2 rounded-2xl border border-line bg-ink-900/60 p-6 transition hover:border-accent/50"
+              className="group relative overflow-hidden rounded-xl p-5 text-white transition hover:shadow-card"
+              style={{ background: `linear-gradient(135deg, ${t.color} 0%, ${t.color}dd 100%)` }}
             >
-              <div className="flex items-center justify-between gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
-                  <FolderOpen aria-hidden className="size-5" />
-                </span>
-                <ArrowRight aria-hidden className="size-5 text-subtle transition group-hover:translate-x-1 group-hover:text-accent" />
-              </div>
-              <h2 className="font-display text-lg font-semibold transition group-hover:text-accent">{t.name}</h2>
-              <p className="text-sm text-muted">{t.description}</p>
-              <p className="text-xs text-subtle">{count > 0 ? `${count} ${count === 1 ? "article" : "articles"}` : "Coverage in progress"}</p>
+              <span className="pointer-events-none absolute -right-6 -top-10 size-32 rounded-full bg-white/10" />
+              <span className="pointer-events-none absolute -bottom-12 -left-4 size-28 rounded-full bg-black/10" />
+              <h2 className="relative font-display text-lg font-bold leading-snug">{t.name}</h2>
+              <p className="relative mt-1.5 text-sm leading-relaxed text-white/85 line-clamp-2">{t.description}</p>
+              <p className="relative mt-3 text-xs font-bold uppercase tracking-wider text-white/70 transition group-hover:text-white">
+                {count > 0 ? `${count} article${count === 1 ? "" : "s"}` : "Coming soon"} <span className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
+              </p>
             </Link>
           );
         })}

@@ -38,10 +38,17 @@ export const footerLinks = {
   Resources: [
     { href: "/access", label: "My downloads" },
     { href: "/tools/subscription-calculator", label: "Subscription calculator" },
-    { href: "/tools/liquid-check", label: "Free Liquid checker" },
+    { href: "/search", label: "Search articles" },
     { href: "/prompts", label: "Free prompts" },
     { href: "/cart", label: "Cart" },
     { href: "/dashboard", label: "Dashboard" },
+  ],
+  "Shopify tools": [
+    { href: "/shopify", label: "All Shopify tools" },
+    { href: "/snippets", label: "Liquid snippets" },
+    { href: "/playground", label: "Liquid playground" },
+    { href: "/packs", label: "Snippet packs" },
+    { href: "/tools/liquid-check", label: "Liquid checker" },
   ],
   Policies: [
     { href: "/licensing", label: "Licensing" },

@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/container";
 import { authors } from "@/lib/authors";
 import { getArticles } from "@/lib/articles";
 import { infoMetadata } from "@/components/ui/info-page";
+import { AuthorAvatar } from "@/components/articles/author-avatar";
 
 export const metadata = infoMetadata(
   "Our Authors - The GPLMart Editorial Team",
@@ -32,14 +33,13 @@ export default function AuthorsIndex() {
               href={`/authors/${author.slug}`}
               className="group flex gap-5 rounded-lg border border-line bg-white p-6 transition hover:border-accent/60"
             >
-              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-ink-800 font-display text-lg font-bold text-accent">
-                {author.initials}
-              </span>
+              <AuthorAvatar slug={author.slug} initials={author.initials} name={author.name} size={64} />
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-accent">{author.role}</p>
                 <h2 className="mt-1 font-display text-xl font-bold tracking-tight transition group-hover:text-accent">
                   {author.name}
                 </h2>
+                <p className="mt-1 text-xs text-subtle">{author.credentials}</p>
                 <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{author.bio}</p>
                 <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-subtle">
                   {count} article{count === 1 ? "" : "s"}

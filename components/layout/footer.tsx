@@ -6,7 +6,7 @@ import { footerLinks, mainNav } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="mt-16 bg-[#202124] text-[#bdc1c6]">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.5fr_repeat(4,1fr)]">
+      <Container className="grid gap-10 py-14 md:grid-cols-[1.5fr_repeat(5,1fr)]">
         <div>
           <Link href="/" className="font-display text-2xl font-bold tracking-tight text-[#e8eaed]">
             GPL<span className="text-[#8ab4f8]">Mart</span>.

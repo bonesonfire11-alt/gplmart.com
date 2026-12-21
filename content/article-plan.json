@@ -165,7 +165,7 @@
     "slug": "offline-first-apps-that-work-when-the-internet-does-not",
     "topic": "mobile-apps",
     "type": "roundup",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle",
     "seed": "offline first apps work without internet",
     "angle": "Apps that keep working without internet: notes, maps, password managers, documents, music - tested offline behavior (what actually syncs back, what silently fails), ranked picks for travel, outages and low-signal life."
@@ -1737,5 +1737,113 @@
       "https://www.wsj.com/tech/cybersecurity/cyberattacks-affect-nearly-40-state-unemployment-offices-6566163f",
       "https://www.wmtw.com/article/maine-dept-of-labor-releases-unemployment-benefit-payments-following-cybersecurity-incident/74750584"
     ]
+  },
+  {
+    "slug": "expressvpn-review-2026",
+    "type": "review",
+    "topic": "vpn-privacy",
+    "seed": "ExpressVPN review",
+    "angle": "A no-nonsense review of ExpressVPN at $8.32/month on the annual plan - the most expensive mainstream VPN. Test speeds, streaming unblocking, the post-Kape ownership question, and answer the only question that matters: is it worth double what Surfshark costs?",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "notion-review-2026",
+    "type": "review",
+    "topic": "office-productivity",
+    "seed": "Notion review",
+    "angle": "Review Notion as it actually is for a solo user and small team - the blank-page problem, the database learning curve, offline mode weaknesses, the AI add-on cost. Who it is perfect for and who should run away.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "grammarly-premium-review",
+    "type": "review",
+    "topic": "office-productivity",
+    "seed": "Grammarly Premium review",
+    "angle": "Test Grammarly Premium at $12/month against the free version and against just using ChatGPT or Claude for editing. Where it genuinely catches things AI misses, where it nags, and whether the premium tier pays for itself for non-native speakers and professionals.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "bitdefender-total-security-review",
+    "type": "review",
+    "topic": "security",
+    "seed": "Bitdefender Total Security review",
+    "angle": "Review Bitdefender Total Security - consistently top-rated in independent lab tests, yet cheap on sale. Cover real-world performance impact, the VPN inclusion limits, renewal pricing jumps, and whether it beats Windows Defender enough to matter.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "surfshark-review-2026",
+    "type": "review",
+    "topic": "vpn-privacy",
+    "seed": "Surfshark review",
+    "angle": "Review Surfshark at under $2/month on long plans - unlimited devices is the killer feature. Test speeds, streaming reliability, the Netherlands jurisdiction question post-merger with Nord, and the aggressive renewal pricing buyers must know about.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "malwarebytes-premium-review",
+    "type": "review",
+    "topic": "security",
+    "seed": "Malwarebytes Premium review",
+    "angle": "Review Malwarebytes Premium - the cleanup tool everyone knows, but as a full-time antivirus replacement? Test real-time protection, ransomware layer, what it misses versus full suites, and who should run it alongside Defender instead of replacing anything.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "adobe-creative-cloud-review",
+    "type": "review",
+    "topic": "video-creativity",
+    "seed": "Adobe Creative Cloud review",
+    "angle": "The honest Adobe Creative Cloud review at $60+/month - industry standard power versus subscription fatigue, the cancellation-fee controversy, the terms-of-service scandal, and exactly who is locked in versus who can leave for Affinity or DaVinci.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "kaspersky-plus-review",
+    "type": "review",
+    "topic": "security",
+    "seed": "Kaspersky review",
+    "angle": "Review Kaspersky honestly - technically one of the best detection engines ever made, but banned on US government devices and pulled from US sale. Cover what actually happened, the transparency reports, and whether non-US buyers should care.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "protonvpn-review-2026",
+    "type": "review",
+    "topic": "vpn-privacy",
+    "seed": "ProtonVPN review",
+    "angle": "Review ProtonVPN - Swiss jurisdiction, open-source apps, the best free tier in the business. Test the paid tier speeds, Secure Core architecture, streaming support, and whether privacy purists should pay or just use the free plan.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "namecheap-vs-cloudflare-domains",
+    "type": "comparison",
+    "topic": "hosting-web",
+    "seed": "Namecheap vs Cloudflare for domains",
+    "angle": "Compare Namecheap versus Cloudflare for domain registration and DNS - Cloudflare sells at cost with no markup while Namecheap has aggressive first-year pricing but higher renewals. Cover DNS speed, privacy, transfer lock-in tricks, and the total 5-year cost of a .com on each.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "1password-review-2026",
+    "type": "review",
+    "topic": "security",
+    "seed": "1Password review",
+    "angle": "Review 1Password at $2.99/month - no free tier anymore. Test the apps, passkey support, family sharing, the secret key model, and whether it justifies paying when Bitwarden is nearly free and Apple Passwords is built in.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "expressvpn-vs-nordvpn",
+    "type": "comparison",
+    "topic": "vpn-privacy",
+    "seed": "ExpressVPN vs NordVPN",
+    "angle": "The two most expensive mainstream VPNs head to head - speeds tested on the same connection, streaming unblocking reliability, audits and ownership history, app quality, and the blunt verdict on which one deserves the premium price.",
+    "priority": "standard",
+    "status": "pending"
   }
 ]

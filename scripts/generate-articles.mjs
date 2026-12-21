@@ -281,8 +281,12 @@ async function gatherSources(item) {
   return texts.map((txt, i) => "SOURCE " + (i + 1) + ":\n" + txt).join("\n\n").slice(0, 6000);
 }
 
-function buildPrompt(item, sources = "") {
+function buildPrompt(item, sources = "", linkCatalog = []) {
   const year = new Date().getFullYear();
+  const linkLines = linkCatalog
+    .slice(0, 45)
+    .map((l) => `- [${l.title}](/blog/${l.slug})`)
+    .join("\n");
   return `You are a senior staff writer at a major technology publication (think PCMag, The Verge, Tom's Guide). Write a complete, long-form article for a US/international audience. The current year is ${year} - if you mention a year in the title or body, use ${year} (never 2024 or 2025).
 
 TOPIC SEED: "${item.seed}"
@@ -292,6 +296,11 @@ ${TYPE_INSTRUCTIONS[item.type] || TYPE_INSTRUCTIONS.guide}
 ${sources ? `
 VERIFIED RESEARCH MATERIAL (from live coverage of this story - use it for facts, chronology, names and numbers. NEVER copy sentences or phrases from it - synthesize everything in your own words; verbatim overlap is checked and rejected):
 ${sources}
+` : ""}
+${linkLines ? `
+INTERNAL LINKING (required): weave 3-5 inline links to our existing articles into the body paragraphs, exactly where a reader would naturally want them. Use markdown format: [descriptive anchor text](/blog/slug). Anchor text must be natural descriptive phrases (never "click here" or the bare article title). Only link where genuinely relevant to the sentence - do not force them. NEVER link to an article not in this list, never invent URLs, never use external links. Distribute links across different sections, maximum one per paragraph.
+OUR PUBLISHED ARTICLES (link only to these exact slugs):
+${linkLines}
 ` : ""}
 
 STRICT REQUIREMENTS:
@@ -330,20 +339,44 @@ OUTPUT STRICT JSON (no markdown fences, no commentary):
 Sections need exactly 8 entries, each with exactly 3 substantial paragraphs. FAQ needs 4-6 entries. Output ONLY the JSON object.`;
 }
 
-async function generateOne(item) {
+/**
+ * Sanitize inline links: keep only internal links that resolve to a real
+ * published article slug or a real site path; convert everything else to
+ * plain text. Prevents hallucinated URLs from ever reaching readers.
+ */
+function sanitizeLinks(data, validSlugs) {
+  const fix = (text) =>
+    typeof text === "string"
+      ? text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, anchor, url) => {
+          const m = url.match(/^\/blog\/([a-z0-9-]+)\/?$/);
+          if (m && validSlugs.has(m[1])) return match;
+          if (/^\/(topics|products|trending|tools|best|reviews|compare)(\/[a-z0-9-]+)?\/?$/.test(url)) return match;
+          return anchor;
+        })
+      : text;
+  for (const s of data.sections || []) {
+    s.paras = (s.paras || []).map(fix);
+    if (Array.isArray(s.list)) s.list = s.list.map(fix);
+  }
+  for (const f of data.faq || []) f.a = fix(f.a);
+  return data;
+}
+
+async function generateOne(item, linkCatalog = []) {
   let lastProblems = [];
+  const validSlugs = new Set(linkCatalog.map((l) => l.slug));
   const sources = item.sourceUrls?.length ? await gatherSources(item) : "";
   if (sources) console.log("  research: gathered " + sources.length + " chars of source material");
   for (let attempt = 0; attempt < 2; attempt++) {
     const prompt =
       attempt === 0
-        ? buildPrompt(item, sources)
-        : buildPrompt(item, sources) +
+        ? buildPrompt(item, sources, linkCatalog)
+        : buildPrompt(item, sources, linkCatalog) +
           `\n\nPREVIOUS ATTEMPT FAILED VALIDATION: ${lastProblems.join("; ")}. Fix ALL of these problems. If too short, expand every section substantially with more specific detail, examples and analysis.`;
     try {
       const raw = await llm(prompt, { maxTokens: 24000 });
       const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
-      const data = JSON.parse(cleaned);
+      const data = sanitizeLinks(JSON.parse(cleaned), validSlugs);
       const problems = validateArticle(data, item, sources);
       if (problems.length === 0) return data;
       lastProblems = problems;
@@ -440,7 +473,22 @@ async function main() {
   for (let idx = 0; idx < picked.length; idx++) {
     const item = picked[idx];
     console.log(`generating: ${item.slug} [${item.topic}/${item.type}]`);
-    const data = await generateOne(item);
+    // Link catalog: every article already on disk (grows as this run writes),
+    // excluding the item being generated so it never links to itself.
+    const linkCatalog = fs
+      .readdirSync(OUT_DIR)
+      .filter((f) => f.endsWith(".json") && f !== `${item.slug}.json`)
+      .map((f) => {
+        try {
+          const a = JSON.parse(fs.readFileSync(path.join(OUT_DIR, f), "utf8"));
+          return { slug: a.slug, title: a.title };
+        } catch {
+          return null;
+        }
+      })
+      .filter((l) => l && l.slug && l.title)
+      .sort(() => 0.5 - Math.random());
+    const data = await generateOne(item, linkCatalog);
     if (!data) {
       report.failed.push(item.slug);
       continue;

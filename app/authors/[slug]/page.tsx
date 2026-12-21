@@ -6,6 +6,7 @@ import { ArticleCard } from "@/components/articles/article-hub";
 import { authors, getAuthor } from "@/lib/authors";
 import { getArticles } from "@/lib/articles";
 import { articleTypeLabels } from "@/lib/articles";
+import { AuthorAvatar } from "@/components/articles/author-avatar";
 
 export const dynamic = "force-dynamic";
 
@@ -40,12 +41,11 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
       </nav>
 
       <header className="mt-6 flex flex-col gap-5 border-b border-line pb-8 sm:flex-row sm:items-center">
-        <span className="flex size-20 shrink-0 items-center justify-center rounded-full bg-ink-800 font-display text-2xl font-bold text-accent">
-          {author.initials}
-        </span>
+        <AuthorAvatar slug={author.slug} initials={author.initials} name={author.name} size={80} />
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-accent">{author.role}</p>
           <h1 className="mt-1 font-display text-3xl font-bold tracking-tight sm:text-4xl">{author.name}</h1>
+          <p className="mt-1.5 text-xs font-semibold text-subtle">{author.credentials}</p>
           <p className="mt-3 max-w-2xl leading-relaxed text-muted">{author.bio}</p>
           <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-subtle">
             {articles.length} article{articles.length === 1 ? "" : "s"} published

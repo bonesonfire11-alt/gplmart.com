@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-21T09:27:25.630Z",
+  "date": "2026-12-21T10:17:31.595Z",
   "generated": 1,
   "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "cybersecurity-state-unemployment-systems",
-        "words": 2361,
-        "type": "news"
+        "slug": "offline-first-apps-that-work-when-the-internet-does-not",
+        "words": 2151,
+        "type": "roundup"
       }
     ],
     "failed": []

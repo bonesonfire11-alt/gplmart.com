@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Star, TrendingUp, Telescope } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { getArticles, articleTypeLabels, formatArticleDate, type Article } from "@/lib/articles";
+import { getArticles, articleTypeLabels, formatArticleDate, timeAgo, type Article } from "@/lib/articles";
 import { topics, getTopic } from "@/lib/editorial";
 import { getAuthor } from "@/lib/authors";
 import { getCatalog } from "@/lib/products";
@@ -39,6 +39,10 @@ function Byline({ a, className = "" }: { a: Article; className?: string }) {
     </p>
   );
 }
+
+// Rendered per request - trending timestamps and fresh articles stay accurate
+// between the three daily content deploys.
+export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   const jsonLd = jsonLdPayload(faqJsonLd(faqs));
@@ -141,11 +145,16 @@ export default function HomePage() {
                   <div className="flex items-start gap-3">
                     <span className="font-display text-4xl font-bold leading-none text-accent/40">{i + 1}</span>
                     <div className="min-w-0">
-                      {a.trendTraffic && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
-                          <TrendingUp aria-hidden className="size-2.5" /> {a.trendTraffic} searches
+                      <span className="flex flex-wrap items-center gap-1.5">
+                        {a.trendTraffic && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
+                            <TrendingUp aria-hidden className="size-2.5" /> {a.trendTraffic} searches
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1 rounded-full bg-ink-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-subtle">
+                          {timeAgo(a.publishedAt)}
                         </span>
-                      )}
+                      </span>
                       <h3 className="mt-1.5 font-display text-base font-bold leading-snug transition group-hover:text-accent line-clamp-3">{a.title}</h3>
                       <Byline a={a} className="mt-1.5" />
                     </div>

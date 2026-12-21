@@ -77,6 +77,17 @@ export default function ProductsPage() {
   const ebooks = items.filter((p) => p.category === "ebook");
   const code = items.filter((p) => p.category !== "skill-pack" && p.category !== "ebook");
   const countFor = (key: string) => (key === "code" ? code.length : items.filter((p) => p.category === key).length);
+  // Flagship picks surface first - the highest-value bundles plus strong sellers
+  // across categories, so buyers see products before navigation.
+  const featuredSlugs = [
+    "digital-product-empire-bundle",
+    "shopify-store-in-a-box",
+    "shopify-liquid-code-bundle",
+    "etsy-dropshipping-business-toolkit",
+    "real-estate-agent-toolkit",
+    "ecom-profit-pricing-system",
+  ];
+  const featured = featuredSlugs.map((s) => items.find((p) => p.slug === s)).filter((p): p is ProductItem => Boolean(p));
 
   return (
     <>
@@ -93,7 +104,21 @@ export default function ProductsPage() {
           </p>
         ) : (
           <>
-            <div className="grid gap-4 sm:grid-cols-3">
+            {featured.length > 0 && (
+              <section>
+                <div className="mb-5 flex items-end justify-between gap-4">
+                  <div>
+                    <h2 className="font-display text-2xl font-semibold">Featured picks</h2>
+                    <p className="mt-1 text-sm text-muted">The bundles and systems buyers start with - complete kits, instant download.</p>
+                  </div>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {featured.map((p) => <ProductCard key={p.slug} p={p} />)}
+                </div>
+              </section>
+            )}
+
+            <div className="mt-12 grid gap-4 sm:grid-cols-3">
               {categories.map((c) => {
                 const Icon = c.icon;
                 const count = countFor(c.key);

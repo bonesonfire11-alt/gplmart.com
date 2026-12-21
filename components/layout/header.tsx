@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
 import { mainNav, siteConfig } from "@/lib/site";
 import { CartIcon } from "@/components/cart/cart-icon";
+import { SearchBox } from "@/components/layout/search-box";
 import { MobileNav } from "./mobile-nav";
 
 export function AnnouncementBar() {
@@ -44,6 +45,7 @@ export function Header() {
             </ul>
           </nav>
           <div className="flex items-center gap-2">
+            <SearchBox />
             <CartIcon />
             <MobileNav />
           </div>
