@@ -206,18 +206,21 @@ export default function HomePage() {
             </div>
             <div className="grid gap-6 lg:grid-cols-3">
               {reviews.map((a) => (
-                <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex flex-col rounded-lg border border-line bg-ink-900 p-5 transition hover:border-accent/50">
-                  <div className="flex items-center justify-between gap-3">
-                    <Eyebrow>{articleTypeLabels[a.type]}</Eyebrow>
+                <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex flex-col overflow-hidden rounded-lg border border-line bg-ink-900 transition hover:border-accent/50">
+                  <div className="relative aspect-[1200/630] w-full overflow-hidden border-b border-line">
+                    <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
                     {typeof a.rating === "number" && (
-                      <span className="inline-flex items-center gap-1 text-sm font-bold text-accent">
-                        <Star aria-hidden className="size-3.5 fill-accent" /> {a.rating.toFixed(1)}
+                      <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-sm font-bold text-ink-950 shadow-sm">
+                        <Star aria-hidden className="size-3.5 fill-accent text-accent" /> {a.rating.toFixed(1)}
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-2 font-display text-xl font-bold leading-snug transition group-hover:text-accent">{a.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">{a.excerpt}</p>
-                  <Byline a={a} className="mt-auto pt-4" />
+                  <div className="flex flex-1 flex-col p-5">
+                    <Eyebrow>{articleTypeLabels[a.type]}</Eyebrow>
+                    <h3 className="mt-2 font-display text-xl font-bold leading-snug transition group-hover:text-accent">{a.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">{a.excerpt}</p>
+                    <Byline a={a} className="mt-auto pt-4" />
+                  </div>
                 </Link>
               ))}
             </div>

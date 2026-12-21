@@ -39,6 +39,7 @@ export const footerLinks = {
     { href: "/access", label: "My downloads" },
     { href: "/tools/subscription-calculator", label: "Subscription calculator" },
     { href: "/search", label: "Search articles" },
+    { href: "/feed.xml", label: "RSS feed" },
     { href: "/prompts", label: "Free prompts" },
     { href: "/cart", label: "Cart" },
     { href: "/dashboard", label: "Dashboard" },

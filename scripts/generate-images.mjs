@@ -139,17 +139,32 @@ function refreshWrangler() {
   }
 }
 
-async function resolveAuth() {
+/**
+ * Auth chain: primary account first, secondary as quota fallback, wrangler
+ * OAuth last (local dev on the original account). When one account exhausts
+ * its daily free neurons, generation continues on the next seamlessly.
+ */
+async function resolveAuthChain() {
+  const chain = [];
   if (process.env.CF_API_TOKEN && process.env.CF_ACCOUNT_ID) {
-    return { token: process.env.CF_API_TOKEN, account: process.env.CF_ACCOUNT_ID };
+    chain.push({ token: process.env.CF_API_TOKEN, account: process.env.CF_ACCOUNT_ID, label: "primary" });
+  }
+  if (process.env.CF_API_TOKEN_2 && process.env.CF_ACCOUNT_ID_2) {
+    chain.push({ token: process.env.CF_API_TOKEN_2, account: process.env.CF_ACCOUNT_ID_2, label: "secondary" });
   }
   let creds = readWranglerToken();
   if (creds?.expired) {
     console.log("wrangler token expired - refreshing...");
     if (refreshWrangler()) creds = readWranglerToken();
   }
-  if (!creds) return null;
-  return { token: creds.token, account: process.env.CF_ACCOUNT_ID || "551d3e17731b014c17c698dcbe23ea54" };
+  if (creds) {
+    const account = process.env.CF_ACCOUNT_ID_FALLBACK || "551d3e17731b014c17c698dcbe23ea54";
+    // Skip wrangler auth if it is the same account as an env token already in the chain.
+    if (!chain.some((c) => c.account === account)) {
+      chain.push({ token: creds.token, account, label: "wrangler-fallback", wrangler: true });
+    }
+  }
+  return chain;
 }
 
 /** Editorial team portraits - generated once, then skipped (files exist). */
@@ -170,12 +185,12 @@ async function generateImage(prompt, outPath, auth, { square = false } = {}) {
         signal: AbortSignal.timeout(180_000),
       });
       if (res.status === 401 || res.status === 403) {
-        if (attempt === 0 && refreshWrangler()) {
+        if (auth.wrangler && attempt === 0 && refreshWrangler()) {
           const creds = readWranglerToken();
           if (creds) auth.token = creds.token;
           continue;
         }
-        console.error("  auth rejected - check CF_API_TOKEN or run: npx wrangler login");
+        console.error(`  auth rejected on ${auth.label || "account"} - check token permissions`);
         return "auth";
       }
       if (!res.ok) {
@@ -206,12 +221,39 @@ async function generateImage(prompt, outPath, auth, { square = false } = {}) {
   return "fail";
 }
 
+/**
+ * Failover generation: walk the auth chain, advancing past accounts that hit
+ * their daily quota. The chain position persists across images, so once the
+ * primary exhausts, the rest of the run goes straight to the fallback.
+ */
+function makeFailover(chain) {
+  let pos = 0;
+  return async function generate(prompt, outPath, opts) {
+    while (pos < chain.length) {
+      const result = await generateImage(prompt, outPath, chain[pos], opts);
+      if (result === "quota") {
+        console.log(`  quota exhausted on ${chain[pos].label} - failing over to next account`);
+        pos++;
+        continue;
+      }
+      if (result === "auth") {
+        pos++;
+        continue;
+      }
+      return result;
+    }
+    return "quota";
+  };
+}
+
 async function main() {
-  const auth = await resolveAuth();
-  if (!auth) {
+  const chain = await resolveAuthChain();
+  if (!chain.length) {
     console.log("No Cloudflare auth found - set CF_API_TOKEN + CF_ACCOUNT_ID or run: npx wrangler login");
     return;
   }
+  console.log(`auth chain: ${chain.map((c) => c.label).join(" -> ")}`);
+  const generate = makeFailover(chain);
   fs.mkdirSync(IMG_DIR, { recursive: true });
   const files = fs.readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".json"));
   let made = 0, skipped = 0, failed = 0, quotaStop = false;
@@ -231,9 +273,9 @@ async function main() {
     for (const job of jobs) {
       if (!FORCE && fs.existsSync(job.out)) { skipped++; continue; }
       console.log(`generating ${job.label}: ${article.slug}`);
-      const result = await generateImage(job.prompt, job.out, auth);
+      const result = await generate(job.prompt, job.out);
       if (result === "ok") { made++; console.log(`  ok - ${job.out}`); }
-      else if (result === "quota") { quotaStop = true; console.log("  rate limited - free tier resets daily"); break; }
+      else if (result === "quota") { quotaStop = true; console.log("  all accounts quota-exhausted - free tiers reset daily"); break; }
       else failed++;
       // Gentle pacing.
       await new Promise((r) => setTimeout(r, 1500));
@@ -247,9 +289,9 @@ async function main() {
     const out = path.join(authorDir, `${a.slug}.jpg`);
     if (!FORCE && fs.existsSync(out)) { skipped++; continue; }
     console.log(`generating author portrait: ${a.slug}`);
-    const result = await generateImage(a.prompt, out, auth, { square: true });
+    const result = await generate(a.prompt, out, { square: true });
     if (result === "ok") { made++; console.log(`  ok - ${out}`); }
-    else if (result === "quota") { quotaStop = true; console.log("  rate limited - free tier resets daily"); }
+    else if (result === "quota") { quotaStop = true; console.log("  all accounts quota-exhausted - free tiers reset daily"); }
     else failed++;
     await new Promise((r) => setTimeout(r, 1500));
   }

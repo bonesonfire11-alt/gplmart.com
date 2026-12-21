@@ -11,6 +11,7 @@ import { NewsletterBox } from "@/components/articles/newsletter-box";
 import { InlineText } from "@/components/articles/inline-text";
 import { AuthorAvatar } from "@/components/articles/author-avatar";
 import { ShareLinks } from "@/components/articles/share-links";
+import { ReadingProgress } from "@/components/articles/reading-progress";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -51,7 +52,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     description: a.excerpt,
     datePublished: a.publishedAt,
     dateModified: a.publishedAt,
-    author: { "@type": "Person", name: author.name, jobTitle: author.role },
+    author: {
+      "@type": "Person",
+      name: author.name,
+      jobTitle: author.role,
+      image: absoluteUrl(`/img/authors/${author.slug}.jpg`),
+      url: absoluteUrl(`/authors/${author.slug}`),
+    },
     publisher: { "@type": "Organization", name: "GPLMart" },
     image: absoluteUrl(a.coverImage ?? `/img/articles/${a.slug}.svg`),
     mainEntityOfPage: absoluteUrl(`/blog/${a.slug}`),
@@ -72,6 +79,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <ReadingProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
@@ -214,6 +222,27 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 </table>
               </div>
             )}
+
+            {/* Mobile table of contents - the sidebar TOC is desktop-only */}
+            <details className="mt-8 rounded-lg border border-line bg-ink-900 lg:hidden">
+              <summary className="cursor-pointer px-5 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-subtle transition hover:text-accent">
+                In this article
+              </summary>
+              <ul className="space-y-1 border-t border-line px-5 py-4">
+                {a.sections.slice(0, 8).map((s, i) => (
+                  <li key={s.h}>
+                    <a href={`#section-${i}`} className="block border-l-2 border-line py-1 pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
+                      {s.h}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href="#faq" className="block border-l-2 border-line py-1 pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
+                    FAQ
+                  </a>
+                </li>
+              </ul>
+            </details>
 
             {/* Body */}
             <div className="mt-10 space-y-10">

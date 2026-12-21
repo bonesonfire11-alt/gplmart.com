@@ -473,6 +473,7 @@ async function main() {
   fs.mkdirSync(IMG_DIR, { recursive: true });
 
   const now = Date.now();
+  let jitterCursor = 0;
   const report = { generated: [], failed: [] };
   for (let idx = 0; idx < picked.length; idx++) {
     const item = picked[idx];
@@ -497,8 +498,11 @@ async function main() {
       report.failed.push(item.slug);
       continue;
     }
-    // Stagger publish times ~75 minutes apart starting from now.
-    const publishedAt = new Date(now + idx * 75 * 60_000).toISOString();
+    // Stagger publish times with organic jitter (cumulative 35-95 min gaps) so
+    // the feed reads as a human editorial rhythm, not a batch job.
+    if (idx === 0) jitterCursor = 0;
+    else jitterCursor += 35 + Math.floor(Math.random() * 61);
+    const publishedAt = new Date(now + jitterCursor * 60_000).toISOString();
     const article = {
       slug: item.slug,
       type: item.type,
