@@ -1,33 +1,35 @@
 {
-  "date": "2026-12-21T06:56:35.393Z",
-  "generated": 3,
-  "failed": [
-    "chatgpt-plus-review-worth-20-dollars",
-    "nordvpn-review-tested-speed-streaming-privacy",
-    "bitdefender-total-security-review"
-  ],
+  "date": "2026-12-21T07:43:52.885Z",
+  "generated": 5,
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "midjourney-review-is-it-still-the-best",
-        "words": 2427,
-        "type": "review"
+        "slug": "the-subscription-audit-find-and-cancel-everything-you-pay-for",
+        "words": 2175,
+        "type": "guide"
       },
       {
-        "slug": "microsoft-365-vs-office-2024-which-to-buy",
-        "words": 2149,
+        "slug": "microsoft-365-subscription-escape-free-and-one-time-options",
+        "words": 2675,
+        "type": "guide"
+      },
+      {
+        "slug": "adobe-subscription-escape-plan-what-i-use-instead",
+        "words": 2588,
+        "type": "guide"
+      },
+      {
+        "slug": "the-rotation-method-one-streaming-service-at-a-time",
+        "words": 2935,
+        "type": "guide"
+      },
+      {
+        "slug": "local-ai-vs-cloud-ai-what-you-actually-gain-and-lose",
+        "words": 2071,
         "type": "comparison"
-      },
-      {
-        "slug": "hostinger-review-honest-look-cheap-hosting",
-        "words": 2474,
-        "type": "review"
       }
     ],
-    "failed": [
-      "chatgpt-plus-review-worth-20-dollars",
-      "nordvpn-review-tested-speed-streaming-privacy",
-      "bitdefender-total-security-review"
-    ]
+    "failed": []
   }
 }

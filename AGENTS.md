@@ -55,3 +55,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Article generation pipeline (critical knowledge)
+
+- `content/article-plan.json` items MUST have `seed` (human-readable topic) and `angle` (coverage instructions) — the Gemini prompt is built from these, NOT the slug. Items missing them generate off-topic freelance content. Never add seeds without both fields.
+- `priority: "unique-angle"` items generate first — the differentiation lane.
+- Generation: `ARTICLES_PER_RUN=5 node --env-file=.env.local scripts/generate-articles.mjs` (the `--env-file` is required locally).
+- Images: `node --env-file=.env.local scripts/generate-images.mjs` — needs a billing-enabled Gemini key (free tier has ZERO image quota). Articles fall back to SVG covers when no `-cover.jpg` exists.
+- Banned-phrase validation rejects ~40% of first attempts; failures retry next run automatically.

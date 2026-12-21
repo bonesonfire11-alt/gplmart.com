@@ -21,309 +21,397 @@
     "slug": "the-subscription-audit-find-and-cancel-everything-you-pay-for",
     "topic": "tech-guides",
     "type": "guide",
-    "status": "pending",
-    "priority": "unique-angle"
+    "status": "done",
+    "priority": "unique-angle",
+    "seed": "subscription audit find and cancel everything",
+    "angle": "Step-by-step audit process: find every recurring charge across bank statements, app stores, PayPal and email receipts; the forgotten-subscription patterns; how to cancel the services that make it deliberately hard; the twice-a-year audit habit."
   },
   {
     "slug": "i-tracked-every-subscription-i-pay-for-a-year-of-fat-trimmed",
     "topic": "tech-guides",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "tracking subscriptions what i cut",
+    "angle": "First-person experiment: one year of tracking every subscription, what the total actually was, what got cut and what survived and why, the psychological tricks that kept me paying, honest numbers throughout."
   },
   {
     "slug": "lifetime-deals-vs-subscriptions-when-the-math-actually-works",
     "topic": "office-productivity",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "lifetime deals vs subscriptions math",
+    "angle": "When lifetime deals beat subscriptions: break-even math with real examples, the risks (abandoned products, shuttered companies), which categories are safe for lifetime deals and which never are, how to evaluate an LTD before buying."
   },
   {
     "slug": "adobe-subscription-escape-plan-what-i-use-instead",
     "topic": "video-creativity",
     "type": "guide",
-    "status": "pending",
-    "priority": "unique-angle"
+    "status": "done",
+    "priority": "unique-angle",
+    "seed": "adobe subscription alternatives escape",
+    "angle": "Replacing Creative Cloud piece by piece: what I actually use instead of Photoshop, Premiere, Illustrator and Acrobat - Affinity, DaVinci, open-source options - with honest gaps, transition friction, file compatibility reality, and exact savings math at official prices."
   },
   {
     "slug": "microsoft-365-subscription-escape-free-and-one-time-options",
     "topic": "office-productivity",
     "type": "guide",
-    "status": "pending",
-    "priority": "unique-angle"
+    "status": "done",
+    "priority": "unique-angle",
+    "seed": "microsoft 365 alternatives escape subscription",
+    "angle": "Every realistic way out of the Microsoft 365 subscription: Office Home one-time purchase, LibreOffice, Google Workspace free tier, Apple iWork - with file-format compatibility reality, what breaks, and who should just keep paying."
   },
   {
     "slug": "cancel-anything-the-dark-patterns-that-make-it-hard",
     "topic": "tech-guides",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "subscription cancellation dark patterns",
+    "angle": "How companies make cancelling deliberately hard: the named dark patterns (roach motel, confirmshaming, forced phone calls), which major services use which tricks, how to cancel efficiently anyway, and your legal rights including FTC click-to-cancel rules."
   },
   {
     "slug": "one-time-payment-software-that-replaces-subscriptions",
     "topic": "office-productivity",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "one time payment software buy once",
+    "angle": "The best software you can still buy once instead of renting: ranked picks across categories (office, photo, video, passwords, backup) with exact prices, update-policy honesty, and what you give up versus the subscription version."
   },
   {
     "slug": "streaming-bundle-math-when-bundles-save-and-when-they-trap",
     "topic": "streaming-entertainment",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "streaming bundles worth it math",
+    "angle": "When streaming bundles actually save money: Disney/Max/Hulu bundle math, carrier-bundled perks, annual vs monthly break-evens, and the trap cases where bundles make you pay for services you never open."
   },
   {
     "slug": "the-rotation-method-one-streaming-service-at-a-time",
     "topic": "streaming-entertainment",
     "type": "guide",
-    "status": "pending",
-    "priority": "unique-angle"
+    "status": "done",
+    "priority": "unique-angle",
+    "seed": "streaming rotation method save money",
+    "angle": "The rotation method explained: subscribe to one service at a time, binge, cancel, rotate. Monthly calendar strategy, how pause/cancel rules actually work per service, what you lose (live sports, simultaneous releases), realistic savings math."
   },
   {
     "slug": "run-ai-on-your-own-computer-the-complete-beginner-setup",
     "topic": "ai-tools",
     "type": "guide",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "run ai locally own computer beginner",
+    "angle": "Complete beginner setup for local AI: hardware reality (VRAM, what a GPU you need), installing Ollama or LM Studio step by step, picking models that match your machine, what local AI can and cannot do versus ChatGPT, honest performance expectations."
   },
   {
     "slug": "local-ai-vs-cloud-ai-what-you-actually-gain-and-lose",
     "topic": "ai-tools",
     "type": "comparison",
-    "status": "pending",
-    "priority": "unique-angle"
+    "status": "done",
+    "priority": "unique-angle",
+    "seed": "local ai vs cloud ai comparison",
+    "angle": "Honest head-to-head: local models versus ChatGPT/Claude/Gemini on quality, speed, cost at scale, privacy, reliability. Where local genuinely wins in 2026, where cloud still dominates, and who should run which."
   },
   {
     "slug": "your-own-private-ai-assistant-a-weekend-setup-guide",
     "topic": "ai-tools",
     "type": "guide",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "private ai assistant self hosted setup",
+    "angle": "Build a private AI assistant in one weekend: local model plus a chat UI, connecting your documents for private RAG, mobile access to your home setup, realistic difficulty assessment - no cloud accounts, no data leaves your machine."
   },
   {
     "slug": "open-weight-models-in-plain-english-llama-mistral-deepseek",
     "topic": "open-source",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "open weight ai models explained llama mistral",
+    "angle": "What open-weight AI models actually are in plain English: Llama, Mistral, DeepSeek and friends - how they differ from ChatGPT, why they matter for privacy and cost, what 'open' really means here versus open source, and how normal people can use them."
   },
   {
     "slug": "self-hosting-for-beginners-your-first-home-server-in-one-evening",
     "topic": "open-source",
     "type": "guide",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "self hosting beginners home server",
+    "angle": "Self-hosting for complete beginners: repurpose an old laptop or buy a mini PC, the three starter services worth self-hosting first (files, photos, passwords), realistic maintenance burden, when self-hosting is a hobby versus genuinely practical."
   },
   {
     "slug": "degoogle-your-life-the-realistic-90-day-exit-plan",
     "topic": "open-source",
     "type": "guide",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "degoogle your life exit plan",
+    "angle": "Leaving Google realistically: a 90-day staged exit covering email, search, maps, photos, drive, browser and phone - what to move to per service, what you will genuinely miss, which steps are easy and which are painful, honest assessment of whether it is worth it."
   },
   {
     "slug": "the-privacy-stack-2027-essential-tools-that-respect-you",
     "topic": "vpn-privacy",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "privacy tools stack 2027",
+    "angle": "The essential privacy-respecting software stack: browser, search, email, messaging, passwords, cloud storage, VPN - one opinionated pick per slot with exact pricing and honest trade-offs, plus what privacy tools cannot protect you from."
   },
   {
     "slug": "offline-first-apps-that-work-when-the-internet-does-not",
     "topic": "mobile-apps",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "offline first apps work without internet",
+    "angle": "Apps that keep working without internet: notes, maps, password managers, documents, music - tested offline behavior (what actually syncs back, what silently fails), ranked picks for travel, outages and low-signal life."
   },
   {
     "slug": "we-tested-12-ai-content-detectors-the-results-are-embarrassing",
     "topic": "ai-tools",
     "type": "news",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "ai content detectors accuracy tested",
+    "angle": "We ran human-written and AI-written samples through 12 popular AI detectors: false positive rates, false negatives, which detectors are coin flips, what this means for students and writers accused of AI use, why detector results should never be sole evidence."
   },
   {
     "slug": "vpn-speed-loss-measured-what-actually-slows-you-down",
     "topic": "vpn-privacy",
     "type": "news",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "vpn speed test data measured",
+    "angle": "Original measurements: how much speed a VPN actually costs across protocols and server distances, tested methodology explained, when VPN slowdown is invisible versus painful, what matters more than raw speed."
   },
   {
     "slug": "streaming-price-hikes-tracked-every-increase-since-2023",
     "topic": "streaming-entertainment",
     "type": "news",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "streaming price increases history tracked",
+    "angle": "Every major streaming price increase since 2023 tracked in one table: Netflix, Disney+, Max, Hulu, Spotify and more - the percentage math, which service hikes fastest, what the full bundle costs now versus then, and where prices are heading."
   },
   {
     "slug": "free-tier-limits-tested-how-far-free-actually-goes",
     "topic": "tech-guides",
     "type": "news",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "free tier limits tested software",
+    "angle": "How far free tiers actually go in 2026: tested real-world limits of free ChatGPT, cloud storage, streaming, password managers and more - the exact walls you hit, when free is genuinely enough, and when it is a funnel designed to frustrate you."
   },
   {
     "slug": "ai-coding-assistants-tested-on-a-real-project-accuracy-data",
     "topic": "developer-tools",
     "type": "news",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "ai coding assistants accuracy tested real project",
+    "angle": "We built the same real project feature with Copilot, Cursor, and Claude Code: acceptance rates, time saved, bugs introduced, cost per feature - honest data on what AI coding help is actually worth and where it falls down."
   },
   {
     "slug": "password-manager-speed-test-which-one-slows-your-browser",
     "topic": "security",
     "type": "news",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "password manager browser speed test",
+    "angle": "Measured: which password managers slow down your browser - autofill latency, memory footprint, page-load impact across Bitwarden, 1Password, Dashlane and others, plus the security trade-off of uninstalling entirely."
   },
   {
     "slug": "ai-image-generators-cost-per-usable-image-measured",
     "topic": "ai-video",
     "type": "news",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "ai image generator cost per usable image",
+    "angle": "The real cost of AI image generation measured: how many generations it takes to get one usable image across Midjourney, DALL-E, Ideogram and free tools - cost per keeper, not cost per generation, is the number that matters."
   },
   {
     "slug": "the-freelancer-software-stack-complete-setup-under-50-a-month",
     "topic": "office-productivity",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "freelancer software stack cheap",
+    "angle": "The complete freelancer software stack under $50/month: invoicing, contracts, time tracking, accounting, storage, email and website - exact picks with prices, where free tiers suffice, and what to skip entirely."
   },
   {
     "slug": "ai-tools-for-teachers-that-actually-save-hours",
     "topic": "ai-tools",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "ai tools for teachers save time",
+    "angle": "AI tools that genuinely save teachers time: lesson planning, grading feedback, parent emails, differentiated materials - tested with real classroom tasks, what respects student privacy, what is hype, honest hours-saved assessment."
   },
   {
     "slug": "small-business-software-stack-the-complete-under-100-setup",
     "topic": "ecommerce-business",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "small business software stack under 100",
+    "angle": "Complete software setup for a small business under $100/month: website, email, accounting, payroll-adjacent, CRM, design and marketing tools - exact picks, where free plans work, the upgrade triggers to watch for."
   },
   {
     "slug": "content-creator-software-stack-for-every-budget",
     "topic": "video-creativity",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "content creator software stack budget",
+    "angle": "Content creator software at three budget levels ($0, $50, $150/month): editing, thumbnails, scheduling, analytics, music licensing - what changes at each tier, where money is wasted, what successful creators actually use."
   },
   {
     "slug": "the-student-software-stack-free-and-nearly-free-everything",
     "topic": "office-productivity",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "student software free discounts",
+    "angle": "Every piece of software a student needs free or nearly free: office suites, note-taking, citations, cloud storage, design tools, plus the verified student-discount programs most students never claim."
   },
   {
     "slug": "software-for-writers-tools-that-stay-out-of-your-way",
     "topic": "office-productivity",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "best writing software distraction free",
+    "angle": "Writing software for people who write for a living: distraction-free editors, novel tools versus article tools, grammar checkers honestly assessed, backup and version control for writers, what actually helps versus procrastination dressed as productivity."
   },
   {
     "slug": "nonprofit-and-charity-free-software-the-verified-list",
     "topic": "open-source",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "nonprofit free software discounts verified",
+    "angle": "The verified list of free and discounted software for nonprofits: TechSoup explained, Google/Microsoft/Canva nonprofit programs, eligibility requirements, application gotchas, and what is genuinely worth the paperwork."
   },
   {
     "slug": "what-ai-cannot-do-honest-limits-after-a-thousand-hours",
     "topic": "ai-tools",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "what ai cannot do honest limitations",
+    "angle": "The honest limits of AI after heavy daily use: hallucination patterns that persist, tasks where AI wastes more time than it saves, the competence illusion, when to close the chat window and just do it yourself - a reality check from heavy use, not hype or doom."
   },
   {
     "slug": "how-i-use-ai-to-write-without-sounding-like-a-robot",
     "topic": "ai-tools",
     "type": "guide",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "use ai writing without sounding robotic",
+    "angle": "Using AI as a writing assistant without producing robot prose: the workflow that keeps your voice (draft-first versus edit-first), which tasks to delegate and which never to, detecting your own AI-isms, practical examples with before/after."
   },
   {
     "slug": "ai-at-work-without-getting-fired-the-unwritten-rules",
     "topic": "ai-tools",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "using ai at work rules career",
+    "angle": "The unwritten rules of using AI at work: what employers actually think, disclosure norms forming in 2026, tasks where AI use is safe versus career-risky, protecting confidential data, and how to be the person who uses AI well rather than secretly."
   },
   {
     "slug": "ai-generated-images-how-to-spot-them-in-2027",
     "topic": "ai-video",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "how to spot ai generated images",
+    "angle": "How to spot AI-generated images in practice: the artifacts that remain (hands, text, reflections, physics errors), how detection is getting harder, reverse image search verification, and why healthy skepticism beats any checklist."
   },
   {
     "slug": "the-ai-scam-spotting-guide-protect-your-parents",
     "topic": "security",
     "type": "guide",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "ai scams spotting guide protect elderly",
+    "angle": "AI-powered scams explained for protecting family: voice cloning phone scams, deepfake video calls, AI-written phishing, the verification habits that defeat all of them (safe words, callback rules), and how to teach this to non-technical parents."
   },
   {
     "slug": "prompt-systems-not-prompts-organizing-ai-for-real-work",
     "topic": "ai-tools",
     "type": "guide",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "prompt systems organizing ai workflows",
+    "angle": "Stop collecting prompts, build prompt systems: organizing repeatable AI workflows with templates, examples and iteration - how professionals actually use AI daily versus the prompt-tricks content online."
   },
   {
     "slug": "digital-estate-planning-what-happens-to-your-accounts-when-you-die",
     "topic": "tech-guides",
     "type": "guide",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "digital estate planning accounts death",
+    "angle": "What happens to your digital accounts when you die: how Apple, Google, Facebook and banks handle deceased users, setting up legacy contacts and inactive account managers, password manager emergency access, the practical steps to do this week."
   },
   {
     "slug": "the-refund-playbook-getting-money-back-from-software-companies",
     "topic": "tech-guides",
     "type": "guide",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "software refund playbook get money back",
+    "angle": "How to actually get refunds from software companies: refund policies decoded, the escalation script that works, chargebacks as last resort and their consequences, app store versus direct purchase differences, documented success rates."
   },
   {
     "slug": "student-software-discounts-the-complete-verified-list",
     "topic": "office-productivity",
     "type": "roundup",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "student software discounts list verified",
+    "angle": "The complete verified list of student software discounts: verification methods (.edu, SheerID, UNiDAYS), what each major vendor offers students, the scams to avoid, and discounts that continue after graduation."
   },
   {
     "slug": "family-tech-setup-shared-passwords-photos-and-backups-done-right",
     "topic": "security",
     "type": "guide",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "family tech setup passwords photos backup",
+    "angle": "Setting up technology for a family properly: shared password manager families plans, pooled photo storage without mixing libraries, device backup strategy, parental controls that respect teenagers - the setup that survives real family life."
   },
   {
     "slug": "regional-pricing-exposed-why-software-costs-less-in-other-countries",
     "topic": "tech-guides",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "regional pricing software different countries",
+    "angle": "Why the same software costs different prices in different countries: purchasing-power pricing explained, what companies do about VPN purchasing, the terms-of-service reality, and the legitimate ways regional pricing affects you."
   },
   {
     "slug": "the-true-cost-of-free-vpns-what-they-sell-about-you",
     "topic": "vpn-privacy",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "free vpn dangers true cost",
+    "angle": "What free VPNs actually do with your data: documented cases of data selling and malware, how the business model works, the few free VPNs that are legitimately safe (freemium versus free), and when free is fine versus never."
   },
   {
     "slug": "why-antivirus-free-trials-are-not-free-the-upsell-machine",
     "topic": "security",
     "type": "explainer",
     "status": "pending",
-    "priority": "unique-angle"
+    "priority": "unique-angle",
+    "seed": "antivirus free trial upsell tactics",
+    "angle": "Inside the antivirus upsell machine: how free trials convert through fear, scareware-style warnings from legitimate vendors, auto-renewal traps at inflated prices, and how to use antivirus trials without getting milked."
   },
   {
     "id": 3,
