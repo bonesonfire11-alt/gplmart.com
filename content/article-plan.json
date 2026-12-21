@@ -15,7 +15,7 @@
     "topic": "ai-tools",
     "seed": "chatgpt vs claude vs gemini which ai assistant wins",
     "angle": "The big three compared: reasoning, writing, coding, context windows, pricing ($20 tier each), ecosystem. Clear verdicts per use case with pros/cons of each.",
-    "status": "done"
+    "status": "pending"
   },
   {
     "id": 3,
@@ -114,7 +114,7 @@
     "topic": "ai-video",
     "seed": "best ai video generators tested ranked",
     "angle": "Tested ranking: Sora-class models, Runway, Kling, Pika, HeyGen, InVideo. Output quality, pricing, watermark rules, best use case each.",
-    "status": "done"
+    "status": "pending"
   },
   {
     "id": 14,
@@ -123,7 +123,7 @@
     "topic": "ai-video",
     "seed": "sora and the text to video revolution explained",
     "angle": "What modern text-to-video can actually do, the quality leap, content implications, deepfake concerns, costs.",
-    "status": "done"
+    "status": "pending"
   },
   {
     "id": 15,
@@ -213,7 +213,7 @@
     "topic": "hosting-web",
     "seed": "hostinger review honest look cheap hosting",
     "angle": "Review with rating: performance, ease, support, the renewal price catch, who should buy. Pros/cons.",
-    "status": "done"
+    "status": "pending"
   },
   {
     "id": 25,
@@ -519,7 +519,7 @@
     "topic": "office-productivity",
     "seed": "microsoft office free legal ways to use it",
     "angle": "All legitimate free routes: web versions, mobile, education, trials. What each covers, when you must pay.",
-    "status": "done"
+    "status": "pending"
   },
   {
     "id": 59,

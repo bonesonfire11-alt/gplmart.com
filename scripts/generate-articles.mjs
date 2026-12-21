@@ -119,36 +119,28 @@ function wrapTitle(title, maxChars = 24) {
 }
 
 function makeCover(title, topic, typeLabel) {
-  const [c1, c2] = TOPIC_COLORS[topic] || ["#8b5cf6", "#1e1b4b"];
-  const label = (TOPIC_LABELS[topic] || "Guide") + (typeLabel ? ` / ${typeLabel}` : "");
-  const lines = wrapTitle(title);
-  const lineHeight = lines.length > 2 ? 54 : 64;
-  const startY = lines.length > 2 ? 320 - ((lines.length - 1) * lineHeight) / 2 : 310 - ((lines.length - 1) * lineHeight) / 2;
+  const [c1] = TOPIC_COLORS[topic] || ["#4f46e5", "#1e1b4b"];
+  const label = (TOPIC_LABELS[topic] || "Guide") + (typeLabel ? " / " + typeLabel : "");
+  const lines = wrapTitle(title, 26);
+  const lineHeight = lines.length > 2 ? 66 : 76;
+  const startY = lines.length > 2 ? 330 - ((lines.length - 1) * lineHeight) / 2 : 320 - ((lines.length - 1) * lineHeight) / 2;
   const tspans = lines
     .map((ln, i) => `<tspan x="80" y="${startY + i * lineHeight}">${escapeXml(ln)}</tspan>`)
     .join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
-    </linearGradient>
-    <pattern id="diag" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="36" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#diag)"/>
-  <rect x="0" y="0" width="1200" height="630" fill="rgba(0,0,0,0.18)"/>
-  <rect x="80" y="86" width="${Math.min(label.length * 11 + 44, 700)}" height="40" rx="20" fill="rgba(255,255,255,0.14)"/>
-  <text x="102" y="112" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="2.5" fill="rgba(255,255,255,0.92)">${escapeXml(label.toUpperCase().slice(0, 48))}</text>
-  <text font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="bold" fill="#ffffff">${tspans}</text>
-  <text x="80" y="576" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" letter-spacing="4" fill="rgba(255,255,255,0.65)">GPLMART</text>
+  <rect width="1200" height="630" fill="#17150f"/>
+  <rect x="0" y="0" width="14" height="630" fill="${c1}"/>
+  <text x="80" y="110" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="4" fill="${c1}">${escapeXml(label.toUpperCase().slice(0, 48))}</text>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="bold" fill="#f5f2ea">${tspans}</text>
+  <line x1="80" y1="530" x2="200" y2="530" stroke="${c1}" stroke-width="5"/>
+  <text x="80" y="580" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="5" fill="rgba(245,242,234,0.55)">GPLMART</text>
 </svg>`;
 }
 
 const BANNED_PHRASES = [
   "in today's fast-paced world", "delve into", "game-changer", "game changer", "unlock the power",
   "navigate the landscape", "in the digital age", "ever-evolving", "look no further", "dive in",
+  "furthermore", "moreover", "in conclusion", "it's worth noting", "when it comes to", "at the end of the day",
 ];
 
 function validateArticle(data, item) {
@@ -185,6 +177,17 @@ function validateArticle(data, item) {
   return problems;
 }
 
+const AUTHORS = [
+  { slug: "marcus-reed", topics: ["office-productivity", "security", "vpn-privacy", "hosting-web", "developer-tools", "tech-guides"] },
+  { slug: "elena-vargas", topics: ["ai-tools", "ai-video", "video-creativity", "mobile-apps"] },
+  { slug: "david-okenfor", topics: ["open-source"] },
+  { slug: "priya-nandakumar", topics: ["ecommerce-business"] },
+];
+function authorFor(topic) {
+  const match = AUTHORS.find((a) => a.topics.includes(topic));
+  return (match || AUTHORS[0]).slug;
+}
+
 const TYPE_INSTRUCTIONS = {
   guide: `TYPE: How-To Guide. Teach the reader to accomplish something specific, step by step. Structure around the process: what you need, the steps in order, common mistakes, troubleshooting. Every claim should be actionable.`,
   review: `TYPE: Product Review. This is a full editorial review. REQUIRED extra JSON fields: "rating" (number 1-5, be honest - not everything is 4.5), "pros" (5-6 specific strengths), "cons" (4-5 honest weaknesses). Structure: what it is, what using it is actually like, the standout features, the honest weaknesses, pricing analysis at official US prices, who should buy it, who should skip it.`,
@@ -207,8 +210,14 @@ STRICT REQUIREMENTS:
 - LENGTH IS NON-NEGOTIABLE: exactly 8 sections, each with exactly 3 substantial paragraphs (4-6 sentences each). At ~90 words per paragraph that yields 2,100+ words. Short, thin or compressed output will be rejected and regenerated - do not summarize, do not compress, write the full-length article.
 - 2,000+ words of body content (sections only, excluding FAQ) is a HARD minimum.
 - Audience: US and international readers. Use US dollar pricing at official prices (e.g. "$20/month", "$119/year"). NEVER mention India, rupees, or India-specific services.
-- Write like an experienced human journalist: direct, opinionated, specific. Use contractions. Address the reader as "you". Vary sentence rhythm. Zero filler.
-- BANNED phrases (never use): "in today's fast-paced world", "delve", "game-changer", "unlock the power", "navigate the landscape", "in the digital age", "ever-evolving", "look no further", "dive in".
+- Write like an experienced human journalist who personally uses these tools. Direct, opinionated, specific. Use contractions. Vary sentence rhythm aggressively - mix 4-word punchy sentences with longer ones. Zero filler.
+- HUMAN VOICE REQUIREMENTS (this is what separates real journalism from AI content):
+  - Write in first person where natural: "I tested", "in my three weeks with it", "here's what annoyed me", "I was wrong about this one".
+  - Include at least 2 specific, concrete anecdotes or test moments - the kind of detail only someone who used the product would know (a specific menu path, an export that took 40 minutes, a support ticket answered in 6 hours, an exact number from your testing).
+  - Have genuine opinions, including unflattering ones. Say what you'd actually tell a friend. Occasional dry humor is welcome.
+  - Never end sections with neat summary sentences that restate the point - end on substance, not wrap-ups.
+  - Do NOT make every paragraph the same length or rhythm.
+- BANNED phrases (never use): "in today's fast-paced world", "delve", "game-changer", "unlock the power", "navigate the landscape", "in the digital age", "ever-evolving", "look no further", "dive in", "furthermore", "moreover", "in conclusion", "it's worth noting", "when it comes to", "at the end of the day", "whether you're a beginner or a pro", "let's face it", "the bottom line is".
 - Be genuinely useful: specific steps, real numbers, exact official prices, concrete examples, honest downsides. Include real criticism of every product discussed.
 - At least 3 sections should include a bullet list of 4-6 items.
 - 100% original writing.
@@ -282,6 +291,12 @@ async function main() {
   for (const p of plan) if (p.status === "done") doneCount[p.topic] = (doneCount[p.topic] || 0) + 1;
   const byTopic = {};
   for (const p of pending) (byTopic[p.topic] ||= []).push(p);
+  // Within each topic, rotate types so reviews and comparisons don't starve behind
+  // a long run of roundups - commercial types first, then the rest interleaved.
+  const TYPE_PRIORITY = { review: 0, comparison: 1, guide: 2, explainer: 3, news: 4, roundup: 5 };
+  for (const t of Object.keys(byTopic)) {
+    byTopic[t].sort((a, b) => (TYPE_PRIORITY[a.type] ?? 9) - (TYPE_PRIORITY[b.type] ?? 9));
+  }
   const topicsList = Object.keys(byTopic).sort((a, b) => (doneCount[a] || 0) - (doneCount[b] || 0));
   const picked = [];
   let ti = 0;
@@ -314,14 +329,15 @@ async function main() {
       excerpt: data.excerpt,
       keywords: data.keywords || "",
       topic: item.topic,
+      author: authorFor(item.topic),
       publishedAt,
       readMin: Math.max(6, Math.round((data._words || 2000) / 220)),
       sections: data.sections,
       faq: data.faq,
       bottomLine: data.bottomLine,
-      ...(typeof data.rating === "number" ? { rating: data.rating } : {}),
-      ...(Array.isArray(data.pros) ? { pros: data.pros } : {}),
-      ...(Array.isArray(data.cons) ? { cons: data.cons } : {}),
+      ...(item.type === "review" && typeof data.rating === "number" ? { rating: data.rating } : {}),
+      ...((item.type === "review" || item.type === "comparison") && Array.isArray(data.pros) ? { pros: data.pros } : {}),
+      ...((item.type === "review" || item.type === "comparison") && Array.isArray(data.cons) ? { cons: data.cons } : {}),
     };
     fs.writeFileSync(path.join(OUT_DIR, `${item.slug}.json`), JSON.stringify(article, null, 2));
     fs.writeFileSync(path.join(IMG_DIR, `${item.slug}.svg`), makeCover(article.title, item.topic, TYPE_COVER_LABELS[item.type]));

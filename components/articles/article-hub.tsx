@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { InfoPage } from "@/components/ui/info-page";
-import { Badge } from "@/components/ui/badge";
 import { articlesByType, articleTypeLabels, formatArticleDate, type Article, type ArticleType } from "@/lib/articles";
 import { getTopic } from "@/lib/editorial";
+import { getAuthor } from "@/lib/authors";
 
 /** Shared magazine-style hub for articles filtered by type (reviews, comparisons, roundups). */
 export function ArticleHub({
@@ -25,7 +25,7 @@ export function ArticleHub({
         {items.length === 0 && (
           <p className="text-sm text-muted">New articles are published daily - check back soon.</p>
         )}
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           {items.map((a) => (
             <ArticleCard key={a.slug} a={a} />
           ))}
@@ -37,12 +37,10 @@ export function ArticleHub({
 
 export function ArticleCard({ a }: { a: Article }) {
   const topic = getTopic(a.topic);
+  const author = getAuthor(a.author);
   return (
-    <Link
-      href={`/blog/${a.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-900/60 transition hover:border-accent/50"
-    >
-      <div className="relative aspect-[1200/630] w-full overflow-hidden border-b border-line">
+    <Link href={`/blog/${a.slug}`} className="group flex flex-col">
+      <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-md border border-line">
         <Image
           src={`/img/articles/${a.slug}.svg`}
           alt={a.title}
@@ -51,24 +49,21 @@ export function ArticleCard({ a }: { a: Article }) {
           unoptimized
         />
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge>{articleTypeLabels[a.type]}</Badge>
+      <div className="mt-3 flex flex-1 flex-col">
+        <div className="flex items-center gap-2.5">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent">{articleTypeLabels[a.type]}</span>
           <span className="text-xs text-subtle">{topic?.name}</span>
           {typeof a.rating === "number" && (
-            <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-accent">
+            <span className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-accent">
               <Star aria-hidden className="size-3 fill-accent" /> {a.rating.toFixed(1)}
             </span>
           )}
         </div>
-        <h2 className="font-display text-lg font-semibold leading-snug transition group-hover:text-accent">{a.title}</h2>
-        <p className="text-sm text-muted line-clamp-2">{a.excerpt}</p>
-        <div className="mt-auto flex items-center justify-between pt-2">
-          <span className="text-xs text-subtle">{formatArticleDate(a.publishedAt)} &middot; {a.readMin} min read</span>
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-accent">
-            Read <ArrowRight aria-hidden className="size-3.5" />
-          </span>
-        </div>
+        <h2 className="mt-1.5 font-display text-lg font-bold leading-snug transition group-hover:text-accent">{a.title}</h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted line-clamp-2">{a.excerpt}</p>
+        <p className="mt-auto pt-2.5 text-xs text-subtle">
+          By <span className="font-semibold text-fg">{author.name}</span> &middot; {formatArticleDate(a.publishedAt)} &middot; {a.readMin} min
+        </p>
       </div>
     </Link>
   );

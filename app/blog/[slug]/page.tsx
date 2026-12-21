@@ -4,10 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, ChevronRight, HelpCircle, Star, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { PageHeader } from "@/components/ui/page-header";
-import { Badge } from "@/components/ui/badge";
 import { getArticles, getArticle, articleTypeLabels, formatArticleDate } from "@/lib/articles";
 import { getTopic } from "@/lib/editorial";
+import { getAuthor } from "@/lib/authors";
+import { NewsletterBox } from "@/components/articles/newsletter-box";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -37,7 +37,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const a = getArticle(slug);
   if (!a) notFound();
   const topic = getTopic(a.topic);
+  const author = getAuthor(a.author);
   const related = getArticles().filter((x) => x.slug !== a.slug && x.topic === a.topic).slice(0, 3);
+  const mostRead = getArticles().filter((x) => x.slug !== a.slug).slice(0, 5);
 
   const articleLd: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -46,7 +48,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     description: a.excerpt,
     datePublished: a.publishedAt,
     dateModified: a.publishedAt,
-    author: { "@type": "Organization", name: "GPLMart" },
+    author: { "@type": "Person", name: author.name, jobTitle: author.role },
     publisher: { "@type": "Organization", name: "GPLMart" },
     image: absoluteUrl(`/img/articles/${a.slug}.svg`),
     mainEntityOfPage: absoluteUrl(`/blog/${a.slug}`),
@@ -69,170 +71,237 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <PageHeader
-        title={a.title}
-        description={a.excerpt}
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "Articles", href: "/blog" },
-          { label: topic?.name ?? "Article" },
-        ]}
-      />
-      <Container className="py-10">
-        <div className="mx-auto max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge className="border-accent/40 bg-accent/10 text-accent">{articleTypeLabels[a.type]}</Badge>
-            <Link href={`/topics/${a.topic}`}>
-              <Badge className="transition hover:border-accent/50">{topic?.name ?? a.topic}</Badge>
-            </Link>
-            <span className="text-xs text-subtle">
-              {formatArticleDate(a.publishedAt)}
-              {" "}&middot; {a.readMin} min read
-            </span>
-          </div>
 
-          {/* Rating + pros/cons for reviews & comparisons */}
-          {typeof a.rating === "number" && (
-            <div className="mt-5 flex items-center gap-3 rounded-2xl border border-accent/30 bg-accent/5 px-5 py-4">
-              <span className="font-display text-3xl font-semibold text-accent">{a.rating.toFixed(1)}</span>
+      <Container className="py-8 sm:py-12">
+        <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
+          {/* ===== Article body column ===== */}
+          <article className="min-w-0 max-w-[720px]">
+            {/* Breadcrumb */}
+            <nav className="flex items-center gap-1.5 text-xs text-subtle" aria-label="Breadcrumb">
+              <Link href="/" className="transition hover:text-accent">Home</Link>
+              <ChevronRight aria-hidden className="size-3" />
+              <Link href={`/topics/${a.topic}`} className="transition hover:text-accent">{topic?.name ?? a.topic}</Link>
+              <ChevronRight aria-hidden className="size-3" />
+              <span className="text-fg">{articleTypeLabels[a.type]}</span>
+            </nav>
+
+            <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-accent">
+              {articleTypeLabels[a.type]}
+            </p>
+            <h1 className="mt-2 font-display text-3xl font-bold leading-[1.15] tracking-tight text-balance sm:text-4xl">
+              {a.title}
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{a.excerpt}</p>
+
+            {/* Byline - the human signal */}
+            <div className="mt-6 flex items-center gap-3 border-y border-line py-4">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ink-800 font-display text-sm font-bold text-accent">
+                {author.initials}
+              </span>
               <div>
-                <div className="flex items-center gap-0.5" aria-label={`${a.rating} out of 5`}>
-                  {[1, 2, 3, 4, 5].map((i) => (
-                    <Star key={i} aria-hidden className={`size-4 ${i <= Math.round(a.rating!) ? "fill-accent text-accent" : "text-line-strong"}`} />
+                <p className="text-sm font-semibold text-fg">
+                  <Link href={`/authors/${author.slug}`} className="transition hover:text-accent">{author.name}</Link>
+                </p>
+                <p className="text-xs text-subtle">
+                  {author.role} &middot; {formatArticleDate(a.publishedAt)} &middot; {a.readMin} min read
+                </p>
+              </div>
+            </div>
+
+            {/* Rating + pros/cons for reviews & comparisons */}
+            {typeof a.rating === "number" && (
+              <div className="mt-6 flex items-center gap-4 rounded-lg border border-line bg-ink-800 px-5 py-4">
+                <span className="font-display text-4xl font-bold text-accent">{a.rating.toFixed(1)}</span>
+                <div>
+                  <div className="flex items-center gap-0.5" aria-label={`${a.rating} out of 5`}>
+                    {[1, 2, 3, 4, 5].map((i) => (
+                      <Star key={i} aria-hidden className={`size-4 ${i <= Math.round(a.rating!) ? "fill-accent text-accent" : "text-line-strong"}`} />
+                    ))}
+                  </div>
+                  <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-subtle">GPLMart score</p>
+                </div>
+                {a.rating >= 4.3 && (
+                  <span className="ml-auto rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">
+                    Editor&apos;s Choice
+                  </span>
+                )}
+              </div>
+            )}
+            {(a.pros?.length || a.cons?.length) && (
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {a.pros && a.pros.length > 0 && (
+                  <div className="rounded-lg border border-emerald-700/25 bg-emerald-50 p-5">
+                    <p className="flex items-center gap-1.5 text-sm font-bold text-emerald-800">
+                      <ThumbsUp aria-hidden className="size-4" /> {a.type === "comparison" ? "Where it wins" : "What we liked"}
+                    </p>
+                    <ul className="mt-2.5 space-y-1.5">
+                      {a.pros.map((p) => (
+                        <li key={p.slice(0, 40)} className="flex gap-2 text-sm leading-relaxed text-muted">
+                          <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-emerald-700" />
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {a.cons && a.cons.length > 0 && (
+                  <div className="rounded-lg border border-rose-700/20 bg-rose-50 p-5">
+                    <p className="flex items-center gap-1.5 text-sm font-bold text-rose-700">
+                      <ThumbsDown aria-hidden className="size-4" /> {a.type === "comparison" ? "Where it falls short" : "What we didn't"}
+                    </p>
+                    <ul className="mt-2.5 space-y-1.5">
+                      {a.cons.map((p) => (
+                        <li key={p.slice(0, 40)} className="flex gap-2 text-sm leading-relaxed text-muted">
+                          <X aria-hidden className="mt-0.5 size-3.5 shrink-0 text-rose-600" />
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="relative mt-7 aspect-[1200/630] w-full overflow-hidden rounded-lg border border-line">
+              <Image src={`/img/articles/${a.slug}.svg`} alt={a.title} fill className="object-cover" unoptimized priority />
+            </div>
+
+            {/* Body */}
+            <div className="mt-10 space-y-10">
+              {a.sections.map((s, i) => (
+                <section key={s.h} id={`section-${i}`} className="scroll-mt-24">
+                  <h2 className="font-display text-2xl font-bold tracking-tight">{s.h}</h2>
+                  {s.paras.map((p, j) => (
+                    <p
+                      key={j}
+                      className={`mt-4 text-[1.05rem] leading-[1.75] text-fg/90 ${
+                        i === 0 && j === 0
+                          ? "first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-[3.4rem] first-letter:font-bold first-letter:leading-[0.85] first-letter:text-accent"
+                          : ""
+                      }`}
+                    >
+                      {p}
+                    </p>
+                  ))}
+                  {s.list && s.list.length > 0 && (
+                    <ul className="mt-5 space-y-2.5 border-l-2 border-accent/30 pl-5">
+                      {s.list.map((li) => (
+                        <li key={li.slice(0, 40)} className="leading-relaxed text-fg/90">{li}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+            </div>
+
+            {/* FAQ */}
+            <div id="faq" className="mt-12 scroll-mt-24 rounded-lg border border-line bg-ink-800/60 p-6">
+              <p className="flex items-center gap-2 font-display text-xl font-bold">
+                <HelpCircle aria-hidden className="size-5 text-accent" /> Frequently asked questions
+              </p>
+              <div className="mt-5 space-y-5">
+                {a.faq.map((f) => (
+                  <div key={f.q}>
+                    <p className="font-semibold text-fg">{f.q}</p>
+                    <p className="mt-1.5 leading-relaxed text-muted">{f.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Verdict */}
+            <div className="mt-8 border-l-4 border-accent bg-ink-800/60 p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Our verdict</p>
+              <p className="mt-2 font-display text-lg font-semibold leading-relaxed">{a.bottomLine}</p>
+            </div>
+
+            {/* Author bio - human trust signal */}
+            <div className="mt-10 flex gap-4 rounded-lg border border-line bg-ink-800/40 p-6">
+              <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-ink-700 font-display text-lg font-bold text-accent">
+                {author.initials}
+              </span>
+              <div>
+                <p className="font-display text-base font-bold">
+                  <Link href={`/authors/${author.slug}`} className="transition hover:text-accent">{author.name}</Link>
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-accent">{author.role}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{author.bio}</p>
+              </div>
+            </div>
+
+            {/* Related */}
+            {related.length > 0 && (
+              <div className="mt-10">
+                <h2 className="font-display text-xl font-bold">More in {topic?.name ?? "this topic"}</h2>
+                <div className="mt-4 grid gap-3">
+                  {related.map((r) => (
+                    <Link
+                      key={r.slug}
+                      href={`/blog/${r.slug}`}
+                      className="group flex items-center justify-between gap-4 rounded-lg border border-line bg-ink-900 p-4 transition hover:border-accent/60"
+                    >
+                      <div>
+                        <p className="font-display text-sm font-semibold transition group-hover:text-accent">{r.title}</p>
+                        <p className="mt-0.5 text-xs text-subtle">{r.readMin} min read</p>
+                      </div>
+                      <ChevronRight aria-hidden className="size-4 shrink-0 text-subtle transition group-hover:text-accent" />
+                    </Link>
                   ))}
                 </div>
-                <p className="mt-0.5 text-xs text-subtle">GPLMart editorial score</p>
               </div>
-            </div>
-          )}
-          {(a.pros?.length || a.cons?.length) && (
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {a.pros && a.pros.length > 0 && (
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-5">
-                  <p className="flex items-center gap-1.5 font-display text-sm font-semibold text-emerald-600">
-                    <ThumbsUp aria-hidden className="size-4" /> {a.type === "comparison" ? "Where it wins" : "Pros"}
-                  </p>
-                  <ul className="mt-2.5 space-y-1.5">
-                    {a.pros.map((p) => (
-                      <li key={p.slice(0, 40)} className="flex gap-2 text-sm leading-relaxed text-muted">
-                        <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-emerald-600" />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
+            )}
+          </article>
+
+          {/* ===== Sidebar ===== */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-20 space-y-8">
+              {/* Table of contents */}
+              <nav className="rounded-lg border border-line bg-ink-900 p-5">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-subtle">In this article</p>
+                <ul className="mt-3 space-y-2">
+                  {a.sections.slice(0, 8).map((s, i) => (
+                    <li key={s.h}>
+                      <a href={`#section-${i}`} className="block border-l-2 border-line pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
+                        {s.h}
+                      </a>
+                    </li>
+                  ))}
+                  <li>
+                    <a href="#faq" className="block border-l-2 border-line pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
+                      FAQ
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+
+              <NewsletterBox />
+
+              {/* Most read */}
+              <div className="rounded-lg border border-line bg-ink-900 p-5">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-subtle">Latest articles</p>
+                <div className="mt-4 space-y-4">
+                  {mostRead.map((r, i) => (
+                    <Link key={r.slug} href={`/blog/${r.slug}`} className="group flex gap-3">
+                      <span className="font-display text-2xl font-bold text-line-strong">{i + 1}</span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold leading-snug transition group-hover:text-accent line-clamp-2">{r.title}</p>
+                        <p className="mt-1 text-xs text-subtle">{articleTypeLabels[r.type]}</p>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-              )}
-              {a.cons && a.cons.length > 0 && (
-                <div className="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-5">
-                  <p className="flex items-center gap-1.5 font-display text-sm font-semibold text-rose-500">
-                    <ThumbsDown aria-hidden className="size-4" /> {a.type === "comparison" ? "Where it falls short" : "Cons"}
-                  </p>
-                  <ul className="mt-2.5 space-y-1.5">
-                    {a.cons.map((p) => (
-                      <li key={p.slice(0, 40)} className="flex gap-2 text-sm leading-relaxed text-muted">
-                        <X aria-hidden className="mt-0.5 size-3.5 shrink-0 text-rose-500" />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          )}
-
-          <div className="relative mt-6 aspect-[1200/630] w-full overflow-hidden rounded-2xl border border-line">
-            <Image src={`/img/articles/${a.slug}.svg`} alt={a.title} fill className="object-cover" unoptimized priority />
-          </div>
-
-          {/* Table of contents */}
-          <nav className="mt-8 rounded-2xl border border-line bg-ink-900/40 p-5">
-            <p className="font-display text-xs font-semibold uppercase tracking-wide text-subtle">In this article</p>
-            <ul className="mt-2.5 space-y-1.5">
-              {a.sections.map((s, i) => (
-                <li key={s.h}>
-                  <a href={`#section-${i}`} className="flex items-center gap-1.5 text-sm text-muted transition hover:text-accent">
-                    <ChevronRight aria-hidden className="size-3.5 text-accent" /> {s.h}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href="#faq" className="flex items-center gap-1.5 text-sm text-muted transition hover:text-accent">
-                  <ChevronRight aria-hidden className="size-3.5 text-accent" /> Frequently asked questions
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Body */}
-          <div className="mt-10 space-y-10">
-            {a.sections.map((s, i) => (
-              <section key={s.h} id={`section-${i}`} className="scroll-mt-24">
-                <h2 className="font-display text-2xl font-semibold">{s.h}</h2>
-                {s.paras.map((p, j) => (
-                  <p key={j} className="mt-3 leading-relaxed text-muted">{p}</p>
-                ))}
-                {s.list && s.list.length > 0 && (
-                  <ul className="mt-4 space-y-2">
-                    {s.list.map((li) => (
-                      <li key={li.slice(0, 40)} className="flex gap-2.5 text-sm leading-relaxed text-muted">
-                        <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-                        <span>{li}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            ))}
-          </div>
-
-          {/* FAQ */}
-          <div id="faq" className="mt-12 scroll-mt-24 rounded-2xl border border-line bg-ink-900/40 p-6">
-            <p className="flex items-center gap-2 font-display text-lg font-semibold">
-              <HelpCircle aria-hidden className="size-5 text-accent" /> Frequently asked questions
-            </p>
-            <div className="mt-4 space-y-5">
-              {a.faq.map((f) => (
-                <div key={f.q}>
-                  <p className="font-medium text-fg">{f.q}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom line */}
-          <div className="mt-8 rounded-2xl border border-line-strong bg-ink-900 p-6">
-            <p className="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wide text-accent">
-              <Check aria-hidden className="size-4" /> Bottom line
-            </p>
-            <p className="mt-2 leading-relaxed text-fg">{a.bottomLine}</p>
-          </div>
-
-          {/* Related */}
-          {related.length > 0 && (
-            <div className="mt-10">
-              <h2 className="font-display text-xl font-semibold">More in {topic?.name ?? "this topic"}</h2>
-              <div className="mt-4 grid gap-3">
-                {related.map((r) => (
-                  <Link
-                    key={r.slug}
-                    href={`/blog/${r.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-ink-900/60 p-4 transition hover:border-accent/50"
-                  >
-                    <div>
-                      <p className="font-display text-sm font-semibold transition group-hover:text-accent">{r.title}</p>
-                      <p className="mt-0.5 text-xs text-subtle">{r.readMin} min read</p>
-                    </div>
-                    <ChevronRight aria-hidden className="size-4 shrink-0 text-subtle transition group-hover:text-accent" />
-                  </Link>
-                ))}
               </div>
-            </div>
-          )}
 
-          <p className="mt-8 text-sm">
-            <Link href="/blog" className="text-accent underline">All articles</Link>
-          </p>
+              {/* Topic link */}
+              {topic && (
+                <Link href={`/topics/${a.topic}`} className="block rounded-lg border border-accent/30 bg-accent/5 p-5 transition hover:border-accent/60">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Coverage area</p>
+                  <p className="mt-2 font-display text-base font-bold">{topic.name}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{topic.description}</p>
+                </Link>
+              )}
+            </div>
+          </aside>
         </div>
       </Container>
     </>

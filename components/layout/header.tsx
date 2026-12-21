@@ -8,7 +8,7 @@ import { MobileNav } from "./mobile-nav";
 export function AnnouncementBar() {
   if (!siteConfig.announcement) return null;
   return (
-    <div className="border-b border-line bg-gradient-to-r from-accent/20 via-ink-800 to-mint/15 text-center text-xs text-fg sm:text-sm">
+    <div className="border-b border-line bg-ink-800 text-center text-xs text-fg sm:text-sm">
       <Container className="py-2">
         <p>{siteConfig.announcement}</p>
       </Container>
@@ -26,16 +26,16 @@ export function Header() {
         Skip to content
       </a>
       <AnnouncementBar />
-      <header className="sticky top-0 z-50 border-b border-line bg-ink-950/80 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-line bg-ink-950/95 backdrop-blur">
         <Container className="relative flex h-16 items-center justify-between gap-6">
           <Logo />
           <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-0.5">
               {mainNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-ink-800 hover:text-fg"
+                    className="px-3 py-2 text-[0.82rem] font-bold uppercase tracking-[0.08em] text-muted transition hover:text-accent"
                   >
                     {item.label}
                   </Link>

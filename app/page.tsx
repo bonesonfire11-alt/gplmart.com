@@ -1,40 +1,42 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Medal, Scale, Star, TrendingUp, Zap } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Container, Section, SectionHeading } from "@/components/ui/container";
-import { getArticles, articleTypeLabels, formatArticleDate } from "@/lib/articles";
-import { topics } from "@/lib/editorial";
+import { Container } from "@/components/ui/container";
+import { getArticles, articleTypeLabels, formatArticleDate, type Article } from "@/lib/articles";
+import { topics, getTopic } from "@/lib/editorial";
+import { getAuthor } from "@/lib/authors";
 import { getCatalog } from "@/lib/products";
 import { formatINR } from "@/lib/store";
 import { faqJsonLd, jsonLdPayload } from "@/lib/seo";
 import { faqs } from "@/lib/faq";
 
 export const metadata: Metadata = {
-  title: { absolute: "GPLMart - Software Reviews, AI Tool Comparisons & Tech Guides" },
+  title: { absolute: "GPLMart - Software Reviews, Open Source Alternatives & Tech Guides" },
   description:
-    "Independent, in-depth software reviews, AI tool comparisons, ranked roundups and practical tech guides - tested and written for real users, updated daily.",
+    "The software buyer's publication: independent reviews, head-to-head comparisons, open-source alternatives and practical guides. What to pay for, what to get free.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "GPLMart",
-    title: "GPLMart - Software Reviews, AI Tool Comparisons & Tech Guides",
-    description:
-      "Independent software reviews, AI tool comparisons, ranked roundups and practical tech guides - updated daily.",
+    title: "GPLMart - Software Reviews, Open Source Alternatives & Tech Guides",
+    description: "The software buyer's publication: what to pay for, what to get free.",
     url: "/",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GPLMart - software reviews and tech guides" }],
   },
 };
 
-function Stars({ rating, size = "size-3.5" }: { rating: number; size?: string }) {
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">{children}</p>;
+}
+
+function Byline({ a, className = "" }: { a: Article; className?: string }) {
+  const author = getAuthor(a.author);
   return (
-    <span className="flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <Star key={i} aria-hidden className={`${size} ${i <= Math.round(rating) ? "fill-accent text-accent" : "text-line-strong"}`} />
-      ))}
-    </span>
+    <p className={`text-xs text-subtle ${className}`}>
+      By <span className="font-semibold text-fg">{author.name}</span> &middot; {formatArticleDate(a.publishedAt)} &middot; {a.readMin} min read
+    </p>
   );
 }
 
@@ -42,223 +44,211 @@ export default function HomePage() {
   const jsonLd = jsonLdPayload(faqJsonLd(faqs));
   const articles = getArticles();
   const [featured, ...rest] = articles;
-  const latest = rest.slice(0, 5);
-  const reviews = articles.filter((a) => a.type === "review").slice(0, 3);
-  const comparisonsAndRoundups = articles.filter((a) => a.type === "comparison" || a.type === "roundup").slice(0, 4);
+  const secondary = rest.slice(0, 4);
+  const latest = rest.slice(4, 12);
+  const reviews = articles.filter((a) => a.type === "review" || a.type === "comparison").slice(0, 3);
+  const openSource = articles.filter((a) => a.topic === "open-source").slice(0, 3);
   const products = getCatalog().items.filter((p) => p.pricePaise).slice(0, 4);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
-      {/* Hero - editorial masthead */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div aria-hidden className="bg-grid absolute inset-0" />
-        <div aria-hidden className="absolute -top-44 left-1/2 h-[26rem] w-[52rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
-        <Container className="relative py-12 sm:py-16">
-          <div className="animate-rise mx-auto max-w-3xl text-center">
-            <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent">
-              <Zap aria-hidden className="size-3.5" />
-              Independent. Tested. Updated daily.
-            </p>
-            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              Software, AI &amp; tech,
-              <br />
-              <span className="text-gradient">reviewed like it matters</span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl font-display text-lg text-pretty text-muted">
-              The software buyer&apos;s publication: what to pay for, what to get free. Long-form reviews,
-              comparisons, open-source alternatives and practical guides - no sponsored scores, no thin content, no hype.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <ButtonLink href="/blog" size="lg">
-                Start reading <ArrowRight aria-hidden className="size-4" />
-              </ButtonLink>
-              <ButtonLink href="/topics" variant="secondary" size="lg">
-                Browse topics
-              </ButtonLink>
-            </div>
-          </div>
-
-          {/* Trending strip */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
-              <TrendingUp aria-hidden className="size-3.5 text-accent" /> Covering now
-            </span>
-            {topics.slice(0, 8).map((t) => (
-              <Link
-                key={t.slug}
-                href={`/topics/${t.slug}`}
-                className="rounded-full border border-line bg-ink-900 px-3.5 py-1.5 text-xs font-medium text-muted transition hover:border-accent/50 hover:text-accent"
-              >
+      {/* Tagline strip - compact, newspaper style. No marketing hero. */}
+      <div className="border-b border-line bg-ink-900">
+        <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
+          <p className="font-display text-sm font-semibold text-fg">
+            The software buyer&apos;s publication — <span className="text-accent">what to pay for, what to get free.</span>
+          </p>
+          <nav className="hidden flex-wrap items-center gap-x-4 gap-y-1 md:flex">
+            {topics.slice(0, 7).map((t) => (
+              <Link key={t.slug} href={`/topics/${t.slug}`} className="text-xs font-semibold uppercase tracking-wider text-muted transition hover:text-accent">
                 {t.name}
               </Link>
             ))}
-          </div>
+          </nav>
         </Container>
-      </section>
+      </div>
 
-      {/* Featured + latest articles - magazine layout */}
+      {/* Lead stories - newspaper front page */}
       {featured && (
-        <Section className="border-b border-line">
-          <SectionHeading
-            eyebrow="The latest"
-            title="Fresh from the editorial desk"
-            description="New long-form articles published every day - guides, reviews, comparisons and analysis."
-          />
-          <div className="grid gap-5 lg:grid-cols-2">
-            {/* Featured article - large card */}
-            <Link
-              href={`/blog/${featured.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-900 transition hover:border-accent/50"
-            >
-              <div className="relative aspect-[1200/630] w-full overflow-hidden border-b border-line">
+        <Container className="py-8 sm:py-10">
+          <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+            {/* Featured lead story */}
+            <Link href={`/blog/${featured.slug}`} className="group block">
+              <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-lg border border-line">
                 <Image
                   src={`/img/articles/${featured.slug}.svg`}
                   alt={featured.title}
                   fill
-                  className="object-cover transition duration-300 group-hover:scale-[1.02]"
+                  className="object-cover transition duration-300 group-hover:scale-[1.015]"
                   unoptimized
                   priority
                 />
               </div>
-              <div className="flex flex-1 flex-col gap-2.5 p-6">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge>{articleTypeLabels[featured.type]}</Badge>
-                  <span className="text-xs text-subtle">{formatArticleDate(featured.publishedAt)} &middot; {featured.readMin} min read</span>
-                </div>
-                <h3 className="font-display text-2xl font-semibold leading-snug transition group-hover:text-accent">{featured.title}</h3>
-                <p className="text-sm text-muted line-clamp-2">{featured.excerpt}</p>
-                <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-accent">
-                  Read the article <ArrowRight aria-hidden className="size-3.5" />
-                </span>
+              <div className="mt-4">
+                <Eyebrow>{articleTypeLabels[featured.type]} &middot; {getTopic(featured.topic)?.name}</Eyebrow>
+                <h1 className="mt-2 font-display text-3xl font-bold leading-[1.15] tracking-tight text-balance transition group-hover:text-accent sm:text-4xl">
+                  {featured.title}
+                </h1>
+                <p className="mt-3 leading-relaxed text-muted line-clamp-2">{featured.excerpt}</p>
+                <Byline a={featured} className="mt-3" />
               </div>
             </Link>
 
-            {/* Latest list */}
-            <div className="flex flex-col gap-3">
-              {latest.map((a) => (
-                <Link
-                  key={a.slug}
-                  href={`/blog/${a.slug}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-line bg-ink-900/60 p-4 transition hover:border-accent/50"
-                >
-                  <div className="relative hidden aspect-[1200/630] w-28 shrink-0 overflow-hidden rounded-lg border border-line sm:block">
+            {/* Secondary stories */}
+            <div className="flex flex-col divide-y divide-line lg:border-l lg:border-line lg:pl-8">
+              {secondary.map((a) => (
+                <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex gap-4 py-4 first:pt-0 last:pb-0">
+                  <div className="relative hidden aspect-square w-24 shrink-0 overflow-hidden rounded-md border border-line sm:block">
                     <Image src={`/img/articles/${a.slug}.svg`} alt="" fill className="object-cover" unoptimized />
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <Badge>{articleTypeLabels[a.type]}</Badge>
-                      <span className="text-[11px] text-subtle">{a.readMin} min</span>
-                    </div>
-                    <h3 className="mt-1 font-display text-base font-semibold leading-snug transition group-hover:text-accent line-clamp-2">{a.title}</h3>
-                    <p className="mt-0.5 text-xs text-subtle">{formatArticleDate(a.publishedAt)}</p>
+                  <div className="min-w-0">
+                    <Eyebrow>{articleTypeLabels[a.type]}</Eyebrow>
+                    <h2 className="mt-1 font-display text-lg font-bold leading-snug transition group-hover:text-accent line-clamp-2">{a.title}</h2>
+                    <Byline a={a} className="mt-1.5" />
                   </div>
-                  <ArrowRight aria-hidden className="size-4 shrink-0 text-subtle transition group-hover:translate-x-0.5 group-hover:text-accent" />
                 </Link>
               ))}
-              <div className="pt-1 text-center">
-                <ButtonLink href="/blog" variant="ghost">All articles <ArrowRight aria-hidden className="size-4" /></ButtonLink>
-              </div>
             </div>
           </div>
-        </Section>
+        </Container>
       )}
 
-      {/* Reviews strip */}
+      {/* Latest articles - dense grid */}
+      {latest.length > 0 && (
+        <section className="border-t border-line bg-ink-900/50">
+          <Container className="py-10">
+            <div className="mb-7 flex items-end justify-between gap-4">
+              <div>
+                <Eyebrow>The latest</Eyebrow>
+                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">Fresh from the desk</h2>
+              </div>
+              <ButtonLink href="/blog" variant="ghost">All articles <ArrowRight aria-hidden className="size-4" /></ButtonLink>
+            </div>
+            <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+              {latest.map((a) => (
+                <Link key={a.slug} href={`/blog/${a.slug}`} className="group">
+                  <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-md border border-line">
+                    <Image src={`/img/articles/${a.slug}.svg`} alt="" fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
+                  </div>
+                  <Eyebrow><span className="mt-3 inline-block">{articleTypeLabels[a.type]}</span></Eyebrow>
+                  <h3 className="mt-1 font-display text-base font-bold leading-snug transition group-hover:text-accent line-clamp-2">{a.title}</h3>
+                  <Byline a={a} className="mt-1.5" />
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* Reviews & comparisons */}
       {reviews.length > 0 && (
-        <Section className="border-b border-line bg-ink-900/30">
-          <SectionHeading
-            eyebrow="Tested & scored"
-            title="Latest reviews"
-            description="Every review scored against the same standard - real usage, honest weaknesses, no vendor input."
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {reviews.map((r) => (
-              <Link key={r.slug} href={`/blog/${r.slug}`} className="group flex flex-col gap-2 rounded-2xl border border-line bg-ink-900 p-6 transition hover:border-accent/50">
-                <div className="flex items-center gap-2">
-                  <Badge>Review</Badge>
-                  {typeof r.rating === "number" && <Stars rating={r.rating} />}
-                </div>
-                <h3 className="font-display text-lg font-semibold leading-snug transition group-hover:text-accent">{r.title}</h3>
-                <p className="text-sm text-muted line-clamp-2">{r.excerpt}</p>
-                <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-accent">Read review <ArrowRight aria-hidden className="size-3.5" /></span>
-              </Link>
-            ))}
-          </div>
-        </Section>
+        <section className="border-t border-line">
+          <Container className="py-10">
+            <div className="mb-7 flex items-end justify-between gap-4">
+              <div>
+                <Eyebrow>Tested &amp; scored</Eyebrow>
+                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">Reviews &amp; verdicts</h2>
+              </div>
+              <ButtonLink href="/reviews" variant="ghost">All reviews <ArrowRight aria-hidden className="size-4" /></ButtonLink>
+            </div>
+            <div className="grid gap-6 lg:grid-cols-3">
+              {reviews.map((a) => (
+                <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex flex-col rounded-lg border border-line bg-ink-900 p-5 transition hover:border-accent/50">
+                  <div className="flex items-center justify-between gap-3">
+                    <Eyebrow>{articleTypeLabels[a.type]}</Eyebrow>
+                    {typeof a.rating === "number" && (
+                      <span className="inline-flex items-center gap-1 text-sm font-bold text-accent">
+                        <Star aria-hidden className="size-3.5 fill-accent" /> {a.rating.toFixed(1)}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-2 font-display text-xl font-bold leading-snug transition group-hover:text-accent">{a.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">{a.excerpt}</p>
+                  <Byline a={a} className="mt-auto pt-4" />
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </section>
       )}
 
-      {/* Comparisons & roundups */}
-      {comparisonsAndRoundups.length > 0 && (
-        <Section className="border-b border-line">
-          <SectionHeading
-            eyebrow="Decisions, simplified"
-            title="Comparisons & ranked roundups"
-            description="Head-to-head verdicts and ranked picks - the fastest way to choose the right tool."
-          />
-          <div className="grid gap-4 sm:grid-cols-2">
-            {comparisonsAndRoundups.map((a) => (
-              <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex items-center gap-4 rounded-2xl border border-line bg-ink-900/60 p-5 transition hover:border-accent/50">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
-                  {a.type === "roundup" ? <Medal aria-hidden className="size-5" /> : <Scale aria-hidden className="size-5" />}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-display text-base font-semibold leading-snug transition group-hover:text-accent line-clamp-2">{a.title}</h3>
-                  <p className="mt-0.5 text-xs text-subtle">{articleTypeLabels[a.type]} &middot; {a.readMin} min read</p>
-                </div>
-                <ArrowRight aria-hidden className="size-4 shrink-0 text-subtle transition group-hover:text-accent" />
-              </Link>
-            ))}
-          </div>
-        </Section>
+      {/* Open source lane - the brand specialty */}
+      {openSource.length > 0 && (
+        <section className="border-t border-line bg-ink-900/50">
+          <Container className="py-10">
+            <div className="mb-7 flex items-end justify-between gap-4">
+              <div>
+                <Eyebrow>Open source &amp; free alternatives</Eyebrow>
+                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">What you can get free</h2>
+              </div>
+              <ButtonLink href="/topics/open-source" variant="ghost">The open source desk <ArrowRight aria-hidden className="size-4" /></ButtonLink>
+            </div>
+            <div className="grid gap-6 lg:grid-cols-3">
+              {openSource.map((a) => (
+                <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex gap-4">
+                  <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-md border border-line">
+                    <Image src={`/img/articles/${a.slug}.svg`} alt="" fill className="object-cover" unoptimized />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg font-bold leading-snug transition group-hover:text-accent line-clamp-3">{a.title}</h3>
+                    <Byline a={a} className="mt-2" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </section>
       )}
 
-      {/* Topics grid */}
-      <Section className="border-b border-line bg-ink-900/30">
-        <SectionHeading
-          eyebrow="Coverage areas"
-          title="What we cover"
-          description="Twelve categories, one standard: tested, specific, honest."
-        />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {topics.map((t) => {
-            const count = articles.filter((a) => a.topic === t.slug).length;
-            return (
-              <Link key={t.slug} href={`/topics/${t.slug}`} className="group rounded-2xl border border-line bg-ink-900 p-5 transition hover:border-accent/50">
-                <h3 className="font-display text-base font-semibold transition group-hover:text-accent">{t.name}</h3>
-                <p className="mt-1 text-xs text-subtle">{count > 0 ? `${count} article${count === 1 ? "" : "s"}` : "Coverage in progress"}</p>
-              </Link>
-            );
-          })}
-        </div>
-      </Section>
+      {/* Coverage areas - plain index style */}
+      <section className="border-t border-line">
+        <Container className="py-10">
+          <Eyebrow>Coverage areas</Eyebrow>
+          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">What we cover</h2>
+          <div className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            {topics.map((t) => {
+              const count = articles.filter((a) => a.topic === t.slug).length;
+              return (
+                <Link key={t.slug} href={`/topics/${t.slug}`} className="group border-b border-line pb-4">
+                  <h3 className="font-display text-lg font-bold transition group-hover:text-accent">{t.name}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted line-clamp-2">{t.description}</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-subtle">{count > 0 ? `${count} article${count === 1 ? "" : "s"}` : "Coming soon"}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
 
-      {/* Store - our digital products */}
+      {/* Store - small, clearly separated */}
       {products.length > 0 && (
-        <Section>
-          <SectionHeading
-            eyebrow="From our workshop"
-            title="Digital tools we build & sell"
-            description="Templates, ebooks, spreadsheet systems and the complete Shopify Liquid bundle - made by us, priced per item."
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {products.map((p) => (
-              <Link key={p.slug} href={`/products/${p.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-900 transition hover:border-accent/50">
-                <div className="relative aspect-[1200/630] w-full overflow-hidden border-b border-line">
-                  <Image src={`/img/products/${p.slug}.svg`} alt={p.title} fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
-                </div>
-                <div className="flex flex-1 flex-col gap-1.5 p-5">
-                  <h3 className="font-display text-base font-semibold leading-snug transition group-hover:text-accent">{p.title}</h3>
-                  <p className="text-sm font-semibold text-accent">{formatINR(p.pricePaise!)}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <ButtonLink href="/products" variant="secondary">Browse all digital products <ArrowRight aria-hidden className="size-4" /></ButtonLink>
-          </div>
-        </Section>
+        <section className="border-t border-line bg-ink-900/50">
+          <Container className="py-10">
+            <div className="mb-7 flex items-end justify-between gap-4">
+              <div>
+                <Eyebrow>From our workshop</Eyebrow>
+                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">Digital tools we build ourselves</h2>
+                <p className="mt-2 max-w-xl text-sm text-muted">Templates, ebooks, spreadsheet systems and the Shopify Liquid bundle. One-time purchases that fund the publication — they never influence it.</p>
+              </div>
+              <ButtonLink href="/products" variant="ghost">All products <ArrowRight aria-hidden className="size-4" /></ButtonLink>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {products.map((p) => (
+                <Link key={p.slug} href={`/products/${p.slug}`} className="group overflow-hidden rounded-lg border border-line bg-ink-900 transition hover:border-accent/50">
+                  <div className="relative aspect-[1200/630] w-full overflow-hidden border-b border-line">
+                    <Image src={`/img/products/${p.slug}.svg`} alt={p.title} fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-display text-sm font-bold leading-snug transition group-hover:text-accent">{p.title}</h3>
+                    <p className="mt-1 text-sm font-bold text-accent">{formatINR(p.pricePaise!)}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </section>
       )}
     </>
   );

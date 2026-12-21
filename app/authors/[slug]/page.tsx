@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { Container } from "@/components/ui/container";
+import { ArticleCard } from "@/components/articles/article-hub";
+import { authors, getAuthor } from "@/lib/authors";
+import { getArticles } from "@/lib/articles";
+import { articleTypeLabels } from "@/lib/articles";
+
+export const dynamic = "force-dynamic";
+
+export function generateStaticParams() {
+  return authors.map((a) => ({ slug: a.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const author = authors.find((a) => a.slug === slug);
+  if (!author) return {};
+  return {
+    title: `${author.name} - ${author.role} | GPLMart`,
+    description: author.bio,
+  };
+}
+
+export default async function AuthorPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!authors.some((a) => a.slug === slug)) notFound();
+  const author = getAuthor(slug);
+  const articles = getArticles().filter((a) => (a.author ?? "marcus-reed") === slug);
+  const byType = new Map<string, number>();
+  for (const a of articles) byType.set(a.type, (byType.get(a.type) ?? 0) + 1);
+
+  return (
+    <Container className="py-10 sm:py-14">
+      <nav className="text-xs font-semibold uppercase tracking-wider text-subtle">
+        <Link href="/authors" className="transition hover:text-accent">Authors</Link>
+        <span className="mx-2">/</span>
+        <span className="text-muted">{author.name}</span>
+      </nav>
+
+      <header className="mt-6 flex flex-col gap-5 border-b border-line pb-8 sm:flex-row sm:items-center">
+        <span className="flex size-20 shrink-0 items-center justify-center rounded-full bg-ink-800 font-display text-2xl font-bold text-accent">
+          {author.initials}
+        </span>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">{author.role}</p>
+          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight sm:text-4xl">{author.name}</h1>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted">{author.bio}</p>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-subtle">
+            {articles.length} article{articles.length === 1 ? "" : "s"} published
+            {byType.size > 0 && (
+              <span>
+                {" "}&middot;{" "}
+                {[...byType.entries()].map(([t, n]) => `${n} ${articleTypeLabels[t as keyof typeof articleTypeLabels] ?? t}${n === 1 ? "" : "s"}`).join(", ")}
+              </span>
+            )}
+          </p>
+        </div>
+      </header>
+
+      <div className="mt-10">
+        {articles.length === 0 ? (
+          <p className="text-sm text-muted">First articles are in the works - check back shortly.</p>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((a) => (
+              <ArticleCard key={a.slug} a={a} />
+            ))}
+          </div>
+        )}
+      </div>
+    </Container>
+  );
+}

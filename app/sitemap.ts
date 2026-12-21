@@ -23,6 +23,8 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/packs", priority: 0.8 },
   { path: "/library", priority: 0.8 },
   { path: "/how-it-works", priority: 0.8 },
+  { path: "/how-we-test", priority: 0.6 },
+  { path: "/authors", priority: 0.5 },
   { path: "/guides", priority: 0.7 },
   { path: "/compare", priority: 0.75 },
   { path: "/reviews", priority: 0.8 },

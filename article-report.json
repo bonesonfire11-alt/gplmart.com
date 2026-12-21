@@ -1,30 +1,43 @@
 {
-  "date": "2026-12-21T06:08:00.351Z",
-  "generated": 4,
-  "failed": [],
+  "date": "2026-12-21T06:44:26.613Z",
+  "generated": 5,
+  "failed": [
+    "best-ai-video-generators-tested-ranked",
+    "microsoft-office-free-legal-ways-to-use-it",
+    "chatgpt-vs-claude-vs-gemini-which-ai-assistant-wins"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "best-video-editing-software-ranked",
-        "words": 2536,
+        "slug": "best-ai-coding-assistants-compared",
+        "words": 2392,
         "type": "roundup"
+      },
+      {
+        "slug": "how-to-start-an-online-store-complete-guide",
+        "words": 1743,
+        "type": "guide"
+      },
+      {
+        "slug": "best-productivity-apps-iphone-android-ranked",
+        "words": 2505,
+        "type": "roundup"
+      },
+      {
+        "slug": "wifi-slow-at-home-complete-troubleshooting",
+        "words": 2368,
+        "type": "guide"
       },
       {
         "slug": "best-open-source-software-free-alternatives-paid-programs",
-        "words": 2215,
+        "words": 2444,
         "type": "roundup"
-      },
-      {
-        "slug": "chatgpt-vs-claude-vs-gemini-which-ai-assistant-wins",
-        "words": 2482,
-        "type": "comparison"
-      },
-      {
-        "slug": "sora-and-the-text-to-video-revolution-explained",
-        "words": 2410,
-        "type": "news"
       }
     ],
-    "failed": []
+    "failed": [
+      "best-ai-video-generators-tested-ranked",
+      "microsoft-office-free-legal-ways-to-use-it",
+      "chatgpt-vs-claude-vs-gemini-which-ai-assistant-wins"
+    ]
   }
 }

@@ -48,14 +48,14 @@ export function PageHeader({
       <div aria-hidden className="bg-grid absolute inset-0" />
       <div
         aria-hidden
-        className="absolute -top-32 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"
+        className="absolute -top-32 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
       />
       <Container className="relative py-8 sm:py-10">
         {crumbs && <Breadcrumbs items={crumbs} />}
         {eyebrow && (
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-mint">{eyebrow}</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
         )}
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl">
           {title}
         </h1>
         {description && <p className="mt-4 max-w-2xl text-pretty text-lg text-muted">{description}</p>}

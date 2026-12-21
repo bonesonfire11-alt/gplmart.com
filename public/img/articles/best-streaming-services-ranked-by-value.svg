@@ -1,17 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e50914"/><stop offset="1" stop-color="#2d0a0a"/>
-    </linearGradient>
-    <pattern id="diag" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="36" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#diag)"/>
-  <rect x="0" y="0" width="1200" height="630" fill="rgba(0,0,0,0.18)"/>
-  <rect x="80" y="86" width="253" height="40" rx="20" fill="rgba(255,255,255,0.14)"/>
-  <text x="102" y="112" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="2.5" fill="rgba(255,255,255,0.92)">STREAMING / BEST OF</text>
-  <text font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="bold" fill="#ffffff"><tspan x="80" y="266">The Best Streaming</tspan><tspan x="80" y="320">Services Ranked by Value</tspan><tspan x="80" y="374">in 2026</tspan></text>
-  <text x="80" y="576" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" letter-spacing="4" fill="rgba(255,255,255,0.65)">GPLMART</text>
+  <rect width="1200" height="630" fill="#17150f"/>
+  <rect x="0" y="0" width="14" height="630" fill="#e50914"/>
+  <text x="80" y="110" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="4" fill="#e50914">STREAMING / BEST OF</text>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="bold" fill="#f5f2ea"><tspan x="80" y="264">The Best Streaming</tspan><tspan x="80" y="330">Services of 2026 Ranked by</tspan><tspan x="80" y="396">Real Value</tspan></text>
+  <line x1="80" y1="530" x2="200" y2="530" stroke="#e50914" stroke-width="5"/>
+  <text x="80" y="580" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="5" fill="rgba(245,242,234,0.55)">GPLMART</text>
 </svg>

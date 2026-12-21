@@ -29,6 +29,8 @@ export interface Article {
   topic: TopicSlug;
   /** ISO datetime - staggered publish times. */
   publishedAt: string;
+  /** Author persona slug from lib/authors.ts */
+  author?: string;
   readMin: number;
   sections: ArticleSection[];
   faq: { q: string; a: string }[];

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, JetBrains_Mono, Roboto, Roboto_Condensed } from "next/font/google";
+import { Inter, JetBrains_Mono, Roboto, Roboto_Condensed, Source_Serif_4 } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CartProvider } from "@/components/cart/cart-provider";
@@ -12,6 +12,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-roboto", display: "swap" });
 const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-condensed", display: "swap" });
+const serif = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--font-serif", display: "swap" });
 
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
@@ -52,7 +53,7 @@ export const viewport: Viewport = { themeColor: "#f6f7f5", colorScheme: "light" 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${roboto.variable} ${robotoCondensed.variable} ${mono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${roboto.variable} ${robotoCondensed.variable} ${mono.variable} ${serif.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: globalJsonLd }} />
         <CartProvider>

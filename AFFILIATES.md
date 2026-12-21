@@ -25,8 +25,8 @@ Verified January 2026. Organized by where to apply first. Legend: payout type, a
 | **ExpressVPN** | $13-36 flat/sale | expressvpn.com (CJ / in-house) | — |
 | **Proton VPN** | up to 100% in some tiers | protonvpn.com/affiliate | — |
 | **CyberGhost** | up to 100% of first month | cyberghostvpn.com/affiliates | — |
-| **Kaspersky India** | 20%+ | kaspersky.co.in/partners/affiliate | India-specific program, 1-2 day approval |
-| **Bitdefender** | 20% consumer / 50% business | bitdefender.com/en-in/partners/affiliate-partners | — |
+| **Kaspersky** | 20%+ | kaspersky.com/partners/affiliate or via CJ | Global program, 1-2 day approval |
+| **Bitdefender** | 20% consumer / 50% business | bitdefender.com/partners/affiliate-partners or CJ | — |
 | **Avast/AVG** | ~30% | avast.com/affiliates (CJ) | — |
 | **Norton / McAfee** | 20-40% | via CJ Affiliate | — |
 | **Grammarly** | per-sale + activation bonus, 90-day cookie | grammarly.com/affiliates | Fast approval, converts well |
@@ -59,21 +59,24 @@ These networks distribute **info-products** (courses, "systems", PLR software) m
 
 **Signup:** clickbank.com (free, instant), warriorplus.com (free, vendors approve individually)
 
-## 4. Reseller/partner programs (not affiliate — you become the seller)
+## 4. Newsletter / sponsorship income (once traffic exists)
 
-| Program | What you get |
-|---|---|
-| **Microsoft AI Cloud Partner → CSP Indirect Reseller** | Genuine Windows/Office/M365 wholesale via Indian distributors (Ingram Micro, Redington, TD Synnex, Savex). Free enrollment at partner.microsoft.com |
-| **Kaspersky United Partner** | Reseller margins, deal registration — kaspersky.co.in/partners |
-| **Bitdefender PAN** | Recurring revenue model — bitdefender.com/en-in/partners |
-| **Quick Heal partner** | Indian antivirus dealer network — quickheal.com |
-| **K7 Computing partner** | Indian AV dealer — k7computing.com |
-| **Prolicenses.cloud** | Already covered in SUPPLIERS.md — B2B key wholesale |
+Beyond affiliate links, publications monetize through:
 
-## 5. Recommended sequence
+- **AdSense → later Mediavine/Raptive** — display ads; premium networks need 50k-100k monthly sessions but pay 10-20x AdSense rates on US traffic
+- **Sponsored placements** — software vendors pay for sponsored (clearly labeled) features once organic traffic is visible; rates for software niche run $200-1000/placement at modest traffic
+- **Own digital products** — the templates/ebooks/bundles already in the shop; zero-cost inventory, highest margin
+
+## 5. Programs to skip
+
+- Coupon/deal aggregators (browser extensions, coupon sites) — they overwrite your affiliate cookie at checkout and take the commission
+- ClickBank/WarriorPlus "bizopp" products — see section 3
+- Crypto/trading signal affiliates — high payouts, toxic for AdSense and trust
+
+## 6. Recommended sequence
 
 1. **Today (30 min each):** Impact, ShareASale, Amazon Associates accounts. Inside Impact: apply to Filmora + Surfshark. Direct: NordVPN, Kaspersky, Grammarly.
 2. **This week:** CJ Affiliate, PartnerStack, Awin. Inside them: Adobe, ExpressVPN, Norton/McAfee, AI writer tools.
 3. **Ongoing:** as each approval lands, paste the links into article drafts and review pages — we will wire a centralized affiliate-link system once approvals land.
 4. **Later:** ClickBank/WarriorPlus experiments in the software categories only, with genuine-review treatment.
-5. **Parallel:** decide whether to pursue reseller programs at all - the publication model monetizes through affiliate links and ads, not resale.
+5. **Parallel:** apply for AdSense once 20+ articles are live - the content quality bar is already met, traffic is what matters.
