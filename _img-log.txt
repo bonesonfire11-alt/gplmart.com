@@ -1,0 +1,105 @@
+generating cover: adobe-subscription-escape-plan-what-i-use-instead
+  ok - public\img\articles\adobe-subscription-escape-plan-what-i-use-instead-cover.jpg
+generating inline-2: adobe-subscription-escape-plan-what-i-use-instead
+  ok - public\img\articles\adobe-subscription-escape-plan-what-i-use-instead-inline-2.jpg
+generating cover: ai-coding-assistants-tested-on-a-real-project-accuracy-data
+  ok - public\img\articles\ai-coding-assistants-tested-on-a-real-project-accuracy-data-cover.jpg
+generating inline-2: ai-coding-assistants-tested-on-a-real-project-accuracy-data
+  ok - public\img\articles\ai-coding-assistants-tested-on-a-real-project-accuracy-data-inline-2.jpg
+generating cover: best-ai-coding-assistants-compared
+  ok - public\img\articles\best-ai-coding-assistants-compared-cover.jpg
+generating inline-2: best-ai-coding-assistants-compared
+  ok - public\img\articles\best-ai-coding-assistants-compared-inline-2.jpg
+generating cover: best-antivirus-software-tested-ranked
+  ok - public\img\articles\best-antivirus-software-tested-ranked-cover.jpg
+generating inline-2: best-antivirus-software-tested-ranked
+  ok - public\img\articles\best-antivirus-software-tested-ranked-inline-2.jpg
+generating cover: best-open-source-software-free-alternatives-paid-programs
+  ok - public\img\articles\best-open-source-software-free-alternatives-paid-programs-cover.jpg
+generating inline-2: best-open-source-software-free-alternatives-paid-programs
+  ok - public\img\articles\best-open-source-software-free-alternatives-paid-programs-inline-2.jpg
+generating cover: best-productivity-apps-iphone-android-ranked
+  ok - public\img\articles\best-productivity-apps-iphone-android-ranked-cover.jpg
+generating inline-2: best-productivity-apps-iphone-android-ranked
+  ok - public\img\articles\best-productivity-apps-iphone-android-ranked-inline-2.jpg
+generating cover: best-streaming-services-ranked-by-value
+  ok - public\img\articles\best-streaming-services-ranked-by-value-cover.jpg
+generating inline-2: best-streaming-services-ranked-by-value
+  ok - public\img\articles\best-streaming-services-ranked-by-value-inline-2.jpg
+generating cover: best-video-editing-software-ranked
+  ok - public\img\articles\best-video-editing-software-ranked-cover.jpg
+generating inline-2: best-video-editing-software-ranked
+  ok - public\img\articles\best-video-editing-software-ranked-inline-2.jpg
+generating cover: best-vpn-services-tested-and-ranked
+  ok - public\img\articles\best-vpn-services-tested-and-ranked-cover.jpg
+generating inline-2: best-vpn-services-tested-and-ranked
+  ok - public\img\articles\best-vpn-services-tested-and-ranked-inline-2.jpg
+generating cover: best-web-hosting-tested-and-ranked
+  ok - public\img\articles\best-web-hosting-tested-and-ranked-cover.jpg
+generating inline-2: best-web-hosting-tested-and-ranked
+  ok - public\img\articles\best-web-hosting-tested-and-ranked-inline-2.jpg
+generating cover: hostinger-review-honest-look-cheap-hosting
+  ok - public\img\articles\hostinger-review-honest-look-cheap-hosting-cover.jpg
+generating inline-2: hostinger-review-honest-look-cheap-hosting
+  ok - public\img\articles\hostinger-review-honest-look-cheap-hosting-inline-2.jpg
+generating cover: how-to-start-an-online-store-complete-guide
+  ok - public\img\articles\how-to-start-an-online-store-complete-guide-cover.jpg
+generating inline-2: how-to-start-an-online-store-complete-guide
+  ok - public\img\articles\how-to-start-an-online-store-complete-guide-inline-2.jpg
+generating cover: local-ai-vs-cloud-ai-what-you-actually-gain-and-lose
+  ok - public\img\articles\local-ai-vs-cloud-ai-what-you-actually-gain-and-lose-cover.jpg
+generating inline-2: local-ai-vs-cloud-ai-what-you-actually-gain-and-lose
+  ok - public\img\articles\local-ai-vs-cloud-ai-what-you-actually-gain-and-lose-inline-2.jpg
+generating cover: microsoft-365-subscription-escape-free-and-one-time-options
+  ok - public\img\articles\microsoft-365-subscription-escape-free-and-one-time-options-cover.jpg
+generating inline-2: microsoft-365-subscription-escape-free-and-one-time-options
+  ok - public\img\articles\microsoft-365-subscription-escape-free-and-one-time-options-inline-2.jpg
+generating cover: microsoft-365-vs-office-2024-which-to-buy
+  ok - public\img\articles\microsoft-365-vs-office-2024-which-to-buy-cover.jpg
+generating inline-2: microsoft-365-vs-office-2024-which-to-buy
+  ok - public\img\articles\microsoft-365-vs-office-2024-which-to-buy-inline-2.jpg
+generating cover: midjourney-review-is-it-still-the-best
+  ok - public\img\articles\midjourney-review-is-it-still-the-best-cover.jpg
+generating inline-2: midjourney-review-is-it-still-the-best
+  ok - public\img\articles\midjourney-review-is-it-still-the-best-inline-2.jpg
+generating cover: nvidia-market-valuation-analysis
+  ok - public\img\articles\nvidia-market-valuation-analysis-cover.jpg
+generating inline-2: nvidia-market-valuation-analysis
+  ok - public\img\articles\nvidia-market-valuation-analysis-inline-2.jpg
+generating cover: openai-agent-autonomy-risks
+  ok - public\img\articles\openai-agent-autonomy-risks-cover.jpg
+generating inline-2: openai-agent-autonomy-risks
+  ok - public\img\articles\openai-agent-autonomy-risks-inline-2.jpg
+generating cover: post-smartphone-era-what-replaces-it
+  ok - public\img\articles\post-smartphone-era-what-replaces-it-cover.jpg
+generating inline-2: post-smartphone-era-what-replaces-it
+  ok - public\img\articles\post-smartphone-era-what-replaces-it-inline-2.jpg
+generating cover: self-hosting-for-beginners-your-first-home-server-in-one-evening
+  ok - public\img\articles\self-hosting-for-beginners-your-first-home-server-in-one-evening-cover.jpg
+generating inline-2: self-hosting-for-beginners-your-first-home-server-in-one-evening
+  ok - public\img\articles\self-hosting-for-beginners-your-first-home-server-in-one-evening-inline-2.jpg
+generating cover: the-death-of-passwords-passkeys-timeline
+  ok - public\img\articles\the-death-of-passwords-passkeys-timeline-cover.jpg
+generating inline-2: the-death-of-passwords-passkeys-timeline
+  ok - public\img\articles\the-death-of-passwords-passkeys-timeline-inline-2.jpg
+generating cover: the-rotation-method-one-streaming-service-at-a-time
+  ok - public\img\articles\the-rotation-method-one-streaming-service-at-a-time-cover.jpg
+generating inline-2: the-rotation-method-one-streaming-service-at-a-time
+  ok - public\img\articles\the-rotation-method-one-streaming-service-at-a-time-inline-2.jpg
+generating cover: the-true-cost-of-free-vpns-what-they-sell-about-you
+  ok - public\img\articles\the-true-cost-of-free-vpns-what-they-sell-about-you-cover.jpg
+generating inline-2: the-true-cost-of-free-vpns-what-they-sell-about-you
+  ok - public\img\articles\the-true-cost-of-free-vpns-what-they-sell-about-you-inline-2.jpg
+generating cover: what-ai-agents-will-actually-do-by-2028
+  ok - public\img\articles\what-ai-agents-will-actually-do-by-2028-cover.jpg
+generating inline-2: what-ai-agents-will-actually-do-by-2028
+  ok - public\img\articles\what-ai-agents-will-actually-do-by-2028-inline-2.jpg
+generating cover: what-is-chatgpt-complete-beginner-guide
+  ok - public\img\articles\what-is-chatgpt-complete-beginner-guide-cover.jpg
+generating inline-2: what-is-chatgpt-complete-beginner-guide
+  ok - public\img\articles\what-is-chatgpt-complete-beginner-guide-inline-2.jpg
+generating cover: wifi-slow-at-home-complete-troubleshooting
+  ok - public\img\articles\wifi-slow-at-home-complete-troubleshooting-cover.jpg
+generating inline-2: wifi-slow-at-home-complete-troubleshooting
+  ok - public\img\articles\wifi-slow-at-home-complete-troubleshooting-inline-2.jpg
+done: 52 images generated, 2 already existed, 0 failed

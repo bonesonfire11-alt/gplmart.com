@@ -37,11 +37,14 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash' }}
           ARTICLES_PER_RUN: ${{ vars.ARTICLES_PER_RUN || '2' }}
 
+      - name: Install sharp for image processing
+        run: npm install sharp --no-save --no-audit --no-fund
+
       - name: Generate editorial images
         run: node scripts/generate-images.mjs
         env:
-          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS || secrets.GEMINI_API_KEY }}
-          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image' }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
 
       - name: Commit generated articles
         run: |

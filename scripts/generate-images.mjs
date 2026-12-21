@@ -3,105 +3,165 @@
  * Editorial image generation for GPLMart articles.
  *
  * Generates, per article:
- *   public/img/articles/<slug>-cover.jpg    - the hero/cover image (16:9)
+ *   public/img/articles/<slug>-cover.jpg    - the hero/cover image (1200x675)
  *   public/img/articles/<slug>-inline-N.jpg - inline image placed after section N (0-based)
  *
- * Provider: Gemini image models. Requires a billing-enabled API key -
- * image generation is not included in the Gemini free tier. Set:
- *   GEMINI_API_KEY / GEMINI_API_KEYS   (same keys as text generation)
- *   GEMINI_IMAGE_MODEL                 (default gemini-2.5-flash-image)
+ * Provider: Cloudflare Workers AI - FLUX.1 Schnell. Free tier covers dozens of
+ * images per day (10k neurons/day, ~500/image), no watermarks, no expiry.
+ *
+ * Auth resolution order:
+ *   1. CF_API_TOKEN + CF_ACCOUNT_ID env (CI path - create a token with the
+ *      "Workers AI" template in the Cloudflare dashboard)
+ *   2. Local wrangler OAuth login (~/.wrangler or %APPDATA%/xdg.config/.wrangler),
+ *      refreshed automatically via `npx wrangler whoami` when expired.
  *
  * Usage:
- *   node --env-file=.env.local scripts/generate-images.mjs           # missing images only
- *   node --env-file=.env.local scripts/generate-images.mjs --force   # regenerate everything
- *   node --env-file=.env.local scripts/generate-images.mjs --slug x  # one article
+ *   node scripts/generate-images.mjs           # missing images only
+ *   node scripts/generate-images.mjs --force   # regenerate everything
+ *   node scripts/generate-images.mjs --slug=x  # one article
  *
  * Style is deliberately consistent: warm editorial photography, shallow depth of
- * field, no text in frame - the publication look stays coherent across articles.
+ * field, no readable text in frame - the publication look stays coherent.
  */
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
+import { execSync } from "node:child_process";
+import sharp from "sharp";
 
 const ARTICLES_DIR = "content/articles";
 const IMG_DIR = "public/img/articles";
-const API_KEYS = (process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "")
-  .split(",").map((k) => k.trim()).filter(Boolean);
-const MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
+const MODEL = process.env.CF_IMAGE_MODEL || "@cf/black-forest-labs/flux-1-schnell";
 const FORCE = process.argv.includes("--force");
 const ONLY_SLUG = (process.argv.find((a) => a.startsWith("--slug=")) || "").split("=")[1] || null;
-// How many inline images per article (after which sections). Keep it light:
-// one mid-article image is the editorial standard for pieces this length.
+// One mid-article image is the editorial standard for pieces this length.
 const INLINE_SECTION_INDEXES = [2];
 
-const STYLE = "Editorial magazine photograph, warm natural light, shallow depth of field, photorealistic, premium publication quality, muted warm color grade. Absolutely no text, no words, no letters, no logos, no watermarks anywhere in the image. No people looking at camera.";
+const STYLE =
+  "Editorial magazine photograph, warm natural light, shallow depth of field, photorealistic, premium publication quality, muted warm color grade. The scene contains zero text-like marks: no paper, notebooks, packaging, screens or signs anywhere in frame; never render letters, words, numbers, handwriting, keyboards with visible key labels, or logos. Screens if present are pure soft blurred color glow only. No people looking at the camera.";
 
 const TOPIC_VISUALS = {
-  "ai-tools": "a modern minimalist desk with a laptop showing an abstract colorful AI chat interface, coffee cup, soft window light",
-  "ai-video": "a video editing workstation with a timeline on an ultrawide monitor glowing in a dim creative studio, warm practical lights",
-  "vpn-privacy": "a laptop on a wooden desk showing an abstract world map connection dashboard, soft morning light, privacy concept with a lock and key beside the keyboard",
-  security: "a clean desk with a laptop showing an abstract shield-shaped security dashboard, dramatic soft side light",
-  "video-creativity": "a creator's desk with camera, microphone and laptop showing video editing software, warm afternoon light",
-  "office-productivity": "an organized bright workspace with a laptop showing clean document and spreadsheet interfaces, notebook and pen, morning light",
-  "streaming-entertainment": "a cozy living room at dusk with a large TV glowing with colorful abstract streaming interface, popcorn bowl on the sofa",
-  "developer-tools": "a developer workstation with code on a dark screen, mechanical keyboard, warm desk lamp glow, coffee",
-  "ecommerce-business": "a small business packing station with cardboard boxes, laptop showing an abstract storefront dashboard, tape and labels, warm light",
-  "hosting-web": "a minimalist server room corridor with soft blue and warm light bokeh, shallow depth of field",
-  "mobile-apps": "a smartphone on a clean desk showing a colorful abstract app interface, blurred bright background, morning light",
-  "tech-guides": "a bright tidy home office desk with laptop, notebook and coffee, soft morning window light, minimalist",
-  "open-source": "a laptop with code on screen in a bright community workspace, plants, warm sunlight, collaborative feel",
+  "ai-tools": "a minimalist desk seen from behind a person's shoulder, laptop showing only a soft blurred colorful glow, steam rising from a coffee cup, soft window light",
+  "ai-video": "a dim creative studio with an ultrawide monitor glowing soft abstract blurred color gradients, warm practical lights, shallow depth",
+  "vpn-privacy": "a small brass padlock and key in sharp focus on a wooden desk, laptop glowing soft blurred blue in the dark background, morning light",
+  security: "a clean dark desk with a laptop glowing only soft abstract blurred teal light, dramatic soft side light, minimalist objects",
+  "video-creativity": "a creator desk with a camera and microphone in sharp focus, monitor glowing soft abstract blurred colors behind, warm afternoon light",
+  "office-productivity": "an organized bright workspace, laptop showing soft blurred color glow, a pen and small plant in focus, morning light",
+  "streaming-entertainment": "a cozy living room at dusk, large TV glowing soft blurred colorful abstract light, popcorn bowl in sharp focus on the sofa",
+  "developer-tools": "a developer workstation in warm lamplight, monitor glowing soft abstract colored bokeh blur, mechanical keyboard silhouetted in focus",
+  "ecommerce-business": "a small business packing station, plain unmarked cardboard boxes and tape in focus, laptop glow blurred in the warm background",
+  "hosting-web": "a minimalist server room corridor with soft blue and warm bokeh lights out of focus, shallow depth of field, no readable labels",
+  "mobile-apps": "a smartphone lying face up on a clean desk glowing only soft abstract blurred colors, bright blurred cafe background, morning light",
+  "tech-guides": "a bright tidy home office desk with a laptop glowing soft abstract blurred colors, coffee cup and small plant, morning window light",
+  "open-source": "a bright community workspace with green plants, laptops glowing soft blurred abstract colors, warm sunlight, collaborative feel",
+  future: "a minimalist desk at dusk with abstract holographic light reflections on the wall, futuristic but realistic, soft blue and warm tones",
 };
 
 function visualFor(article) {
-  const base = TOPIC_VISUALS[article.topic] || TOPIC_VISUALS["tech-guides"];
-  return base;
+  return TOPIC_VISUALS[article.topic] || TOPIC_VISUALS["tech-guides"];
 }
 
 function coverPrompt(article) {
-  return `${visualFor(article)}. Wide 16:9 composition with copy space. ${STYLE}`;
+  return `${visualFor(article)}. Wide cinematic composition with copy space on one side. ${STYLE}`;
 }
 
 function inlinePrompt(article, sectionIndex) {
   const section = article.sections[sectionIndex];
   const heading = section?.h || article.title;
-  return `Detail photograph illustrating the concept "${heading}" in the context of ${visualFor(article)}. Close-up detail shot, different angle from a wide establishing shot. ${STYLE}`;
+  const concept = heading.replace(/[^a-z0-9 ]/gi, " ").slice(0, 80);
+  return `Close-up detail photograph evoking the idea of "${concept}". Tight crop, hands or objects in focus, different angle from a wide establishing shot, in the world of: ${visualFor(article)}. ${STYLE}`;
 }
 
-async function generateImage(prompt, outPath) {
-  for (const key of API_KEYS) {
+function wranglerTomlPaths() {
+  const paths = [];
+  if (process.env.APPDATA) paths.push(path.join(process.env.APPDATA, "xdg.config", ".wrangler", "config", "default.toml"));
+  paths.push(path.join(os.homedir(), ".config", ".wrangler", "config", "default.toml"));
+  paths.push(path.join(os.homedir(), ".wrangler", "config", "default.toml"));
+  return paths;
+}
+
+function readWranglerToken() {
+  for (const p of wranglerTomlPaths()) {
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+      const toml = fs.readFileSync(p, "utf8");
+      const token = (toml.match(/oauth_token = "([^"]+)"/) || [])[1];
+      const expiry = (toml.match(/expiration_time = "([^"]+)"/) || [])[1];
+      if (token) return { token, expired: expiry ? new Date(expiry).getTime() < Date.now() : false };
+    } catch {}
+  }
+  return null;
+}
+
+function refreshWrangler() {
+  try {
+    execSync("npx wrangler whoami", { stdio: "ignore", timeout: 90_000 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function resolveAuth() {
+  if (process.env.CF_API_TOKEN && process.env.CF_ACCOUNT_ID) {
+    return { token: process.env.CF_API_TOKEN, account: process.env.CF_ACCOUNT_ID };
+  }
+  let creds = readWranglerToken();
+  if (creds?.expired) {
+    console.log("wrangler token expired - refreshing...");
+    if (refreshWrangler()) creds = readWranglerToken();
+  }
+  if (!creds) return null;
+  return { token: creds.token, account: process.env.CF_ACCOUNT_ID || "551d3e17731b014c17c698dcbe23ea54" };
+}
+
+async function generateImage(prompt, outPath, auth) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${auth.account}/ai/run/${MODEL}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "16:9" } },
-        }),
-        signal: AbortSignal.timeout(120_000),
+        headers: { Authorization: `Bearer ${auth.token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, steps: 4 }),
+        signal: AbortSignal.timeout(180_000),
       });
-      const data = await res.json();
-      if (data.error) {
-        const msg = String(data.error.message || "");
-        if (/quota|billing|RATE/i.test(msg)) {
-          console.error(`  quota exhausted - enable billing on the Gemini key (AI Studio > Settings > Plan). Details: ${msg.slice(0, 140)}`);
-          return "quota";
+      if (res.status === 401 || res.status === 403) {
+        if (attempt === 0 && refreshWrangler()) {
+          const creds = readWranglerToken();
+          if (creds) auth.token = creds.token;
+          continue;
         }
-        console.error(`  api error: ${msg.slice(0, 140)}`);
-        continue;
+        console.error("  auth rejected - check CF_API_TOKEN or run: npx wrangler login");
+        return "auth";
       }
-      const part = (data.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData);
-      if (!part) continue;
-      fs.writeFileSync(outPath, Buffer.from(part.inlineData.data, "base64"));
+      if (!res.ok) {
+        const body = await res.text();
+        console.error(`  cf error ${res.status}: ${body.slice(0, 140)}`);
+        if (res.status === 429) return "quota";
+        return "fail";
+      }
+      const data = await res.json();
+      const b64 = data.result?.image;
+      if (!b64) {
+        console.error("  no image in response");
+        return "fail";
+      }
+      // Square source -> wide editorial crop, compressed for the web.
+      await sharp(Buffer.from(b64, "base64"))
+        .resize(1200, 675, { fit: "cover", position: "attention" })
+        .jpeg({ quality: 82 })
+        .toFile(outPath);
       return "ok";
     } catch (e) {
       console.error(`  fetch error: ${String(e).slice(0, 120)}`);
+      return "fail";
     }
   }
   return "fail";
 }
 
 async function main() {
-  if (!API_KEYS.length) {
-    console.log("GEMINI_API_KEY(S) not set - skipping image generation.");
+  const auth = await resolveAuth();
+  if (!auth) {
+    console.log("No Cloudflare auth found - set CF_API_TOKEN + CF_ACCOUNT_ID or run: npx wrangler login");
     return;
   }
   fs.mkdirSync(IMG_DIR, { recursive: true });
@@ -123,15 +183,15 @@ async function main() {
     for (const job of jobs) {
       if (!FORCE && fs.existsSync(job.out)) { skipped++; continue; }
       console.log(`generating ${job.label}: ${article.slug}`);
-      const result = await generateImage(job.prompt, job.out);
+      const result = await generateImage(job.prompt, job.out, auth);
       if (result === "ok") { made++; console.log(`  ok - ${job.out}`); }
-      else if (result === "quota") { quotaStop = true; break; }
+      else if (result === "quota") { quotaStop = true; console.log("  rate limited - free tier resets daily"); break; }
       else failed++;
-      // Gentle pacing - image endpoints are rate-limited per minute.
-      await new Promise((r) => setTimeout(r, 3000));
+      // Gentle pacing.
+      await new Promise((r) => setTimeout(r, 1500));
     }
   }
-  console.log(`done: ${made} images generated, ${skipped} already existed, ${failed} failed${quotaStop ? " - stopped on quota" : ""}`);
+  console.log(`done: ${made} images generated, ${skipped} already existed, ${failed} failed${quotaStop ? " - stopped on rate limit" : ""}`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

@@ -174,11 +174,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   {s.paras.map((p, j) => (
                     <p
                       key={j}
-                      className={`mt-4 text-[1.05rem] leading-[1.75] text-fg/90 ${
-                        i === 0 && j === 0
-                          ? "first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-[3.4rem] first-letter:font-bold first-letter:leading-[0.85] first-letter:text-accent"
-                          : ""
-                      }`}
+                      className="mt-4 text-[1.05rem] leading-[1.75] text-fg/90"
                     >
                       {p}
                     </p>

@@ -1721,5 +1721,21 @@
     "priority": "trending",
     "traffic": "200+",
     "trending": true
+  },
+  {
+    "slug": "cybersecurity-state-unemployment-systems",
+    "topic": "security",
+    "type": "news",
+    "seed": "Assessing Vulnerabilities in Public Sector Infrastructure",
+    "angle": "Recent cyberattacks on state unemployment offices highlight critical weaknesses in legacy government software systems. Discuss the necessity of modernizing public sector digital infrastructure and the role of AI-driven threat detection in preventing future breaches. Provide a brief guide on how organizations can audit their own legacy systems for similar vulnerabilities.\n\nTREND CONTEXT: this is a trending search right now (100+ searches, trending in US and possibly other countries). Reference coverage angles: ReEmployCT Cyberattack Recovery | Widespread Cyberattacks With AI Fingerprints Hit State Unemployment Offices | Maine Dept. of Labor releases unemployment benefit payments following cybersecurity incident. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "done",
+    "priority": "trending",
+    "traffic": "100+",
+    "trending": true,
+    "sourceUrls": [
+      "https://portal.ct.gov/dol/knowledge-base/articles/reemployct-cyberattack-recovery",
+      "https://www.wsj.com/tech/cybersecurity/cyberattacks-affect-nearly-40-state-unemployment-offices-6566163f",
+      "https://www.wmtw.com/article/maine-dept-of-labor-releases-unemployment-benefit-payments-following-cybersecurity-incident/74750584"
+    ]
   }
 ]

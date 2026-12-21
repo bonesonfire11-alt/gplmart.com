@@ -72,3 +72,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Article JSON may carry `trending: true` + `trendTraffic` — drives the homepage "Trending Now" rail and `/trending` hub.
 - The `future` topic = forecast/what's-next lane ("The Future" homepage section + `/topics/future`).
 - Shell heredocs mangle template literals on this machine — write scripts with the write tool or `cat > file.cjs` heredocs quoted with 'EOF', never inline `node -e` with backticks.
+
+## Images (Cloudflare Workers AI)
+
+- `scripts/generate-images.mjs` uses Cloudflare Workers AI FLUX.1 schnell - FREE tier 10k neurons/day (~78 images at 4 steps). No Gemini billing needed.
+- Auth: `CF_API_TOKEN` + `CF_ACCOUNT_ID` env (CI), or local wrangler OAuth auto-refresh. Never use Gemini keys for images - free tier has zero image quota.
+- FLUX renders legible text as gibberish - prompts must avoid all paper/notebook/signage surfaces and keep screens as blurred color glow only. Verify new visual directions against actual output before mass generation.
+- Daily cap resets midnight UTC. A bulk catch-up run can exhaust it; ongoing automation (~12 images/day) stays comfortably inside.
+- sharp is required (`npm install sharp --no-save` in CI) - crops squares to 1200x675 and compresses.

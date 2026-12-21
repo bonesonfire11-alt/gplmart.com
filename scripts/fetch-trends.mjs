@@ -29,7 +29,7 @@ const slugify = (s) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 80);
 
 async function fetchGeo(geo) {
-  const res = await fetch(`https://trends.google.com/trending/rss?geo=${geo}`, {
+  const res = await fetch(`https://trends.google.com/trending/rss?geo=${geo}&hours=4`, {
     headers: { "User-Agent": "Mozilla/5.0 (compatible; GPLMart/1.0)" },
   });
   if (!res.ok) return [];
@@ -43,7 +43,9 @@ async function fetchGeo(geo) {
       s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
     const news = [...block.matchAll(/<ht:news_item_title>([\s\S]*?)<\/ht:news_item_title>/g)]
       .map((n) => decode(n[1])).slice(0, 3);
-    if (title) items.push({ title, traffic, news, geo });
+    const urls = [...block.matchAll(/<ht:news_item_url>([\s\S]*?)<\/ht:news_item_url>/g)]
+      .map((n) => decode(n[1])).slice(0, 3);
+    if (title) items.push({ title, traffic, news, urls, geo });
   }
   return items;
 }
@@ -126,12 +128,30 @@ async function main() {
     return;
   }
 
+  const STOP = new Set(["the","a","an","of","in","on","for","to","and","is","are","what","how","why","vs","new"]);
+  const sig = (slug) => slug.split("-").filter((w) => w.length > 2 && !STOP.has(w));
+  const tooSimilar = (slug) => {
+    const a = sig(slug);
+    for (const existing of existingSlugs) {
+      const b = sig(existing);
+      const overlap = a.filter((w) => b.includes(w)).length;
+      // 3+ shared significant tokens means same story, different phrasing.
+      if (overlap >= 3 && overlap / Math.max(a.length, 1) >= 0.5) return existing;
+    }
+    return null;
+  };
+
   let added = 0;
   for (const sel of selected.slice(0, MAX_PER_RUN)) {
     const trend = pool[(sel.idx || 0) - 1];
     if (!trend) continue;
     const slug = slugify(sel.slug || sel.title || trend.title);
     if (!slug || existingSlugs.has(slug)) continue;
+    const dupe = tooSimilar(slug);
+    if (dupe) {
+      console.log("  skip near-duplicate: " + slug + " ~= " + dupe);
+      continue;
+    }
     plan.push({
       slug,
       topic: sel.topic || "tech-guides",
@@ -144,6 +164,7 @@ TREND CONTEXT: this is a trending search right now (${trend.traffic || "signific
       priority: "trending",
       traffic: trend.traffic,
       trending: true,
+      sourceUrls: (trend.urls || []).slice(0, 3),
     });
     existingSlugs.add(slug);
     added++;

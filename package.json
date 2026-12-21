@@ -43,6 +43,7 @@
     "liquidjs": "^10.30.1",
     "pdfkit": "^0.20.2",
     "postcss": "^8.5.32",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.3",
     "typescript": "5.9",
     "vitest": "^5.0.5"

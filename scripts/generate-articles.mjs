@@ -120,6 +120,19 @@ function wrapTitle(title, maxChars = 24) {
   return lines.slice(0, 4);
 }
 
+// Roboto Condensed 700 embedded so cover typography matches the site exactly,
+// even when the SVG is rendered as an <img> (no web font access otherwise).
+let rc700b64 = null;
+function robotoCondensedB64() {
+  if (rc700b64) return rc700b64;
+  try {
+    rc700b64 = fs.readFileSync(path.join("scripts", "assets", "roboto-condensed-700.woff2")).toString("base64");
+  } catch {
+    rc700b64 = "";
+  }
+  return rc700b64;
+}
+
 function makeCover(title, topic, typeLabel) {
   const [c1, c2] = TOPIC_COLORS[topic] || ["#4f46e5", "#312e81"];
   const label = (TOPIC_LABELS[topic] || "Guide") + (typeLabel ? " / " + typeLabel : "");
@@ -130,22 +143,28 @@ function makeCover(title, topic, typeLabel) {
   const tspans = lines
     .map((ln, i) => `<tspan x="80" y="${startY + i * lineHeight}">${escapeXml(ln)}</tspan>`)
     .join("");
+  const fontB64 = robotoCondensedB64();
+  const fontFace = fontB64
+    ? `@font-face{font-family:'RC';src:url(data:font/woff2;base64,${fontB64}) format('woff2');font-weight:700;}`
+    : "";
+  const ff = fontB64 ? "RC, 'Arial Narrow', sans-serif" : "Arial, Helvetica, sans-serif";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="${c1}"/>
       <stop offset="1" stop-color="${c2}"/>
     </linearGradient>
+    <style>${fontFace}</style>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
   <circle cx="1050" cy="-80" r="340" fill="rgba(255,255,255,0.07)"/>
   <circle cx="1150" cy="120" r="180" fill="rgba(255,255,255,0.06)"/>
   <circle cx="-60" cy="640" r="260" fill="rgba(0,0,0,0.08)"/>
   <rect x="80" y="72" width="${Math.min(44 + label.length * 11.5, 560)}" height="40" rx="20" fill="rgba(255,255,255,0.16)"/>
-  <text x="102" y="99" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="3" fill="#ffffff">${escapeXml(label.toUpperCase().slice(0, 44))}</text>
-  <text font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" fill="#ffffff" style="text-shadow:0 2px 12px rgba(0,0,0,0.18)">${tspans}</text>
+  <text x="102" y="99" font-family="${ff}" font-size="20" font-weight="bold" letter-spacing="3" fill="#ffffff">${escapeXml(label.toUpperCase().slice(0, 44))}</text>
+  <text font-family="${ff}" font-size="66" font-weight="bold" letter-spacing="0.5" fill="#ffffff" style="text-shadow:0 2px 12px rgba(0,0,0,0.18)">${tspans}</text>
   <rect x="80" y="540" width="64" height="6" fill="#ffffff" opacity="0.9"/>
-  <text x="80" y="588" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="6" fill="rgba(255,255,255,0.75)">GPLMART</text>
+  <text x="80" y="588" font-family="${ff}" font-size="21" font-weight="bold" letter-spacing="6" fill="rgba(255,255,255,0.75)">GPLMART</text>
 </svg>`;
 }
 
@@ -155,7 +174,23 @@ const BANNED_PHRASES = [
   "furthermore", "moreover", "in conclusion", "it's worth noting", "when it comes to", "at the end of the day",
 ];
 
-function validateArticle(data, item) {
+function wordOverlapProblems(text, sources) {
+  if (!sources) return [];
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const srcWords = norm(sources).split(" ");
+  const artWords = norm(text).split(" ");
+  const N = 10;
+  const srcGrams = new Set();
+  for (let i = 0; i + N <= srcWords.length; i++) srcGrams.add(srcWords.slice(i, i + N).join(" "));
+  for (let i = 0; i + N <= artWords.length; i++) {
+    if (srcGrams.has(artWords.slice(i, i + N).join(" "))) {
+      return ["plagiarism: 10+ word verbatim overlap with source material"];
+    }
+  }
+  return [];
+}
+
+function validateArticle(data, item, sources = "") {
   const problems = [];
   if (!data.title || data.title.length < 20) problems.push("title missing/short");
   if (!data.excerpt || data.excerpt.length < 80) problems.push("excerpt missing/short");
@@ -186,6 +221,7 @@ function validateArticle(data, item) {
   for (const phrase of BANNED_PHRASES) {
     if (allText.includes(phrase)) problems.push(`banned cliche: "${phrase}"`);
   }
+  problems.push(...wordOverlapProblems(allText, sources));
   return problems;
 }
 
@@ -209,7 +245,43 @@ const TYPE_INSTRUCTIONS = {
   news: `TYPE: News Analysis. Cover a current development or trend with context. Structure: what happened, the background a reader needs, why it matters, what experts/our analysis says, what to watch next. Write as ongoing analysis, not breaking news with a specific date stamp.`,
 };
 
-function buildPrompt(item) {
+
+/**
+ * Deep-research support for trending articles: fetch the source news articles
+ * Google Trends links to, extract their text, and feed it to the writer as
+ * verified research material. Sites that block scraping fail silently - even
+ * partial coverage beats headline-only grounding.
+ */
+async function scrapeSource(url) {
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36" },
+      signal: AbortSignal.timeout(12_000),
+      redirect: "follow",
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)]
+      .map((m) => m[1].replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ").trim())
+      .filter((p) => p.length > 90 && p.split(" ").length > 14)
+      .slice(0, 14);
+    if (paras.length < 3) return null;
+    return paras.join("\n").slice(0, 2600);
+  } catch {
+    return null;
+  }
+}
+
+async function gatherSources(item) {
+  const urls = (item.sourceUrls || []).slice(0, 3);
+  if (!urls.length) return "";
+  const results = await Promise.all(urls.map(scrapeSource));
+  const texts = results.filter(Boolean);
+  if (!texts.length) return "";
+  return texts.map((txt, i) => "SOURCE " + (i + 1) + ":\n" + txt).join("\n\n").slice(0, 6000);
+}
+
+function buildPrompt(item, sources = "") {
   const year = new Date().getFullYear();
   return `You are a senior staff writer at a major technology publication (think PCMag, The Verge, Tom's Guide). Write a complete, long-form article for a US/international audience. The current year is ${year} - if you mention a year in the title or body, use ${year} (never 2024 or 2025).
 
@@ -217,6 +289,10 @@ TOPIC SEED: "${item.seed}"
 ANGLE TO COVER: ${item.angle}
 CATEGORY: ${TOPIC_LABELS[item.topic] || item.topic}
 ${TYPE_INSTRUCTIONS[item.type] || TYPE_INSTRUCTIONS.guide}
+${sources ? `
+VERIFIED RESEARCH MATERIAL (from live coverage of this story - use it for facts, chronology, names and numbers. NEVER copy sentences or phrases from it - synthesize everything in your own words; verbatim overlap is checked and rejected):
+${sources}
+` : ""}
 
 STRICT REQUIREMENTS:
 - LENGTH IS NON-NEGOTIABLE: exactly 8 sections, each with exactly 3 substantial paragraphs (4-6 sentences each). At ~90 words per paragraph that yields 2,100+ words. Short, thin or compressed output will be rejected and regenerated - do not summarize, do not compress, write the full-length article.
@@ -230,6 +306,9 @@ STRICT REQUIREMENTS:
   - Never end sections with neat summary sentences that restate the point - end on substance, not wrap-ups.
   - Do NOT make every paragraph the same length or rhythm.
 - BANNED phrases (never use): "in today's fast-paced world", "delve", "game-changer", "unlock the power", "navigate the landscape", "in the digital age", "ever-evolving", "look no further", "dive in", "furthermore", "moreover", "in conclusion", "it's worth noting", "when it comes to", "at the end of the day", "whether you're a beginner or a pro", "let's face it", "the bottom line is".
+- READING LEVEL: write so a smart 15-year-old understands everything. Short common words over long ones. Explain every technical term in plain English the first time it appears. No corporate jargon, no academic phrasing. If a sentence needs reading twice, rewrite it.
+- EMOTIONAL TRUTH: connect to what the reader actually feels - the frustration of a renewal price doubling, the anxiety of a security breach headline, the relief of cancelling a subscription, the excitement of a tool that genuinely saves an hour. At least 2 moments in the article should name the reader's emotion honestly and specifically. This is what makes people finish and share articles.
+- PROBLEM-SOLVING FRAME: every article answers a real problem the reader has. State the problem early in concrete terms, and make sure the reader leaves with a clear next action - what to do, buy, change or avoid.
 - Be genuinely useful: specific steps, real numbers, exact official prices, concrete examples, honest downsides. Include real criticism of every product discussed.
 - At least 3 sections should include a bullet list of 4-6 items.
 - 100% original writing.
@@ -253,17 +332,19 @@ Sections need exactly 8 entries, each with exactly 3 substantial paragraphs. FAQ
 
 async function generateOne(item) {
   let lastProblems = [];
+  const sources = item.sourceUrls?.length ? await gatherSources(item) : "";
+  if (sources) console.log("  research: gathered " + sources.length + " chars of source material");
   for (let attempt = 0; attempt < 2; attempt++) {
     const prompt =
       attempt === 0
-        ? buildPrompt(item)
-        : buildPrompt(item) +
+        ? buildPrompt(item, sources)
+        : buildPrompt(item, sources) +
           `\n\nPREVIOUS ATTEMPT FAILED VALIDATION: ${lastProblems.join("; ")}. Fix ALL of these problems. If too short, expand every section substantially with more specific detail, examples and analysis.`;
     try {
       const raw = await llm(prompt, { maxTokens: 24000 });
       const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
       const data = JSON.parse(cleaned);
-      const problems = validateArticle(data, item);
+      const problems = validateArticle(data, item, sources);
       if (problems.length === 0) return data;
       lastProblems = problems;
       console.log(`  attempt ${attempt + 1} invalid for ${item.slug}: ${problems.join("; ")}`);
@@ -284,7 +365,18 @@ const TYPE_COVER_LABELS = {
   news: "Analysis",
 };
 
+// --covers-only: regenerate every article's SVG cover (e.g. after a typography change) and exit.
+async function coversOnly() {
+  const files = fs.readdirSync(OUT_DIR).filter((f) => f.endsWith(".json"));
+  for (const f of files) {
+    const a = JSON.parse(fs.readFileSync(path.join(OUT_DIR, f), "utf8"));
+    fs.writeFileSync(path.join(IMG_DIR, a.slug + ".svg"), makeCover(a.title, a.topic, TYPE_COVER_LABELS[a.type]));
+  }
+  console.log("regenerated " + files.length + " covers");
+}
+
 async function main() {
+  if (process.argv.includes("--covers-only")) return coversOnly();
   if (!API_KEYS.length) {
     console.log("GEMINI_API_KEY(S) not set - skipping article generation.");
     return;
