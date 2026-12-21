@@ -9,10 +9,10 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { useCart } from "@/components/cart/cart-provider";
-import { formatINR } from "@/lib/store";
+import { formatUSD } from "@/lib/store";
 
 export default function CartPage() {
-  const { lines, count, totalPaise, hydrated, setQty, remove, clear } = useCart();
+  const { lines, count, totalUsdCents, hydrated, setQty, remove, clear } = useCart();
   const router = useRouter();
   const valid = lines.filter((l) => l.item);
 
@@ -88,7 +88,7 @@ export default function CartPage() {
                         </div>
                         <div className="flex items-center gap-3">
                           <Badge>Digital</Badge>
-                          <span className="font-display text-base font-semibold">{formatINR(it.pricePaise * l.qty)}</span>
+                          <span className="font-display text-base font-semibold">{formatUSD(it.priceUsdCents * l.qty)}</span>
                         </div>
                       </div>
                     </div>
@@ -102,7 +102,7 @@ export default function CartPage() {
               <dl className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between text-muted">
                   <dt>Subtotal ({count} item{count === 1 ? "" : "s"})</dt>
-                  <dd>{formatINR(totalPaise)}</dd>
+                  <dd>{formatUSD(totalUsdCents)}</dd>
                 </div>
                 <div className="flex justify-between text-muted">
                   <dt>Delivery</dt>
@@ -110,7 +110,7 @@ export default function CartPage() {
                 </div>
                 <div className="flex justify-between border-t border-line pt-3">
                   <dt className="font-medium">Total</dt>
-                  <dd className="font-display text-xl font-semibold text-accent">{formatINR(totalPaise)}</dd>
+                  <dd className="font-display text-xl font-semibold text-accent">{formatUSD(totalUsdCents)}</dd>
                 </div>
               </dl>
               <Button size="lg" className="mt-5 w-full" onClick={() => router.push("/checkout")}>

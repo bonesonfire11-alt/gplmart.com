@@ -15,8 +15,8 @@ export interface ProductItem {
   files: string[];
   /** Other catalog slugs whose files are included in this product's zip. */
   includes?: string[];
-  /** Price in INR paise; 0/undefined = not sold individually. */
-  pricePaise?: number;
+  /** Price in USD cents; 0/undefined = not sold individually. */
+  priceUsdCents?: number;
   /** Special bundle kinds handled by custom download routes. */
   liquidBundle?: boolean;
   added: string;

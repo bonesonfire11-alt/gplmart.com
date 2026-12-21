@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { getAccessState, getProductEntitlements, requireUser } from "@/lib/auth";
 import { signOutAction } from "@/app/auth-actions";
 import { getProduct } from "@/lib/products";
-import { formatINR } from "@/lib/store";
+import { formatUSD } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false } };
 
@@ -83,7 +83,7 @@ export default async function DashboardPage() {
                         <img src={`/img/products/${p.slug}.svg`} alt="" className="size-10 rounded-lg border border-line object-cover" />
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-semibold">{p.title}</span>
-                          <span className="block text-xs text-muted">{formatINR(p.pricePaise ?? 0)} · Download</span>
+                          <span className="block text-xs text-muted">{formatUSD(p.priceUsdCents ?? 0)} · Download</span>
                         </span>
                       </Link>
                     </li>

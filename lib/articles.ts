@@ -39,6 +39,10 @@ export interface Article {
   rating?: number;
   pros?: string[];
   cons?: string[];
+  /** Generated photographic cover (falls back to the SVG when absent). Attached at load time. */
+  coverImage?: string;
+  /** Generated inline images keyed by the section index they follow. Attached at load time. */
+  inlineImages?: Record<number, string>;
 }
 
 const articlesDir = path.join(process.cwd(), "content", "articles");
@@ -50,12 +54,24 @@ export function getArticles(): Article[] {
   if (!fs.existsSync(articlesDir)) return [];
   const files = fs.readdirSync(articlesDir).filter((f) => f.endsWith(".json"));
   const out: Article[] = [];
+  const imgDir = path.join(process.cwd(), "public", "img", "articles");
+  const imgFiles = fs.existsSync(imgDir) ? new Set(fs.readdirSync(imgDir)) : new Set<string>();
   for (const f of files) {
     try {
       const data = JSON.parse(fs.readFileSync(path.join(articlesDir, f), "utf8")) as Article;
       if (data.slug && data.title && data.sections?.length) {
         if (!data.type) data.type = "guide";
         if (!data.publishedAt) data.publishedAt = `${(data as unknown as { date?: string }).date ?? "2026-01-21"}T09:00:00.000Z`;
+        // Generated photographic covers/inline images win over the SVG fallback when present.
+        if (imgFiles.has(`${data.slug}-cover.jpg`)) {
+          data.coverImage = `/img/articles/${data.slug}-cover.jpg`;
+        }
+        const inline: Record<number, string> = {};
+        for (const name of imgFiles) {
+          const m = name.match(new RegExp(`^${data.slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-inline-(\\d+)\\.jpg$`));
+          if (m) inline[Number(m[1])] = `/img/articles/${name}`;
+        }
+        if (Object.keys(inline).length) data.inlineImages = inline;
         out.push(data);
       }
     } catch {

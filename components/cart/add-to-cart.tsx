@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Check, ShoppingCart, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "./cart-provider";
-import { formatINR, getStoreItem, type CartKind } from "@/lib/store";
+import { formatUSD, getStoreItem, type CartKind } from "@/lib/store";
 
 export function AddToCartButton({
   kind,
   slug,
-  pricePaise,
+  priceUsdCents,
   label,
   variant = "primary",
   size = "md",
@@ -18,7 +18,7 @@ export function AddToCartButton({
 }: {
   kind: CartKind;
   slug: string;
-  pricePaise: number;
+  priceUsdCents: number;
   label?: string;
   variant?: "primary" | "secondary" | "ghost";
   size?: "md" | "lg";
@@ -52,7 +52,7 @@ export function AddToCartButton({
         }}
       >
         <ShoppingCart aria-hidden className="size-4" />
-        {label ?? `Add to cart · ${formatINR(pricePaise)}`}
+        {label ?? `Add to cart · ${formatUSD(priceUsdCents)}`}
       </Button>
       {prompt && (
         <div
@@ -101,13 +101,13 @@ export function AddToCartButton({
 export function BuyNowButton({
   kind,
   slug,
-  pricePaise,
+  priceUsdCents,
   label,
   className = "",
 }: {
   kind: CartKind;
   slug: string;
-  pricePaise: number;
+  priceUsdCents: number;
   label?: string;
   className?: string;
 }) {
@@ -124,7 +124,7 @@ export function BuyNowButton({
       }}
     >
       <ShoppingCart aria-hidden className="size-4" />
-      {label ?? `Buy now · ${formatINR(pricePaise)}`}
+      {label ?? `Buy now · ${formatUSD(priceUsdCents)}`}
     </Button>
   );
 }

@@ -79,9 +79,9 @@ export function catalogProductJsonLd(input: {
   slug: string;
   title: string;
   description: string;
-  pricePaise?: number;
+  priceUsdCents?: number;
 }) {
-  const price = input.pricePaise ? (input.pricePaise / 100).toFixed(2) : undefined;
+  const price = input.priceUsdCents ? (input.priceUsdCents / 100).toFixed(2) : undefined;
   return {
     "@type": "Product",
     name: input.title,
@@ -92,10 +92,10 @@ export function catalogProductJsonLd(input: {
       ? {
           "@type": "Offer",
           price,
-          priceCurrency: "INR",
+          priceCurrency: "USD",
           availability: "https://schema.org/InStock",
           url: absoluteUrl(`/products/${input.slug}`),
-          eligibleRegion: "IN",
+          eligibleRegion: "US",
         }
       : undefined,
   };

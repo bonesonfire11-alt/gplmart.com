@@ -8,7 +8,7 @@ import { getArticles, articleTypeLabels, formatArticleDate, type Article } from 
 import { topics, getTopic } from "@/lib/editorial";
 import { getAuthor } from "@/lib/authors";
 import { getCatalog } from "@/lib/products";
-import { formatINR } from "@/lib/store";
+import { formatUSD } from "@/lib/store";
 import { faqJsonLd, jsonLdPayload } from "@/lib/seo";
 import { faqs } from "@/lib/faq";
 
@@ -48,7 +48,7 @@ export default function HomePage() {
   const latest = rest.slice(4, 12);
   const reviews = articles.filter((a) => a.type === "review" || a.type === "comparison").slice(0, 3);
   const openSource = articles.filter((a) => a.topic === "open-source").slice(0, 3);
-  const products = getCatalog().items.filter((p) => p.pricePaise).slice(0, 4);
+  const products = getCatalog().items.filter((p) => p.priceUsdCents).slice(0, 4);
 
   return (
     <>
@@ -78,7 +78,7 @@ export default function HomePage() {
             <Link href={`/blog/${featured.slug}`} className="group block">
               <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-lg border border-line">
                 <Image
-                  src={`/img/articles/${featured.slug}.svg`}
+                  src={featured.coverImage ?? `/img/articles/${featured.slug}.svg`}
                   alt={featured.title}
                   fill
                   className="object-cover transition duration-300 group-hover:scale-[1.015]"
@@ -101,7 +101,7 @@ export default function HomePage() {
               {secondary.map((a) => (
                 <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex gap-4 py-4 first:pt-0 last:pb-0">
                   <div className="relative hidden aspect-square w-24 shrink-0 overflow-hidden rounded-md border border-line sm:block">
-                    <Image src={`/img/articles/${a.slug}.svg`} alt="" fill className="object-cover" unoptimized />
+                    <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" fill className="object-cover" unoptimized />
                   </div>
                   <div className="min-w-0">
                     <Eyebrow>{articleTypeLabels[a.type]}</Eyebrow>
@@ -130,7 +130,7 @@ export default function HomePage() {
               {latest.map((a) => (
                 <Link key={a.slug} href={`/blog/${a.slug}`} className="group">
                   <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-md border border-line">
-                    <Image src={`/img/articles/${a.slug}.svg`} alt="" fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
+                    <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
                   </div>
                   <Eyebrow><span className="mt-3 inline-block">{articleTypeLabels[a.type]}</span></Eyebrow>
                   <h3 className="mt-1 font-display text-base font-bold leading-snug transition group-hover:text-accent line-clamp-2">{a.title}</h3>
@@ -189,7 +189,7 @@ export default function HomePage() {
               {openSource.map((a) => (
                 <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex gap-4">
                   <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-md border border-line">
-                    <Image src={`/img/articles/${a.slug}.svg`} alt="" fill className="object-cover" unoptimized />
+                    <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt="" fill className="object-cover" unoptimized />
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-display text-lg font-bold leading-snug transition group-hover:text-accent line-clamp-3">{a.title}</h3>
@@ -202,19 +202,28 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* Coverage areas - plain index style */}
+      {/* Coverage areas - vivid topic tiles */}
       <section className="border-t border-line">
         <Container className="py-10">
           <Eyebrow>Coverage areas</Eyebrow>
           <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">What we cover</h2>
-          <div className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {topics.map((t) => {
               const count = articles.filter((a) => a.topic === t.slug).length;
               return (
-                <Link key={t.slug} href={`/topics/${t.slug}`} className="group border-b border-line pb-4">
-                  <h3 className="font-display text-lg font-bold transition group-hover:text-accent">{t.name}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted line-clamp-2">{t.description}</p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-subtle">{count > 0 ? `${count} article${count === 1 ? "" : "s"}` : "Coming soon"}</p>
+                <Link
+                  key={t.slug}
+                  href={`/topics/${t.slug}`}
+                  className="group relative overflow-hidden rounded-xl p-5 text-white transition hover:shadow-card"
+                  style={{ background: `linear-gradient(135deg, ${t.color} 0%, ${t.color}dd 100%)` }}
+                >
+                  <span className="pointer-events-none absolute -right-6 -top-10 size-32 rounded-full bg-white/10" />
+                  <span className="pointer-events-none absolute -bottom-12 -left-4 size-28 rounded-full bg-black/10" />
+                  <h3 className="relative font-display text-lg font-bold leading-snug">{t.name}</h3>
+                  <p className="relative mt-1.5 text-sm leading-relaxed text-white/85 line-clamp-2">{t.description}</p>
+                  <p className="relative mt-3 text-xs font-bold uppercase tracking-wider text-white/70 transition group-hover:text-white">
+                    {count > 0 ? `${count} article${count === 1 ? "" : "s"}` : "Coming soon"} <span className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                  </p>
                 </Link>
               );
             })}
@@ -242,7 +251,7 @@ export default function HomePage() {
                   </div>
                   <div className="p-4">
                     <h3 className="font-display text-sm font-bold leading-snug transition group-hover:text-accent">{p.title}</h3>
-                    <p className="mt-1 text-sm font-bold text-accent">{formatINR(p.pricePaise!)}</p>
+                    <p className="mt-1 text-sm font-bold text-accent">{formatUSD(p.priceUsdCents!)}</p>
                   </div>
                 </Link>
               ))}

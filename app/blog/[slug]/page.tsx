@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: `${a.title} | GPLMart`,
       description: a.excerpt,
       url: `/blog/${a.slug}`,
-      images: [{ url: `/img/articles/${a.slug}.svg`, width: 1200, height: 630, alt: a.title }],
+      images: [{ url: a.coverImage ?? `/img/articles/${a.slug}.svg`, width: 1200, height: 630, alt: a.title }],
     },
     twitter: { card: "summary_large_image", title: `${a.title} | GPLMart`, description: a.excerpt },
   };
@@ -50,7 +50,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     dateModified: a.publishedAt,
     author: { "@type": "Person", name: author.name, jobTitle: author.role },
     publisher: { "@type": "Organization", name: "GPLMart" },
-    image: absoluteUrl(`/img/articles/${a.slug}.svg`),
+    image: absoluteUrl(a.coverImage ?? `/img/articles/${a.slug}.svg`),
     mainEntityOfPage: absoluteUrl(`/blog/${a.slug}`),
   };
   if (a.type === "review" && typeof a.rating === "number") {
@@ -163,7 +163,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             )}
 
             <div className="relative mt-7 aspect-[1200/630] w-full overflow-hidden rounded-lg border border-line">
-              <Image src={`/img/articles/${a.slug}.svg`} alt={a.title} fill className="object-cover" unoptimized priority />
+              <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt={a.title} fill className="object-cover" unoptimized priority />
             </div>
 
             {/* Body */}
@@ -189,6 +189,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                         <li key={li.slice(0, 40)} className="leading-relaxed text-fg/90">{li}</li>
                       ))}
                     </ul>
+                  )}
+                  {a.inlineImages?.[i] && (
+                    <figure className="mt-7">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-line">
+                        <Image src={a.inlineImages[i]!} alt={`${s.h} - editorial illustration`} fill className="object-cover" unoptimized />
+                      </div>
+                      <figcaption className="mt-2 text-center text-xs uppercase tracking-wider text-subtle">{s.h}</figcaption>
+                    </figure>
                   )}
                 </section>
               ))}

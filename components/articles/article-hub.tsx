@@ -42,7 +42,7 @@ export function ArticleCard({ a }: { a: Article }) {
     <Link href={`/blog/${a.slug}`} className="group flex flex-col">
       <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-md border border-line">
         <Image
-          src={`/img/articles/${a.slug}.svg`}
+          src={a.coverImage ?? `/img/articles/${a.slug}.svg`}
           alt={a.title}
           fill
           className="object-cover transition duration-300 group-hover:scale-[1.02]"
@@ -52,10 +52,13 @@ export function ArticleCard({ a }: { a: Article }) {
       <div className="mt-3 flex flex-1 flex-col">
         <div className="flex items-center gap-2.5">
           <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent">{articleTypeLabels[a.type]}</span>
-          <span className="text-xs text-subtle">{topic?.name}</span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
+            <span className="size-2 rounded-full" style={{ backgroundColor: topic?.color ?? "#7a756a" }} />
+            {topic?.name}
+          </span>
           {typeof a.rating === "number" && (
-            <span className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-accent">
-              <Star aria-hidden className="size-3 fill-accent" /> {a.rating.toFixed(1)}
+            <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white">
+              <Star aria-hidden className="size-3 fill-white" /> {a.rating.toFixed(1)}
             </span>
           )}
         </div>

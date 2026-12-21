@@ -32,6 +32,12 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash' }}
           ARTICLES_PER_RUN: ${{ vars.ARTICLES_PER_RUN || '2' }}
 
+      - name: Generate editorial images
+        run: node scripts/generate-images.mjs
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS || secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image' }}
+
       - name: Commit generated articles
         run: |
           git config user.name "gplmart-content-bot"

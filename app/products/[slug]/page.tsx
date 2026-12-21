@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { AddToCartButton, BuyNowButton } from "@/components/cart/add-to-cart";
 import { getCatalog, getProduct } from "@/lib/products";
 import { catalogProductJsonLd, jsonLdPayload } from "@/lib/seo";
-import { formatINR } from "@/lib/store";
+import { formatUSD } from "@/lib/store";
 
 export function generateStaticParams() {
   return getCatalog().items.map((p) => ({ slug: p.slug }));
@@ -129,7 +129,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <Container className="py-10">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdPayload(catalogProductJsonLd({ ...p, pricePaise: p.pricePaise })) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdPayload(catalogProductJsonLd({ ...p, priceUsdCents: p.priceUsdCents })) }}
         />
         <div className="relative mb-8 aspect-[21/9] overflow-hidden rounded-2xl border border-line bg-ink-950">
           <Image
@@ -193,16 +193,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <div className="flex items-end justify-between gap-3">
               <div>
                 <p className="font-display text-3xl font-semibold">
-                  {p.pricePaise ? formatINR(p.pricePaise) : "—"}
+                  {p.priceUsdCents ? formatUSD(p.priceUsdCents) : "—"}
                 </p>
                 <p className="mt-1 text-sm text-muted">one-time purchase - yours forever</p>
               </div>
               <Badge className="border-mint/40 bg-mint/10 text-mint">Instant download</Badge>
             </div>
-            {p.pricePaise ? (
+            {p.priceUsdCents ? (
               <div className="mt-5 grid gap-2.5">
-                <BuyNowButton kind="dp" slug={p.slug} pricePaise={p.pricePaise} label={`Buy now · ${formatINR(p.pricePaise)}`} />
-                <AddToCartButton kind="dp" slug={p.slug} pricePaise={p.pricePaise} variant="secondary" label="Add to cart" className="w-full" />
+                <BuyNowButton kind="dp" slug={p.slug} priceUsdCents={p.priceUsdCents} label={`Buy now · ${formatUSD(p.priceUsdCents)}`} />
+                <AddToCartButton kind="dp" slug={p.slug} priceUsdCents={p.priceUsdCents} variant="secondary" label="Add to cart" className="w-full" />
               </div>
             ) : (
               <ButtonLink href="/checkout" className="mt-5 w-full">

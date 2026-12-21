@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { formatINR } from "@/lib/store";
+import { formatUSD } from "@/lib/store";
 
 interface RazorpayInstance {
   open(): void;
@@ -52,11 +52,11 @@ export interface CheckoutLine {
   kind: "dp";
   slug: string;
   name: string;
-  pricePaise: number;
+  priceUsdCents: number;
   qty: number;
 }
 
-export function StoreCheckoutForm({ lines, totalPaise }: { lines: CheckoutLine[]; totalPaise: number }) {
+export function StoreCheckoutForm({ lines, totalUsdCents }: { lines: CheckoutLine[]; totalUsdCents: number }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -116,13 +116,13 @@ export function StoreCheckoutForm({ lines, totalPaise }: { lines: CheckoutLine[]
                 {l.name}
                 {l.qty > 1 && <span className="text-subtle"> ×{l.qty}</span>}
               </span>
-              <span className="shrink-0 font-medium">{formatINR(l.pricePaise * l.qty)}</span>
+              <span className="shrink-0 font-medium">{formatUSD(l.priceUsdCents * l.qty)}</span>
             </li>
           ))}
         </ul>
         <div className="mt-2.5 flex items-center justify-between border-t border-line pt-2.5">
           <span className="font-medium">Total</span>
-          <span className="font-display text-lg font-semibold text-accent">{formatINR(totalPaise)}</span>
+          <span className="font-display text-lg font-semibold text-accent">{formatUSD(totalUsdCents)}</span>
         </div>
         <p className="mt-2 text-xs text-subtle">Delivery: software keys via WhatsApp/email · digital products unlock instantly</p>
       </div>
@@ -143,7 +143,7 @@ export function StoreCheckoutForm({ lines, totalPaise }: { lines: CheckoutLine[]
       </label>
 
       <Button size="lg" className="mt-1 w-full" type="submit" disabled={busy}>
-        <ShoppingCart aria-hidden className="size-4" /> {busy ? "Opening secure checkout…" : `Pay ${formatINR(totalPaise)} securely`}
+        <ShoppingCart aria-hidden className="size-4" /> {busy ? "Opening secure checkout…" : `Pay ${formatUSD(totalUsdCents)} securely`}
       </Button>
       <p className="text-center text-[0.7rem] text-subtle">
         UPI · cards · netbanking · wallets — powered by Razorpay

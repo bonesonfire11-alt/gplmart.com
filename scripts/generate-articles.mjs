@@ -29,19 +29,19 @@ const OUT_DIR = "content/articles";
 const IMG_DIR = "public/img/articles";
 
 const TOPIC_COLORS = {
-  "open-source": ["#4f46e5", "#1e1b4b"],
-  "ai-tools": ["#10a37f", "#043728"],
-  "ai-video": ["#d946ef", "#4a044e"],
-  "hosting-web": ["#f59e0b", "#451a03"],
-  "vpn-privacy": ["#3b82f6", "#172554"],
-  security: ["#ef4444", "#450a0a"],
-  "video-creativity": ["#8b5cf6", "#2e1065"],
-  "office-productivity": ["#0ea5e9", "#082f49"],
-  "streaming-entertainment": ["#e50914", "#2d0a0a"],
-  "developer-tools": ["#64748b", "#0f172a"],
-  "ecommerce-business": ["#c8f542", "#1a2e05"],
-  "mobile-apps": ["#14b8a6", "#042f2e"],
-  "tech-guides": ["#f97316", "#431407"],
+  "open-source": ["#16a34a", "#14532d"],
+  "ai-tools": ["#7c3aed", "#4c1d95"],
+  "ai-video": ["#db2777", "#831843"],
+  "hosting-web": ["#0891b2", "#164e63"],
+  "vpn-privacy": ["#2563eb", "#1e3a8a"],
+  security: ["#059669", "#064e3b"],
+  "video-creativity": ["#ea580c", "#7c2d12"],
+  "office-productivity": ["#0d9488", "#134e4a"],
+  "streaming-entertainment": ["#dc2626", "#7f1d1d"],
+  "developer-tools": ["#4f46e5", "#312e81"],
+  "ecommerce-business": ["#d97706", "#78350f"],
+  "mobile-apps": ["#65a30d", "#3f6212"],
+  "tech-guides": ["#c2410c", "#7c2d12"],
 };
 const TOPIC_LABELS = {
   "open-source": "Open Source",
@@ -119,21 +119,31 @@ function wrapTitle(title, maxChars = 24) {
 }
 
 function makeCover(title, topic, typeLabel) {
-  const [c1] = TOPIC_COLORS[topic] || ["#4f46e5", "#1e1b4b"];
+  const [c1, c2] = TOPIC_COLORS[topic] || ["#4f46e5", "#312e81"];
   const label = (TOPIC_LABELS[topic] || "Guide") + (typeLabel ? " / " + typeLabel : "");
-  const lines = wrapTitle(title, 26);
-  const lineHeight = lines.length > 2 ? 66 : 76;
-  const startY = lines.length > 2 ? 330 - ((lines.length - 1) * lineHeight) / 2 : 320 - ((lines.length - 1) * lineHeight) / 2;
+  const lines = wrapTitle(title, 24);
+  const lineHeight = lines.length > 2 ? 68 : 80;
+  const blockH = lines.length * lineHeight;
+  const startY = 315 - blockH / 2 + lineHeight * 0.75;
   const tspans = lines
     .map((ln, i) => `<tspan x="80" y="${startY + i * lineHeight}">${escapeXml(ln)}</tspan>`)
     .join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#17150f"/>
-  <rect x="0" y="0" width="14" height="630" fill="${c1}"/>
-  <text x="80" y="110" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="4" fill="${c1}">${escapeXml(label.toUpperCase().slice(0, 48))}</text>
-  <text font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="bold" fill="#f5f2ea">${tspans}</text>
-  <line x1="80" y1="530" x2="200" y2="530" stroke="${c1}" stroke-width="5"/>
-  <text x="80" y="580" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="5" fill="rgba(245,242,234,0.55)">GPLMART</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${c1}"/>
+      <stop offset="1" stop-color="${c2}"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="-80" r="340" fill="rgba(255,255,255,0.07)"/>
+  <circle cx="1150" cy="120" r="180" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="-60" cy="640" r="260" fill="rgba(0,0,0,0.08)"/>
+  <rect x="80" y="72" width="${Math.min(44 + label.length * 11.5, 560)}" height="40" rx="20" fill="rgba(255,255,255,0.16)"/>
+  <text x="102" y="99" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="3" fill="#ffffff">${escapeXml(label.toUpperCase().slice(0, 44))}</text>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" fill="#ffffff" style="text-shadow:0 2px 12px rgba(0,0,0,0.18)">${tspans}</text>
+  <rect x="80" y="540" width="64" height="6" fill="#ffffff" opacity="0.9"/>
+  <text x="80" y="588" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="6" fill="rgba(255,255,255,0.75)">GPLMART</text>
 </svg>`;
 }
 
@@ -291,11 +301,16 @@ async function main() {
   for (const p of plan) if (p.status === "done") doneCount[p.topic] = (doneCount[p.topic] || 0) + 1;
   const byTopic = {};
   for (const p of pending) (byTopic[p.topic] ||= []).push(p);
-  // Within each topic, rotate types so reviews and comparisons don't starve behind
-  // a long run of roundups - commercial types first, then the rest interleaved.
+  // Within each topic: unique-angle seeds first (the publication's differentiation),
+  // then type rotation so reviews and comparisons don't starve behind roundups.
   const TYPE_PRIORITY = { review: 0, comparison: 1, guide: 2, explainer: 3, news: 4, roundup: 5 };
   for (const t of Object.keys(byTopic)) {
-    byTopic[t].sort((a, b) => (TYPE_PRIORITY[a.type] ?? 9) - (TYPE_PRIORITY[b.type] ?? 9));
+    byTopic[t].sort((a, b) => {
+      const pa = a.priority === "unique-angle" ? 0 : 1;
+      const pb = b.priority === "unique-angle" ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+      return (TYPE_PRIORITY[a.type] ?? 9) - (TYPE_PRIORITY[b.type] ?? 9);
+    });
   }
   const topicsList = Object.keys(byTopic).sort((a, b) => (doneCount[a] || 0) - (doneCount[b] || 0));
   const picked = [];

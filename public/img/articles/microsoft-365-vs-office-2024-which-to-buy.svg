@@ -1,8 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#17150f"/>
-  <rect x="0" y="0" width="14" height="630" fill="#0ea5e9"/>
-  <text x="80" y="110" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="4" fill="#0ea5e9">SOFTWARE &amp; PRODUCTIVITY / VERSUS</text>
-  <text font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="bold" fill="#f5f2ea"><tspan x="80" y="264">Microsoft 365 vs. Office</tspan><tspan x="80" y="330">2026: Which Suite Should</tspan><tspan x="80" y="396">You Buy?</tspan></text>
-  <line x1="80" y1="530" x2="200" y2="530" stroke="#0ea5e9" stroke-width="5"/>
-  <text x="80" y="580" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="5" fill="rgba(245,242,234,0.55)">GPLMART</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d9488"/>
+      <stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="-80" r="340" fill="rgba(255,255,255,0.07)"/>
+  <circle cx="1150" cy="120" r="180" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="-60" cy="640" r="260" fill="rgba(0,0,0,0.08)"/>
+  <rect x="80" y="72" width="389" height="40" rx="20" fill="rgba(255,255,255,0.16)"/>
+  <text x="102" y="99" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="3" fill="#ffffff">OFFICE &amp; PRODUCTIVITY / VERSUS</text>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" fill="#ffffff"><tspan x="80" y="264">Microsoft 365 vs. Office</tspan><tspan x="80" y="332">2026: Which Suite Should</tspan><tspan x="80" y="400">You Buy?</tspan></text>
+  <rect x="80" y="540" width="64" height="6" fill="#ffffff" opacity="0.9"/>
+  <text x="80" y="588" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" letter-spacing="6" fill="rgba(255,255,255,0.75)">GPLMART</text>
 </svg>

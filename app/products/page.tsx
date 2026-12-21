@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Badge } from "@/components/ui/badge";
 import { AddToCartButton } from "@/components/cart/add-to-cart";
 import { getCatalog, type ProductItem } from "@/lib/products";
-import { formatINR } from "@/lib/store";
+import { formatUSD } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Digital products - skills, ebooks, templates & tools",
@@ -35,7 +35,7 @@ const categories = [
 ] as const;
 
 function ProductCard({ p }: { p: ProductItem }) {
-  const price = p.pricePaise ? formatINR(p.pricePaise) : null;
+  const price = p.priceUsdCents ? formatUSD(p.priceUsdCents) : null;
   return (
     <div className="group flex flex-col rounded-2xl border border-line bg-ink-900/60 transition hover:border-accent/50">
       <Link href={`/products/${p.slug}`} className="block">
@@ -60,8 +60,8 @@ function ProductCard({ p }: { p: ProductItem }) {
         <p className="mt-1.5 line-clamp-2 flex-1 text-sm text-muted">{p.short ?? p.description}</p>
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3">
           <span className="font-display text-lg font-semibold">{price ?? "—"}</span>
-          {p.pricePaise ? (
-            <AddToCartButton kind="dp" slug={p.slug} pricePaise={p.pricePaise} size="md" label="Add" />
+          {p.priceUsdCents ? (
+            <AddToCartButton kind="dp" slug={p.slug} priceUsdCents={p.priceUsdCents} size="md" label="Add" />
           ) : (
             <Link href={`/products/${p.slug}`} className="text-sm text-accent underline">View</Link>
           )}

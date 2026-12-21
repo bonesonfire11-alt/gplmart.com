@@ -2,7 +2,7 @@ import catalog from "@/products/catalog.json";
 
 /**
  * Client-safe store catalog: unified lookup for the cart UI across GPLMart's
- * own digital products. Prices are INR paise and must be re-validated
+ * own digital products. Prices are USD cents and must be re-validated
  * server-side at order time (lib/payments/service.ts).
  */
 
@@ -20,7 +20,7 @@ export interface StoreItem {
   name: string;
   short: string;
   category: string;
-  pricePaise: number;
+  priceUsdCents: number;
   image: string;
   href: string;
 }
@@ -31,7 +31,7 @@ interface CatalogProduct {
   short?: string;
   description: string;
   category: string;
-  pricePaise?: number;
+  priceUsdCents?: number;
 }
 
 const products = (catalog as { items: CatalogProduct[] }).items;
@@ -44,14 +44,14 @@ export function cartKey(kind: CartKind, slug: string): string {
 
 export function getStoreItem(kind: CartKind, slug: string): StoreItem | undefined {
   const p = dpMap.get(slug);
-  if (!p || !p.pricePaise) return undefined;
+  if (!p || !p.priceUsdCents) return undefined;
   return {
     kind,
     slug,
     name: p.title,
     short: p.short ?? p.description.slice(0, 90),
     category: p.category,
-    pricePaise: p.pricePaise,
+    priceUsdCents: p.priceUsdCents,
     image: `/img/products/${slug}.svg`,
     href: `/products/${slug}`,
   };
@@ -66,13 +66,13 @@ export function getStoreItems(lines: CartItem[]): (StoreItem & { qty: number })[
   return out;
 }
 
-export function totalPaise(lines: CartItem[]): number {
-  return getStoreItems(lines).reduce((acc, i) => acc + i.pricePaise * i.qty, 0);
+export function totalUsdCents(lines: CartItem[]): number {
+  return getStoreItems(lines).reduce((acc, i) => acc + i.priceUsdCents * i.qty, 0);
 }
 
-export function formatINR(paise: number): string {
-  const rupees = paise / 100;
-  return `\u20B9${rupees.toLocaleString("en-IN", { maximumFractionDigits: rupees % 1 === 0 ? 0 : 2 })}`;
+export function formatUSD(cents: number): string {
+  const dollars = cents / 100;
+  return `$${dollars.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 /** Re-price a client-submitted cart entirely server-side. Unknown/unpriced
@@ -94,6 +94,6 @@ export function resolveCartItems(raw: unknown): { item: StoreItem; qty: number }
 
 export const cartStorageKey = "gplmart_cart_v1";
 
-export function cartTotalPaise(lines: CartItem[]): number {
-  return totalPaise(lines);
+export function cartTotalUsd(lines: CartItem[]): number {
+  return totalUsdCents(lines);
 }

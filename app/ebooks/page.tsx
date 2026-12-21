@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { getCatalog } from "@/lib/products";
 import { AddToCartButton } from "@/components/cart/add-to-cart";
-import { formatINR } from "@/lib/store";
+import { formatUSD } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Ebooks - Ecommerce guides & playbooks | GPLMart",
@@ -62,11 +62,11 @@ export default function EbooksPage() {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{e.description}</p>
                 <p className="mt-3 text-xs text-subtle">
                   {e.files.length} file{e.files.length === 1 ? "" : "s"} - v{e.version}
-                  {e.pricePaise ? ` - ${formatINR(e.pricePaise)}` : ""}
+                  {e.priceUsdCents ? ` - ${formatUSD(e.priceUsdCents)}` : ""}
                 </p>
                 <div className="mt-5 flex gap-2.5">
-                  {e.pricePaise ? (
-                    <AddToCartButton kind="dp" slug={e.slug} pricePaise={e.pricePaise} className="flex-1" label={`Buy - ${formatINR(e.pricePaise)}`} />
+                  {e.priceUsdCents ? (
+                    <AddToCartButton kind="dp" slug={e.slug} priceUsdCents={e.priceUsdCents} className="flex-1" label={`Buy - ${formatUSD(e.priceUsdCents)}`} />
                   ) : (
                     <ButtonLink href={`/access/products/${e.slug}/download?file=book.pdf`} className="flex-1">
                       <Download aria-hidden className="size-4" /> Download PDF

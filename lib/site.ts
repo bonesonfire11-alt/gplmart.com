@@ -17,21 +17,28 @@ export const mainNav = [
 ] as const;
 
 export const footerLinks = {
-  GPLMart: [
-    { href: "/tools/liquid-check", label: "Free Liquid checker" },
-    { href: "/prompts", label: "Free prompts" },
-    { href: "/install", label: "Install guide" },
-    { href: "/cart", label: "Cart" },
-    { href: "/access", label: "My downloads" },
-    { href: "/dashboard", label: "Dashboard" },
+  Sections: [
+    { href: "/reviews", label: "Reviews" },
+    { href: "/compare", label: "Comparisons" },
+    { href: "/best", label: "Best Of roundups" },
+    { href: "/blog", label: "All articles" },
+    { href: "/topics", label: "Topics" },
+    { href: "/authors", label: "Our authors" },
   ],
   Company: [
     { href: "/about", label: "About" },
     { href: "/how-we-test", label: "How we test" },
-    { href: "/authors", label: "Our authors" },
-    { href: "/compare", label: "Comparisons" },
     { href: "/contact", label: "Contact" },
     { href: "/updates", label: "Updates" },
+    { href: "/products", label: "Digital products" },
+  ],
+  Resources: [
+    { href: "/access", label: "My downloads" },
+    { href: "/tools/subscription-calculator", label: "Subscription calculator" },
+    { href: "/tools/liquid-check", label: "Free Liquid checker" },
+    { href: "/prompts", label: "Free prompts" },
+    { href: "/cart", label: "Cart" },
+    { href: "/dashboard", label: "Dashboard" },
   ],
   Policies: [
     { href: "/licensing", label: "Licensing" },

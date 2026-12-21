@@ -15,7 +15,315 @@
     "topic": "ai-tools",
     "seed": "chatgpt vs claude vs gemini which ai assistant wins",
     "angle": "The big three compared: reasoning, writing, coding, context windows, pricing ($20 tier each), ecosystem. Clear verdicts per use case with pros/cons of each.",
-    "status": "pending"
+    "status": "dropped"
+  },
+  {
+    "slug": "the-subscription-audit-find-and-cancel-everything-you-pay-for",
+    "topic": "tech-guides",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "i-tracked-every-subscription-i-pay-for-a-year-of-fat-trimmed",
+    "topic": "tech-guides",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "lifetime-deals-vs-subscriptions-when-the-math-actually-works",
+    "topic": "office-productivity",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "adobe-subscription-escape-plan-what-i-use-instead",
+    "topic": "video-creativity",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "microsoft-365-subscription-escape-free-and-one-time-options",
+    "topic": "office-productivity",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "cancel-anything-the-dark-patterns-that-make-it-hard",
+    "topic": "tech-guides",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "one-time-payment-software-that-replaces-subscriptions",
+    "topic": "office-productivity",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "streaming-bundle-math-when-bundles-save-and-when-they-trap",
+    "topic": "streaming-entertainment",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "the-rotation-method-one-streaming-service-at-a-time",
+    "topic": "streaming-entertainment",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "run-ai-on-your-own-computer-the-complete-beginner-setup",
+    "topic": "ai-tools",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "local-ai-vs-cloud-ai-what-you-actually-gain-and-lose",
+    "topic": "ai-tools",
+    "type": "comparison",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "your-own-private-ai-assistant-a-weekend-setup-guide",
+    "topic": "ai-tools",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "open-weight-models-in-plain-english-llama-mistral-deepseek",
+    "topic": "open-source",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "self-hosting-for-beginners-your-first-home-server-in-one-evening",
+    "topic": "open-source",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "degoogle-your-life-the-realistic-90-day-exit-plan",
+    "topic": "open-source",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "the-privacy-stack-2027-essential-tools-that-respect-you",
+    "topic": "vpn-privacy",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "offline-first-apps-that-work-when-the-internet-does-not",
+    "topic": "mobile-apps",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "we-tested-12-ai-content-detectors-the-results-are-embarrassing",
+    "topic": "ai-tools",
+    "type": "news",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "vpn-speed-loss-measured-what-actually-slows-you-down",
+    "topic": "vpn-privacy",
+    "type": "news",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "streaming-price-hikes-tracked-every-increase-since-2023",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "free-tier-limits-tested-how-far-free-actually-goes",
+    "topic": "tech-guides",
+    "type": "news",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "ai-coding-assistants-tested-on-a-real-project-accuracy-data",
+    "topic": "developer-tools",
+    "type": "news",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "password-manager-speed-test-which-one-slows-your-browser",
+    "topic": "security",
+    "type": "news",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "ai-image-generators-cost-per-usable-image-measured",
+    "topic": "ai-video",
+    "type": "news",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "the-freelancer-software-stack-complete-setup-under-50-a-month",
+    "topic": "office-productivity",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "ai-tools-for-teachers-that-actually-save-hours",
+    "topic": "ai-tools",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "small-business-software-stack-the-complete-under-100-setup",
+    "topic": "ecommerce-business",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "content-creator-software-stack-for-every-budget",
+    "topic": "video-creativity",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "the-student-software-stack-free-and-nearly-free-everything",
+    "topic": "office-productivity",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "software-for-writers-tools-that-stay-out-of-your-way",
+    "topic": "office-productivity",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "nonprofit-and-charity-free-software-the-verified-list",
+    "topic": "open-source",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "what-ai-cannot-do-honest-limits-after-a-thousand-hours",
+    "topic": "ai-tools",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "how-i-use-ai-to-write-without-sounding-like-a-robot",
+    "topic": "ai-tools",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "ai-at-work-without-getting-fired-the-unwritten-rules",
+    "topic": "ai-tools",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "ai-generated-images-how-to-spot-them-in-2027",
+    "topic": "ai-video",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "the-ai-scam-spotting-guide-protect-your-parents",
+    "topic": "security",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "prompt-systems-not-prompts-organizing-ai-for-real-work",
+    "topic": "ai-tools",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "digital-estate-planning-what-happens-to-your-accounts-when-you-die",
+    "topic": "tech-guides",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "the-refund-playbook-getting-money-back-from-software-companies",
+    "topic": "tech-guides",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "student-software-discounts-the-complete-verified-list",
+    "topic": "office-productivity",
+    "type": "roundup",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "family-tech-setup-shared-passwords-photos-and-backups-done-right",
+    "topic": "security",
+    "type": "guide",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "regional-pricing-exposed-why-software-costs-less-in-other-countries",
+    "topic": "tech-guides",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "the-true-cost-of-free-vpns-what-they-sell-about-you",
+    "topic": "vpn-privacy",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "why-antivirus-free-trials-are-not-free-the-upsell-machine",
+    "topic": "security",
+    "type": "explainer",
+    "status": "pending",
+    "priority": "unique-angle"
   },
   {
     "id": 3,
@@ -51,7 +359,7 @@
     "topic": "ai-tools",
     "seed": "what are large language models explained simply",
     "angle": "LLMs for normal people: how they learn, why they hallucinate, what tokens are, why they cost money. Accurate but accessible.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 7,
@@ -60,7 +368,7 @@
     "topic": "ai-tools",
     "seed": "gemini vs chatgpt which ai is better",
     "angle": "Google vs OpenAI head-to-head: ecosystem integration, reasoning, multimodal, pricing. Verdict by user type with pros/cons.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 8,
@@ -69,7 +377,7 @@
     "topic": "ai-tools",
     "seed": "how to write ai prompts that work complete guide",
     "angle": "Prompt engineering for everyone: structure, context, examples, iteration. Before/after examples that show the difference.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 9,
@@ -87,7 +395,7 @@
     "topic": "ai-tools",
     "seed": "what is perplexity ai research assistant explained",
     "angle": "How answer engines differ from chatbots, citation-first design, free vs Pro, who benefits most.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 11,
@@ -123,7 +431,7 @@
     "topic": "ai-video",
     "seed": "sora and the text to video revolution explained",
     "angle": "What modern text-to-video can actually do, the quality leap, content implications, deepfake concerns, costs.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 15,
@@ -132,7 +440,7 @@
     "topic": "ai-video",
     "seed": "heygen vs synthesia ai avatar platforms compared",
     "angle": "Avatar video platforms head-to-head: realism, language support, pricing tiers, enterprise vs creator fit. Pros/cons.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 16,
@@ -222,7 +530,7 @@
     "topic": "hosting-web",
     "seed": "how to start a blog complete beginner guide",
     "angle": "Zero to launch: domain, hosting, WordPress, first posts, SEO basics, monetization. Real costs in dollars, honest timeline.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 26,
@@ -231,7 +539,7 @@
     "topic": "hosting-web",
     "seed": "shared vs vps vs cloud hosting explained",
     "angle": "Hosting types decoded: what you actually get, who needs what, when cheap hosting costs you customers.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 27,
@@ -240,7 +548,7 @@
     "topic": "hosting-web",
     "seed": "wordpress vs wix vs squarespace which platform",
     "angle": "Platform wars honest comparison: flexibility, costs over 3 years, SEO, lock-in. Verdict by site type with pros/cons.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 28,
@@ -249,7 +557,7 @@
     "topic": "hosting-web",
     "seed": "how to choose a domain name guide",
     "angle": "Naming strategy: brandable vs keyword, TLD choices, mistakes that hurt, where to register.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 29,
@@ -312,7 +620,7 @@
     "topic": "vpn-privacy",
     "seed": "nordvpn vs surfshark which vpn wins",
     "angle": "The two most popular VPNs compared: speed, devices, streaming, price. Verdict with pros/cons.",
-    "status": "pending"
+    "status": "dropped"
   },
   {
     "id": 36,

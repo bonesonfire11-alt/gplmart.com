@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import {
   cartKey,
   cartStorageKey,
-  cartTotalPaise,
+  cartTotalUsd,
   getStoreItem,
   type CartItem,
   type CartKind,
@@ -18,7 +18,7 @@ interface CartLine extends CartItem {
 interface CartContextValue {
   lines: CartLine[];
   count: number;
-  totalPaise: number;
+  totalUsdCents: number;
   hydrated: boolean;
   add: (kind: CartKind, slug: string, qty?: number) => void;
   setQty: (kind: CartKind, slug: string, qty: number) => void;
@@ -93,7 +93,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     () => ({
       lines,
       count: lines.reduce((n, l) => n + l.qty, 0),
-      totalPaise: cartTotalPaise(lines),
+      totalUsdCents: cartTotalUsd(lines),
       hydrated,
       add,
       setQty,

@@ -35,12 +35,12 @@ function CheckoutInner({ open, testMode }: { open: boolean; testMode: boolean })
     () =>
       lines.flatMap((l) =>
         l.item
-          ? [{ kind: l.kind, slug: l.slug, name: l.item.name, pricePaise: l.item.pricePaise, qty: l.qty }]
+          ? [{ kind: l.kind, slug: l.slug, name: l.item.name, priceUsdCents: l.item.priceUsdCents, qty: l.qty }]
           : [],
       ),
     [lines],
   );
-  const totalPaise = checkoutLines.reduce((s, l) => s + l.pricePaise * l.qty, 0);
+  const totalUsdCents = checkoutLines.reduce((s, l) => s + l.priceUsdCents * l.qty, 0);
 
   if (!hydrated || (!paramHandled && params.get("product"))) {
     return <p className="py-16 text-center text-sm text-muted">Loading checkout…</p>;
@@ -81,7 +81,7 @@ function CheckoutInner({ open, testMode }: { open: boolean; testMode: boolean })
                 Razorpay <strong className="text-fg">test mode</strong>: no real money is charged.
               </p>
             )}
-            <StoreCheckoutForm lines={checkoutLines} totalPaise={totalPaise} />
+            <StoreCheckoutForm lines={checkoutLines} totalUsdCents={totalUsdCents} />
           </>
         )}
       </div>

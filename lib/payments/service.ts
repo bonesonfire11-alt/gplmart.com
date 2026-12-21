@@ -231,14 +231,23 @@ async function grantStoreEntitlements(items: StoreCartEntry[], userId: string, o
   }
 }
 
-/** Cart checkout: prices are resolved from the server catalog, never the browser. */
+/** USD storefront prices are charged through Razorpay in INR at a fixed rate. */
+export const INR_PAISE_PER_USD_CENT = (() => {
+  const fx = Number(process.env.INR_PER_USD);
+  const rate = Number.isFinite(fx) && fx > 10 ? fx : 84; // INR per USD
+  return rate; // paise per US cent: 1 USD = rate x 100 paise, so 1 cent = rate paise
+})();
+
+/** Cart checkout: prices are resolved from the server catalog, never the browser.
+ *  Catalog prices are USD cents; Razorpay charges the INR equivalent. */
 export async function createStoreOrderForCustomer(
   customer: { name: string; email: string; phone: string },
-  cart: { item: { kind: CartKind; slug: string; name: string; pricePaise: number }; qty: number }[],
+  cart: { item: { kind: CartKind; slug: string; name: string; priceUsdCents: number }; qty: number }[],
 ) {
   const creds = requireCreds();
   const db = createServiceClient();
-  const total = cart.reduce((s, i) => s + i.item.pricePaise * i.qty, 0);
+  const totalUsdCents = cart.reduce((s, i) => s + i.item.priceUsdCents * i.qty, 0);
+  const total = Math.max(100, Math.round(totalUsdCents * INR_PAISE_PER_USD_CENT));
   const order = await createRazorpayOrder(creds, {
     amountPaise: total,
     currency: OFFER.currency,
