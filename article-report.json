@@ -1,15 +1,19 @@
 {
-  "date": "2026-12-21T14:22:01.081Z",
-  "generated": 0,
+  "date": "2026-12-21T18:06:41.009Z",
+  "generated": 1,
   "failed": [
-    "shopify-review-honest-assessment",
-    "filmora-review-beginner-friendly-editor-tested"
+    "sony-playstation-disc-backlash"
   ],
   "detail": {
-    "generated": [],
+    "generated": [
+      {
+        "slug": "shopify-review-honest-assessment",
+        "words": 1904,
+        "type": "review"
+      }
+    ],
     "failed": [
-      "shopify-review-honest-assessment",
-      "filmora-review-beginner-friendly-editor-tested"
+      "sony-playstation-disc-backlash"
     ]
   }
 }
