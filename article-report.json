@@ -1,19 +1,20 @@
 {
-  "date": "2026-12-21T18:06:41.009Z",
-  "generated": 1,
-  "failed": [
-    "sony-playstation-disc-backlash"
-  ],
+  "date": "2026-12-21T22:01:46.957Z",
+  "generated": 2,
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "shopify-review-honest-assessment",
-        "words": 1904,
+        "slug": "sony-playstation-disc-backlash",
+        "words": 2394,
+        "type": "news"
+      },
+      {
+        "slug": "filmora-review-beginner-friendly-editor-tested",
+        "words": 2078,
         "type": "review"
       }
     ],
-    "failed": [
-      "sony-playstation-disc-backlash"
-    ]
+    "failed": []
   }
 }
