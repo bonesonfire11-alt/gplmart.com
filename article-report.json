@@ -1,15 +1,19 @@
 {
-  "date": "2026-12-21T10:17:31.595Z",
+  "date": "2026-12-21T10:31:40.499Z",
   "generated": 1,
-  "failed": [],
+  "failed": [
+    "the-privacy-stack-2027-essential-tools-that-respect-you"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "offline-first-apps-that-work-when-the-internet-does-not",
-        "words": 2151,
-        "type": "roundup"
+        "slug": "nordvpn-review-tested-speed-streaming-privacy",
+        "words": 2162,
+        "type": "review"
       }
     ],
-    "failed": []
+    "failed": [
+      "the-privacy-stack-2027-essential-tools-that-respect-you"
+    ]
   }
 }

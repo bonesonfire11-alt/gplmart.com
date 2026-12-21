@@ -65,8 +65,46 @@ function coverPrompt(article) {
   return `${visualFor(article)}. Wide cinematic composition with copy space on one side. ${STYLE}`;
 }
 
-function inlinePrompt(article, sectionIndex) {
+/**
+ * Section-aware visual briefs: Gemini reads what the section actually says and
+ * art-directs a photograph that illustrates its specific content - not generic
+ * topic decoration. Falls back to heading-derived prompts without a key.
+ */
+async function sectionBrief(article, sectionIndex) {
+  const key = (process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "").split(",")[0]?.trim();
   const section = article.sections[sectionIndex];
+  if (!key || !section) return null;
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${key}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: `You are the photo editor of a tech magazine. Read this article section and describe ONE photographic scene that specifically illustrates what it teaches or argues - the objects, the action, the moment. Real-world objects and scenes only: absolutely no screens with readable content, no paper, no text anywhere. One concise sentence of visual description, no preamble.\n\nSECTION HEADING: ${section.h}\n\nSECTION CONTENT:\n${(section.paras || []).join("\n").slice(0, 1200)}`,
+            }],
+          }],
+          generationConfig: { temperature: 0.6, maxOutputTokens: 120 },
+        }),
+      },
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    const brief = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    return brief && brief.length > 30 && brief.length < 500 ? brief : null;
+  } catch {
+    return null;
+  }
+}
+
+async function inlinePrompt(article, sectionIndex) {
+  const section = article.sections[sectionIndex];
+  const brief = await sectionBrief(article, sectionIndex);
+  if (brief) {
+    return `${brief}. Close-up editorial detail photograph, tight crop, shallow depth of field. ${STYLE}`;
+  }
   const heading = section?.h || article.title;
   const concept = heading.replace(/[^a-z0-9 ]/gi, " ").slice(0, 80);
   return `Close-up detail photograph evoking the idea of "${concept}". Tight crop, hands or objects in focus, different angle from a wide establishing shot, in the world of: ${visualFor(article)}. ${STYLE}`;
@@ -186,7 +224,7 @@ async function main() {
     const jobs = [{ out: path.join(IMG_DIR, `${article.slug}-cover.jpg`), prompt: coverPrompt(article), label: "cover" }];
     for (const idx of INLINE_SECTION_INDEXES) {
       if (article.sections?.length > idx + 2) {
-        jobs.push({ out: path.join(IMG_DIR, `${article.slug}-inline-${idx}.jpg`), prompt: inlinePrompt(article, idx), label: `inline-${idx}` });
+        jobs.push({ out: path.join(IMG_DIR, `${article.slug}-inline-${idx}.jpg`), prompt: await inlinePrompt(article, idx), label: `inline-${idx}` });
       }
     }
 

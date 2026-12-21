@@ -45,12 +45,13 @@ jobs:
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS || secrets.GEMINI_API_KEY }}
 
       - name: Commit generated articles
         run: |
           git config user.name "gplmart-content-bot"
           git config user.email "content-bot@gplmart.com"
-          git add content/articles content/article-plan.json public/img/articles article-report.json
+          git add content/articles content/article-plan.json public/img/articles public/img/authors article-report.json
           if git diff --cached --quiet; then
             echo "No new articles - nothing to commit."
             exit 0

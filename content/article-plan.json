@@ -183,7 +183,7 @@
     "slug": "vpn-speed-loss-measured-what-actually-slows-you-down",
     "topic": "vpn-privacy",
     "type": "news",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle",
     "seed": "vpn speed test data measured",
     "angle": "Original measurements: how much speed a VPN actually costs across protocols and server distances, tested methodology explained, when VPN slowdown is invisible versus painful, what matters more than raw speed."
@@ -699,7 +699,7 @@
     "topic": "vpn-privacy",
     "seed": "nordvpn review tested speed streaming privacy",
     "angle": "In-depth review with rating: speeds, streaming reliability, audit evidence, threat protection, renewal pricing catch. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 35,

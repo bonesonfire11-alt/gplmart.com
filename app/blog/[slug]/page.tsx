@@ -10,6 +10,7 @@ import { getAuthor } from "@/lib/authors";
 import { NewsletterBox } from "@/components/articles/newsletter-box";
 import { InlineText } from "@/components/articles/inline-text";
 import { AuthorAvatar } from "@/components/articles/author-avatar";
+import { ShareLinks } from "@/components/articles/share-links";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -96,7 +97,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <p className="mt-4 text-lg leading-relaxed text-muted">{a.excerpt}</p>
 
             {/* Byline - the human signal */}
-            <div className="mt-6 flex items-center gap-3 border-y border-line py-4">
+            <div className="mt-6 flex flex-wrap items-center gap-3 border-y border-line py-4">
               <AuthorAvatar slug={author.slug} initials={author.initials} name={author.name} size={44} />
               <div>
                 <p className="text-sm font-semibold text-fg">
@@ -106,6 +107,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   {author.role} &middot; {formatArticleDate(a.publishedAt)} &middot; {a.readMin} min read
                 </p>
               </div>
+              <ShareLinks slug={a.slug} title={a.title} />
             </div>
 
             {/* Rating + pros/cons for reviews & comparisons */}
@@ -165,6 +167,51 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <div className="relative mt-7 aspect-[1200/630] w-full overflow-hidden rounded-lg border border-line">
               <Image src={a.coverImage ?? `/img/articles/${a.slug}.svg`} alt={a.title} fill className="object-cover" unoptimized priority />
             </div>
+
+            {/* At-a-glance comparison table - the data visual readers scan first */}
+            {a.compareRows && a.compareRows.length > 1 && (
+              <div className="mt-8 overflow-x-auto rounded-lg border border-line">
+                <table className="w-full min-w-[560px] border-collapse bg-white text-sm">
+                  <caption className="border-b border-line bg-ink-800/60 px-4 py-2.5 text-left text-xs font-bold uppercase tracking-[0.14em] text-subtle">
+                    {a.type === "roundup" ? "Our picks at a glance" : "At a glance"}
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-line text-left">
+                      <th className="px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-subtle">{a.type === "roundup" ? "Pick" : "Product"}</th>
+                      <th className="px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-subtle">Score</th>
+                      <th className="px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-subtle">Price</th>
+                      <th className="px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-subtle">Best for</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {a.compareRows.map((row, ri) => (
+                      <tr key={row.name} className={`border-b border-line/60 last:border-0 ${ri === 0 ? "bg-accent/5" : ""}`}>
+                        <td className="px-4 py-3 font-semibold text-fg">
+                          {ri === 0 && a.type === "roundup" && <span className="mr-1.5 inline-block rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">Top pick</span>}
+                          {row.name}
+                        </td>
+                        <td className="px-4 py-3">
+                          {typeof row.rating === "number" ? (
+                            <span className="flex items-center gap-1.5">
+                              <span className="flex items-center gap-0.5" aria-label={`${row.rating} out of 5`}>
+                                {[1, 2, 3, 4, 5].map((i) => (
+                                  <Star key={i} aria-hidden className={`size-3 ${i <= Math.round(row.rating!) ? "fill-accent text-accent" : "text-line-strong"}`} />
+                                ))}
+                              </span>
+                              <span className="font-mono text-xs text-muted">{row.rating.toFixed(1)}</span>
+                            </span>
+                          ) : (
+                            <span className="text-subtle">—</span>
+                          )}
+                        </td>
+                        <td className="px-4 py-3 font-mono text-xs text-fg">{row.price}</td>
+                        <td className="px-4 py-3 text-muted">{row.bestFor}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
 
             {/* Body */}
             <div className="mt-10 space-y-10">

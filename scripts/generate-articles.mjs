@@ -238,9 +238,9 @@ function authorFor(topic) {
 
 const TYPE_INSTRUCTIONS = {
   guide: `TYPE: How-To Guide. Teach the reader to accomplish something specific, step by step. Structure around the process: what you need, the steps in order, common mistakes, troubleshooting. Every claim should be actionable.`,
-  review: `TYPE: Product Review. This is a full editorial review. REQUIRED extra JSON fields: "rating" (number 1-5, be honest - not everything is 4.5), "pros" (5-6 specific strengths), "cons" (4-5 honest weaknesses). Structure: what it is, what using it is actually like, the standout features, the honest weaknesses, pricing analysis at official US prices, who should buy it, who should skip it.`,
-  comparison: `TYPE: Head-to-Head Comparison. Compare the products honestly and declare winners per category. REQUIRED extra JSON fields: "pros" (4-5 strengths of the FIRST/left product or winner), "cons" (4-5 weaknesses of the first product or trade-offs). Structure: quick verdict, pricing compared at official US prices, feature-by-feature analysis, where each wins, final verdict per user type.`,
-  roundup: `TYPE: Ranked Roundup ("best of" list). Rank 5-7 options with clear positions. Structure: how we tested/chose, then one section per pick covering why it ranks where it does, its pricing, and who it's best for. Be opinionated - ranked lists require real positions.`,
+  review: `TYPE: Product Review. This is a full editorial review. REQUIRED extra JSON fields: "rating" (number 1-5, be honest - not everything is 4.5), "pros" (5-6 specific strengths), "cons" (4-5 honest weaknesses). Structure: what it is, what using it is actually like, the standout features, the honest weaknesses, pricing analysis at official US prices, who should buy it, who should skip it. ALSO REQUIRED: "compareRows" - the reviewed product plus its 2-3 main alternatives, each as {"name", "price" (concise, e.g. "$12/mo" or "$59/yr"), "rating" (number 1-5, your honest assessment), "bestFor" (2-5 word phrase)}.`,
+  comparison: `TYPE: Head-to-Head Comparison. Compare the products honestly and declare winners per category. REQUIRED extra JSON fields: "pros" (4-5 strengths of the FIRST/left product or winner), "cons" (4-5 weaknesses of the first product or trade-offs). Structure: quick verdict, pricing compared at official US prices, feature-by-feature analysis, where each wins, final verdict per user type. ALSO REQUIRED: "compareRows" - every product compared (2-4), each as {"name", "price" (concise), "rating" (number 1-5), "bestFor" (2-5 word phrase)}.`,
+  roundup: `TYPE: Ranked Roundup ("best of" list). Rank 5-7 options with clear positions. Structure: how we tested/chose, then one section per pick covering why it ranks where it does, its pricing, and who it's best for. Be opinionated - ranked lists require real positions. ALSO REQUIRED: "compareRows" - every ranked pick in rank order, each as {"name", "price" (concise), "rating" (number 1-5, your honest score), "bestFor" (2-5 word phrase)}.`,
   explainer: `TYPE: Explainer. Demystify a topic, technology or question for intelligent non-experts. Structure: what it is, how it actually works, why it matters, common misconceptions, what the reader should do with this knowledge. Accuracy over hype.`,
   news: `TYPE: News Analysis. Cover a current development or trend with context. Structure: what happened, the background a reader needs, why it matters, what experts/our analysis says, what to watch next. Write as ongoing analysis, not breaking news with a specific date stamp.`,
 };
@@ -334,7 +334,8 @@ OUTPUT STRICT JSON (no markdown fences, no commentary):
   "bottomLine": "2-3 sentence practical verdict",
   "rating": 4.2,
   "pros": ["only if review/comparison type"],
-  "cons": ["only if review/comparison type"]
+  "cons": ["only if review/comparison type"],
+  "compareRows": [ { "name": "Product", "price": "$12/mo", "rating": 4.5, "bestFor": "short phrase" } ]
 }
 Sections need exactly 8 entries, each with exactly 3 substantial paragraphs. FAQ needs 4-6 entries. Output ONLY the JSON object.`;
 }
@@ -512,6 +513,19 @@ async function main() {
       ...(item.type === "review" && typeof data.rating === "number" ? { rating: data.rating } : {}),
       ...((item.type === "review" || item.type === "comparison") && Array.isArray(data.pros) ? { pros: data.pros } : {}),
       ...((item.type === "review" || item.type === "comparison") && Array.isArray(data.cons) ? { cons: data.cons } : {}),
+      ...(Array.isArray(data.compareRows)
+        ? {
+            compareRows: data.compareRows
+              .filter((r) => r && typeof r.name === "string" && r.name.length > 1 && typeof r.price === "string")
+              .slice(0, 8)
+              .map((r) => ({
+                name: String(r.name).slice(0, 60),
+                price: String(r.price).slice(0, 30),
+                ...(typeof r.rating === "number" && r.rating >= 1 && r.rating <= 5 ? { rating: r.rating } : {}),
+                bestFor: String(r.bestFor || "").slice(0, 60),
+              })),
+          }
+        : {}),
     };
     fs.writeFileSync(path.join(OUT_DIR, `${item.slug}.json`), JSON.stringify(article, null, 2));
     fs.writeFileSync(path.join(IMG_DIR, `${item.slug}.svg`), makeCover(article.title, item.topic, TYPE_COVER_LABELS[item.type]));

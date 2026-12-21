@@ -43,6 +43,9 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
   },
+  alternates: {
+    types: { "application/rss+xml": "/feed.xml" },
+  },
 };
 
 const globalJsonLd = jsonLdPayload(orgJsonLd(), websiteJsonLd());

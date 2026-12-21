@@ -39,6 +39,8 @@ export interface Article {
   rating?: number;
   pros?: string[];
   cons?: string[];
+  /** At-a-glance comparison rows for reviews/comparisons/roundups - the PCMag-style table. */
+  compareRows?: { name: string; price: string; rating?: number; bestFor: string }[];
   /** Generated photographic cover (falls back to the SVG when absent). Attached at load time. */
   coverImage?: string;
   /** Generated inline images keyed by the section index they follow. Attached at load time. */
