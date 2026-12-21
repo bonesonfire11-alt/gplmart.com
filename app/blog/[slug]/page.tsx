@@ -120,7 +120,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                       <Star key={i} aria-hidden className={`size-4 ${i <= Math.round(a.rating!) ? "fill-accent text-accent" : "text-line-strong"}`} />
                     ))}
                   </div>
-                  <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-subtle">GPLMart score</p>
+                  <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-subtle">
+                    <Link href="/how-we-test" className="transition hover:text-accent">GPLMart score</Link>
+                  </p>
                 </div>
                 {a.rating >= 4.3 && (
                   <span className="ml-auto rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">

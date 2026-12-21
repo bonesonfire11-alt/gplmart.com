@@ -437,15 +437,18 @@ async function main() {
       return;
     }
   }
-  // Within each topic: unique-angle seeds first (the publication's differentiation),
-  // then type rotation so reviews and comparisons don't starve behind roundups.
-  const TYPE_PRIORITY = { review: 0, comparison: 1, guide: 2, explainer: 3, news: 4, roundup: 5 };
+  // Within each topic: buyer-intent types first (reviews/comparisons are the
+  // monetization inventory), then unique-angle seeds ahead of standard ones
+  // within the same type - differentiation without starving reviews.
+  const TYPE_PRIORITY = { review: 0, comparison: 1, roundup: 2, guide: 3, explainer: 4, news: 5 };
   for (const t of Object.keys(byTopic)) {
     byTopic[t].sort((a, b) => {
+      const ta = TYPE_PRIORITY[a.type] ?? 9;
+      const tb = TYPE_PRIORITY[b.type] ?? 9;
+      if (ta !== tb) return ta - tb;
       const pa = a.priority === "unique-angle" ? 0 : 1;
       const pb = b.priority === "unique-angle" ? 0 : 1;
-      if (pa !== pb) return pa - pb;
-      return (TYPE_PRIORITY[a.type] ?? 9) - (TYPE_PRIORITY[b.type] ?? 9);
+      return pa - pb;
     });
   }
   const topicsList = Object.keys(byTopic).sort((a, b) => (doneCount[a] || 0) - (doneCount[b] || 0));

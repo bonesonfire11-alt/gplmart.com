@@ -1,19 +1,30 @@
 {
-  "date": "2026-12-21T10:31:40.499Z",
-  "generated": 1,
-  "failed": [
-    "the-privacy-stack-2027-essential-tools-that-respect-you"
-  ],
+  "date": "2026-12-21T10:46:12.921Z",
+  "generated": 4,
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "nordvpn-review-tested-speed-streaming-privacy",
-        "words": 2162,
+        "slug": "notion-review-2026",
+        "words": 2195,
         "type": "review"
+      },
+      {
+        "slug": "gimp-vs-photoshop-can-free-replace-paid",
+        "words": 2333,
+        "type": "comparison"
+      },
+      {
+        "slug": "bitdefender-total-security-review",
+        "words": 1952,
+        "type": "review"
+      },
+      {
+        "slug": "invideo-vs-pictory-vs-canva-ai-video-editors",
+        "words": 2303,
+        "type": "comparison"
       }
     ],
-    "failed": [
-      "the-privacy-stack-2027-essential-tools-that-respect-you"
-    ]
+    "failed": []
   }
 }

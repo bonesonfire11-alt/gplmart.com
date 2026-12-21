@@ -84,7 +84,7 @@
     "slug": "streaming-bundle-math-when-bundles-save-and-when-they-trap",
     "topic": "streaming-entertainment",
     "type": "explainer",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle",
     "seed": "streaming bundles worth it math",
     "angle": "When streaming bundles actually save money: Disney/Max/Hulu bundle math, carrier-bundled perks, annual vs monthly break-evens, and the trap cases where bundles make you pay for services you never open."
@@ -327,7 +327,7 @@
     "slug": "ai-generated-images-how-to-spot-them-in-2027",
     "topic": "ai-video",
     "type": "explainer",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle",
     "seed": "how to spot ai generated images",
     "angle": "How to spot AI-generated images in practice: the artifacts that remain (hands, text, reflections, physics errors), how detection is getting harder, reverse image search verification, and why healthy skepticism beats any checklist."
@@ -354,7 +354,7 @@
     "slug": "digital-estate-planning-what-happens-to-your-accounts-when-you-die",
     "topic": "tech-guides",
     "type": "guide",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle",
     "seed": "digital estate planning accounts death",
     "angle": "What happens to your digital accounts when you die: how Apple, Google, Facebook and banks handle deceased users, setting up legacy contacts and inactive account managers, password manager emergency access, the practical steps to do this week."
@@ -564,7 +564,7 @@
     "topic": "ai-video",
     "seed": "invideo vs pictory vs canva ai video editors",
     "angle": "Creator-focused comparison: templates, AI automation, export quality, pricing, watermark rules. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 20,
@@ -825,7 +825,7 @@
     "topic": "security",
     "seed": "bitdefender total security review",
     "angle": "Review with rating: protection scores, system impact, features, pricing. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 49,
@@ -1356,7 +1356,7 @@
     "topic": "open-source",
     "seed": "gimp vs photoshop can free replace paid",
     "angle": "Honest head-to-head: capability gap, learning curve, plugin ecosystem, what professionals actually need. Verdict per user type with pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 108,
@@ -1754,7 +1754,7 @@
     "seed": "Notion review",
     "angle": "Review Notion as it actually is for a solo user and small team - the blank-page problem, the database learning curve, offline mode weaknesses, the AI add-on cost. Who it is perfect for and who should run away.",
     "priority": "standard",
-    "status": "pending"
+    "status": "done"
   },
   {
     "slug": "grammarly-premium-review",
@@ -1843,6 +1843,294 @@
     "topic": "vpn-privacy",
     "seed": "ExpressVPN vs NordVPN",
     "angle": "The two most expensive mainstream VPNs head to head - speeds tested on the same connection, streaming unblocking reliability, audits and ownership history, app quality, and the blunt verdict on which one deserves the premium price.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "bluehost-review-2026",
+    "type": "review",
+    "topic": "hosting-web",
+    "seed": "Bluehost review",
+    "angle": "Review Bluehost honestly - the most beginner-pushed host because of affiliate commissions, not quality. Cover the real performance numbers, the aggressive upsell flow at checkout, renewal prices tripling, and who should actually use it versus who is being sold to.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "cloudways-review-2026",
+    "type": "review",
+    "topic": "hosting-web",
+    "seed": "Cloudways review",
+    "angle": "Review Cloudways managed cloud hosting - the step up from shared hosting that developers love. Cover the DigitalOcean/AWS layer confusion, real speed differences versus shared hosts, the pay-as-you-go pricing reality, and why it is wrong for absolute beginners.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "dreamhost-review-2026",
+    "type": "review",
+    "topic": "hosting-web",
+    "seed": "DreamHost review",
+    "angle": "Review DreamHost - the independent host with a 97-day money-back guarantee and honest month-to-month pricing. Cover real performance, the custom control panel learning curve, and why its no-gimmick pricing makes it the anti-Bluehost.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "norton-360-review-2026",
+    "type": "review",
+    "topic": "security",
+    "seed": "Norton 360 review",
+    "angle": "Review Norton 360 Deluxe - the best-known antivirus brand with genuinely excellent protection, buried under aggressive renewal pricing and upsell popups. Cover real protection scores, the VPN inclusion, the renewal price shock, and how to buy it right.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "mcafee-review-2026",
+    "type": "review",
+    "topic": "security",
+    "seed": "McAfee Total Protection review",
+    "angle": "Review McAfee Total Protection - solid protection that comes preinstalled everywhere, which is exactly why people distrust it. Cover what the tests actually say, the performance impact, the auto-renewal trap, and whether uninstalling it is the right move.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "avast-free-review-2026",
+    "type": "review",
+    "topic": "security",
+    "seed": "Avast Free Antivirus review",
+    "angle": "Review Avast Free with the honest context of the 2024 data-selling scandal and FTC settlement - the protection is genuinely good and free, but can you trust the company? Cover what actually happened, what changed since, and the alternatives for the cautious.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "lastpass-review-2026",
+    "type": "review",
+    "topic": "security",
+    "seed": "LastPass review",
+    "angle": "Review LastPass after the catastrophic 2022 breaches - encrypted vaults stolen, some cracked since. The product itself is polished, but the security story is the product for a password manager. Cover exactly what was stolen, what they changed, and who should look elsewhere.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "bitwarden-review-2026",
+    "type": "review",
+    "topic": "security",
+    "seed": "Bitwarden review",
+    "angle": "Review Bitwarden - open source, audited, nearly free, and the darling of the security community. Cover what the free tier actually includes, the premium value at $10/year, the self-hosting option, and the honest UX weaknesses versus 1Password.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "dashlane-review-2026",
+    "type": "review",
+    "topic": "security",
+    "seed": "Dashlane review",
+    "angle": "Review Dashlane - the premium-priced password manager that went web-only. Cover the passwordless-first direction, whether the UX justifies double Bitwarden's price, the VPN inclusion oddity, and who the ideal customer actually is.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "claude-pro-review-2026",
+    "type": "review",
+    "topic": "ai-tools",
+    "seed": "Claude Pro review",
+    "angle": "Review Claude Pro at $20/month - the writer's favorite AI. Cover what the paid tier actually unlocks versus free, usage limits in practice, how it compares to ChatGPT Plus for real work, and who should pay versus who the free tier serves fine.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "perplexity-pro-review-2026",
+    "type": "review",
+    "topic": "ai-tools",
+    "seed": "Perplexity Pro review",
+    "angle": "Review Perplexity Pro at $20/month - the AI search engine that cites sources. Cover where it genuinely beats Google and ChatGPT for research, the citation accuracy problem, what Pro adds over free, and whether it can replace a search habit.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "gemini-advanced-review-2026",
+    "type": "review",
+    "topic": "ai-tools",
+    "seed": "Gemini Advanced review",
+    "angle": "Review Google Gemini Advanced - the $20/month answer to ChatGPT that bundles storage and Workspace integration. Cover where the Google ecosystem integration genuinely wins, where the model still trails, and whether existing Google users should switch.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "microsoft-copilot-pro-review",
+    "type": "review",
+    "topic": "ai-tools",
+    "seed": "Microsoft Copilot Pro review",
+    "angle": "Review Copilot Pro at $20/month - AI inside Word, Excel and Outlook sounds like the dream, but the reality is uneven. Cover what actually works in each app, the frustrating gaps, and whether Office users should pay or use free Copilot.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "hulu-review-2026",
+    "type": "review",
+    "topic": "streaming-entertainment",
+    "seed": "Hulu review",
+    "angle": "Review Hulu in the Disney+ bundle era - next-day network TV, a strong originals bench, and constant pricing churn. Cover the bundle math versus standalone, the ads experience on the cheap tier, and who Hulu is actually for in 2026.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "youtube-premium-review-2026",
+    "type": "review",
+    "topic": "streaming-entertainment",
+    "seed": "YouTube Premium review",
+    "angle": "Review YouTube Premium at $13.99/month - no ads, background play, YouTube Music bundled. Cover the real value math versus a music subscription alone, the family plan economics, and whether it is the most underrated subscription in streaming.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "hbo-max-review-2026",
+    "type": "review",
+    "topic": "streaming-entertainment",
+    "seed": "HBO Max review",
+    "angle": "Review HBO Max - the prestige library at a prestige price. Cover what the catalog actually looks like after the content purges, whether the ad tier is tolerable, the 4K paywall, and the rotation strategy that makes it a part-time subscription.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "cyberghost-review-2026",
+    "type": "review",
+    "topic": "vpn-privacy",
+    "seed": "CyberGhost VPN review",
+    "angle": "Review CyberGhost - the budget VPN with dedicated streaming servers and 45-day refunds. Cover the Kape ownership question honestly, real speeds, whether the streaming-optimized servers actually work, and how it compares to Surfshark at similar prices.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "mullvad-review-2026",
+    "type": "review",
+    "topic": "vpn-privacy",
+    "seed": "Mullvad VPN review",
+    "angle": "Review Mullvad - the privacy purist's VPN: flat 5 euros, no email required, cash accepted, no accounts. Cover the radical privacy model, what you give up versus mainstream VPNs (streaming, features), and who should pay more for less convenience.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "davinci-resolve-studio-review",
+    "type": "review",
+    "topic": "video-creativity",
+    "seed": "DaVinci Resolve Studio review",
+    "angle": "Review DaVinci Resolve Studio at $295 one-time - the anti-subscription professional editor. Cover what Studio adds over the genuinely free version, whether the free tier is enough for YouTube creators, and the real switching cost from Premiere.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "descript-review-2026",
+    "type": "review",
+    "topic": "video-creativity",
+    "seed": "Descript review",
+    "angle": "Review Descript - edit video by editing text. Cover where the transcription-based editing genuinely saves hours for podcasters and course creators, where it falls apart for real video work, the pricing tiers, and who should skip it entirely.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-hosting-for-small-business",
+    "type": "roundup",
+    "topic": "hosting-web",
+    "seed": "best web hosting for small business",
+    "angle": "Rank the best hosting for small business owners specifically - uptime reliability, support quality when things break, easy scaling, and honest pricing without gotchas. Not the cheapest: the ones that do not embarrass you in front of customers.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-hosting-for-wordpress",
+    "type": "roundup",
+    "topic": "hosting-web",
+    "seed": "best wordpress hosting",
+    "angle": "Rank the best WordPress hosting in 2026 - managed versus shared, real performance under traffic, staging tools, and which hosts actually understand WordPress versus which just market to it. Include honest pricing after renewal.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-budget-web-hosting",
+    "type": "roundup",
+    "topic": "hosting-web",
+    "seed": "best cheap web hosting",
+    "angle": "Rank the best genuinely cheap web hosting under $5/month - what you actually get at this price, the performance trade-offs that matter, renewal traps to avoid, and when cheap is fine versus when it costs you more.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-antivirus-for-windows-11",
+    "type": "roundup",
+    "topic": "security",
+    "seed": "best antivirus for windows 11",
+    "angle": "Rank the best antivirus for Windows 11 specifically - whether Defender is enough for most people, what paid suites actually add, performance impact measured, and the honest answer for different user types.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-password-managers-families",
+    "type": "roundup",
+    "topic": "security",
+    "seed": "best password managers for families",
+    "angle": "Rank the best password managers for families - sharing without chaos, pricing per family member, teaching kids and parents, emergency access when someone dies, and which ones make family security actually happen.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-ai-tools-for-writers",
+    "type": "roundup",
+    "topic": "ai-tools",
+    "seed": "best AI tools for writers",
+    "angle": "Rank the best AI tools for working writers - drafting, editing, research, and the plagiarism and voice risks nobody mentions. Honest about what helps versus what produces generic slop editors reject.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-ai-tools-for-small-business",
+    "type": "roundup",
+    "topic": "ai-tools",
+    "seed": "best AI tools for small business",
+    "angle": "Rank the best AI tools for small business owners - not enterprise hype, but tools that save real hours on marketing, support, bookkeeping and operations at prices a small business can justify. With honest ROI framing.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-streaming-service-for-sports",
+    "type": "roundup",
+    "topic": "streaming-entertainment",
+    "seed": "best streaming service for sports",
+    "angle": "Rank the best streaming services for sports fans - the fragmentation nightmare of 2026, which services carry which leagues, the real cost of replacing cable sports, and the rotation strategy for following one team.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-streaming-for-families-kids",
+    "type": "roundup",
+    "topic": "streaming-entertainment",
+    "seed": "best streaming services for families",
+    "angle": "Rank the best streaming services for families with kids - parental controls that actually work, kids library depth, simultaneous streams for household peace, and the cheapest way to cover everyone.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-free-vpn-services-2026",
+    "type": "roundup",
+    "topic": "vpn-privacy",
+    "seed": "best free VPN services",
+    "angle": "Rank the few free VPNs that are actually safe - the ones with real business models that do not sell your data, their honest limits, and when free is fine versus when you must pay. Building on what we know about free VPN economics.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-video-editing-for-beginners",
+    "type": "roundup",
+    "topic": "video-creativity",
+    "seed": "best video editing software for beginners",
+    "angle": "Rank the best video editors for true beginners - the ones you can learn in a weekend, what free tiers actually include, export watermark gotchas, and the upgrade path when you outgrow them.",
+    "priority": "standard",
+    "status": "pending"
+  },
+  {
+    "slug": "best-note-taking-apps-2026",
+    "type": "roundup",
+    "topic": "office-productivity",
+    "seed": "best note-taking apps",
+    "angle": "Rank the best note-taking apps for different brains - quick capture versus building a second brain, the subscription fatigue angle, offline reliability, and which ones people actually stick with past week two.",
     "priority": "standard",
     "status": "pending"
   }

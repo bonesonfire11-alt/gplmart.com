@@ -50,6 +50,42 @@ export default function HowWeTestPage() {
         editorial. The digital products we sell are clearly separated from editorial coverage.
       </p>
 
+      <h2>Testing protocols by category</h2>
+      <p>
+        Each coverage area has its own yardstick, because what makes a good VPN is nothing like what
+        makes a good video editor. These are the questions every review in the category must answer:
+      </p>
+      <ul>
+        <li>
+          <strong>VPN &amp; privacy:</strong> Speed loss measured on the same connection before and after,
+          streaming service access tested hands-on, jurisdiction and ownership history examined, logging
+          policy read in full - including who has actually audited it.
+        </li>
+        <li>
+          <strong>Security &amp; antivirus:</strong> Independent lab results (AV-TEST, AV-Comparatives) cross-checked
+          against our own malware-sample runs, system performance impact measured during real work,
+          renewal pricing documented - including what year two actually costs.
+        </li>
+        <li>
+          <strong>Hosting &amp; websites:</strong> Real sites deployed, load times measured from multiple regions,
+          support contacted with real problems at inconvenient hours, renewal pricing and checkout
+          upsells documented screen by screen.
+        </li>
+        <li>
+          <strong>AI tools:</strong> Tested against the same fixed set of real tasks - writing, analysis,
+          coding, research - across every tool in the comparison, with usage limits hit and documented,
+          not theorized.
+        </li>
+        <li>
+          <strong>Video &amp; creativity:</strong> Real projects edited start to finish - not benchmark files -
+          with export times measured on commodity hardware, because that is what most readers own.
+        </li>
+        <li>
+          <strong>Streaming &amp; entertainment:</strong> Catalog depth checked, ad experience timed, total
+          cost calculated at current pricing - including what a rotation strategy actually saves.
+        </li>
+      </ul>
+
       <h2>Corrections</h2>
       <p>
         Software changes fast and prices change faster. If you spot something out of date or wrong,
