@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LOCKUP_BLUE, LOCKUP_MART, LOCKUP_PL, LOCKUP_VIEWBOX } from "@/components/ui/logo-paths";
+import { LOCKUP_BLUE, LOCKUP_MART, LOCKUP_PL, LOCKUP_VIEWBOX, MARK_BAR_HANDLE, MARK_RIM_ARC } from "@/components/ui/logo-paths";
 
 /**
  * The G-lens brandmark as pure vector geometry: the letter G whose crossbar
@@ -18,14 +18,14 @@ export function LogoMarkSvg({ className = "size-8" }: { className?: string }) {
       </defs>
       <circle cx="42" cy="42" r="20.5" fill="#dbe7fd" />
       <path
-        d="M 59.4 21.3 A 27 27 0 1 0 66 51"
+        d={MARK_RIM_ARC}
         fill="none"
         stroke="url(#logoGblue)"
         strokeWidth="9.5"
         strokeLinecap="round"
       />
       <path
-        d="M 36 42 L 68 42 L 84 58"
+        d={MARK_BAR_HANDLE}
         fill="none"
         stroke="url(#logoGblue)"
         strokeWidth="9.5"
@@ -53,14 +53,14 @@ export function LogoLockup({ className = "h-9" }: { className?: string }) {
       </defs>
       <circle cx="42" cy="42" r="20.5" fill="#dbe7fd" />
       <path
-        d="M 59.4 21.3 A 27 27 0 1 0 66 51"
+        d={MARK_RIM_ARC}
         fill="none"
         stroke="url(#lockupGblue)"
         strokeWidth="9.5"
         strokeLinecap="round"
       />
       <path
-        d="M 36 42 L 68 42 L 84 58"
+        d={MARK_BAR_HANDLE}
         fill="none"
         stroke="url(#lockupGblue)"
         strokeWidth="9.5"
