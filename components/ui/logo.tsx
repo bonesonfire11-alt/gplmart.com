@@ -53,8 +53,8 @@ export function Logo() {
       <Image
         src="/img/brand-lockup-dark.png"
         alt="GPLMart"
-        width={950}
-        height={223}
+        width={785}
+        height={205}
         priority
         className="h-7 w-auto"
       />
@@ -68,8 +68,8 @@ export function LogoLight() {
     <Image
       src="/img/brand-lockup-light.png"
       alt="GPLMart"
-      width={682}
-      height={145}
+      width={785}
+      height={205}
       className="h-7 w-auto"
     />
   );
