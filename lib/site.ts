@@ -8,9 +8,10 @@ export const siteConfig = {
 } as const;
 
 export const mainNav = [
-  { href: "/blog", label: "Articles" },
+  { href: "/blog", label: "Latest" },
+  { href: "/trending", label: "Trending" },
+  { href: "/topics/future", label: "The Future" },
   { href: "/reviews", label: "Reviews" },
-  { href: "/compare", label: "Compare" },
   { href: "/best", label: "Best Of" },
   { href: "/topics", label: "Topics" },
   { href: "/products", label: "Products" },
@@ -18,6 +19,8 @@ export const mainNav = [
 
 export const footerLinks = {
   Sections: [
+    { href: "/trending", label: "Trending" },
+    { href: "/topics/future", label: "The Future" },
     { href: "/reviews", label: "Reviews" },
     { href: "/compare", label: "Comparisons" },
     { href: "/best", label: "Best Of roundups" },

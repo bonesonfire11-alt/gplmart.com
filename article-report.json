@@ -1,35 +1,24 @@
 {
-  "date": "2026-12-21T07:43:52.885Z",
-  "generated": 5,
-  "failed": [],
+  "date": "2026-12-21T08:55:45.495Z",
+  "generated": 2,
+  "failed": [
+    "the-future-of-open-source-in-the-ai-era"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "the-subscription-audit-find-and-cancel-everything-you-pay-for",
-        "words": 2175,
-        "type": "guide"
+        "slug": "the-death-of-passwords-passkeys-timeline",
+        "words": 2753,
+        "type": "explainer"
       },
       {
-        "slug": "microsoft-365-subscription-escape-free-and-one-time-options",
-        "words": 2675,
-        "type": "guide"
-      },
-      {
-        "slug": "adobe-subscription-escape-plan-what-i-use-instead",
-        "words": 2588,
-        "type": "guide"
-      },
-      {
-        "slug": "the-rotation-method-one-streaming-service-at-a-time",
-        "words": 2935,
-        "type": "guide"
-      },
-      {
-        "slug": "local-ai-vs-cloud-ai-what-you-actually-gain-and-lose",
-        "words": 2071,
-        "type": "comparison"
+        "slug": "post-smartphone-era-what-replaces-it",
+        "words": 2349,
+        "type": "explainer"
       }
     ],
-    "failed": []
+    "failed": [
+      "the-future-of-open-source-in-the-ai-era"
+    ]
   }
 }

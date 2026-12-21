@@ -79,6 +79,12 @@ export const topics = [
     name: "Tech How-Tos & Explainers",
     description: "Practical how-to guides, explainers and troubleshooting for everyday software and internet life.",
   },
+  {
+    slug: "future",
+    color: "#9333ea",
+    name: "The Future",
+    description: "What comes next - AI, computing, companies and products over the next 2-10 years. Evidence-based forecasts, not science fiction.",
+  },
 ] as const;
 
 export type TopicSlug = (typeof topics)[number]["slug"];

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Star, TrendingUp, Telescope } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { getArticles, articleTypeLabels, formatArticleDate, type Article } from "@/lib/articles";
@@ -48,6 +48,8 @@ export default function HomePage() {
   const latest = rest.slice(4, 12);
   const reviews = articles.filter((a) => a.type === "review" || a.type === "comparison").slice(0, 3);
   const openSource = articles.filter((a) => a.topic === "open-source").slice(0, 3);
+  const trending = articles.filter((a) => a.trending).slice(0, 4);
+  const future = articles.filter((a) => a.topic === "future").slice(0, 3);
   const products = getCatalog().items.filter((p) => p.priceUsdCents).slice(0, 4);
 
   return (
@@ -113,6 +115,40 @@ export default function HomePage() {
             </div>
           </div>
         </Container>
+      )}
+
+      {/* Trending now - what the world is searching this hour */}
+      {trending.length > 0 && (
+        <section className="border-t border-line bg-ink-900/50">
+          <Container className="py-10">
+            <div className="mb-7 flex items-end justify-between gap-4">
+              <div>
+                <Eyebrow><span className="inline-flex items-center gap-1.5"><TrendingUp aria-hidden className="size-3.5" /> Trending now</span></Eyebrow>
+                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">What the world is searching</h2>
+                <p className="mt-2 max-w-xl text-sm text-muted">Live search trends from the US, Canada, UK and Australia — the technology stories behind them, analyzed.</p>
+              </div>
+              <ButtonLink href="/trending" variant="ghost">All trending <ArrowRight aria-hidden className="size-4" /></ButtonLink>
+            </div>
+            <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+              {trending.map((a, i) => (
+                <Link key={a.slug} href={`/blog/${a.slug}`} className="group">
+                  <div className="flex items-start gap-3">
+                    <span className="font-display text-4xl font-bold leading-none text-accent/40">{i + 1}</span>
+                    <div className="min-w-0">
+                      {a.trendTraffic && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
+                          <TrendingUp aria-hidden className="size-2.5" /> {a.trendTraffic} searches
+                        </span>
+                      )}
+                      <h3 className="mt-1.5 font-display text-base font-bold leading-snug transition group-hover:text-accent line-clamp-3">{a.title}</h3>
+                      <Byline a={a} className="mt-1.5" />
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </section>
       )}
 
       {/* Latest articles - dense grid */}
@@ -195,6 +231,32 @@ export default function HomePage() {
                     <h3 className="font-display text-lg font-bold leading-snug transition group-hover:text-accent line-clamp-3">{a.title}</h3>
                     <Byline a={a} className="mt-2" />
                   </div>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* The Future - forecasts and what-comes-next */}
+      {future.length > 0 && (
+        <section className="border-t border-line">
+          <Container className="py-10">
+            <div className="mb-7 flex items-end justify-between gap-4">
+              <div>
+                <Eyebrow><span className="inline-flex items-center gap-1.5"><Telescope aria-hidden className="size-3.5" /> The future</span></Eyebrow>
+                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">What happens next</h2>
+                <p className="mt-2 max-w-xl text-sm text-muted">AI, computing, companies and products over the next 2-10 years — evidence-based forecasts, not science fiction.</p>
+              </div>
+              <ButtonLink href="/topics/future" variant="ghost">The future desk <ArrowRight aria-hidden className="size-4" /></ButtonLink>
+            </div>
+            <div className="grid gap-6 lg:grid-cols-3">
+              {future.map((a) => (
+                <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex flex-col rounded-lg border border-line bg-ink-900 p-5 transition hover:border-accent/50">
+                  <Eyebrow>{articleTypeLabels[a.type]}</Eyebrow>
+                  <h3 className="mt-2 font-display text-xl font-bold leading-snug transition group-hover:text-accent">{a.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">{a.excerpt}</p>
+                  <Byline a={a} className="mt-auto pt-4" />
                 </Link>
               ))}
             </div>

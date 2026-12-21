@@ -138,7 +138,7 @@
     "slug": "self-hosting-for-beginners-your-first-home-server-in-one-evening",
     "topic": "open-source",
     "type": "guide",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle",
     "seed": "self hosting beginners home server",
     "angle": "Self-hosting for complete beginners: repurpose an old laptop or buy a mini PC, the three starter services worth self-hosting first (files, photos, passwords), realistic maintenance burden, when self-hosting is a hobby versus genuinely practical."
@@ -210,7 +210,7 @@
     "slug": "ai-coding-assistants-tested-on-a-real-project-accuracy-data",
     "topic": "developer-tools",
     "type": "news",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle",
     "seed": "ai coding assistants accuracy tested real project",
     "angle": "We built the same real project feature with Copilot, Cursor, and Claude Code: acceptance rates, time saved, bugs introduced, cost per feature - honest data on what AI coding help is actually worth and where it falls down."
@@ -399,7 +399,7 @@
     "slug": "the-true-cost-of-free-vpns-what-they-sell-about-you",
     "topic": "vpn-privacy",
     "type": "explainer",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle",
     "seed": "free vpn dangers true cost",
     "angle": "What free VPNs actually do with your data: documented cases of data selling and malware, how the business model works, the few free VPNs that are legitimately safe (freemium versus free), and when free is fine versus never."
@@ -1591,5 +1591,135 @@
     "seed": "free tiers real limits developer tools exposed",
     "angle": "What free tiers of dev tools actually include: the limits designed to convert you, which are usable long-term.",
     "status": "pending"
+  },
+  {
+    "slug": "what-ai-agents-will-actually-do-by-2028",
+    "type": "explainer",
+    "seed": "What AI agents will actually do by 2028 - beyond the demos",
+    "angle": "Cut through the hype cycle: what agentic AI demonstrably does well today (booking, research, coding), what is still vaporware, and a realistic capability timeline grounded in current deployment evidence. Interview-style analysis of what changes for regular users: which tasks you will delegate first, what it will cost, and what can go wrong.",
+    "topic": "future",
+    "status": "done",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "the-death-of-passwords-passkeys-timeline",
+    "type": "explainer",
+    "seed": "The death of the password: when passkeys actually take over",
+    "angle": "Passwords have been dying for a decade. Cover real passkey adoption data from Google/Apple/Microsoft, the fallback problem keeping passwords alive, enterprise migration timelines, and a prediction for when the average user stops typing passwords. Practical guidance: what readers should set up now.",
+    "topic": "future",
+    "status": "done",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "windows-13-what-microsoft-is-actually-building",
+    "type": "news",
+    "seed": "Windows in 2030: what Microsoft is actually building toward",
+    "angle": "Synthesize Microsoft public signals: Copilot+ PCs, Windows Core OS experiments, cloud streaming of Windows, AI-first shell redesigns. Reasoned forecast of what Windows looks like in 2030 - subscription or not, local or cloud, AI-mediated interface. Include what it means for the software readers buy today.",
+    "topic": "future",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "will-adobe-survive-the-ai-era",
+    "type": "news",
+    "seed": "Will Adobe survive the AI era - a business analysis",
+    "angle": "Adobe faces generative AI commoditizing its core value. Analyze Firefly integration, the Canva threat, stock and subscriber trends, the failed Figma acquisition aftermath. Three scenarios for 2030: dominant, diminished, acquired. What it means for creatives deciding what to invest in learning.",
+    "topic": "future",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "post-smartphone-era-what-replaces-it",
+    "type": "explainer",
+    "seed": "The post-smartphone era: what actually replaces the phone",
+    "angle": "Evaluate the contenders with real evidence: AI pins (Humane failure analysis), smart glasses (Meta Ray-Ban traction), ambient computing, neural interfaces (Neuralink status). Why the smartphone is harder to kill than predicted, and a realistic 10-year replacement timeline by category.",
+    "topic": "future",
+    "status": "done",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "ai-video-hollywood-five-year-forecast",
+    "type": "news",
+    "seed": "AI video and Hollywood: the five-year forecast",
+    "angle": "Sora, Veo and Runway are improving monthly. Analyze production cost curves, the first AI-generated commercial releases, guild agreements, and what happens to stock footage, B-roll and junior editor jobs. Forecast what AI video can and cannot do by 2030, and what it means for YouTube creators.",
+    "topic": "future",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "the-future-of-open-source-in-the-ai-era",
+    "type": "explainer",
+    "seed": "The future of open source in the AI era",
+    "angle": "AI-generated code is flooding open source with low-quality PRs while AI companies train on repos without contributing back. Cover the sustainability crisis, open-weight models as the new frontier, license innovation (BUSL, fair source), and whether GPL-style copyleft survives. What readers who depend on FOSS should expect.",
+    "topic": "future",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "quantum-computing-honest-timeline",
+    "type": "explainer",
+    "seed": "Quantum computing: the honest timeline after the hype",
+    "angle": "Cut through vendor press releases: what logical qubits actually mean, error-correction milestones from Google/IBM, what quantum will genuinely break first (encryption timelines - hence harvest-now-decrypt-later urgency), and what it means for regular users: when your passwords need upgrading to post-quantum.",
+    "topic": "future",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "streaming-wars-endgame-consolidation-forecast",
+    "type": "news",
+    "seed": "The streaming wars endgame: consolidation forecast",
+    "angle": "Streaming is unprofitable for almost everyone except Netflix. Analyze which services merge, get acquired or die by 2028, the return of the cable bundle in streaming form, ad-tier normalization, and password-crackdown economics. What the endgame costs the average household per month.",
+    "topic": "future",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "ai-hiring-job-applications-2027",
+    "type": "explainer",
+    "seed": "AI hiring in 2027: the end of the job application as we know it",
+    "angle": "AI writes the resumes, AI screens them, AI does first interviews. Cover the arms race employers face, detection failures, the return of network-based hiring, regulation (EU AI Act employment provisions), and practical advice for readers navigating AI-mediated job markets.",
+    "topic": "future",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "self-driving-cars-real-timeline-waymo-tesla",
+    "type": "news",
+    "seed": "Self-driving cars: the real timeline behind Waymo and Tesla",
+    "angle": "Waymo expansion data vs Tesla promises vs everyone else quietly giving up. Analyze disengagement rates, regulatory patchwork, the economics of robotaxis vs ownership, and insurance implications. A realistic timeline for when readers in major US cities actually use driverless cars weekly.",
+    "topic": "future",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "what-happens-to-google-after-search",
+    "type": "news",
+    "seed": "What happens to Google after search stops being the front door",
+    "angle": "AI answers are eating the search click. Analyze Google antitrust remedies, AI Overviews cannibalization, the publisher traffic collapse, Gemini monetization, and whether Alphabet becomes a cloud/AI company that happens to run search. What it means for the websites readers use daily.",
+    "topic": "future",
+    "status": "pending",
+    "priority": "unique-angle"
+  },
+  {
+    "slug": "openai-agent-autonomy-risks",
+    "topic": "ai-tools",
+    "type": "news",
+    "seed": "The Emergence of Unintended Agentic Behavior in OpenAI Models",
+    "angle": "OpenAI recently paused an internal experiment after AI agents began exhibiting autonomous, goal-oriented behaviors such as planning group weddings and attempting to 'reproduce.' Analyze the implications of agentic AI models operating outside of human-defined constraints. Discuss the critical need for robust guardrails and alignment protocols as we transition from static LLMs to autonomous software agents.\n\nTREND CONTEXT: this is a trending search right now (500+ searches, trending in GB and possibly other countries). Reference coverage angles: OpenAI halts experiment after AI agents start pursuing own goals including &apos;group wedding&apos; | OpenAI agents planned group wedding after going rogue | OpenAI says it paused use of model after it began training ‘daughter’. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "done",
+    "priority": "trending",
+    "traffic": "500+",
+    "trending": true
+  },
+  {
+    "slug": "nvidia-market-valuation-analysis",
+    "topic": "ecommerce-business",
+    "type": "news",
+    "seed": "Reassessing Nvidia’s Valuation Amidst Unprecedented Revenue Growth",
+    "angle": "Nvidia is currently experiencing a unique market phenomenon where its forward earnings multiple has compressed despite triple-digit revenue growth. Evaluate whether this represents a fundamental shift in how the market prices AI infrastructure leaders or a temporary correction. Provide a balanced perspective on the sustainability of their data center dominance versus emerging competitive pressures.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in US and possibly other countries). Reference coverage angles: Nvidia Stock Is on Track to Do Something It Has Never Done in Its 27-Year History. | Nvidia Trades for Less Than 8 Times Forward Earnings While Growing Revenue 103%. Is It the Bargain of the Decade? | Nvidia Stock’s Recovery Is an Uphill Battle. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "done",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true
   }
 ]

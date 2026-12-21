@@ -42,6 +42,7 @@ const TOPIC_COLORS = {
   "ecommerce-business": ["#d97706", "#78350f"],
   "mobile-apps": ["#65a30d", "#3f6212"],
   "tech-guides": ["#c2410c", "#7c2d12"],
+  future: ["#9333ea", "#581c87"],
 };
 const TOPIC_LABELS = {
   "open-source": "Open Source",
@@ -57,6 +58,7 @@ const TOPIC_LABELS = {
   "ecommerce-business": "E-commerce",
   "mobile-apps": "Mobile & Apps",
   "tech-guides": "Tech Guides",
+  future: "The Future",
 };
 
 async function llmOnce(prompt, key, { maxTokens = 24000, model = MODEL } = {}) {
@@ -189,7 +191,7 @@ function validateArticle(data, item) {
 
 const AUTHORS = [
   { slug: "marcus-reed", topics: ["office-productivity", "security", "vpn-privacy", "hosting-web", "developer-tools", "tech-guides"] },
-  { slug: "elena-vargas", topics: ["ai-tools", "ai-video", "video-creativity", "mobile-apps"] },
+  { slug: "elena-vargas", topics: ["ai-tools", "ai-video", "video-creativity", "mobile-apps", "future"] },
   { slug: "david-okenfor", topics: ["open-source"] },
   { slug: "priya-nandakumar", topics: ["ecommerce-business"] },
 ];
@@ -301,6 +303,14 @@ async function main() {
   for (const p of plan) if (p.status === "done") doneCount[p.topic] = (doneCount[p.topic] || 0) + 1;
   const byTopic = {};
   for (const p of pending) (byTopic[p.topic] ||= []).push(p);
+  // Optional single-topic focus (TOPIC_ONLY=future) for targeted batch generation.
+  if (process.env.TOPIC_ONLY) {
+    for (const k of Object.keys(byTopic)) if (k !== process.env.TOPIC_ONLY) delete byTopic[k];
+    if (!Object.keys(byTopic).length) {
+      console.log("no pending items for topic " + process.env.TOPIC_ONLY);
+      return;
+    }
+  }
   // Within each topic: unique-angle seeds first (the publication's differentiation),
   // then type rotation so reviews and comparisons don't starve behind roundups.
   const TYPE_PRIORITY = { review: 0, comparison: 1, guide: 2, explainer: 3, news: 4, roundup: 5 };
@@ -314,6 +324,14 @@ async function main() {
   }
   const topicsList = Object.keys(byTopic).sort((a, b) => (doneCount[a] || 0) - (doneCount[b] || 0));
   const picked = [];
+  // Trending items are time-sensitive: one per run jumps the queue ahead of everything.
+  for (const tpc of topicsList) {
+    const tidx = byTopic[tpc].findIndex((p) => p.priority === "trending");
+    if (tidx >= 0) {
+      picked.push(byTopic[tpc].splice(tidx, 1)[0]);
+      break;
+    }
+  }
   let ti = 0;
   while (picked.length < PER_RUN && topicsList.some((t) => byTopic[t].length)) {
     const t = topicsList[ti % topicsList.length];
@@ -350,6 +368,7 @@ async function main() {
       sections: data.sections,
       faq: data.faq,
       bottomLine: data.bottomLine,
+      ...(item.trending ? { trending: true, trendTraffic: item.traffic || "" } : {}),
       ...(item.type === "review" && typeof data.rating === "number" ? { rating: data.rating } : {}),
       ...((item.type === "review" || item.type === "comparison") && Array.isArray(data.pros) ? { pros: data.pros } : {}),
       ...((item.type === "review" || item.type === "comparison") && Array.isArray(data.cons) ? { cons: data.cons } : {}),

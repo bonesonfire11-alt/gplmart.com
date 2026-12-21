@@ -25,6 +25,11 @@ jobs:
         with:
           node-version: 24
 
+      - name: Fetch Google Trends seeds
+        run: node scripts/fetch-trends.mjs
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS || secrets.GEMINI_API_KEY }}
+
       - name: Generate articles
         run: node scripts/generate-articles.mjs
         env:

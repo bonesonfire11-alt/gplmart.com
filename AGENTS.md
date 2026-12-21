@@ -63,3 +63,12 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Generation: `ARTICLES_PER_RUN=5 node --env-file=.env.local scripts/generate-articles.mjs` (the `--env-file` is required locally).
 - Images: `node --env-file=.env.local scripts/generate-images.mjs` — needs a billing-enabled Gemini key (free tier has ZERO image quota). Articles fall back to SVG covers when no `-cover.jpg` exists.
 - Banned-phrase validation rejects ~40% of first attempts; failures retry next run automatically.
+
+## Content pipeline (publication era)
+
+- `content/article-plan.json` = the queue. Items need `slug`, `topic`, `type`, `seed`, `angle`, `status`, `priority` (`unique-angle` | `trending` | undefined). **Never add items without `seed`/`angle`** — the prompt builder freelances off-topic without them.
+- `scripts/generate-articles.mjs` — picks one trending item first (time-sensitive), then round-robins topics with fewest published articles. Run locally with env sourced: `set -a; source .env.local; set +a; ARTICLES_PER_RUN=4 node scripts/generate-articles.mjs`
+- `scripts/fetch-trends.mjs` — pulls Google Trends RSS (US/CA/GB/AU), Gemini-filters tech relevance, injects up to 4 seeds/run as `priority:"trending"`, `type:"news"`. Wired into the daily workflow before generation. Cap: 12 pending trending.
+- Article JSON may carry `trending: true` + `trendTraffic` — drives the homepage "Trending Now" rail and `/trending` hub.
+- The `future` topic = forecast/what's-next lane ("The Future" homepage section + `/topics/future`).
+- Shell heredocs mangle template literals on this machine — write scripts with the write tool or `cat > file.cjs` heredocs quoted with 'EOF', never inline `node -e` with backticks.

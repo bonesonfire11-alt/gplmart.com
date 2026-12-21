@@ -29,7 +29,7 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-line bg-ink-950/95 backdrop-blur">
         <Container className="relative flex h-16 items-center justify-between gap-6">
           <Logo />
-          <nav aria-label="Primary" className="hidden md:block">
+          <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-0.5">
               {mainNav.map((item) => (
                 <li key={item.href}>

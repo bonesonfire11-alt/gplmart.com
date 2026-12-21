@@ -43,6 +43,10 @@ export interface Article {
   coverImage?: string;
   /** Generated inline images keyed by the section index they follow. Attached at load time. */
   inlineImages?: Record<number, string>;
+  /** True when the article covers a currently trending search topic. */
+  trending?: boolean;
+  /** Approximate search traffic label from Google Trends, e.g. "20K+". */
+  trendTraffic?: string;
 }
 
 const articlesDir = path.join(process.cwd(), "content", "articles");
