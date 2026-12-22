@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-22T09:39:00.025Z",
-  "generated": 2,
-  "failed": [],
+  "date": "2026-12-22T14:20:10.599Z",
+  "generated": 1,
+  "failed": [
+    "cloud-storage-compared-google-onedrive-icloud-dropbox"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "filmora-review-beginner-friendly-editor-tested",
-        "words": 1851,
-        "type": "review"
-      },
-      {
-        "slug": "github-copilot-review-worth-it-for-developers",
-        "words": 1991,
-        "type": "review"
+        "slug": "xbox-live-outage-infrastructure-reliability",
+        "words": 1836,
+        "type": "news"
       }
     ],
-    "failed": []
+    "failed": [
+      "cloud-storage-compared-google-onedrive-icloud-dropbox"
+    ]
   }
 }

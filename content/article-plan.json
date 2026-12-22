@@ -2351,5 +2351,69 @@
       "https://www.cbc.ca/player/play/video/9.7470805",
       "https://www.ctvnews.ca/business/article/head-of-federal-deposit-insurer-moves-to-reassure-canadians-over-cyber-threats/"
     ]
+  },
+  {
+    "slug": "cybersecurity-woolworths-billion-dollar-hack",
+    "topic": "security",
+    "type": "news",
+    "seed": "The Billion-Dollar Cost of Supply Chain Vulnerability",
+    "angle": "Woolworths' massive revenue loss highlights the catastrophic financial impact of supply chain cyberattacks. Analyze how enterprise-level infrastructure failures ripple through national economies and discuss the urgent need for zero-trust architectures in retail logistics.\n\nTREND CONTEXT: this is a trending search right now (5000+ searches, trending in AU and possibly other countries). Reference coverage angles: Australia's Albanese vows to protect supply chains amid wave of cyberattacks | Australia says criminal groups, not state actors, are behind a wave of cyberattacks | Woolworths Lost Revenue Seen Soaring Past A$1 Billion After Hack. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "5000+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.reuters.com/world/asia-pacific/australias-albanese-vows-protect-supply-chains-amid-wave-cyberattacks-2026-12-22/",
+      "https://www.npr.org/2026/12/22/g-s1-160806/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks",
+      "https://www.bloomberg.com/news/articles/2026-12-22/woolworths-lost-revenue-seen-soaring-past-a-1-billion-after-hack"
+    ]
+  },
+  {
+    "slug": "roblox-ftc-lawsuit-child-safety",
+    "topic": "mobile-apps",
+    "type": "news",
+    "seed": "Roblox Faces Regulatory Reckoning Over Safety Claims",
+    "angle": "The FTC lawsuit against Roblox challenges the platform's internal safety mechanisms and marketing claims. Evaluate the tension between user-generated content ecosystems and the legal responsibility of gaming platforms to protect minors from predatory behavior.\n\nTREND CONTEXT: this is a trending search right now (1000+ searches, trending in AU and possibly other countries). Reference coverage angles: FTC sues Roblox and its CEO for 'empty promises' over child safety claims | FTC suing Roblox for misleading parents on child safety | Roblox safety features show cracks as wave of parents say gaming platform is dangerous: \"A predator's buffet\". Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "1000+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.bbc.com/news/articles/c6zxxg4n80wvo",
+      "https://www.nbcnews.com/tech/tech-news/ftc-suing-roblox-misleading-parents-child-safety-rcna615876",
+      "https://www.cbsnews.com/news/roblox-safety-features-age-verification-lawsuits/"
+    ]
+  },
+  {
+    "slug": "xbox-live-outage-infrastructure-reliability",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "seed": "Analyzing the Fragility of Cloud-Dependent Gaming Services",
+    "angle": "A major Xbox Live outage has left thousands unable to access their digital libraries, raising questions about the reliability of cloud-based gaming. Discuss the implications of 'always-online' requirements and the lack of offline redundancy in modern gaming ecosystems.\n\nTREND CONTEXT: this is a trending search right now (5000+ searches, trending in CA and possibly other countries). Reference coverage angles: Xbox Live is down — latest updates as thousands unable to connect | Xbox Live Reports ‘Major Outage’ Preventing Users From Signing In | Is Xbox Network Down Right Now? Xbox Live Server Status (December 22). Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "done",
+    "priority": "trending",
+    "traffic": "5000+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.tomsguide.com/gaming/live/xbox-live-is-down-latest-updates-as-thousands-unable-to-connect",
+      "https://variety.com/2026/digital/news/xbox-live-major-outage-1236982521/",
+      "https://www.vice.com/en/article/is-the-xbox-network-down-december-22-202/"
+    ]
+  },
+  {
+    "slug": "artificial-film-ai-ethics",
+    "topic": "future",
+    "type": "news",
+    "seed": "Artificial: A Cinematic Critique of AI Corporate Culture",
+    "angle": "The film 'Artificial' explores the human cost behind the rise of AI giants, mirroring real-world industry tensions. Provide an analysis of how pop culture is now shaping public perception of AI ethics and the enigmatic figures leading the current technological shift.\n\nTREND CONTEXT: this is a trending search right now (100+ searches, trending in CA and possibly other countries). Reference coverage angles: ‘Artificial’ is the scariest movie of the year — and it’s real | In ‘Artificial,’ Garfield and Guadagnino find the human story behind the rise of an AI giant | For 'Artificial' star Andrew Garfield, Open AI's Sam Altman is enigma. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "100+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.cnn.com/2026/12/22/entertainment/artificial-movie-openai-chatgpt",
+      "https://www.thestar.com/entertainment/in-artificial-garfield-and-guadagnino-find-the-human-story-behind-the-rise-of-an-ai-giant/article_50528839-6382-559e-a977-5e6995cc09dc.html",
+      "https://www.france24.com/en/live-news/20261222-for-artificial-star-andrew-garfield-open-ai-s-sam-altman-is-enigma"
+    ]
   }
 ]
