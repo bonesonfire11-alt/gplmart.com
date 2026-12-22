@@ -1763,7 +1763,7 @@
     "seed": "Grammarly Premium review",
     "angle": "Test Grammarly Premium at $12/month against the free version and against just using ChatGPT or Claude for editing. Where it genuinely catches things AI misses, where it nags, and whether the premium tier pays for itself for non-native speakers and professionals.",
     "priority": "standard",
-    "status": "pending"
+    "status": "done"
   },
   {
     "slug": "bitdefender-total-security-review",
@@ -2438,7 +2438,7 @@
     "type": "news",
     "seed": "The Role of Scale AI Founders in Shaping Modern Tech Philanthropy",
     "angle": "Explore the intersection of high-growth AI startup success and modern philanthropic strategies. Analyze how co-founders of major AI infrastructure companies like Scale AI are leveraging their personal brands and capital to influence digital culture and public perception of the tech elite.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in US and possibly other countries). Reference coverage angles: Billionaire Lucy Guo is paying for strangers' Christmas wishes, from rent money to Botox | Scale AI co-founder Lucy Guo grants strangers' Christmas wishes of up to US$10,000 | Lucy Guo Teams Up With Fellow Billionaires to Make Christmas Wishes Come True. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,

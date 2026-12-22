@@ -1,19 +1,20 @@
 {
-  "date": "2026-12-22T18:08:56.081Z",
-  "generated": 1,
-  "failed": [
-    "lucy-guo-ai-entrepreneurship-impact"
-  ],
+  "date": "2026-12-22T21:59:20.982Z",
+  "generated": 2,
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "cloud-storage-compared-google-onedrive-icloud-dropbox",
-        "words": 2267,
-        "type": "comparison"
+        "slug": "lucy-guo-ai-entrepreneurship-impact",
+        "words": 1667,
+        "type": "news"
+      },
+      {
+        "slug": "grammarly-premium-review",
+        "words": 1851,
+        "type": "review"
       }
     ],
-    "failed": [
-      "lucy-guo-ai-entrepreneurship-impact"
-    ]
+    "failed": []
   }
 }
