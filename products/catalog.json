@@ -17,7 +17,8 @@
       "files": [],
       "liquidBundle": true,
       "added": "2026-12-20",
-      "priceUsdCents": 2099
+      "priceUsdCents": 2099,
+      "image": "/img/products/shopify-liquid-code-bundle.jpg"
     },
     {
       "slug": "ecom-product-video-skill",
@@ -64,7 +65,8 @@
       ],
       "added": "2026-11-12",
       "short": "A complete AI-agent skill bundle that turns one product photo into a professional short product film - inta...",
-      "priceUsdCents": 999
+      "priceUsdCents": 999,
+      "image": "/img/products/ecom-product-video-skill.jpg"
     },
     {
       "slug": "storefront-promo-video-skill",
@@ -85,7 +87,8 @@
       ],
       "added": "2026-11-12",
       "short": "An AI-agent skill for short brand promo videos - hero shots, product range, mood and a CTA end card, genera...",
-      "priceUsdCents": 799
+      "priceUsdCents": 799,
+      "image": "/img/products/storefront-promo-video-skill.jpg"
     },
     {
       "slug": "shopify-launch-video-skill",
@@ -105,7 +108,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for store launch announcement videos - tease, first look, the drop, why now, CTA close",
-      "priceUsdCents": 699
+      "priceUsdCents": 699,
+      "image": "/img/products/shopify-launch-video-skill.jpg"
     },
     {
       "slug": "product-photoshoot-skill",
@@ -126,7 +130,8 @@
       ],
       "added": "2026-11-12",
       "short": "Turn one phone photo into a full e-commerce shoot - hero, angles, macros, lifestyle and platform-ready crop...",
-      "priceUsdCents": 999
+      "priceUsdCents": 999,
+      "image": "/img/products/product-photoshoot-skill.jpg"
     },
     {
       "slug": "ad-creative-skill",
@@ -148,7 +153,8 @@
       ],
       "added": "2026-11-12",
       "short": "Generate complete Meta ad campaign kits - 3 copy angles, headlines, creative briefs and A/B test matrices",
-      "priceUsdCents": 799
+      "priceUsdCents": 799,
+      "image": "/img/products/ad-creative-skill.jpg"
     },
     {
       "slug": "seo-audit-skill",
@@ -169,7 +175,8 @@
       ],
       "added": "2026-11-12",
       "short": "Run a structured SEO audit on any store - technical checks, on-page analysis, content gaps, Shopify-specifi...",
-      "priceUsdCents": 699
+      "priceUsdCents": 699,
+      "image": "/img/products/seo-audit-skill.jpg"
     },
     {
       "slug": "product-listing-copy-skill",
@@ -191,7 +198,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for writing e-commerce listings that convert - titles, bullets, descriptions and keywords fo...",
-      "priceUsdCents": 999
+      "priceUsdCents": 999,
+      "image": "/img/products/product-listing-copy-skill.jpg"
     },
     {
       "slug": "email-whatsapp-copy-skill",
@@ -213,7 +221,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for customer messaging that converts - welcome series, abandoned cart, launches, win-back an...",
-      "priceUsdCents": 799
+      "priceUsdCents": 799,
+      "image": "/img/products/email-whatsapp-copy-skill.jpg"
     },
     {
       "slug": "competitor-analysis-skill",
@@ -234,7 +243,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for structured competitor teardowns - product, positioning, pricing, marketing, UX analysis ...",
-      "priceUsdCents": 699
+      "priceUsdCents": 699,
+      "image": "/img/products/competitor-analysis-skill.jpg"
     },
     {
       "slug": "returns-rma-skill",
@@ -256,7 +266,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for building returns/exchange systems - policy writing, workflow automation, fraud preventio...",
-      "priceUsdCents": 999
+      "priceUsdCents": 999,
+      "image": "/img/products/returns-rma-skill.jpg"
     },
     {
       "slug": "google-ads-skill",
@@ -278,7 +289,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for Google Ads campaigns - Shopping, Search, Performance Max and YouTube",
-      "priceUsdCents": 799
+      "priceUsdCents": 799,
+      "image": "/img/products/google-ads-skill.jpg"
     },
     {
       "slug": "influencer-outreach-skill",
@@ -300,7 +312,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for influencer marketing - creator discovery, vetting scorecards, outreach templates, negoti...",
-      "priceUsdCents": 699
+      "priceUsdCents": 699,
+      "image": "/img/products/influencer-outreach-skill.jpg"
     },
     {
       "slug": "email-sequence-builder-skill",
@@ -322,7 +335,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for lifecycle email programs - welcome, post-purchase, abandonment, win-back, VIP flows",
-      "priceUsdCents": 999
+      "priceUsdCents": 999,
+      "image": "/img/products/email-sequence-builder-skill.jpg"
     },
     {
       "slug": "social-media-calendar-skill",
@@ -344,7 +358,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for content calendars - platform strategy, content pillars, posting schedules, caption templ...",
-      "priceUsdCents": 799
+      "priceUsdCents": 799,
+      "image": "/img/products/social-media-calendar-skill.jpg"
     },
     {
       "slug": "pricing-optimizer-skill",
@@ -366,7 +381,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for pricing strategy - positioning, psychological pricing, discount strategy, bundle math, d...",
-      "priceUsdCents": 699
+      "priceUsdCents": 699,
+      "image": "/img/products/pricing-optimizer-skill.jpg"
     },
     {
       "slug": "review-generation-skill",
@@ -388,7 +404,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for review collection systems - timing triggers, request sequences, incentive strategies, pl...",
-      "priceUsdCents": 999
+      "priceUsdCents": 999,
+      "image": "/img/products/review-generation-skill.jpg"
     },
     {
       "slug": "bundle-offer-skill",
@@ -410,7 +427,8 @@
       ],
       "added": "2026-11-12",
       "short": "AI-agent skill for bundle offers that increase AOV - bundle types, pricing math, platform implementation, p...",
-      "priceUsdCents": 799
+      "priceUsdCents": 799,
+      "image": "/img/products/bundle-offer-skill.jpg"
     },
     {
       "slug": "shopify-store-launch-bible",
@@ -426,7 +444,8 @@
       ],
       "added": "2026-11-12",
       "short": "From zero to first sale in 30 days - pre-launch decisions, store setup, listings, traffic plan, fulfilment ...",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/shopify-store-launch-bible.jpg"
     },
     {
       "slug": "meta-ads-mastery-ecommerce",
@@ -442,7 +461,8 @@
       ],
       "added": "2026-11-12",
       "short": "Facebook & Instagram ads that convert - campaign structure, creative testing, targeting, budgets, bidding a...",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/meta-ads-mastery-ecommerce.jpg"
     },
     {
       "slug": "winning-product-research-bible",
@@ -458,7 +478,8 @@
       ],
       "added": "2026-11-12",
       "short": "Find products that actually sell - demand validation, competition analysis, margin math, sourcing for India...",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/winning-product-research-bible.jpg"
     },
     {
       "slug": "ai-powered-ecommerce-playbook",
@@ -474,7 +495,8 @@
       ],
       "added": "2026-11-12",
       "short": "Run your store with AI - listings, ads, support, content, research, analytics",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/ai-powered-ecommerce-playbook.jpg"
     },
     {
       "slug": "shopify-liquid-mastery",
@@ -490,7 +512,8 @@
       ],
       "added": "2026-11-13",
       "short": "Theme customization from the inside out - how Liquid works, OS 2",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/shopify-liquid-mastery.jpg"
     },
     {
       "slug": "ecommerce-india-playbook",
@@ -506,7 +529,8 @@
       ],
       "added": "2026-11-12",
       "short": "Amazon, Flipkart, Meesho, ONDC & Shopify for Indian sellers - COD, UPI, GST, INR pricing, WhatsApp commerce...",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/ecommerce-india-playbook.jpg"
     },
     {
       "slug": "ai-prompts-ecommerce",
@@ -522,7 +546,8 @@
       ],
       "added": "2026-11-12",
       "short": "70+ copy-paste prompts plus prompting strategy for listings, ads, emails, WhatsApp, social, SEO and support...",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/ai-prompts-ecommerce.jpg"
     },
     {
       "slug": "ai-tools-beginners",
@@ -538,7 +563,8 @@
       ],
       "added": "2026-11-13",
       "short": "The beginner complete guide to ChatGPT, Claude, Gemini, Copilot and more - plain-English AI, prompt formula...",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/ai-tools-beginners.jpg"
     },
     {
       "slug": "freelance-income-playbook",
@@ -554,7 +580,8 @@
       ],
       "added": "2026-11-13",
       "short": "Land your first clients and price your work right - niche picking, zero-client portfolios, hourly vs projec...",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/freelance-income-playbook.jpg"
     },
     {
       "slug": "digital-products-empire",
@@ -570,7 +597,8 @@
       ],
       "added": "2026-11-13",
       "short": "Create, sell and resell printables, templates, planners and ebooks - niche validation, Canva creation, Etsy...",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/digital-products-empire.jpg"
     },
     {
       "slug": "money-basics-playbook",
@@ -586,7 +614,8 @@
       ],
       "added": "2026-11-13",
       "short": "Budget, save, invest and build wealth for beginners - 50/30/20 budgeting with INR and USD examples, emergen...",
-      "priceUsdCents": 499
+      "priceUsdCents": 499,
+      "image": "/img/products/money-basics-playbook.jpg"
     },
     {
       "slug": "ecom-profit-pricing-system",
@@ -601,7 +630,8 @@
       ],
       "added": "2026-11-13",
       "short": "A 3-tab Excel/Google Sheets workbook that shows your real margins: product cost sheet, pricing calculator (...",
-      "priceUsdCents": 1599
+      "priceUsdCents": 1599,
+      "image": "/img/products/ecom-profit-pricing-system.jpg"
     },
     {
       "slug": "etsy-dropshipping-business-toolkit",
@@ -616,7 +646,8 @@
       ],
       "added": "2026-11-13",
       "short": "Every number your shop runs on in one workbook: real Etsy fee calculator (transaction, payment, offsite ads...",
-      "priceUsdCents": 1899
+      "priceUsdCents": 1899,
+      "image": "/img/products/etsy-dropshipping-business-toolkit.jpg"
     },
     {
       "slug": "ad-copy-swipe-file-vol1",
@@ -633,7 +664,8 @@
       ],
       "added": "2026-11-13",
       "short": "200+ proven ad copy swipes for Meta, Google and TikTok - hooks by angle, headline and description banks, 70...",
-      "priceUsdCents": 699
+      "priceUsdCents": 699,
+      "image": "/img/products/ad-copy-swipe-file-vol1.jpg"
     },
     {
       "slug": "shopify-store-launch-doc-pack",
@@ -655,7 +687,8 @@
       ],
       "added": "2026-11-13",
       "short": "Every document a new Shopify store needs on day one: privacy policy, refund policy, shipping policy, terms ...",
-      "priceUsdCents": 1099
+      "priceUsdCents": 1099,
+      "image": "/img/products/shopify-store-launch-doc-pack.jpg"
     },
     {
       "slug": "resume-freelance-proposal-kit",
@@ -679,7 +712,8 @@
       ],
       "added": "2026-11-13",
       "short": "6 tailored resume templates (dev, Shopify, ads, design, writing, ecommerce), 8 freelance proposal templates...",
-      "priceUsdCents": 1199
+      "priceUsdCents": 1199,
+      "image": "/img/products/resume-freelance-proposal-kit.jpg"
     },
     {
       "slug": "wedding-planner-spreadsheet",
@@ -694,7 +728,8 @@
       ],
       "added": "2026-11-13",
       "short": "The spreadsheet that out-sold every printable wedding planner on Etsy: budget vs actual, guest list with RS...",
-      "priceUsdCents": 1099
+      "priceUsdCents": 1099,
+      "image": "/img/products/wedding-planner-spreadsheet.jpg"
     },
     {
       "slug": "freelance-business-planner",
@@ -709,7 +744,8 @@
       ],
       "added": "2026-11-13",
       "short": "Run your freelance business like a business: income tracker, client CRM, automatic tax set-aside, sales pip...",
-      "priceUsdCents": 1599
+      "priceUsdCents": 1599,
+      "image": "/img/products/freelance-business-planner.jpg"
     },
     {
       "slug": "etsy-seller-business-planner",
@@ -724,7 +760,8 @@
       ],
       "added": "2026-11-13",
       "short": "Treat your Etsy shop like a business: monthly dashboard with real margin, listing tracker with conversion r...",
-      "priceUsdCents": 1899
+      "priceUsdCents": 1899,
+      "image": "/img/products/etsy-seller-business-planner.jpg"
     },
     {
       "slug": "real-estate-agent-toolkit",
@@ -746,7 +783,8 @@
       ],
       "added": "2026-11-13",
       "short": "The agent operating system: CMA pricing calculator, commission/net calculator, lead tracker, open house log...",
-      "priceUsdCents": 1799
+      "priceUsdCents": 1799,
+      "image": "/img/products/real-estate-agent-toolkit.jpg"
     },
     {
       "slug": "social-media-content-kit-vol1",
@@ -766,7 +804,8 @@
       ],
       "added": "2026-11-13",
       "short": "A complete 30-day content system for Shopify/DTC brands: caption formulas, 350+ hooks, hashtag banks, conte...",
-      "priceUsdCents": 799
+      "priceUsdCents": 799,
+      "image": "/img/products/social-media-content-kit-vol1.jpg"
     },
     {
       "slug": "digital-product-empire-bundle",
@@ -790,7 +829,8 @@
       ],
       "added": "2026-11-13",
       "short": "Six ready-to-sell digital product systems in one zip: profit & pricing workbook, Etsy toolkit, ad copy swip...",
-      "priceUsdCents": 5499
+      "priceUsdCents": 5499,
+      "image": "/img/products/digital-product-empire-bundle.jpg"
     },
     {
       "slug": "shopify-store-in-a-box",
@@ -813,7 +853,8 @@
       ],
       "added": "2026-11-13",
       "short": "Everything a new Shopify store needs on day one: launch document pack, profit & pricing workbook, 30-day so...",
-      "priceUsdCents": 4799
+      "priceUsdCents": 4799,
+      "image": "/img/products/shopify-store-in-a-box.jpg"
     },
     {
       "slug": "life-os-kit",
@@ -838,7 +879,8 @@
       ],
       "added": "2026-11-13",
       "short": "A complete life operating system in Markdown: dashboard, goals, weekly review, habits, budget, projects, re...",
-      "priceUsdCents": 1099
+      "priceUsdCents": 1099,
+      "image": "/img/products/life-os-kit.jpg"
     }
   ]
 }
