@@ -148,5 +148,9 @@
       "a": "Many modern productivity apps are essentially web browsers wrapped in an app shell. If you notice battery drain or lag, switch to more native-focused applications that use less background processing."
     }
   ],
-  "bottomLine": "For most people, a combination of Todoist for tasks and Obsidian for notes is the unbeatable 2026 gold standard. Keep your system simple, prioritize offline access, and avoid the temptation of over-engineering your digital workspace."
+  "bottomLine": "For most people, a combination of Todoist for tasks and Obsidian for notes is the unbeatable 2026 gold standard. Keep your system simple, prioritize offline access, and avoid the temptation of over-engineering your digital workspace.",
+  "coverImage": "/img/articles/best-productivity-apps-iphone-android-ranked-cover.jpg",
+  "inlineImages": [
+    "/img/articles/best-productivity-apps-iphone-android-ranked-inline-2.jpg"
+  ]
 }

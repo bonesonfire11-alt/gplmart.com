@@ -80,7 +80,7 @@ export default async function DashboardPage() {
                     <li key={p.slug}>
                       <Link href={`/access/products/${p.slug}/download`} className="group flex items-center gap-3 rounded-xl border border-line bg-ink-900/70 p-4 transition hover:border-accent/50">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={`/img/products/${p.slug}.svg`} alt="" className="size-10 rounded-lg border border-line object-cover" />
+                        <img src={(p as { image?: string }).image ?? `/img/products/${p.slug}.svg`} alt="" className="size-10 rounded-lg border border-line object-cover" />
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-semibold">{p.title}</span>
                           <span className="block text-xs text-muted">{formatUSD(p.priceUsdCents ?? 0)} · Download</span>

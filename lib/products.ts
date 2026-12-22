@@ -15,6 +15,8 @@ export interface ProductItem {
   files: string[];
   /** Other catalog slugs whose files are included in this product's zip. */
   includes?: string[];
+  /** Generated photographic cover path; falls back to the legacy SVG tile. */
+  image?: string;
   /** Price in USD cents; 0/undefined = not sold individually. */
   priceUsdCents?: number;
   /** Special bundle kinds handled by custom download routes. */

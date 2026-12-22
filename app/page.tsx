@@ -327,7 +327,7 @@ export default function HomePage() {
               {products.map((p) => (
                 <Link key={p.slug} href={`/products/${p.slug}`} className="group overflow-hidden rounded-lg border border-line bg-ink-900 transition hover:border-accent/50">
                   <div className="relative aspect-[1200/630] w-full overflow-hidden border-b border-line">
-                    <Image src={`/img/products/${p.slug}.svg`} alt={p.title} fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
+                    <Image src={p.image ?? `/img/products/${p.slug}.svg`} alt={p.title} fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
                   </div>
                   <div className="p-4">
                     <h3 className="font-display text-sm font-bold leading-snug transition group-hover:text-accent">{p.title}</h3>

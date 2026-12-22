@@ -133,7 +133,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         />
         <div className="relative mb-8 aspect-[21/9] overflow-hidden rounded-2xl border border-line bg-ink-950">
           <Image
-            src={`/img/products/${p.slug}.svg`}
+            src={p.image ?? `/img/products/${p.slug}.svg`}
             alt={p.title}
             fill
             priority

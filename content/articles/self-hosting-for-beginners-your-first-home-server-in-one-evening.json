@@ -117,5 +117,9 @@
       "a": "Using tools like Restic or BorgBackup to send encrypted backups to object storage providers like Backblaze B2 or Hetzner Cloud is extremely cheap. Storing 200GB of encrypted data typically costs under $2 per month."
     }
   ],
-  "bottomLine": "Building a beginner home server in 2026 is no longer an eccentric tech hobby reserved for sysadmins. With efficient mini PCs and mature dockerized apps like Immich and Vaultwarden, taking ownership of your personal data is practical, secure, and genuinely cost-effective."
+  "bottomLine": "Building a beginner home server in 2026 is no longer an eccentric tech hobby reserved for sysadmins. With efficient mini PCs and mature dockerized apps like Immich and Vaultwarden, taking ownership of your personal data is practical, secure, and genuinely cost-effective.",
+  "coverImage": "/img/articles/self-hosting-for-beginners-your-first-home-server-in-one-evening-cover.jpg",
+  "inlineImages": [
+    "/img/articles/self-hosting-for-beginners-your-first-home-server-in-one-evening-inline-2.jpg"
+  ]
 }

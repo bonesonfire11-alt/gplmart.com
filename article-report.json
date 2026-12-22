@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-21T22:01:46.957Z",
+  "date": "2026-12-22T09:39:00.025Z",
   "generated": 2,
   "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "sony-playstation-disc-backlash",
-        "words": 2394,
-        "type": "news"
+        "slug": "filmora-review-beginner-friendly-editor-tested",
+        "words": 1851,
+        "type": "review"
       },
       {
-        "slug": "filmora-review-beginner-friendly-editor-tested",
-        "words": 2078,
+        "slug": "github-copilot-review-worth-it-for-developers",
+        "words": 1991,
         "type": "review"
       }
     ],

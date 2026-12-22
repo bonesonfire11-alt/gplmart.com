@@ -99,6 +99,55 @@ async function sectionBrief(article, sectionIndex) {
   }
 }
 
+/**
+ * Product cover art direction: Gemini reads the product's title/description and
+ * art-directs a photographic scene evoking what the product helps the buyer do.
+ * Never text, logos or UI - real-world objects and moments only.
+ */
+async function productBrief(product) {
+  const key = (process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "").split(",")[0]?.trim();
+  if (!key) return null;
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${key}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: `You are the photo editor of a premium digital-products store. This product is a downloadable digital good (${product.category}). Describe ONE photographic scene for its store cover that evokes the outcome the buyer wants - the objects, the mood, the moment. Aspirational but realistic: real-world objects and scenes only, absolutely no screens with readable content, no paper with text, no packaging, no books with covers, no words or letters anywhere. One concise sentence of visual description, no preamble.\n\nPRODUCT: ${product.title}\n\nDESCRIPTION:\n${(product.short || product.description || "").slice(0, 600)}`,
+            }],
+          }],
+          generationConfig: { temperature: 0.7, maxOutputTokens: 120 },
+        }),
+      },
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    const brief = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    return brief && brief.length > 30 && brief.length < 500 ? brief : null;
+  } catch {
+    return null;
+  }
+}
+
+const PRODUCT_CATEGORY_VISUALS = {
+  ebook: "a tablet e-reader lying on a warm wooden desk beside a ceramic coffee cup, soft morning window light, shallow depth of field",
+  "skill-pack": "a minimalist creative workspace seen from above, mechanical keyboard and notebook-free clean desk, warm afternoon light",
+  "spreadsheet-pack": "a bright organized desk with a laptop glowing soft abstract blurred colors, calculator and glasses in focus, morning light",
+  "swipe-file": "a copywriter's desk with a vintage typewriter-style keyboard, coffee steam rising, warm lamp light, shallow depth",
+  "template-pack": "a designer's tidy studio desk with color swatch cards face-down, pen cup and plant in focus, bright natural light",
+  bundle: "a premium flat-lay of minimalist workspace objects on dark walnut wood, dramatic soft side light, luxurious mood",
+};
+
+async function productPrompt(product) {
+  const brief = await productBrief(product);
+  if (brief) return `${brief}. Premium ecommerce editorial photograph. ${STYLE}`;
+  const base = PRODUCT_CATEGORY_VISUALS[product.category] || PRODUCT_CATEGORY_VISUALS["template-pack"];
+  return `${base}. Premium ecommerce editorial photograph. ${STYLE}`;
+}
+
 async function inlinePrompt(article, sectionIndex) {
   const section = article.sections[sectionIndex];
   const brief = await sectionBrief(article, sectionIndex);
@@ -273,6 +322,7 @@ async function main() {
       }
     }
 
+    let articleDirty = false;
     for (const job of jobs) {
       if (!FORCE && fs.existsSync(job.out)) { skipped++; continue; }
       console.log(`generating ${job.label}: ${article.slug}`);
@@ -282,6 +332,26 @@ async function main() {
       else failed++;
       // Gentle pacing.
       await new Promise((r) => setTimeout(r, 1500));
+    }
+    // Wire generated images into the article JSON so templates stop falling
+    // back to the flat SVG placeholder. Paths are public/ root-relative.
+    const coverPath = path.join(IMG_DIR, `${article.slug}-cover.jpg`);
+    if (fs.existsSync(coverPath) && article.coverImage !== `/img/articles/${article.slug}-cover.jpg`) {
+      article.coverImage = `/img/articles/${article.slug}-cover.jpg`;
+      articleDirty = true;
+    }
+    const inline = [];
+    for (const idx of INLINE_SECTION_INDEXES) {
+      const p = path.join(IMG_DIR, `${article.slug}-inline-${idx}.jpg`);
+      if (fs.existsSync(p)) inline.push(`/img/articles/${article.slug}-inline-${idx}.jpg`);
+    }
+    if (inline.length && JSON.stringify(article.inlineImages || []) !== JSON.stringify(inline)) {
+      article.inlineImages = inline;
+      articleDirty = true;
+    }
+    if (articleDirty) {
+      fs.writeFileSync(path.join(ARTICLES_DIR, f), JSON.stringify(article, null, 2) + "\n");
+      console.log(`  wired coverImage/inlineImages into ${f}`);
     }
   }
   // Author portraits - one-time generation, run after article images so articles win the daily quota.
@@ -297,6 +367,41 @@ async function main() {
     else if (result === "quota") { quotaStop = true; console.log("  all accounts quota-exhausted - free tiers reset daily"); }
     else failed++;
     await new Promise((r) => setTimeout(r, 1500));
+  }
+  // Store product covers - photographic replacements for the legacy SVG tiles.
+  // Writes the winning image path into catalog.json so templates can prefer it.
+  if (!ONLY_SLUG) {
+    const catalogPath = "products/catalog.json";
+    const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+    const prodDir = "public/img/products";
+    fs.mkdirSync(prodDir, { recursive: true });
+    let catalogDirty = false;
+    for (const p of catalog.items) {
+      if (quotaStop) break;
+      const out = path.join(prodDir, `${p.slug}.jpg`);
+      const desired = `/img/products/${p.slug}.jpg`;
+      if (!FORCE && fs.existsSync(out)) {
+        if (p.image !== desired) { p.image = desired; catalogDirty = true; }
+        else skipped++;
+        continue;
+      }
+      console.log(`generating product cover: ${p.slug}`);
+      const result = await generate(await productPrompt(p), out);
+      if (result === "ok") {
+        made++;
+        p.image = desired;
+        catalogDirty = true;
+        console.log(`  ok - ${out}`);
+      } else if (result === "quota") {
+        quotaStop = true;
+        console.log("  all accounts quota-exhausted - remaining products resume on the next daily run");
+      } else failed++;
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    if (catalogDirty) {
+      fs.writeFileSync(catalogPath, JSON.stringify(catalog, null, 2) + "\n");
+      console.log("catalog.json updated with product image paths");
+    }
   }
   console.log(`done: ${made} images generated, ${skipped} already existed, ${failed} failed${quotaStop ? " - stopped on rate limit" : ""}`);
 }

@@ -110,5 +110,9 @@
       "a": "It is more likely to change how you work rather than replace your role entirely. Professionals who learn to use AI as a tool for efficiency will likely outperform those who ignore it."
     }
   ],
-  "bottomLine": "ChatGPT is a powerful, flawed tool that rewards users who provide context and verify results. For most, the free tier is a perfect starting point before jumping into a $20/month subscription."
+  "bottomLine": "ChatGPT is a powerful, flawed tool that rewards users who provide context and verify results. For most, the free tier is a perfect starting point before jumping into a $20/month subscription.",
+  "coverImage": "/img/articles/what-is-chatgpt-complete-beginner-guide-cover.jpg",
+  "inlineImages": [
+    "/img/articles/what-is-chatgpt-complete-beginner-guide-inline-2.jpg"
+  ]
 }

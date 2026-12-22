@@ -681,7 +681,7 @@
     "topic": "hosting-web",
     "seed": "siteground review premium shared hosting tested",
     "angle": "Review with rating: performance, support quality, pricing structure, who should pay the premium. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 33,
@@ -1077,7 +1077,7 @@
     "topic": "developer-tools",
     "seed": "github copilot review worth it for developers",
     "angle": "Review with rating: suggestion quality, agent mode, pricing tiers, who benefits most. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 77,
@@ -1230,7 +1230,7 @@
     "topic": "mobile-apps",
     "seed": "best photo editing apps mobile ranked",
     "angle": "Snapseed, Lightroom, Picsart, VSCO compared: capability, pricing, who needs paid tiers.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 94,
@@ -1772,7 +1772,7 @@
     "seed": "Bitdefender Total Security review",
     "angle": "Review Bitdefender Total Security - consistently top-rated in independent lab tests, yet cheap on sale. Cover real-world performance impact, the VPN inclusion limits, renewal pricing jumps, and whether it beats Windows Defender enough to matter.",
     "priority": "standard",
-    "status": "pending"
+    "status": "done"
   },
   {
     "slug": "surfshark-review-2026",

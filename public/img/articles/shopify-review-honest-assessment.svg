@@ -12,7 +12,7 @@
   <circle cx="-60" cy="640" r="260" fill="rgba(0,0,0,0.08)"/>
   <rect x="80" y="72" width="262.5" height="40" rx="20" fill="rgba(255,255,255,0.16)"/>
   <text x="102" y="99" font-family="RC, 'Arial Narrow', sans-serif" font-size="20" font-weight="bold" letter-spacing="3" fill="#ffffff">E-COMMERCE / REVIEW</text>
-  <text font-family="RC, 'Arial Narrow', sans-serif" font-size="66" font-weight="bold" letter-spacing="0.5" fill="#ffffff" style="text-shadow:0 2px 12px rgba(0,0,0,0.18)"><tspan x="80" y="264">Shopify Review 2026: Is</tspan><tspan x="80" y="332">It Still the Best</tspan><tspan x="80" y="400">E-Commerce Platform?</tspan></text>
+  <text font-family="RC, 'Arial Narrow', sans-serif" font-size="66" font-weight="bold" letter-spacing="0.5" fill="#ffffff" style="text-shadow:0 2px 12px rgba(0,0,0,0.18)"><tspan x="80" y="264">Shopify Review 2026: Is</tspan><tspan x="80" y="332">It Still Worth the</tspan><tspan x="80" y="400">Monthly Cost?</tspan></text>
   <rect x="80" y="540" width="64" height="6" fill="#ffffff" opacity="0.9"/>
   <text x="80" y="588" font-family="RC, 'Arial Narrow', sans-serif" font-size="21" font-weight="bold" letter-spacing="6" fill="rgba(255,255,255,0.75)">GPLMART</text>
 </svg>

@@ -113,5 +113,9 @@
       "a": "100% free VPNs have no paid tiers and profit solely off user data and ads. Freemium VPNs are limited free versions of legitimate paid services designed to entice users to upgrade."
     }
   ],
-  "bottomLine": "Never trust a completely free VPN that lacks a paid subscription business model. Stick to reputable freemium options like Proton VPN for basic security on public Wi-Fi, or spend $3 to $5 per month on an audited provider like Mullvad for sensitive online tasks."
+  "bottomLine": "Never trust a completely free VPN that lacks a paid subscription business model. Stick to reputable freemium options like Proton VPN for basic security on public Wi-Fi, or spend $3 to $5 per month on an audited provider like Mullvad for sensitive online tasks.",
+  "coverImage": "/img/articles/the-true-cost-of-free-vpns-what-they-sell-about-you-cover.jpg",
+  "inlineImages": [
+    "/img/articles/the-true-cost-of-free-vpns-what-they-sell-about-you-inline-2.jpg"
+  ]
 }

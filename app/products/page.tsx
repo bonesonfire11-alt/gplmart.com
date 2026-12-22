@@ -41,7 +41,7 @@ function ProductCard({ p }: { p: ProductItem }) {
       <Link href={`/products/${p.slug}`} className="block">
         <div className="relative aspect-[8/5] overflow-hidden rounded-t-2xl border-b border-line bg-ink-950">
           <Image
-            src={`/img/products/${p.slug}.svg`}
+            src={p.image ?? `/img/products/${p.slug}.svg`}
             alt={p.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

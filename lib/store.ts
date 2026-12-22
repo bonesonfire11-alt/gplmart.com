@@ -52,7 +52,7 @@ export function getStoreItem(kind: CartKind, slug: string): StoreItem | undefine
     short: p.short ?? p.description.slice(0, 90),
     category: p.category,
     priceUsdCents: p.priceUsdCents,
-    image: `/img/products/${slug}.svg`,
+    image: (p as { image?: string }).image ?? `/img/products/${slug}.svg`,
     href: `/products/${slug}`,
   };
 }

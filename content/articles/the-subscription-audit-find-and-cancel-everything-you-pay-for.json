@@ -115,5 +115,9 @@
       "a": "They can be useful, but they often require access to your bank login credentials. I personally prefer manual tracking for better security and privacy control."
     }
   ],
-  "bottomLine": "Subscription creep is a silent killer of your budget. By auditing your recurring charges twice a year and being aggressive about cancellations, you can easily save hundreds of dollars annually while maintaining only the services you actually enjoy."
+  "bottomLine": "Subscription creep is a silent killer of your budget. By auditing your recurring charges twice a year and being aggressive about cancellations, you can easily save hundreds of dollars annually while maintaining only the services you actually enjoy.",
+  "coverImage": "/img/articles/the-subscription-audit-find-and-cancel-everything-you-pay-for-cover.jpg",
+  "inlineImages": [
+    "/img/articles/the-subscription-audit-find-and-cancel-everything-you-pay-for-inline-2.jpg"
+  ]
 }

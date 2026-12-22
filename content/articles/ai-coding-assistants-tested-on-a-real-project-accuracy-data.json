@@ -148,5 +148,9 @@
       "a": "It is worth it for complex, autonomous tasks where the agent handles multi-step processes. For standard CRUD operations, it is likely overkill and too expensive."
     }
   ],
-  "bottomLine": "AI coding assistants are indispensable productivity tools in 2026, but they require a 'trust but verify' mindset. Cursor is the best for deep integration, while Copilot remains the most accessible for daily boilerplate."
+  "bottomLine": "AI coding assistants are indispensable productivity tools in 2026, but they require a 'trust but verify' mindset. Cursor is the best for deep integration, while Copilot remains the most accessible for daily boilerplate.",
+  "coverImage": "/img/articles/ai-coding-assistants-tested-on-a-real-project-accuracy-data-cover.jpg",
+  "inlineImages": [
+    "/img/articles/ai-coding-assistants-tested-on-a-real-project-accuracy-data-inline-2.jpg"
+  ]
 }
