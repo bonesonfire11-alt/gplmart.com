@@ -1293,7 +1293,7 @@
     "topic": "tech-guides",
     "seed": "cloud storage compared google onedrive icloud dropbox",
     "angle": "Google One, OneDrive, iCloud, Dropbox: free tiers, pricing, ecosystem fit. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 101,
@@ -2414,6 +2414,38 @@
       "https://www.cnn.com/2026/12/22/entertainment/artificial-movie-openai-chatgpt",
       "https://www.thestar.com/entertainment/in-artificial-garfield-and-guadagnino-find-the-human-story-behind-the-rise-of-an-ai-giant/article_50528839-6382-559e-a977-5e6995cc09dc.html",
       "https://www.france24.com/en/live-news/20261222-for-artificial-star-andrew-garfield-open-ai-s-sam-altman-is-enigma"
+    ]
+  },
+  {
+    "slug": "boxing-day-ecommerce-tech-trends",
+    "topic": "ecommerce-business",
+    "type": "news",
+    "seed": "Strategic Analysis of Boxing Day Retail Tech and Consumer Trends",
+    "angle": "Evaluate the shift in Boxing Day shopping patterns, focusing on how major retailers utilize algorithmic pricing and inventory management software to drive sales. Provide readers with a critical look at how to distinguish genuine discounts from dynamic pricing fluctuations during high-traffic shopping events.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in AU and possibly other countries). Reference coverage angles: Amazon Boxing Day sale: 40 best deals to shop in Canada — save up to 79% on Apple, Dyson, DeWalt and more | Amazon Boxing Day deals 2026: Best early sales to shop now | Boxing Day 2026: 9 shopping tips to help you spot a real deal in Barrie. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://ca.style.yahoo.com/amazon-boxing-day-sale-40-best-deals-to-shop-in-canada--save-up-to-79-on-apple-dyson-dewalt-and-more-171154440.html",
+      "https://globalnews.ca/the-curator/12185761/amazon-boxing-day-deals-2026/",
+      "https://barrie360.com/boxing-day-deals/"
+    ]
+  },
+  {
+    "slug": "lucy-guo-ai-entrepreneurship-impact",
+    "topic": "ai-tools",
+    "type": "news",
+    "seed": "The Role of Scale AI Founders in Shaping Modern Tech Philanthropy",
+    "angle": "Explore the intersection of high-growth AI startup success and modern philanthropic strategies. Analyze how co-founders of major AI infrastructure companies like Scale AI are leveraging their personal brands and capital to influence digital culture and public perception of the tech elite.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in US and possibly other countries). Reference coverage angles: Billionaire Lucy Guo is paying for strangers' Christmas wishes, from rent money to Botox | Scale AI co-founder Lucy Guo grants strangers' Christmas wishes of up to US$10,000 | Lucy Guo Teams Up With Fellow Billionaires to Make Christmas Wishes Come True. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://fortune.com/2026/12/19/billionaire-lucy-guo-granting-strangers-christmas-wishes-from-rent-botox-designer-shoes-givespree/",
+      "https://www.thestandard.com.hk/world/article/352015/Scale-AI-co-founder-Lucy-Guo-grants-strangers-Christmas-wishes-of-up-to-US10000",
+      "https://www.tmz.com/watch/billionaire-shares-how-she-s-giving-back-for-holidays-12-11-2026/"
     ]
   }
 ]

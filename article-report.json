@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-22T14:20:10.599Z",
+  "date": "2026-12-22T18:08:56.081Z",
   "generated": 1,
   "failed": [
-    "cloud-storage-compared-google-onedrive-icloud-dropbox"
+    "lucy-guo-ai-entrepreneurship-impact"
   ],
   "detail": {
     "generated": [
       {
-        "slug": "xbox-live-outage-infrastructure-reliability",
-        "words": 1836,
-        "type": "news"
+        "slug": "cloud-storage-compared-google-onedrive-icloud-dropbox",
+        "words": 2267,
+        "type": "comparison"
       }
     ],
     "failed": [
-      "cloud-storage-compared-google-onedrive-icloud-dropbox"
+      "lucy-guo-ai-entrepreneurship-impact"
     ]
   }
 }
