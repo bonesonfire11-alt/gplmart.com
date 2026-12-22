@@ -114,9 +114,5 @@
   ],
   "bottomLine": "Nvidia's multiple compression offers a rare valuation mismatch driven by market fears of an artificial intelligence infrastructure spending cliff. Given the strength of the CUDA software ecosystem and ongoing enterprise hardware upgrades, current valuation levels severely underprice the company's long-term earnings potential.",
   "trending": true,
-  "trendTraffic": "200+",
-  "coverImage": "/img/articles/nvidia-market-valuation-analysis-cover.jpg",
-  "inlineImages": [
-    "/img/articles/nvidia-market-valuation-analysis-inline-2.jpg"
-  ]
+  "trendTraffic": "200+"
 }

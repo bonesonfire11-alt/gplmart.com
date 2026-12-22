@@ -299,10 +299,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                       ))}
                     </ul>
                   )}
-                  {[2, 5, 8, 11].indexOf(i) > -1 && a.inlineImages?.[[2, 5, 8, 11].indexOf(i)] && (
+                  {a.inlineImages?.[i] && (
                     <figure className="mt-7">
                       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-line">
-                        <ResponsiveArt src={a.inlineImages[[2, 5, 8, 11].indexOf(i)]!} alt={`${s.h} - editorial illustration`} className="absolute inset-0 h-full w-full object-cover" sizes="(max-width: 1024px) 100vw, 720px" />
+                        <ResponsiveArt src={a.inlineImages[i]!} alt={`${s.h} - editorial illustration`} className="absolute inset-0 h-full w-full object-cover" sizes="(max-width: 1024px) 100vw, 720px" />
                       </div>
                       <figcaption className="mt-2 text-center text-xs uppercase tracking-wider text-subtle">{s.h}</figcaption>
                     </figure>

@@ -181,9 +181,5 @@
     "Speed loss in our testing stayed small enough for 4K streaming on most servers; pick nearby locations for the best results.",
     "Skip the bundled extras unless you truly need them - the core VPN is the product worth paying for.",
     "If airtight privacy matters more than convenience, Mullvad scored higher (4.8) in our comparison; NordVPN wins on streaming and ease of use."
-  ],
-  "coverImage": "/img/articles/nordvpn-review-tested-speed-streaming-privacy-cover.jpg",
-  "inlineImages": [
-    "/img/articles/nordvpn-review-tested-speed-streaming-privacy-inline-2.jpg"
   ]
 }

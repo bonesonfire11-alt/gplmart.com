@@ -116,9 +116,5 @@
       "a": "Use a wired connection with a Cat6 cable and run tests on Speedtest.net and Fast.com simultaneously. This gives you a realistic baseline without wireless interference."
     }
   ],
-  "bottomLine": "Fixing slow Wi-Fi requires a systematic approach: test your ISP input first, optimize your router placement, and prioritize a mesh system for larger homes. Don't waste money on hardware until you have verified your line quality and eliminated local interference.",
-  "coverImage": "/img/articles/wifi-slow-at-home-complete-troubleshooting-cover.jpg",
-  "inlineImages": [
-    "/img/articles/wifi-slow-at-home-complete-troubleshooting-inline-2.jpg"
-  ]
+  "bottomLine": "Fixing slow Wi-Fi requires a systematic approach: test your ISP input first, optimize your router placement, and prioritize a mesh system for larger homes. Don't waste money on hardware until you have verified your line quality and eliminated local interference."
 }

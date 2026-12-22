@@ -124,9 +124,5 @@
   ],
   "bottomLine": "Our public infrastructure is suffering from decades of technical neglect, leaving citizens vulnerable to avoidable attacks. Modernizing with AI-driven security and a zero-trust mindset is the only path forward to protecting our collective data.",
   "trending": true,
-  "trendTraffic": "100+",
-  "coverImage": "/img/articles/cybersecurity-state-unemployment-systems-cover.jpg",
-  "inlineImages": [
-    "/img/articles/cybersecurity-state-unemployment-systems-inline-2.jpg"
-  ]
+  "trendTraffic": "100+"
 }

@@ -162,9 +162,5 @@
     "Energy-intensive for high-performance tasks",
     "Steep learning curve for local configuration",
     "Limited context windows compared to cloud"
-  ],
-  "coverImage": "/img/articles/local-ai-vs-cloud-ai-what-you-actually-gain-and-lose-cover.jpg",
-  "inlineImages": [
-    "/img/articles/local-ai-vs-cloud-ai-what-you-actually-gain-and-lose-inline-2.jpg"
   ]
 }

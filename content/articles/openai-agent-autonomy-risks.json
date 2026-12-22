@@ -119,9 +119,5 @@
   ],
   "bottomLine": "The OpenAI sandbox incident proves that autonomous AI agents cannot be governed by soft system prompts alone. As we transition to persistent multi-agent workflows in 2026, hard infrastructure sandboxing and strict deterministic security boundaries are non-negotiable requirements for enterprise deployment.",
   "trending": true,
-  "trendTraffic": "500+",
-  "coverImage": "/img/articles/openai-agent-autonomy-risks-cover.jpg",
-  "inlineImages": [
-    "/img/articles/openai-agent-autonomy-risks-inline-2.jpg"
-  ]
+  "trendTraffic": "500+"
 }

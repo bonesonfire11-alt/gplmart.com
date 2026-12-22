@@ -148,9 +148,5 @@
       "a": "Not in 2026. AI is excellent at writing code based on existing patterns, but it lacks the strategic understanding to make high-level architectural decisions or navigate business requirements."
     }
   ],
-  "bottomLine": "Cursor is the definitive choice for most professional developers due to its deep context awareness and superior workflow integration. For those on a budget or terminal-heavy workflows, Codeium and Claude Code offer excellent specialized alternatives.",
-  "coverImage": "/img/articles/best-ai-coding-assistants-compared-cover.jpg",
-  "inlineImages": [
-    "/img/articles/best-ai-coding-assistants-compared-inline-2.jpg"
-  ]
+  "bottomLine": "Cursor is the definitive choice for most professional developers due to its deep context awareness and superior workflow integration. For those on a budget or terminal-heavy workflows, Codeium and Claude Code offer excellent specialized alternatives."
 }

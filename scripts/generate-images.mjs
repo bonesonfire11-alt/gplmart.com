@@ -322,7 +322,6 @@ async function main() {
       }
     }
 
-    let articleDirty = false;
     for (const job of jobs) {
       if (!FORCE && fs.existsSync(job.out)) { skipped++; continue; }
       console.log(`generating ${job.label}: ${article.slug}`);
@@ -333,26 +332,9 @@ async function main() {
       // Gentle pacing.
       await new Promise((r) => setTimeout(r, 1500));
     }
-    // Wire generated images into the article JSON so templates stop falling
-    // back to the flat SVG placeholder. Paths are public/ root-relative.
-    const coverPath = path.join(IMG_DIR, `${article.slug}-cover.jpg`);
-    if (fs.existsSync(coverPath) && article.coverImage !== `/img/articles/${article.slug}-cover.jpg`) {
-      article.coverImage = `/img/articles/${article.slug}-cover.jpg`;
-      articleDirty = true;
-    }
-    const inline = [];
-    for (const idx of INLINE_SECTION_INDEXES) {
-      const p = path.join(IMG_DIR, `${article.slug}-inline-${idx}.jpg`);
-      if (fs.existsSync(p)) inline.push(`/img/articles/${article.slug}-inline-${idx}.jpg`);
-    }
-    if (inline.length && JSON.stringify(article.inlineImages || []) !== JSON.stringify(inline)) {
-      article.inlineImages = inline;
-      articleDirty = true;
-    }
-    if (articleDirty) {
-      fs.writeFileSync(path.join(ARTICLES_DIR, f), JSON.stringify(article, null, 2) + "\n");
-      console.log(`  wired coverImage/inlineImages into ${f}`);
-    }
+    // Note: no JSON wiring needed here - lib/articles.ts auto-detects images
+    // from public/img/articles at load time and keys inlineImages by section
+    // index. The files being present alongside the deploy is sufficient.
   }
   // Author portraits - one-time generation, run after article images so articles win the daily quota.
   const authorDir = "public/img/authors";

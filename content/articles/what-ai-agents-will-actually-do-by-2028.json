@@ -117,9 +117,5 @@
       "a": "Indirect prompt injection occurs when an agent reads external data—like an email or PDF—that contains hidden instructions designed to hijack the agent's tool execution, potentially causing data leaks or file corruption."
     }
   ],
-  "bottomLine": "AI agents in 2026 are powerful but brittle tools that require tight sandboxes and constant human supervision. By 2028, native OS integrations will solve current UI navigation failures, turning knowledge workers into managers of synthetic workflows.",
-  "coverImage": "/img/articles/what-ai-agents-will-actually-do-by-2028-cover.jpg",
-  "inlineImages": [
-    "/img/articles/what-ai-agents-will-actually-do-by-2028-inline-2.jpg"
-  ]
+  "bottomLine": "AI agents in 2026 are powerful but brittle tools that require tight sandboxes and constant human supervision. By 2028, native OS integrations will solve current UI navigation failures, turning knowledge workers into managers of synthetic workflows."
 }

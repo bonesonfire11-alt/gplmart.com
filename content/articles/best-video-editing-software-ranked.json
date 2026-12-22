@@ -148,9 +148,5 @@
       "a": "Yes, especially for 4K video editing. You should prioritize having at least 32GB of RAM and a dedicated graphics card to ensure a smooth experience in any of these applications."
     }
   ],
-  "bottomLine": "For most users, DaVinci Resolve is the best choice due to its unmatched power and free tier. If you need industry integration, Premiere Pro remains the standard, while Mac users should prioritize Final Cut Pro for its performance.",
-  "coverImage": "/img/articles/best-video-editing-software-ranked-cover.jpg",
-  "inlineImages": [
-    "/img/articles/best-video-editing-software-ranked-inline-2.jpg"
-  ]
+  "bottomLine": "For most users, DaVinci Resolve is the best choice due to its unmatched power and free tier. If you need industry integration, Premiere Pro remains the standard, while Mac users should prioritize Final Cut Pro for its performance."
 }

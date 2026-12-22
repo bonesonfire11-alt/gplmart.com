@@ -148,9 +148,5 @@
       "a": "Yes, these apps are designed for cross-platform use. Just ensure you sign into the same account on each device so that your data merges correctly when you reconnect."
     }
   ],
-  "bottomLine": "For the best offline experience, prioritize Obsidian for notes and Bitwarden for security. These tools ensure your data stays on your device, giving you total control even when your internet connection is nowhere to be found.",
-  "coverImage": "/img/articles/offline-first-apps-that-work-when-the-internet-does-not-cover.jpg",
-  "inlineImages": [
-    "/img/articles/offline-first-apps-that-work-when-the-internet-does-not-inline-2.jpg"
-  ]
+  "bottomLine": "For the best offline experience, prioritize Obsidian for notes and Bitwarden for security. These tools ensure your data stays on your device, giving you total control even when your internet connection is nowhere to be found."
 }
