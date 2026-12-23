@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-23T18:08:35.436Z",
-  "generated": 2,
-  "failed": [],
+  "date": "2026-12-23T22:00:04.964Z",
+  "generated": 1,
+  "failed": [
+    "roblox-ftc-lawsuit-child-safety"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "ai-frontier-models-game-development",
-        "words": 1937,
-        "type": "news"
-      },
-      {
-        "slug": "libreoffice-vs-microsoft-365-honest-comparison",
-        "words": 1753,
-        "type": "comparison"
+        "slug": "best-ai-video-generators-tested-ranked",
+        "words": 2365,
+        "type": "roundup"
       }
     ],
-    "failed": []
+    "failed": [
+      "roblox-ftc-lawsuit-child-safety"
+    ]
   }
 }

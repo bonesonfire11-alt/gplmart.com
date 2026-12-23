@@ -510,7 +510,7 @@
     "topic": "ai-video",
     "seed": "best ai video generators tested ranked",
     "angle": "Tested ranking: Sora-class models, Runway, Kling, Pika, HeyGen, InVideo. Output quality, pricing, watermark rules, best use case each.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 14,
@@ -2478,6 +2478,70 @@
       "https://www.gamesradar.com/games/the-legend-of-zelda/zelda-majoras-mask-remake-is-unlikely-says-ex-nintendo-dev-because-unlike-26-years-ago-theres-no-corners-that-they-can-cut-after-ocarina-of-time/",
       "https://tech.yahoo.com/gaming/articles/former-nintendo-dev-casts-doubt-174457387.html",
       "https://tech.yahoo.com/gaming/articles/zelda-majoras-mask-remake-unlikely-155856541.html"
+    ]
+  },
+  {
+    "slug": "apple-ios-security-update-critical-vulnerability",
+    "topic": "security",
+    "type": "news",
+    "seed": "Apple Issues Emergency iOS Update Following Sophisticated Security Breach",
+    "angle": "Apple has released a critical security patch to address an active exploit targeting iOS devices. Analyze the nature of the vulnerability and provide actionable advice for enterprise IT managers and individual users on deployment urgency. Discuss the implications of such 'sophisticated' attacks on the perceived security of the Apple ecosystem.\n\nTREND CONTEXT: this is a trending search right now (2000+ searches, trending in AU and possibly other countries). Reference coverage angles: Apple says iOS security flaw exploited | Millions of iPhone users warned to act as Apple releases critical security update | Apple issues security update to stop 'extremely sophisticated attack': update now. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "2000+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.itnews.com.au/news/apple-says-ios-security-flaw-exploited-631254",
+      "https://www.news24.com.au/news/australia/sophisticated-attack-major-security-warning-for-iphone-users-with-immediate-steps-recommended/news-story/366b7c258886c9af486334131ed95881",
+      "https://www.tomsguide.com/computing/online-security/apple-issues-security-update-to-stop-extremely-sophistacted-attack-update-now"
+    ]
+  },
+  {
+    "slug": "iphone-duo-2-camera-redesign-leaks",
+    "topic": "mobile-apps",
+    "type": "news",
+    "seed": "Leaked iPhone Duo 2 Schematics Suggest Major Camera Module Overhaul",
+    "angle": "Recent leaks indicate a significant redesign of the camera plateau for the upcoming iPhone Duo 2. Evaluate how these hardware changes address long-standing user complaints regarding camera aesthetics and functionality. Discuss the potential impact of these design shifts on the broader mobile photography market.\n\nTREND CONTEXT: this is a trending search right now (500+ searches, trending in GB and possibly other countries). Reference coverage angles: iPhone Duo 2 Rumored to Get iPhone 18 Pro-Style Camera Plateau | Leaks reveal new iPhone Duo 2 and iPhone 20 Pro changes | iPhone Duo 2 camera island redesign could address one of the complaints. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "500+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.macrumors.com/2026/12/23/iphone-duo-2-rumored-to-get-new-camera-plateau/",
+      "https://9to5mac.com/2026/12/23/leaks-reveal-new-iphone-duo-2-and-iphone-20-pro-changes/",
+      "https://www.notebookcheck.net/iPhone-Duo-2-camera-island-redesign-could-address-one-of-the-complaints.1487200.0.html"
+    ]
+  },
+  {
+    "slug": "xerox-stock-volatility-ai-fears",
+    "topic": "ecommerce-business",
+    "type": "news",
+    "seed": "Xerox Stock Surge Highlights Market Anxiety Over AI and Cybersecurity",
+    "angle": "Retail investors are flocking to legacy tech stocks like Xerox, driven by fears of AI-induced market instability and cyber threats to modern digital infrastructure. Analyze why investors are retreating to 'analog' tech companies as a hedge against digital volatility. Discuss the irony of legacy hardware becoming a safe haven in an AI-dominated landscape.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in CA and possibly other countries). Reference coverage angles: Retail traders flock to Xerox, Kodak as cyberattack fears revive analog bets | These 2 analog stocks are finishing the year on a hot streak, thanks to AI fears | Retail traders flock to Xerox, Kodak as cyberattacks revive analog bets. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.theglobeandmail.com/investing/article-retail-traders-flock-to-xerox-kodak-as-cyberattack-fears-revive-analog/",
+      "https://finance.yahoo.com/markets/article/these-2-analog-stocks-are-finishing-the-year-on-a-hot-streak-thanks-to-ai-fears-173646676.html",
+      "https://www.reuters.com/markets/europe/retail-traders-flock-xerox-kodak-cyberattack-fears-revive-analog-bets-2026-12-23/"
+    ]
+  },
+  {
+    "slug": "legend-of-vox-machina-final-season-streaming",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "seed": "The Legend of Vox Machina Concludes: A Milestone for Adult Animation on Streaming",
+    "angle": "Prime Video has announced the fifth and final season of its flagship adult fantasy series. Analyze the show's success as a case study for the viability of high-budget, R-rated animation on streaming platforms. Discuss how this series has influenced the broader landscape of genre-based streaming content.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in US and possibly other countries). Reference coverage angles: ‘The Legend Of Vox Machina’ Sets Release Date For Fifth & Final Season; First-Look Photos | Prime Video's Adults-Only Fantasy Series With 4 Perfect RT Seasons Sets Final Season Release Date | Prime Video's 48-Episode Dragon Series Is An R-Rated Lord Of The Rings. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://deadline.com/gallery/the-legend-of-vox-machina-season-5-release-date-photos/",
+      "https://www.cbr.com/the-legend-of-vox-machina-season-5-release-date/",
+      "https://screenrant.com/the-legend-of-vox-machina-r-rated-lotr/"
     ]
   }
 ]
