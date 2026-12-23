@@ -1365,7 +1365,7 @@
     "topic": "open-source",
     "seed": "libreoffice vs microsoft 365 honest comparison",
     "angle": "Feature parity reality, file compatibility gotchas, collaboration gap, when free is enough and when it costs you. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 109,
@@ -2262,7 +2262,7 @@
     "type": "news",
     "seed": "Frontier AI Models Reshaping Game Development Pipelines",
     "angle": "OpenAI and Anthropic are reportedly pursuing multimillion-dollar deals to integrate frontier AI models into game development workflows, alongside the release of GPT-Ada for GitHub Copilot. Explore how these tools are shifting the role of developers from manual coding to AI orchestration. Evaluate the impact on production timelines and creative output.\n\nTREND CONTEXT: this is a trending search right now (100+ searches, trending in CA and possibly other countries). Reference coverage angles: The next generation of game development | SCOOP: OpenAI, Anthropic float multimillion-dollar deals for unreleased frontier AI | GPT-Ada is now in private preview for GitHub Copilot - GitHub Changelog. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "100+",
     "trending": true,

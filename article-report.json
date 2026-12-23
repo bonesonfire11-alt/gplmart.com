@@ -1,19 +1,20 @@
 {
-  "date": "2026-12-23T14:21:41.087Z",
-  "generated": 1,
-  "failed": [
-    "libreoffice-vs-microsoft-365-honest-comparison"
-  ],
+  "date": "2026-12-23T18:08:35.436Z",
+  "generated": 2,
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "anthropic-nasdaq-market-entry",
-        "words": 2053,
+        "slug": "ai-frontier-models-game-development",
+        "words": 1937,
         "type": "news"
+      },
+      {
+        "slug": "libreoffice-vs-microsoft-365-honest-comparison",
+        "words": 1753,
+        "type": "comparison"
       }
     ],
-    "failed": [
-      "libreoffice-vs-microsoft-365-honest-comparison"
-    ]
+    "failed": []
   }
 }
