@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-22T21:59:20.982Z",
-  "generated": 2,
-  "failed": [],
+  "date": "2026-12-23T14:21:41.087Z",
+  "generated": 1,
+  "failed": [
+    "libreoffice-vs-microsoft-365-honest-comparison"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "lucy-guo-ai-entrepreneurship-impact",
-        "words": 1667,
+        "slug": "anthropic-nasdaq-market-entry",
+        "words": 2053,
         "type": "news"
-      },
-      {
-        "slug": "grammarly-premium-review",
-        "words": 1851,
-        "type": "review"
       }
     ],
-    "failed": []
+    "failed": [
+      "libreoffice-vs-microsoft-365-honest-comparison"
+    ]
   }
 }

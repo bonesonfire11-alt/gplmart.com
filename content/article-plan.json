@@ -2278,7 +2278,7 @@
     "type": "news",
     "seed": "Anthropic's Nasdaq-100 Debut and AI Market Valuation",
     "angle": "Anthropic's stock price dropped 10% on its first day of trading in the Nasdaq-100, signaling investor caution regarding AI company valuations. Analyze the disconnect between high-growth AI expectations and the realities of public market performance. Discuss what this volatility means for the broader landscape of AI-focused tech companies.\n\nTREND CONTEXT: this is a trending search right now (1000+ searches, trending in US and possibly other countries). Reference coverage angles: Anthropic stock sinks 10% on its first day in the Nasdaq-100 | Anthropic slumps on first day in Nasdaq 100 as index-driven support put to test | Anthropic is joining the Nasdaq-100. What it means for index fund investors. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "1000+",
     "trending": true,
@@ -2446,6 +2446,38 @@
       "https://fortune.com/2026/12/19/billionaire-lucy-guo-granting-strangers-christmas-wishes-from-rent-botox-designer-shoes-givespree/",
       "https://www.thestandard.com.hk/world/article/352015/Scale-AI-co-founder-Lucy-Guo-grants-strangers-Christmas-wishes-of-up-to-US10000",
       "https://www.tmz.com/watch/billionaire-shares-how-she-s-giving-back-for-holidays-12-11-2026/"
+    ]
+  },
+  {
+    "slug": "ai-for-all-south-korea-sovereign-model",
+    "topic": "ai-tools",
+    "type": "news",
+    "seed": "South Korea’s 'AI for All' and the Rise of Sovereign AI Models",
+    "angle": "South Korea has launched a government-backed chatbot, 'AI for All,' signaling a shift toward sovereign AI infrastructure. Analyze how this state-led approach contrasts with the Silicon Valley model and what it implies for global competition in large language model development and data privacy.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in CA and possibly other countries). Reference coverage angles: Opinion | South Korea Sends America a Warning About A.I. | Modu AI: Trying out South Korea's government-backed 'AI for All' chatbot | What is ‘AI for All’, South Korea’s free alternative to ChatGPT?. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.nytimes.com/2026/12/23/opinion/south-korea-artificial-intelligence-us-china.html",
+      "https://www.bbc.com/news/videos/cwe9klvvydxyo",
+      "https://www.aljazeera.com/news/2026/12/17/what-is-ai-for-all-south-koreas-free-alternative-to-chatgpt"
+    ]
+  },
+  {
+    "slug": "majoras-mask-remake-development-realities",
+    "topic": "future",
+    "type": "news",
+    "seed": "The Technical Hurdles of Modernizing Legacy Game Titles",
+    "angle": "A former Nintendo developer has clarified why a Majora's Mask remake is unlikely, citing the high cost of modern graphical fidelity compared to past eras. Discuss the 'remake vs. remaster' dilemma in the gaming industry and why technical debt often prevents the modernization of beloved classics.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in GB and possibly other countries). Reference coverage angles: Zelda: Majora's Mask remake is unlikely, says ex-Nintendo dev, because unlike 26 years ago, \"there's no corners that they can cut\" after Ocarina of Time | Former Nintendo Dev Casts Doubt on Zelda: Majora's Mask Remake | Zelda: Majora's Mask remake is unlikely, says ex-Nintendo dev. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.gamesradar.com/games/the-legend-of-zelda/zelda-majoras-mask-remake-is-unlikely-says-ex-nintendo-dev-because-unlike-26-years-ago-theres-no-corners-that-they-can-cut-after-ocarina-of-time/",
+      "https://tech.yahoo.com/gaming/articles/former-nintendo-dev-casts-doubt-174457387.html",
+      "https://tech.yahoo.com/gaming/articles/zelda-majoras-mask-remake-unlikely-155856541.html"
     ]
   }
 ]
