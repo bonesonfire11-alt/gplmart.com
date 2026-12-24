@@ -1853,7 +1853,7 @@
     "seed": "Bluehost review",
     "angle": "Review Bluehost honestly - the most beginner-pushed host because of affiliate commissions, not quality. Cover the real performance numbers, the aggressive upsell flow at checkout, renewal prices tripling, and who should actually use it versus who is being sold to.",
     "priority": "standard",
-    "status": "pending"
+    "status": "done"
   },
   {
     "slug": "cloudways-review-2026",
@@ -2326,7 +2326,7 @@
     "type": "news",
     "seed": "Evaluating the Tech Infrastructure Behind the SpaceX Launch Surge",
     "angle": "Focus on the technological milestones of the Starship program and its broader implications for the aerospace sector. Analyze how SpaceX's rapid iteration cycle is forcing a re-evaluation of market outlooks for space-tech and related hardware suppliers.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in US and possibly other countries). Reference coverage angles: Morgan Stanley sees SpaceX launch surge, robotaxi boom, robot disappointment in 2027 (SPCX) | Morgan Stanley sends a strong signal to SpaceX investors | SpaceX is rewriting the rules of the space industry. Which stocks could benefit?. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,
