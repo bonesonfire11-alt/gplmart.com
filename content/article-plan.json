@@ -363,7 +363,7 @@
     "slug": "the-refund-playbook-getting-money-back-from-software-companies",
     "topic": "tech-guides",
     "type": "guide",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle",
     "seed": "software refund playbook get money back",
     "angle": "How to actually get refunds from software companies: refund policies decoded, the escalation script that works, chargebacks as last resort and their consequences, app store versus direct purchase differences, documented success rates."
@@ -2454,7 +2454,7 @@
     "type": "news",
     "seed": "South Korea’s 'AI for All' and the Rise of Sovereign AI Models",
     "angle": "South Korea has launched a government-backed chatbot, 'AI for All,' signaling a shift toward sovereign AI infrastructure. Analyze how this state-led approach contrasts with the Silicon Valley model and what it implies for global competition in large language model development and data privacy.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in CA and possibly other countries). Reference coverage angles: Opinion | South Korea Sends America a Warning About A.I. | Modu AI: Trying out South Korea's government-backed 'AI for All' chatbot | What is ‘AI for All’, South Korea’s free alternative to ChatGPT?. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,
