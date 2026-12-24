@@ -906,7 +906,7 @@
     "topic": "video-creativity",
     "seed": "canva pro review worth upgrading",
     "angle": "Review with rating: background remover, brand kit, resize, content planner value assessment. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 58,
@@ -2374,7 +2374,7 @@
     "type": "news",
     "seed": "Roblox Faces Regulatory Reckoning Over Safety Claims",
     "angle": "The FTC lawsuit against Roblox challenges the platform's internal safety mechanisms and marketing claims. Evaluate the tension between user-generated content ecosystems and the legal responsibility of gaming platforms to protect minors from predatory behavior.\n\nTREND CONTEXT: this is a trending search right now (1000+ searches, trending in AU and possibly other countries). Reference coverage angles: FTC sues Roblox and its CEO for 'empty promises' over child safety claims | FTC suing Roblox for misleading parents on child safety | Roblox safety features show cracks as wave of parents say gaming platform is dangerous: \"A predator's buffet\". Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "1000+",
     "trending": true,

@@ -1,19 +1,20 @@
 {
-  "date": "2026-12-23T22:00:04.964Z",
-  "generated": 1,
-  "failed": [
-    "roblox-ftc-lawsuit-child-safety"
-  ],
+  "date": "2026-12-24T14:18:45.958Z",
+  "generated": 2,
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "best-ai-video-generators-tested-ranked",
-        "words": 2365,
-        "type": "roundup"
+        "slug": "roblox-ftc-lawsuit-child-safety",
+        "words": 1762,
+        "type": "news"
+      },
+      {
+        "slug": "canva-pro-review-worth-upgrading",
+        "words": 1686,
+        "type": "review"
       }
     ],
-    "failed": [
-      "roblox-ftc-lawsuit-child-safety"
-    ]
+    "failed": []
   }
 }
