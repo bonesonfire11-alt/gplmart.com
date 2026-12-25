@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-24T21:58:47.894Z",
-  "generated": 2,
-  "failed": [],
+  "date": "2026-12-25T14:15:17.527Z",
+  "generated": 1,
+  "failed": [
+    "legend-of-vox-machina-final-season-streaming"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "ai-for-all-south-korea-sovereign-model",
-        "words": 1921,
-        "type": "news"
-      },
-      {
-        "slug": "the-refund-playbook-getting-money-back-from-software-companies",
-        "words": 1946,
-        "type": "guide"
+        "slug": "google-workspace-vs-microsoft-365-compared",
+        "words": 2363,
+        "type": "comparison"
       }
     ],
-    "failed": []
+    "failed": [
+      "legend-of-vox-machina-final-season-streaming"
+    ]
   }
 }
