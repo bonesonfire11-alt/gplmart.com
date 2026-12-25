@@ -1,19 +1,20 @@
 {
-  "date": "2026-12-25T14:15:17.527Z",
-  "generated": 1,
-  "failed": [
-    "legend-of-vox-machina-final-season-streaming"
-  ],
+  "date": "2026-12-25T18:00:22.460Z",
+  "generated": 2,
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "google-workspace-vs-microsoft-365-compared",
-        "words": 2363,
+        "slug": "legend-of-vox-machina-final-season-streaming",
+        "words": 1674,
+        "type": "news"
+      },
+      {
+        "slug": "inkscape-vs-illustrator-free-vector-software-compared",
+        "words": 1949,
         "type": "comparison"
       }
     ],
-    "failed": [
-      "legend-of-vox-machina-final-season-streaming"
-    ]
+    "failed": []
   }
 }
