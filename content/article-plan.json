@@ -1745,7 +1745,7 @@
     "seed": "ExpressVPN review",
     "angle": "A no-nonsense review of ExpressVPN at $8.32/month on the annual plan - the most expensive mainstream VPN. Test speeds, streaming unblocking, the post-Kape ownership question, and answer the only question that matters: is it worth double what Surfshark costs?",
     "priority": "standard",
-    "status": "pending"
+    "status": "done"
   },
   {
     "slug": "notion-review-2026",
@@ -2246,7 +2246,7 @@
     "type": "news",
     "seed": "The Escalating Risk of AI-Driven Financial Cyberattacks",
     "angle": "Financial institutions are struggling to defend against sophisticated AI-powered cyberattacks, leading some central bankers to advise holding physical cash. Examine the technical vulnerabilities in current banking security infrastructure. Provide an analysis on whether current AI-defense tools are sufficient to counter the speed of automated fraud.\n\nTREND CONTEXT: this is a trending search right now (2000+ searches, trending in GB and possibly other countries). Reference coverage angles: Banks ‘race against time’ to keep your money safe from AI-powered cyberattacks | The Scariest Thing About an AI Bank Hack | Even central bankers are urging people to hold cash as the financial sector faces more cyberattacks. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "2000+",
     "trending": true,
@@ -2542,6 +2542,54 @@
       "https://deadline.com/gallery/the-legend-of-vox-machina-season-5-release-date-photos/",
       "https://www.cbr.com/the-legend-of-vox-machina-season-5-release-date/",
       "https://screenrant.com/the-legend-of-vox-machina-r-rated-lotr/"
+    ]
+  },
+  {
+    "slug": "security-vulnerability-anacron-backdoor-linux",
+    "topic": "security",
+    "type": "news",
+    "seed": "Critical Root-Level Backdoor Discovered in Upstream Anacron",
+    "angle": "Google security researchers have identified a persistent backdoor in the Anacron utility affecting major Linux distributions including Ubuntu and Debian. Analyze the implications for server maintenance and supply chain security, focusing on how such a long-standing vulnerability bypassed standard auditing processes.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in AU and possibly other countries). Reference coverage angles: Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux | Google Security uncovers year-long root backdoor in upstream Debian anacron | Google Researchers Find Root-Level Backdoor in Linux Scheduler. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "https://mlq.ai/news/google-security-uncovers-year-long-root-backdoor-in-upstream-debian-anacron/",
+      "https://www.tokenpost.com/news/technology/82282"
+    ]
+  },
+  {
+    "slug": "streaming-strategy-netflix-daniel-craig-catalog",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "seed": "Netflix Strategy: Expanding the Daniel Craig Franchise Portfolio",
+    "angle": "Netflix is consolidating its library by adding the original 'Knives Out' alongside existing Bond-adjacent content. Examine how streaming platforms are leveraging specific actor-led franchises to drive subscriber retention and the strategic value of owning high-profile IP catalogs.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in GB and possibly other countries). Reference coverage angles: It's Almost Impossible For Robert Pattinson's James Bond To Beat Daniel Craig's Best 007 Quote | The Correct Order In Which To Watch Daniel Craig's James Bond Movies | Netflix Officially Adds the Original ‘Knives Out’ on New Year’s Day. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.yahoo.com/entertainment/movies/articles/almost-impossible-robert-pattinsons-james-163121452.html",
+      "https://www.yahoo.com/entertainment/movies/articles/correct-order-watch-daniel-craigs-013500801.html",
+      "https://www.imdb.com/news/ni66167300/?ref_=ttnw_art_perm"
+    ]
+  },
+  {
+    "slug": "streaming-platforms-inbetweeners-netflix-expansion",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "seed": "Netflix Strategy: Licensing and Original Content Expansion",
+    "angle": "Reports indicate a new Inbetweeners project is slated for Netflix, signaling a continued reliance on established cult-classic IP to compete in the streaming wars. Discuss the trend of platforms reviving legacy content versus investing in original productions to maintain market share.\n\nTREND CONTEXT: this is a trending search right now (500+ searches, trending in GB and possibly other countries). Reference coverage angles: Stalker who targeted Inbetweeners star James Buckley avoids jail | The Inbetweeners star confirms return for new Netflix movie | Greg Davies to return as Mr Gilbert in new Inbetweeners movie on Netflix. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "500+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.dailymail.com/news/article-16391455/Obsessed-female-stalker-bombarded-Inbetweeners-star-James-Buckley-wife-vile-kidnap-rape-threats-avoids-jail.html",
+      "https://www.digitalspy.com/movies/a74746776/the-inbetweeners-movie-greg-davies-return-netflix/",
+      "https://www.independent.co.uk/arts-entertainment/films/news/greg-davies-the-inbetweeners-movie-netflix-mr-gilbert-b3105554.html"
     ]
   }
 ]
