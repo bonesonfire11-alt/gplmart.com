@@ -546,7 +546,7 @@
     "topic": "ai-video",
     "seed": "best ai image generators midjourney dalle ideogram compared",
     "angle": "Image generation compared: quality, prompt adherence, text rendering, pricing, commercial rights.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 18,
@@ -2422,7 +2422,7 @@
     "type": "news",
     "seed": "Strategic Analysis of Boxing Day Retail Tech and Consumer Trends",
     "angle": "Evaluate the shift in Boxing Day shopping patterns, focusing on how major retailers utilize algorithmic pricing and inventory management software to drive sales. Provide readers with a critical look at how to distinguish genuine discounts from dynamic pricing fluctuations during high-traffic shopping events.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in AU and possibly other countries). Reference coverage angles: Amazon Boxing Day sale: 40 best deals to shop in Canada — save up to 79% on Apple, Dyson, DeWalt and more | Amazon Boxing Day deals 2026: Best early sales to shop now | Boxing Day 2026: 9 shopping tips to help you spot a real deal in Barrie. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,
