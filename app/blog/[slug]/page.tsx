@@ -51,7 +51,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     headline: a.title,
     description: a.excerpt,
     datePublished: a.publishedAt,
-    dateModified: a.publishedAt,
+    dateModified: a.updatedAt ?? a.publishedAt,
     author: {
       "@type": "Person",
       name: author.name,

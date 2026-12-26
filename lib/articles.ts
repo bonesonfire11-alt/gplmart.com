@@ -29,6 +29,8 @@ export interface Article {
   topic: TopicSlug;
   /** ISO datetime - staggered publish times. */
   publishedAt: string;
+  /** ISO datetime of the last editorial refresh - emitted as schema dateModified when present. */
+  updatedAt?: string;
   /** Author persona slug from lib/authors.ts */
   author?: string;
   readMin: number;
