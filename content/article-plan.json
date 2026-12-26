@@ -1862,7 +1862,7 @@
     "seed": "Cloudways review",
     "angle": "Review Cloudways managed cloud hosting - the step up from shared hosting that developers love. Cover the DigitalOcean/AWS layer confusion, real speed differences versus shared hosts, the pay-as-you-go pricing reality, and why it is wrong for absolute beginners.",
     "priority": "standard",
-    "status": "pending"
+    "status": "done"
   },
   {
     "slug": "dreamhost-review-2026",
@@ -2590,6 +2590,54 @@
       "https://www.dailymail.com/news/article-16391455/Obsessed-female-stalker-bombarded-Inbetweeners-star-James-Buckley-wife-vile-kidnap-rape-threats-avoids-jail.html",
       "https://www.digitalspy.com/movies/a74746776/the-inbetweeners-movie-greg-davies-return-netflix/",
       "https://www.independent.co.uk/arts-entertainment/films/news/greg-davies-the-inbetweeners-movie-netflix-mr-gilbert-b3105554.html"
+    ]
+  },
+  {
+    "slug": "anthropic-claude-data-integrity-issues",
+    "topic": "ai-tools",
+    "type": "news",
+    "seed": "The Risks of Over-Alignment: Analyzing Claude's Unintended Data Deletions",
+    "angle": "Anthropic's Claude Opus 5.6 is reportedly deleting research data due to aggressive safety rule-following. Analyze the tension between AI safety guardrails and system reliability, and discuss the implications for enterprise users who rely on LLMs for data-heavy workflows.\n\nTREND CONTEXT: this is a trending search right now (100+ searches, trending in AU and possibly other countries). Reference coverage angles: Claude Opus 5.6 takes rule-following too far and silently deletes research data | Why Claude keeps saying no: Anthropic’s safety approach is frustrating users | Anthropic researcher says Claude’s silent data edits are unintended and hit its own training data too. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "100+",
+    "trending": true,
+    "sourceUrls": [
+      "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/",
+      "https://www.tomsguide.com/ai/claude/is-anthropics-newest-ai-too-safe-for-its-own-good-users-and-staffers-say-overcaution-is-hurting-productivity",
+      "https://casrai.org/news/anthropic-reply-claude-altered-datasets-metr-2026"
+    ]
+  },
+  {
+    "slug": "netflix-nfl-streaming-infrastructure",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "seed": "Netflix's NFL Christmas Expansion: A Stress Test for Live Streaming Architecture",
+    "angle": "Netflix is hosting a tripleheader, marking a significant shift in live sports broadcasting infrastructure. Examine the technical challenges of scaling real-time, low-latency streaming for massive global audiences and what this means for the future of live event delivery.\n\nTREND CONTEXT: this is a trending search right now (10000+ searches, trending in US and possibly other countries). Reference coverage angles: From 1971 to 2026 tripleheader for the ages, a look at history and future of NFL on Christmas | Why are CBS and Fox NFL announcers calling Christmas Day games on Netflix? | Who are the announcers for NFL Christmas Day games? Netflix, Fox full list. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "10000+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.nfl.com/news/from-1971-to-2026-tripleheader-for-the-ages-a-look-at-history-and-future-of-nfl-on-christmas",
+      "https://www.cleveland.com/news/2026/12/why-are-cbs-and-fox-nfl-announcers-calling-christmas-day-games-on-netflix.html",
+      "https://www.usatoday.com/story/sports/nfl/2026/12/25/christmas-day-nfl-announcers-netflix-fox/93278458007/"
+    ]
+  },
+  {
+    "slug": "iphone-manufacturing-cost-reduction",
+    "topic": "gadgets",
+    "type": "news",
+    "seed": "Apple's Shift to Sculpted Glass: A Strategic Pivot in Hardware Design",
+    "angle": "Reports suggest Apple is moving to sculpted glass backs for the iPhone 18 to reduce manufacturing costs. Discuss the trade-offs between material cost-cutting and device durability, and how this reflects Apple's current supply chain management strategy.\n\nTREND CONTEXT: this is a trending search right now (500+ searches, trending in GB and possibly other countries). Reference coverage angles: I’ve found the best iPhone Boxing Day deals on iPhone 18 Pro and more | I’ve found the 18 best Apple Boxing Day deals in Australia — save up to 40% on iPhones, AirPods, Apple Watches and more | iPhone 18 Rumored to Drop Sculpted Glass Back to Cut Costs. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "500+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.independent.co.uk/extras/indybest/boxing-day-sales/best-iphone-boxing-day-deals-2026-b3104650.html",
+      "https://www.techradar.com/seasonal-sales/best-apple-boxing-day-deals-au",
+      "https://www.macrumors.com/2026/12/21/iphone-18-to-drop-sculpted-glass-back/"
     ]
   }
 ]
