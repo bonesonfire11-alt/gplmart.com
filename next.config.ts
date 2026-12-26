@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
       },
       { source: "/shop", destination: "/", permanent: true },
       { source: "/categories/:category", destination: "/", permanent: true },
+      // Legacy WordPress-era store URLs — long dead but still crawled (112 404s in GSC).
+      { source: "/product/:path*", destination: "/products", permanent: true },
+      { source: "/product-category/:path*", destination: "/products", permanent: true },
+      { source: "/product-tag/:path*", destination: "/products", permanent: true },
+      { source: "/support-portal/:path*", destination: "/contact", permanent: true },
     ];
   },
   async headers() {
