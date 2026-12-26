@@ -19,6 +19,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Consolidate duplicate host: canonicals point to apex, so www must redirect.
+      // Without this Google sees every page twice (445 duplicate-without-canonical verdicts in GSC).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.gplmart.com" }],
+        destination: "https://gplmart.com/:path*",
+        permanent: true,
+      },
       { source: "/shop", destination: "/", permanent: true },
       { source: "/categories/:category", destination: "/", permanent: true },
     ];
