@@ -1799,7 +1799,7 @@
     "seed": "Adobe Creative Cloud review",
     "angle": "The honest Adobe Creative Cloud review at $60+/month - industry standard power versus subscription fatigue, the cancellation-fee controversy, the terms-of-service scandal, and exactly who is locked in versus who can leave for Affinity or DaVinci.",
     "priority": "standard",
-    "status": "pending"
+    "status": "done"
   },
   {
     "slug": "kaspersky-plus-review",
@@ -2310,7 +2310,7 @@
     "type": "news",
     "seed": "The Silent Integration of AI in Game Development Workflows",
     "angle": "Examine Cliff Bleszinski's comments regarding the widespread, yet unacknowledged, use of AI in game studios. Analyze the tension between industry-wide adoption and the public reluctance to disclose these practices, focusing on the impact on creative labor and development speed.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in US and possibly other countries). Reference coverage angles: Gears of War creator Cliff Bleszinski says \"vast majority\" of devs are using AI, though \"nobody's willing to admit they're doing it\" | Cliff Bleszinski: “AI Is Used by Almost Everyone I Know, but Nobody Wants to Admit It”, as Epic’s Tim Sweeney Says 2027 Marks New Gaming Era | Gears of War creator Cliff Bleszinski says most developers he knows use AI. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,

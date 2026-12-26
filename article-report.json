@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-26T14:02:57.984Z",
+  "date": "2026-12-26T17:57:22.390Z",
   "generated": 2,
   "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "boxing-day-ecommerce-tech-trends",
-        "words": 2210,
+        "slug": "gaming-industry-ai-adoption-developer-workflow",
+        "words": 2171,
         "type": "news"
       },
       {
-        "slug": "best-ai-image-generators-midjourney-dalle-ideogram-compared",
-        "words": 1927,
-        "type": "roundup"
+        "slug": "adobe-creative-cloud-review",
+        "words": 1767,
+        "type": "review"
       }
     ],
     "failed": []
