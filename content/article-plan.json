@@ -1652,7 +1652,7 @@
     "seed": "The future of open source in the AI era",
     "angle": "AI-generated code is flooding open source with low-quality PRs while AI companies train on repos without contributing back. Cover the sustainability crisis, open-weight models as the new frontier, license innovation (BUSL, fair source), and whether GPL-style copyleft survives. What readers who depend on FOSS should expect.",
     "topic": "future",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle"
   },
   {
@@ -2406,7 +2406,7 @@
     "type": "news",
     "seed": "Artificial: A Cinematic Critique of AI Corporate Culture",
     "angle": "The film 'Artificial' explores the human cost behind the rise of AI giants, mirroring real-world industry tensions. Provide an analysis of how pop culture is now shaping public perception of AI ethics and the enigmatic figures leading the current technological shift.\n\nTREND CONTEXT: this is a trending search right now (100+ searches, trending in CA and possibly other countries). Reference coverage angles: ‘Artificial’ is the scariest movie of the year — and it’s real | In ‘Artificial,’ Garfield and Guadagnino find the human story behind the rise of an AI giant | For 'Artificial' star Andrew Garfield, Open AI's Sam Altman is enigma. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "100+",
     "trending": true,
