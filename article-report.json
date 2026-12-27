@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-27T14:06:09.866Z",
+  "date": "2026-12-27T17:57:53.198Z",
   "generated": 2,
   "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "iphone-manufacturing-cost-reduction",
-        "words": 2024,
+        "slug": "artificial-film-ai-ethics",
+        "words": 2128,
         "type": "news"
       },
       {
-        "slug": "best-budgeting-apps-ranked",
-        "words": 2205,
-        "type": "roundup"
+        "slug": "the-future-of-open-source-in-the-ai-era",
+        "words": 2535,
+        "type": "explainer"
       }
     ],
     "failed": []
