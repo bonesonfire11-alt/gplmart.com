@@ -1,10 +1,35 @@
 import { calculatorCategories, calculatorCategorySlugs } from "./taxonomy";
 import type { CalculatorCategory, CalculatorCategorySlug, CalculatorDefinition, ToolIcon } from "./types";
+import { adsenseRevenueCalculator } from "./calculators/adsense-revenue";
+import { affiliateCommissionCalculator } from "./calculators/affiliate-commission";
 import { breakEvenCalculator } from "./calculators/break-even";
+import { breakEvenRoasCalculator } from "./calculators/break-even-roas";
+import { conversionRateCalculator } from "./calculators/conversion-rate";
+import { cpaCalculator } from "./calculators/cpa";
+import { cpcCalculator } from "./calculators/cpc";
+import { cpmCalculator } from "./calculators/cpm";
+import { ctrCalculator } from "./calculators/ctr";
+import { customerAcquisitionCostCalculator } from "./calculators/customer-acquisition-cost";
+import { customerLifetimeValueCalculator } from "./calculators/customer-lifetime-value";
+import { discountCalculator } from "./calculators/discount";
+import { dropshippingProfitCalculator } from "./calculators/dropshipping-profit";
+import { emailMarketingRoiCalculator } from "./calculators/email-marketing-roi";
+import { facebookAdsCostCalculator } from "./calculators/facebook-ads-cost";
+import { freelanceHourlyRateCalculator } from "./calculators/freelance-hourly-rate";
+import { googleAdsRoiCalculator } from "./calculators/google-ads-roi";
+import { gstCalculator } from "./calculators/gst";
+import { hourlyToAnnualSalaryCalculator } from "./calculators/hourly-to-annual-salary";
 import { markupCalculator } from "./calculators/markup";
+import { marketplaceFeeCalculator } from "./calculators/marketplace-fee";
+import { paymentProcessingFeeCalculator } from "./calculators/payment-processing-fee";
 import { percentageCalculator } from "./calculators/percentage";
+import { productPricingCalculator } from "./calculators/product-pricing";
 import { profitMarginCalculator } from "./calculators/profit-margin";
 import { roasCalculator } from "./calculators/roas";
+import { salesTaxCalculator } from "./calculators/sales-tax";
+import { shopifyFeeCalculator } from "./calculators/shopify-fee";
+import { shopifyProfitCalculator } from "./calculators/shopify-profit";
+import { vatCalculator } from "./calculators/vat";
 
 export const calculators: CalculatorDefinition[] = [
   profitMarginCalculator,
@@ -12,6 +37,31 @@ export const calculators: CalculatorDefinition[] = [
   roasCalculator,
   breakEvenCalculator,
   percentageCalculator,
+  shopifyProfitCalculator,
+  shopifyFeeCalculator,
+  dropshippingProfitCalculator,
+  productPricingCalculator,
+  paymentProcessingFeeCalculator,
+  marketplaceFeeCalculator,
+  discountCalculator,
+  breakEvenRoasCalculator,
+  googleAdsRoiCalculator,
+  facebookAdsCostCalculator,
+  conversionRateCalculator,
+  ctrCalculator,
+  cpcCalculator,
+  cpmCalculator,
+  cpaCalculator,
+  customerAcquisitionCostCalculator,
+  customerLifetimeValueCalculator,
+  adsenseRevenueCalculator,
+  emailMarketingRoiCalculator,
+  affiliateCommissionCalculator,
+  freelanceHourlyRateCalculator,
+  hourlyToAnnualSalaryCalculator,
+  salesTaxCalculator,
+  gstCalculator,
+  vatCalculator,
 ];
 
 export interface LegacyTool {

@@ -39,3 +39,33 @@ export function moneyInput(
     ...overrides,
   };
 }
+
+export function percentInput(
+  id: string,
+  label: string,
+  defaultValue: string,
+  help?: string,
+  overrides: Partial<NumberInput> = {},
+): NumberInput {
+  return moneyInput(id, label, defaultValue, help, { max: 100, step: 0.01, ...overrides });
+}
+
+export function countInput(
+  id: string,
+  label: string,
+  defaultValue: string,
+  help?: string,
+  overrides: Partial<NumberInput> = {},
+): NumberInput {
+  return {
+    id,
+    type: "number",
+    label,
+    help,
+    defaultValue,
+    min: 0,
+    step: 1,
+    inputMode: "numeric",
+    ...overrides,
+  };
+}

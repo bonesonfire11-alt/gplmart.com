@@ -23,7 +23,7 @@ Do not copy a calculator page to add another calculator. New tools should reuse 
    - `slider` for bounded numeric choices
    - `date` for date-only values
    - `visibleWhen` for inputs that apply only to one mode
-5. Add `exampleValues` covering every visible input. The example must be realistic and mathematically correct.
+5. Add `exampleValues` covering every input used by the default mode and give hidden mode-specific inputs realistic defaults. Registry integration tests exercise every select-mode value, so alternate modes must be valid with those defaults.
 6. Write original explanatory content:
    - one exact formula
    - a plain-language formula explanation
@@ -33,9 +33,9 @@ Do not copy a calculator page to add another calculator. New tools should reuse 
    - a disclaimer when the calculation simplifies tax, finance, health, construction or other high-impact topics
 7. Import and register the definition in `lib/tools/registry.ts`.
 8. Add a pure calculation function in `lib/tools/calculation-functions/<id>.ts`, reusing the result helpers in `lib/tools/calculation-functions/helpers.ts`.
-9. Create `components/tools/runtimes/<id>.tsx` following one of the existing five runtime files, then add it to the runtime map in `app/tools/calculators/[category]/[slug]/page.tsx`.
-10. Wire the function into the test-facing dispatcher in `lib/tools/calculations.ts`.
-11. Add unit tests in `lib/tools/calculations.test.ts` before considering the tool complete.
+9. Create `components/tools/runtimes/<id>.tsx` following one of the existing runtime files, then add it to the runtime map in `app/tools/calculators/[category]/[slug]/page.tsx`.
+10. Wire the function into the dispatcher in `lib/tools/calculations.ts`. The dispatcher is exhaustive over `CalculatorId`; TypeScript should fail if a registered calculator has no calculation function.
+11. Add unit and edge-case tests before considering the tool complete. Shared formula coverage lives in `lib/tools/calculations.test.ts`; expansion and mode-integration coverage lives in `lib/tools/calculations-phase-two.test.ts`. Cover every calculation mode, every hidden-input branch and mathematically undefined outputs.
 
 ## Calculation rules
 
@@ -52,6 +52,16 @@ Every calculation must handle:
 - precision appropriate to the unit being displayed
 
 Return `null` inside a `ResultValue` when a result is mathematically undefined. The UI renders that as "Not applicable" instead of exposing a broken number.
+
+For platform-specific pricing, marketplace, payment or tax assumptions:
+
+- make rates editable inputs rather than hard-coding them into the calculation path
+- cite official documentation in `references`
+- use `rateVerification` when a page includes published example rates
+- state the verification date, market, plan, payment method and billing-term limitations
+- never describe a cached third-party rate as universally current
+
+Tax calculators must support user-entered rates and inclusive/exclusive modes. They must explain geographical limits and must not infer a jurisdiction, nexus, product taxability or filing obligation.
 
 ## Categories
 
@@ -87,7 +97,7 @@ The dynamic calculator route centrally generates:
 - FAQ structured data
 - static generation through `generateStaticParams`
 
-Sitemap inclusion is automatic once a valid calculator is registered because `app/sitemap.ts` reads the same registry. Do not hardcode individual calculator URLs in the sitemap.
+Sitemap inclusion is automatic once a valid calculator is registered because `app/sitemap.ts` reads the same registry. Do not hardcode individual calculator URLs in the sitemap. Directory search, category filters, popular tools and recently added tools also read the registry; use accurate `keywords`, `popular` and `addedAt` fields rather than editing directory pages for each launch.
 
 Do not invent reviews, ratings, author credentials, search-volume numbers or expert endorsements. Do not add aggregate rating schema to tools.
 
@@ -138,3 +148,6 @@ Also inspect the rendered page locally for:
 - mobile layout at approximately 360px width
 - no query-string-dependent search or filter pages
 - no `NaN`, `Infinity` or undefined output
+- scenario tables are numerically consistent with the primary result
+- CSV export is available whenever a detailed table is shown
+- invalid input replaces values with clearly blank placeholder structure rather than stale results

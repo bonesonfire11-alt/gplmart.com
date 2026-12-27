@@ -2,23 +2,11 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-
-const blockedPrefixes = [
-  "/access",
-  "/account",
-  "/admin",
-  "/auth",
-  "/checkout",
-  "/forgot-password",
-  "/login",
-  "/payment",
-  "/reset-password",
-  "/signup",
-];
+import { shouldLoadAdSense } from "@/lib/ads";
 
 export function AdSenseLoader({ client }: { client: string }) {
   const pathname = usePathname();
-  if (blockedPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))) return null;
+  if (!shouldLoadAdSense(pathname)) return null;
 
   return (
     <Script

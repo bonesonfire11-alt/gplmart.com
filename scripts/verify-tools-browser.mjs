@@ -105,7 +105,13 @@ async function waitForReady(cdp, selector = "body") {
 }
 
 async function navigate(cdp, url, selector = "body") {
+  let loadFired = false;
+  cdp.on("Page.loadEventFired", () => {
+    loadFired = true;
+  });
   await cdp.send("Page.navigate", { url });
+  for (let i = 0; i < 100 && !loadFired; i++) await sleep(100);
+  if (!loadFired) throw new Error(`Timed out waiting for load event: ${url}`);
   await waitForReady(cdp, selector);
   await sleep(900);
 }
@@ -180,7 +186,7 @@ async function main() {
   await cdp.send("Runtime.enable");
   await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: cwvObserver });
 
-  const report = { layouts: {}, interactions: {}, accessibility: {}, seo: {}, performance: {}, exceptions: [] };
+  const report = { layouts: {}, responsivePages: {}, interactions: {}, accessibility: {}, seo: {}, performance: {}, exceptions: [] };
   for (const layout of [
     { name: "mobile", width: 390, height: 844, mobile: true, shot: path.join(os.tmpdir(), "gplmart-tools-mobile.png") },
     { name: "tablet", width: 768, height: 1024, mobile: true, shot: path.join(os.tmpdir(), "gplmart-tools-tablet.png") },
@@ -189,6 +195,28 @@ async function main() {
   ]) {
     report.layouts[layout.name] = await measureLayout(cdp, layout.width, layout.height, layout.mobile, layout.shot);
     report.layouts[layout.name].screenshot = layout.shot;
+  }
+
+  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  for (const responsivePath of [
+    "/tools/calculators/ecommerce/shopify-fee",
+    "/tools/calculators/marketing/google-ads-roi",
+    "/tools/calculators",
+  ]) {
+    await navigate(cdp, baseUrl + responsivePath, responsivePath.includes("calculators/") ? "form" : "#tools-search");
+    const key = responsivePath.split("/").pop() || "calculators";
+    report.responsivePages[key] = await evaluate(cdp, `(() => ({
+      horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      tableCount: document.querySelectorAll('table').length,
+      tableContainers: [...document.querySelectorAll('table')].map((table) => {
+        const container = table.closest('.overflow-x-auto');
+        return container ? { scrollWidth: container.scrollWidth, clientWidth: container.clientWidth } : null;
+      }),
+      tableInsideScrollContainer: [...document.querySelectorAll('table')].every((table) => Boolean(table.closest('.overflow-x-auto'))),
+    }))()`);
+    if (key === "shopify-fee") await capture(cdp, path.join(os.tmpdir(), "gplmart-shopify-fee-mobile.png"));
   }
 
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
@@ -227,12 +255,36 @@ async function main() {
   await sleep(180);
   const resetValue = await evaluate(cdp, `document.querySelector('#revenue')?.value ?? ''`);
 
+  await evaluate(cdp, `(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (text) => { window.__copiedResults = text; } },
+    });
+    const originalCreateObjectURL = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (blob) => {
+      blob.text().then((text) => { window.__csvText = text; });
+      return originalCreateObjectURL(blob);
+    };
+  })()`);
+  await evaluate(cdp, `[...document.querySelectorAll('button')].find((button) => button.textContent.trim() === 'Copy')?.click()`);
+  await sleep(220);
+  await evaluate(cdp, `[...document.querySelectorAll('button')].find((button) => button.textContent.trim() === 'CSV')?.click()`);
+  await sleep(320);
+  const outputControls = await evaluate(cdp, `({
+    copied: window.__copiedResults ?? '',
+    csv: window.__csvText ?? '',
+    copyButtonConfirmed: [...document.querySelectorAll('button')].some((button) => button.textContent.includes('Copied')),
+  })`);
+
   report.interactions.profitMargin = {
     initialHasExpectedResult: initial.includes("$450.00") && initial.includes("37.5%"),
     updatedHasExpectedResult: updated.includes("$750.00") && updated.includes("50%"),
     invalidShowsInlineError: invalid.error.includes("greater than zero"),
     invalidShowsStatus: invalid.panel.includes("Check the highlighted fields"),
     resetRestoresDefault: resetValue === "1200",
+    copyProducesResults: outputControls.copied.includes("Gross profit: $450.00") && outputControls.copied.includes("Profit margin: 37.5%"),
+    copyButtonConfirmed: outputControls.copyButtonConfirmed,
+    csvExportProducesTable: outputControls.csv.includes("Measure") && outputControls.csv.includes("Gross profit") && outputControls.csv.includes("$450.00"),
     interactionLatencyMs,
     interactionLatencyUnder200ms: interactionLatencyMs < 200,
   };
@@ -271,19 +323,81 @@ async function main() {
   report.accessibility.focusTrailTail = focusTrail.slice(-8);
 
   report.interactions.calculatorSmoke = {};
-  for (const smoke of [
-    { key: "profitMargin", path: "/tools/calculators/business/profit-margin", input: "#revenue", expected: ["Gross profit\n$450.00", "Profit margin\n37.5%", "Markup\n60%"] },
-    { key: "markup", path: "/tools/calculators/ecommerce/markup", input: "#cost", expected: ["Selling price\n$70.00", "Gross profit per unit\n$20.00", "Equivalent profit margin\n28.57%"] },
-    { key: "roas", path: "/tools/calculators/marketing/roas", input: "#adRevenue", expected: ["ROAS\n5.00x", "Advertising revenue\n$5,000.00", "Profit after ad spend\n$1,000.00"] },
-    { key: "breakEven", path: "/tools/calculators/finance/break-even", input: "#fixedCosts", expected: ["Break-even units\n85.71", "Whole units to sell\n86", "Contribution margin per unit\n$35.00"] },
-    { key: "percentage", path: "/tools/calculators/mathematics/percentage", input: "#percentage", expected: ["Answer\n30"] },
-  ]) {
-    await navigate(cdp, baseUrl + smoke.path, smoke.input);
-    const text = await evaluate(cdp, `document.querySelector('[aria-live="polite"]')?.innerText ?? ''`);
-    report.interactions.calculatorSmoke[smoke.key] = {
-      rendered: text.length > 0,
-      expectedPass: smoke.expected.every((part) => text.includes(part)),
-    };
+  const calculatorPaths = [
+    "/tools/calculators/business/profit-margin",
+    "/tools/calculators/ecommerce/markup",
+    "/tools/calculators/marketing/roas",
+    "/tools/calculators/finance/break-even",
+    "/tools/calculators/mathematics/percentage",
+    "/tools/calculators/ecommerce/shopify-profit",
+    "/tools/calculators/ecommerce/shopify-fee",
+    "/tools/calculators/ecommerce/dropshipping-profit",
+    "/tools/calculators/ecommerce/product-pricing",
+    "/tools/calculators/ecommerce/payment-processing-fee",
+    "/tools/calculators/ecommerce/marketplace-fee",
+    "/tools/calculators/ecommerce/discount",
+    "/tools/calculators/marketing/break-even-roas",
+    "/tools/calculators/marketing/google-ads-roi",
+    "/tools/calculators/marketing/facebook-ads-cost",
+    "/tools/calculators/marketing/conversion-rate",
+    "/tools/calculators/marketing/ctr",
+    "/tools/calculators/marketing/cpc",
+    "/tools/calculators/marketing/cpm",
+    "/tools/calculators/marketing/cpa",
+    "/tools/calculators/marketing/customer-acquisition-cost",
+    "/tools/calculators/marketing/customer-lifetime-value",
+    "/tools/calculators/marketing/adsense-revenue",
+    "/tools/calculators/marketing/email-marketing-roi",
+    "/tools/calculators/business/affiliate-commission",
+    "/tools/calculators/business/freelance-hourly-rate",
+    "/tools/calculators/business/hourly-to-annual-salary",
+    "/tools/calculators/finance/sales-tax",
+    "/tools/calculators/finance/gst",
+    "/tools/calculators/finance/vat",
+  ];
+  const advancedCsvPaths = new Set([
+    "/tools/calculators/ecommerce/shopify-profit",
+    "/tools/calculators/ecommerce/shopify-fee",
+    "/tools/calculators/ecommerce/dropshipping-profit",
+    "/tools/calculators/ecommerce/product-pricing",
+    "/tools/calculators/ecommerce/payment-processing-fee",
+    "/tools/calculators/marketing/google-ads-roi",
+    "/tools/calculators/marketing/facebook-ads-cost",
+  ]);
+  for (const calculatorPath of calculatorPaths) {
+    const key = calculatorPath.split("/").pop();
+    await navigate(cdp, baseUrl + calculatorPath, "form");
+    const smoke = await evaluate(cdp, `(async () => {
+      const panel = () => document.querySelector('[aria-live="polite"]')?.innerText ?? '';
+      const before = panel();
+      const input = [...document.querySelectorAll('form input[type="number"]')].find((candidate) => candidate.offsetParent !== null);
+      let changed = false;
+      if (input) {
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+        setter.call(input, String(Number(input.value) + 1));
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        changed = panel() !== before;
+      }
+      return {
+        rendered: before.length > 0,
+        noInlineError: !before.includes('Check the highlighted fields'),
+        noBrokenNumber: !/NaN|Infinity|undefined/.test(document.querySelector('#calculator-results-heading')?.closest('section')?.innerText ?? before),
+        interactiveChange: changed,
+        h1Count: document.querySelectorAll('h1').length,
+        canonicalHref: document.querySelector('link[rel="canonical"]')?.href ?? '',
+        csvAvailable: [...document.querySelectorAll('button')].some((button) => button.textContent.trim() === 'CSV'),
+        tableCount: document.querySelectorAll('table').length,
+        chartCount: document.querySelectorAll('[role="img"]').length,
+      };
+    })()`);
+    try {
+      smoke.canonicalCorrect = new URL(smoke.canonicalHref).pathname === calculatorPath;
+    } catch {
+      smoke.canonicalCorrect = false;
+    }
+    smoke.csvExpected = advancedCsvPaths.has(calculatorPath);
+    report.interactions.calculatorSmoke[key] = smoke;
   }
 
   await navigate(cdp, `${baseUrl}/tools/calculators/mathematics/percentage`, "#mode");
@@ -300,23 +414,46 @@ async function main() {
   })`);
   report.interactions.percentageMode.modeSwitchWorks = report.interactions.percentageMode.visibleInitial && report.interactions.percentageMode.resultText.includes("25%");
 
-  await navigate(cdp, `${baseUrl}/tools`, "#tools-search");
+  await navigate(cdp, `${baseUrl}/tools/calculators`, "#tools-search");
   await evaluate(cdp, `(() => {
     const input = document.querySelector('#tools-search');
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-    setter.call(input, 'roas');
+    setter.call(input, 'shopify fee');
     input.dispatchEvent(new Event('input', { bubbles: true }));
   })()`);
   await sleep(180);
-  report.interactions.directorySearch = await evaluate(cdp, `(() => {
-    const section = document.querySelector('#all-tools')?.closest('section') ?? document;
+  const searchResult = await evaluate(cdp, `(() => {
+    const section = document.querySelector('#all-calculators')?.closest('section') ?? document;
     return {
-      text: section.textContent.includes('ROAS Calculator'),
+      text: section.textContent.includes('Shopify Fee Calculator'),
       cards: [...section.querySelectorAll('a')].filter((a) => a.textContent.includes('Open tool')).length,
       profitVisible: [...section.querySelectorAll('a')].some((a) => a.textContent.includes('Profit Margin Calculator')),
       url: location.href
     };
   })()`);
+  await evaluate(cdp, `(() => {
+    const input = document.querySelector('#tools-search');
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    setter.call(input, '');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    [...document.querySelectorAll('button')].find((button) => button.textContent.includes('Marketing'))?.click();
+  })()`);
+  await sleep(180);
+  const filterResult = await evaluate(cdp, `(() => {
+    const section = document.querySelector('#all-calculators')?.closest('section') ?? document;
+    return {
+      cards: [...section.querySelectorAll('a')].filter((a) => a.textContent.includes('Open tool')).length,
+      roasVisible: [...section.querySelectorAll('a')].some((a) => a.textContent.includes('ROAS Calculator')),
+      vatVisible: [...section.querySelectorAll('a')].some((a) => a.textContent.includes('VAT Calculator')),
+      url: location.href
+    };
+  })()`);
+  report.interactions.directorySearch = {
+    ...searchResult,
+    marketingFilterCards: filterResult.cards,
+    marketingFilterCorrect: filterResult.roasVisible && !filterResult.vatVisible && filterResult.cards === 13,
+    filterUrl: filterResult.url,
+  };
 
   report.exceptions = cdp.exceptions;
   cdp.close();
@@ -331,9 +468,17 @@ async function main() {
     if ((layout.cwv?.lcp ?? 0) > 2500) failures.push(name + " initial LCP " + layout.cwv.lcp);
   }
   for (const [name, passed] of Object.entries(report.interactions.profitMargin)) if (typeof passed !== "number" && !passed) failures.push("profit margin " + name);
-  for (const [name, smoke] of Object.entries(report.interactions.calculatorSmoke ?? {})) if (!smoke.rendered || !smoke.expectedPass) failures.push(name + " browser smoke failed");
+  for (const [name, smoke] of Object.entries(report.interactions.calculatorSmoke ?? {})) {
+    if (!smoke.rendered || !smoke.noInlineError || !smoke.noBrokenNumber || !smoke.interactiveChange || smoke.h1Count !== 1 || !smoke.canonicalCorrect) failures.push(name + " browser smoke failed");
+    if (smoke.csvExpected && !smoke.csvAvailable) failures.push(name + " CSV export missing");
+  }
+  for (const [name, page] of Object.entries(report.responsivePages ?? {})) {
+    if (page.horizontalOverflow) failures.push(name + " mobile horizontal overflow");
+    if (page.tableCount > 0 && !page.tableInsideScrollContainer) failures.push(name + " table outside scroll container");
+  }
   if (!report.interactions.percentageMode.modeSwitchWorks) failures.push("percentage mode switch failed");
   if (!report.interactions.directorySearch.text || report.interactions.directorySearch.cards !== 1 || report.interactions.directorySearch.profitVisible || report.interactions.directorySearch.url.includes("?")) failures.push("directory search failed");
+  if (!report.interactions.directorySearch.marketingFilterCorrect || report.interactions.directorySearch.filterUrl.includes("?")) failures.push("directory category filter failed");
   if (!report.accessibility.keyboardReachesCalculatorInput) failures.push("keyboard did not reach calculator input");
   if (!report.seo.profitMargin?.canonical.endsWith("/tools/calculators/business/profit-margin")) failures.push("missing self canonical");
   if (!report.seo.profitMargin?.jsonLdTypes?.includes("WebApplication") || !report.seo.profitMargin?.jsonLdTypes?.includes("BreadcrumbList")) failures.push("missing structured data");

@@ -233,6 +233,19 @@ describe("calculator registry", () => {
     expect(validateCalculatorRegistry()).toEqual([]);
   });
 
+  it("uses unique indexable metadata across all calculator pages", () => {
+    expect(new Set(calculators.map((tool) => tool.title)).size).toBe(calculators.length);
+    expect(new Set(calculators.map((tool) => tool.h1)).size).toBe(calculators.length);
+    expect(new Set(calculators.map((tool) => tool.description)).size).toBe(calculators.length);
+    for (const tool of calculators) {
+      expect(tool.title.length).toBeGreaterThan(0);
+      expect(tool.description.length).toBeGreaterThan(0);
+      expect(tool.content.length).toBeGreaterThan(0);
+      expect(tool.faq.length).toBeGreaterThan(0);
+      if (tool.rateVerification) expect(tool.references?.length ?? 0).toBeGreaterThan(0);
+    }
+  });
+
   it("article cross-links resolve to registered calculators", () => {
     for (const id of calculatorIdsForArticle("how-to-start-an-online-store-complete-guide")) {
       expect(getCalculatorById(id).id).toBe(id);

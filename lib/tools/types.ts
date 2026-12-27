@@ -94,7 +94,32 @@ export type CalculatorId =
   | "markup"
   | "roas"
   | "break-even"
-  | "percentage";
+  | "percentage"
+  | "shopify-profit"
+  | "shopify-fee"
+  | "dropshipping-profit"
+  | "product-pricing"
+  | "payment-processing-fee"
+  | "marketplace-fee"
+  | "discount"
+  | "break-even-roas"
+  | "google-ads-roi"
+  | "facebook-ads-cost"
+  | "conversion-rate"
+  | "ctr"
+  | "cpc"
+  | "cpm"
+  | "cpa"
+  | "customer-acquisition-cost"
+  | "customer-lifetime-value"
+  | "adsense-revenue"
+  | "email-marketing-roi"
+  | "affiliate-commission"
+  | "freelance-hourly-rate"
+  | "hourly-to-annual-salary"
+  | "sales-tax"
+  | "gst"
+  | "vat";
 
 export interface ToolLink {
   href: string;
@@ -135,6 +160,11 @@ export interface CalculatorDefinition {
   references?: ToolLink[];
   disclaimer?: string;
   lastReviewed: string;
+  addedAt?: string;
+  rateVerification?: {
+    verifiedAt: string;
+    summary: string;
+  };
 }
 
 export type ResultValueKind = "currency" | "percent" | "number" | "ratio" | "text";

@@ -14,6 +14,31 @@ import MarkupRuntime from "@/components/tools/runtimes/markup";
 import RoasRuntime from "@/components/tools/runtimes/roas";
 import BreakEvenRuntime from "@/components/tools/runtimes/break-even";
 import PercentageRuntime from "@/components/tools/runtimes/percentage";
+import ShopifyProfitRuntime from "@/components/tools/runtimes/shopify-profit";
+import ShopifyFeeRuntime from "@/components/tools/runtimes/shopify-fee";
+import DropshippingProfitRuntime from "@/components/tools/runtimes/dropshipping-profit";
+import ProductPricingRuntime from "@/components/tools/runtimes/product-pricing";
+import PaymentProcessingFeeRuntime from "@/components/tools/runtimes/payment-processing-fee";
+import MarketplaceFeeRuntime from "@/components/tools/runtimes/marketplace-fee";
+import DiscountRuntime from "@/components/tools/runtimes/discount";
+import BreakEvenRoasRuntime from "@/components/tools/runtimes/break-even-roas";
+import GoogleAdsRoiRuntime from "@/components/tools/runtimes/google-ads-roi";
+import FacebookAdsCostRuntime from "@/components/tools/runtimes/facebook-ads-cost";
+import ConversionRateRuntime from "@/components/tools/runtimes/conversion-rate";
+import CtrRuntime from "@/components/tools/runtimes/ctr";
+import CpcRuntime from "@/components/tools/runtimes/cpc";
+import CpmRuntime from "@/components/tools/runtimes/cpm";
+import CpaRuntime from "@/components/tools/runtimes/cpa";
+import CustomerAcquisitionCostRuntime from "@/components/tools/runtimes/customer-acquisition-cost";
+import CustomerLifetimeValueRuntime from "@/components/tools/runtimes/customer-lifetime-value";
+import AdsenseRevenueRuntime from "@/components/tools/runtimes/adsense-revenue";
+import EmailMarketingRoiRuntime from "@/components/tools/runtimes/email-marketing-roi";
+import AffiliateCommissionRuntime from "@/components/tools/runtimes/affiliate-commission";
+import FreelanceHourlyRateRuntime from "@/components/tools/runtimes/freelance-hourly-rate";
+import HourlyToAnnualSalaryRuntime from "@/components/tools/runtimes/hourly-to-annual-salary";
+import SalesTaxRuntime from "@/components/tools/runtimes/sales-tax";
+import GstRuntime from "@/components/tools/runtimes/gst";
+import VatRuntime from "@/components/tools/runtimes/vat";
 
 const calculatorRuntimes = {
   "profit-margin": ProfitMarginRuntime,
@@ -21,6 +46,31 @@ const calculatorRuntimes = {
   roas: RoasRuntime,
   "break-even": BreakEvenRuntime,
   percentage: PercentageRuntime,
+  "shopify-profit": ShopifyProfitRuntime,
+  "shopify-fee": ShopifyFeeRuntime,
+  "dropshipping-profit": DropshippingProfitRuntime,
+  "product-pricing": ProductPricingRuntime,
+  "payment-processing-fee": PaymentProcessingFeeRuntime,
+  "marketplace-fee": MarketplaceFeeRuntime,
+  discount: DiscountRuntime,
+  "break-even-roas": BreakEvenRoasRuntime,
+  "google-ads-roi": GoogleAdsRoiRuntime,
+  "facebook-ads-cost": FacebookAdsCostRuntime,
+  "conversion-rate": ConversionRateRuntime,
+  ctr: CtrRuntime,
+  cpc: CpcRuntime,
+  cpm: CpmRuntime,
+  cpa: CpaRuntime,
+  "customer-acquisition-cost": CustomerAcquisitionCostRuntime,
+  "customer-lifetime-value": CustomerLifetimeValueRuntime,
+  "adsense-revenue": AdsenseRevenueRuntime,
+  "email-marketing-roi": EmailMarketingRoiRuntime,
+  "affiliate-commission": AffiliateCommissionRuntime,
+  "freelance-hourly-rate": FreelanceHourlyRateRuntime,
+  "hourly-to-annual-salary": HourlyToAnnualSalaryRuntime,
+  "sales-tax": SalesTaxRuntime,
+  gst: GstRuntime,
+  vat: VatRuntime,
 };
 
 export const dynamicParams = false;
@@ -224,6 +274,14 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
                 Last reviewed <time dateTime={tool.lastReviewed}>{formatReviewedDate(tool.lastReviewed)}</time>.
               </p>
               {tool.disclaimer && <p className="mt-3">{tool.disclaimer}</p>}
+              {tool.rateVerification && (
+                <div className="mt-4 rounded-lg border border-accent/20 bg-white p-3">
+                  <h3 className="font-semibold text-fg">Rate verification</h3>
+                  <p className="mt-1">
+                    Checked <time dateTime={tool.rateVerification.verifiedAt}>{formatReviewedDate(tool.rateVerification.verifiedAt)}</time>. {tool.rateVerification.summary}
+                  </p>
+                </div>
+              )}
               {tool.references && tool.references.length > 0 && (
                 <div className="mt-4 border-t border-line pt-4">
                   <h3 className="font-semibold text-fg">References</h3>

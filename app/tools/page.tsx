@@ -10,7 +10,7 @@ import { calculatorCategories } from "@/lib/tools/taxonomy";
 export const metadata: Metadata = {
   title: "Free Online Tools",
   description:
-    "Free calculators and practical web tools from GPLMart: profit margin, markup, ROAS, break-even, percentage math and subscription cost tools.",
+    "Free calculators and practical web tools from GPLMart: ecommerce, marketing, business, finance, math and utility tools with transparent formulas.",
   alternates: { canonical: "/tools" },
   openGraph: {
     type: "website",
@@ -31,17 +31,25 @@ export default function ToolsPage() {
     icon: tool.icon,
     eyebrow: calculatorCategories[tool.category].shortName,
     group: "Calculators",
+    category: calculatorCategories[tool.category].shortName,
     keywords: tool.keywords,
+    addedAt: tool.addedAt,
+    popular: tool.popular,
   }));
   const utilityCards: DirectoryTool[] = legacyTools.map((tool) => ({
     ...tool,
     eyebrow: "Utility",
     group: "Utilities",
+    category: "Utilities",
     keywords: [tool.title],
   }));
   const allTools = [...calculatorCards, ...utilityCards];
   const categories = activeCalculatorCategories();
   const popular = popularCalculators().slice(0, 4);
+  const recentlyAdded = calculators
+    .filter((tool) => tool.addedAt)
+    .sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || ""))
+    .slice(0, 4);
   const jsonLd = jsonLdPayload(
     breadcrumbJsonLd([
       { name: "Home", url: "/" },
@@ -79,6 +87,32 @@ export default function ToolsPage() {
                   title: tool.title,
                   href: calculatorUrl(tool),
                   description: tool.formulaExplanation,
+                  icon: tool.icon,
+                  eyebrow: calculatorCategories[tool.category].shortName,
+                }}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="recent-tools" className="mt-14 border-t border-line pt-10">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">New in the directory</p>
+              <h2 id="recent-tools" className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                Recently added calculators
+              </h2>
+            </div>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {recentlyAdded.map((tool) => (
+              <ToolCard
+                key={tool.id}
+                compact
+                tool={{
+                  title: tool.title,
+                  href: calculatorUrl(tool),
+                  description: tool.description,
                   icon: tool.icon,
                   eyebrow: calculatorCategories[tool.category].shortName,
                 }}
