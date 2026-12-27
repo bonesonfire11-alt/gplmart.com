@@ -105,6 +105,24 @@ function formatReviewedDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
+function splitContiguousByWeight<T>(items: T[], weight: (item: T) => number): T[][] {
+  if (items.length < 2) return [items];
+  const weights = items.map(weight);
+  const total = weights.reduce((sum, value) => sum + value, 0);
+  let bestIndex = Math.ceil(items.length / 2);
+  let bestDifference = Number.POSITIVE_INFINITY;
+  let leftTotal = 0;
+  for (let index = 1; index < items.length; index++) {
+    leftTotal += weights[index - 1] ?? 0;
+    const difference = Math.abs(total - leftTotal * 2);
+    if (difference < bestDifference) {
+      bestDifference = difference;
+      bestIndex = index;
+    }
+  }
+  return [items.slice(0, bestIndex), items.slice(bestIndex)];
+}
+
 export default async function CalculatorPage({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const { category, slug } = await params;
   const tool = getCalculator(category, slug);
@@ -113,6 +131,8 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
   const path = calculatorUrl(tool);
   const related = relatedCalculators(tool);
   const Runtime = calculatorRuntimes[tool.id];
+  const contentColumns = splitContiguousByWeight(tool.content, (section) => section.heading.length + section.paragraphs.join(" ").length + (section.list?.join(" ").length ?? 0));
+  const faqColumns = splitContiguousByWeight(tool.faq, (item) => item.question.length + item.answer.length);
 
   const webApplicationLd = {
     "@type": "WebApplication",
@@ -160,130 +180,163 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
         <Runtime definition={{ id: tool.id, title: tool.title, inputs: tool.inputs, exampleValues: tool.exampleValues }} />
         <AdSlot position="calculator-after-tool" className="mt-8" />
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <article className="min-w-0">
-            <section aria-labelledby="formula-heading" className="rounded-2xl border border-line bg-ink-800/60 p-6 sm:p-7">
+        <div className="mt-12 space-y-12">
+          <div className="space-y-6">
+            <section aria-labelledby="formula-heading" className="min-w-0 rounded-2xl border border-line bg-ink-800/60 p-6 sm:p-7">
               <div className="flex items-start gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-accent/20 bg-white text-accent">
                   <FileText aria-hidden className="size-5" />
                 </span>
-                <div>
+                <div className="min-w-0 flex-1">
                   <h2 id="formula-heading" className="font-display text-2xl font-bold tracking-tight">
                     Formula
                   </h2>
-                  <p className="mt-3 rounded-lg border border-line bg-white px-4 py-3 font-mono text-sm leading-relaxed text-fg">{tool.formula}</p>
-                  <p className="mt-4 leading-relaxed text-muted">{tool.formulaExplanation}</p>
+                  <div className="mt-3 grid gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center">
+                    <p className="rounded-lg border border-line bg-white px-4 py-3 font-mono text-sm leading-relaxed text-fg">{tool.formula}</p>
+                    <p className="leading-relaxed text-muted">{tool.formulaExplanation}</p>
+                  </div>
                 </div>
               </div>
             </section>
 
-            <section aria-labelledby="worked-example" className="mt-10">
-              <h2 id="worked-example" className="font-display text-2xl font-bold tracking-tight">
-                Worked example
-              </h2>
-              <div className="mt-4 rounded-2xl border border-line bg-white p-6">
-                <h3 className="text-lg font-semibold text-fg">{tool.workedExample.title}</h3>
-                <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-muted">
-                  {tool.workedExample.steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
-                <p className="mt-5 rounded-lg border border-accent/20 bg-accent/5 p-4 font-semibold leading-relaxed text-fg">{tool.workedExample.result}</p>
-              </div>
-            </section>
-
-            {tool.content.map((section) => (
-              <section key={section.heading} aria-labelledby={section.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="mt-10 border-t border-line pt-8">
-                <h2 id={section.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="font-display text-2xl font-bold tracking-tight">
-                  {section.heading}
+            <section aria-labelledby="worked-example" className="min-w-0">
+              <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+                <h2 id="worked-example" className="font-display text-2xl font-bold tracking-tight">
+                  Worked example
                 </h2>
-                <div className="mt-4 space-y-4 leading-relaxed text-muted">
-                  {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph.slice(0, 80)}>{paragraph}</p>
-                  ))}
-                  {section.list && (
-                    <ul className="list-disc space-y-2 pl-5">
-                      {section.list.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  )}
+                <h3 className="mt-2 text-lg font-semibold text-fg">{tool.workedExample.title}</h3>
+                <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)] lg:items-center">
+                  <ol className="grid list-decimal gap-x-6 gap-y-2 pl-5 leading-relaxed text-muted sm:grid-cols-2">
+                    {tool.workedExample.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                  <p className="rounded-lg border border-accent/20 bg-accent/5 p-4 font-semibold leading-relaxed text-fg">{tool.workedExample.result}</p>
                 </div>
-              </section>
+              </div>
+            </section>
+          </div>
+
+          <div className="grid items-start gap-6 lg:grid-cols-2">
+            {contentColumns.filter((column) => column.length > 0).map((column, columnIndex) => (
+              <div key={`content-column-${columnIndex}`} className="space-y-6">
+                {column.map((section) => (
+                  <section key={section.heading} aria-labelledby={section.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="min-w-0 rounded-2xl border border-line bg-white p-6 shadow-sm">
+                    <h2 id={section.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="font-display text-2xl font-bold tracking-tight">
+                      {section.heading}
+                    </h2>
+                    <div className="mt-4 space-y-4 leading-relaxed text-muted">
+                      {section.paragraphs.map((paragraph) => (
+                        <p key={paragraph.slice(0, 80)}>{paragraph}</p>
+                      ))}
+                      {section.list && (
+                        <ul className="list-disc space-y-2 pl-5">
+                          {section.list.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </section>
+                ))}
+              </div>
             ))}
+          </div>
 
-            <section aria-labelledby="calculator-faq" className="mt-10 border-t border-line pt-8">
-              <h2 id="calculator-faq" className="font-display text-2xl font-bold tracking-tight">
-                Frequently asked questions
-              </h2>
-              <div className="mt-5 divide-y divide-line rounded-2xl border border-line bg-white">
-                {tool.faq.map((item) => (
-                  <details key={item.question} className="group px-5 py-4 open:bg-ink-800/40">
-                    <summary className="cursor-pointer list-none font-semibold text-fg marker:hidden">
-                      <span className="inline-flex w-full items-center justify-between gap-4">
-                        {item.question}
-                        <span aria-hidden className="text-xl leading-none text-accent transition group-open:rotate-45">+</span>
-                      </span>
-                    </summary>
-                    <p className="mt-3 leading-relaxed text-muted">{item.answer}</p>
-                  </details>
-                ))}
+          <section aria-labelledby="calculator-faq" className="border-t border-line pt-10">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Questions</p>
+                <h2 id="calculator-faq" className="mt-1 font-display text-2xl font-bold tracking-tight">
+                  Frequently asked questions
+                </h2>
               </div>
-            </section>
-          </article>
+            </div>
+            <div className="mt-5 grid items-start gap-3 lg:grid-cols-2">
+              {faqColumns.filter((column) => column.length > 0).map((column, columnIndex) => (
+                <div key={`faq-column-${columnIndex}`} className="space-y-3">
+                  {column.map((item) => (
+                    <details key={item.question} className="group rounded-xl border border-line bg-white px-5 py-4 shadow-sm open:bg-ink-800/40">
+                      <summary className="cursor-pointer list-none font-semibold text-fg marker:hidden">
+                        <span className="inline-flex w-full items-center justify-between gap-4">
+                          {item.question}
+                          <span aria-hidden className="text-xl leading-none text-accent transition group-open:rotate-45">+</span>
+                        </span>
+                      </summary>
+                      <p className="mt-3 leading-relaxed text-muted">{item.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
 
-          <aside className="min-w-0 space-y-8 lg:sticky lg:top-24 lg:h-fit">
-            <section aria-labelledby="related-calculators" className="rounded-2xl border border-line bg-white p-5">
-              <h2 id="related-calculators" className="font-display text-xl font-bold tracking-tight">
-                Related calculators
-              </h2>
-              <div className="mt-4 space-y-3">
-                {related.map((item) => (
-                  <Link key={item.id} href={calculatorUrl(item)} className="group flex items-center justify-between gap-3 rounded-lg border border-line px-4 py-3 transition hover:border-accent/50 hover:bg-accent/5">
-                    <span>
-                      <span className="block font-semibold text-fg group-hover:text-accent">{item.title}</span>
-                      <span className="mt-0.5 block text-xs text-subtle">{calculatorCategories[item.category].shortName}</span>
-                    </span>
-                    <ArrowRight aria-hidden className="size-4 shrink-0 text-accent transition group-hover:translate-x-0.5" />
-                  </Link>
-                ))}
+          <section aria-labelledby="related-calculators" className="border-t border-line pt-10">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Next steps</p>
+                <h2 id="related-calculators" className="mt-1 font-display text-2xl font-bold tracking-tight">
+                  Related calculators
+                </h2>
               </div>
-            </section>
+              <Link href="/tools/calculators" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition hover:text-accent-strong">
+                All calculators <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
+            <div className="mt-5 grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
+              {related.map((item) => (
+                <Link key={item.id} href={calculatorUrl(item)} className="group flex min-h-28 flex-col justify-between rounded-xl border border-line bg-white p-4 shadow-sm transition hover:border-accent/50 hover:bg-accent/5">
+                  <span>
+                    <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-subtle">{calculatorCategories[item.category].shortName}</span>
+                    <span className="mt-1.5 block font-semibold leading-snug text-fg group-hover:text-accent">{item.title}</span>
+                  </span>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                    Open <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
 
-            <section aria-labelledby="related-reading" className="rounded-2xl border border-line bg-white p-5">
-              <h2 id="related-reading" className="font-display text-xl font-bold tracking-tight">
-                Related reading
-              </h2>
-              <div className="mt-4 space-y-4">
-                {tool.relatedArticles.map((article) => (
-                  <Link key={article.href} href={article.href} className="group block rounded-lg border border-line p-4 transition hover:border-accent/50 hover:bg-accent/5">
-                    <span className="flex items-center gap-2 font-semibold text-fg group-hover:text-accent">
-                      <BookOpenCheck aria-hidden className="size-4 text-accent" /> {article.label}
-                    </span>
-                    {article.description && <span className="mt-2 block text-sm leading-relaxed text-muted">{article.description}</span>}
-                  </Link>
-                ))}
+          <section aria-labelledby="related-reading" className="border-t border-line pt-10">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Learn more</p>
+            <h2 id="related-reading" className="mt-1 font-display text-2xl font-bold tracking-tight">
+              Related reading
+            </h2>
+            <div className="mt-5 grid gap-3 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
+              {tool.relatedArticles.map((article) => (
+                <Link key={article.href} href={article.href} className="group rounded-xl border border-line bg-white p-4 shadow-sm transition hover:border-accent/50 hover:bg-accent/5">
+                  <span className="flex items-center gap-2 font-semibold leading-snug text-fg group-hover:text-accent">
+                    <BookOpenCheck aria-hidden className="size-4 shrink-0 text-accent" /> {article.label}
+                  </span>
+                  {article.description && <span className="mt-2 block text-sm leading-relaxed text-muted">{article.description}</span>}
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <section aria-labelledby="calculator-review" className="rounded-2xl border border-line bg-ink-800/60 p-5 text-sm leading-relaxed text-muted sm:p-6">
+            <h2 id="calculator-review" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-fg">
+              <CalendarDays aria-hidden className="size-4 text-accent" /> Review information
+            </h2>
+            <div className="mt-5 flex flex-wrap gap-4">
+              <div className="min-w-56 flex-1 rounded-xl border border-line bg-white p-4">
+                <h3 className="font-semibold text-fg">Editorial review</h3>
+                <p className="mt-2">
+                  Last reviewed <time dateTime={tool.lastReviewed}>{formatReviewedDate(tool.lastReviewed)}</time>.
+                </p>
+                {tool.disclaimer && <p className="mt-3">{tool.disclaimer}</p>}
               </div>
-            </section>
-
-            <section aria-labelledby="calculator-review" className="rounded-2xl border border-line bg-ink-800/60 p-5 text-sm leading-relaxed text-muted">
-              <h2 id="calculator-review" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-fg">
-                <CalendarDays aria-hidden className="size-4 text-accent" /> Review information
-              </h2>
-              <p className="mt-3">
-                Last reviewed <time dateTime={tool.lastReviewed}>{formatReviewedDate(tool.lastReviewed)}</time>.
-              </p>
-              {tool.disclaimer && <p className="mt-3">{tool.disclaimer}</p>}
               {tool.rateVerification && (
-                <div className="mt-4 rounded-lg border border-accent/20 bg-white p-3">
+                <div className="min-w-56 flex-1 rounded-xl border border-accent/20 bg-white p-4">
                   <h3 className="font-semibold text-fg">Rate verification</h3>
-                  <p className="mt-1">
+                  <p className="mt-2">
                     Checked <time dateTime={tool.rateVerification.verifiedAt}>{formatReviewedDate(tool.rateVerification.verifiedAt)}</time>. {tool.rateVerification.summary}
                   </p>
                 </div>
               )}
               {tool.references && tool.references.length > 0 && (
-                <div className="mt-4 border-t border-line pt-4">
+                <div className="min-w-56 flex-1 rounded-xl border border-line bg-white p-4">
                   <h3 className="font-semibold text-fg">References</h3>
                   <ul className="mt-2 space-y-2">
                     {tool.references.map((reference) => (
@@ -296,9 +349,9 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
                   </ul>
                 </div>
               )}
-            </section>
-            <AdSlot position="calculator-sidebar" />
-          </aside>
+            </div>
+          </section>
+          <AdSlot position="calculator-sidebar" />
         </div>
       </Container>
     </>
