@@ -1,0 +1,140 @@
+import { calculatorCategories, calculatorCategorySlugs } from "./taxonomy";
+import type { CalculatorCategory, CalculatorCategorySlug, CalculatorDefinition, ToolIcon } from "./types";
+import { adsenseRevenueCalculator } from "./calculators/adsense-revenue";
+import { affiliateCommissionCalculator } from "./calculators/affiliate-commission";
+import { breakEvenCalculator } from "./calculators/break-even";
+import { breakEvenRoasCalculator } from "./calculators/break-even-roas";
+import { conversionRateCalculator } from "./calculators/conversion-rate";
+import { cpaCalculator } from "./calculators/cpa";
+import { cpcCalculator } from "./calculators/cpc";
+import { cpmCalculator } from "./calculators/cpm";
+import { ctrCalculator } from "./calculators/ctr";
+import { customerAcquisitionCostCalculator } from "./calculators/customer-acquisition-cost";
+import { customerLifetimeValueCalculator } from "./calculators/customer-lifetime-value";
+import { discountCalculator } from "./calculators/discount";
+import { dropshippingProfitCalculator } from "./calculators/dropshipping-profit";
+import { emailMarketingRoiCalculator } from "./calculators/email-marketing-roi";
+import { facebookAdsCostCalculator } from "./calculators/facebook-ads-cost";
+import { freelanceHourlyRateCalculator } from "./calculators/freelance-hourly-rate";
+import { googleAdsRoiCalculator } from "./calculators/google-ads-roi";
+import { gstCalculator } from "./calculators/gst";
+import { hourlyToAnnualSalaryCalculator } from "./calculators/hourly-to-annual-salary";
+import { markupCalculator } from "./calculators/markup";
+import { marketplaceFeeCalculator } from "./calculators/marketplace-fee";
+import { paymentProcessingFeeCalculator } from "./calculators/payment-processing-fee";
+import { percentageCalculator } from "./calculators/percentage";
+import { productPricingCalculator } from "./calculators/product-pricing";
+import { profitMarginCalculator } from "./calculators/profit-margin";
+import { roasCalculator } from "./calculators/roas";
+import { salesTaxCalculator } from "./calculators/sales-tax";
+import { shopifyFeeCalculator } from "./calculators/shopify-fee";
+import { shopifyProfitCalculator } from "./calculators/shopify-profit";
+import { vatCalculator } from "./calculators/vat";
+
+export const calculators: CalculatorDefinition[] = [
+  profitMarginCalculator,
+  markupCalculator,
+  roasCalculator,
+  breakEvenCalculator,
+  percentageCalculator,
+  shopifyProfitCalculator,
+  shopifyFeeCalculator,
+  dropshippingProfitCalculator,
+  productPricingCalculator,
+  paymentProcessingFeeCalculator,
+  marketplaceFeeCalculator,
+  discountCalculator,
+  breakEvenRoasCalculator,
+  googleAdsRoiCalculator,
+  facebookAdsCostCalculator,
+  conversionRateCalculator,
+  ctrCalculator,
+  cpcCalculator,
+  cpmCalculator,
+  cpaCalculator,
+  customerAcquisitionCostCalculator,
+  customerLifetimeValueCalculator,
+  adsenseRevenueCalculator,
+  emailMarketingRoiCalculator,
+  affiliateCommissionCalculator,
+  freelanceHourlyRateCalculator,
+  hourlyToAnnualSalaryCalculator,
+  salesTaxCalculator,
+  gstCalculator,
+  vatCalculator,
+];
+
+export interface LegacyTool {
+  title: string;
+  href: string;
+  description: string;
+  icon: ToolIcon;
+  popular?: boolean;
+}
+
+export const legacyTools: LegacyTool[] = [
+  {
+    title: "Subscription cost calculator",
+    href: "/tools/subscription-calculator",
+    description: "Add up monthly subscriptions and see the honest yearly and five-year cost.",
+    icon: "calculator",
+    popular: true,
+  },
+  {
+    title: "Liquid syntax checker",
+    href: "/tools/liquid-check",
+    description: "Check Shopify Liquid for syntax errors and practical theme-development warnings.",
+    icon: "wrench",
+  },
+];
+
+export function calculatorPath(category: CalculatorCategorySlug, slug: string): string {
+  return `/tools/calculators/${category}/${slug}`;
+}
+
+export function calculatorUrl(tool: CalculatorDefinition): string {
+  return calculatorPath(tool.category, tool.slug);
+}
+
+export function getCalculator(category: string, slug: string): CalculatorDefinition | undefined {
+  return calculators.find((tool) => tool.category === category && tool.slug === slug);
+}
+
+export function getCalculatorById(id: CalculatorDefinition["id"]): CalculatorDefinition {
+  const tool = calculators.find((candidate) => candidate.id === id);
+  if (!tool) throw new Error(`Missing calculator definition: ${id}`);
+  return tool;
+}
+
+export function calculatorsByCategory(category: CalculatorCategorySlug): CalculatorDefinition[] {
+  return calculators.filter((tool) => tool.category === category);
+}
+
+export function activeCalculatorCategories(): CalculatorCategory[] {
+  return calculatorCategorySlugs
+    .map((slug) => calculatorCategories[slug])
+    .filter((category) => calculatorsByCategory(category.slug).length > 0);
+}
+
+export function relatedCalculators(tool: CalculatorDefinition): CalculatorDefinition[] {
+  return tool.relatedCalculators.map((id) => getCalculatorById(id)).filter((candidate) => candidate.id !== tool.id);
+}
+
+export function popularCalculators(): CalculatorDefinition[] {
+  return calculators.filter((tool) => tool.popular);
+}
+
+export function validateCalculatorRegistry(): string[] {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  for (const tool of calculators) {
+    const key = `${tool.category}/${tool.slug}`;
+    if (seen.has(key)) problems.push(`Duplicate calculator route: ${key}`);
+    seen.add(key);
+    if (!calculatorCategories[tool.category]) problems.push(`Unknown calculator category: ${tool.category}`);
+    for (const related of tool.relatedCalculators) {
+      if (!calculators.some((candidate) => candidate.id === related)) problems.push(`${tool.id} references missing calculator ${related}`);
+    }
+  }
+  return problems;
+}

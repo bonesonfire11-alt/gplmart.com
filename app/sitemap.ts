@@ -10,6 +10,7 @@ import { getCatalog } from "@/lib/products";
 import { packs } from "@/lib/packs";
 import { topics } from "@/lib/editorial";
 import { getArticles } from "@/lib/articles";
+import { activeCalculatorCategories, calculators, calculatorUrl } from "@/lib/tools/registry";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,8 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/how-it-works", priority: 0.8 },
   { path: "/how-we-test", priority: 0.6 },
   { path: "/editorial-policy", priority: 0.6 },
+  { path: "/tools", priority: 0.8 },
+  { path: "/tools/calculators", priority: 0.8 },
   { path: "/tools/subscription-calculator", priority: 0.7 },
   { path: "/authors", priority: 0.5 },
   { path: "/guides", priority: 0.7 },
@@ -103,7 +106,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
   }));
 
-  const tail = [...articlePages, ...topicPages, ...snippetPages, ...categoryPages, ...productPages, ...packPages, ...guidePages];
+  const toolPages: MetadataRoute.Sitemap = [
+    ...activeCalculatorCategories().map((category) => ({
+      url: absoluteUrl(`/tools/calculators/${category.slug}`),
+      priority: 0.75,
+      changeFrequency: "weekly" as const,
+    })),
+    ...calculators.map((tool) => ({
+      url: absoluteUrl(calculatorUrl(tool)),
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+      lastModified: tool.lastReviewed,
+    })),
+  ];
+
+  const tail = [...articlePages, ...topicPages, ...toolPages, ...snippetPages, ...categoryPages, ...productPages, ...packPages, ...guidePages];
   if (!isSupabaseConfigured()) return [...base, ...tail];
   try {
     const items = await listPublicSummaries();

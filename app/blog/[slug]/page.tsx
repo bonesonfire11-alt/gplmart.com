@@ -12,7 +12,10 @@ import { ResponsiveArt } from "@/components/ui/responsive-art";
 import { AuthorAvatar } from "@/components/articles/author-avatar";
 import { ShareLinks } from "@/components/articles/share-links";
 import { ReadingProgress } from "@/components/articles/reading-progress";
+import { ToolIcon } from "@/components/tools/tool-icon";
 import { absoluteUrl } from "@/lib/site";
+import { calculatorIdsForArticle } from "@/lib/tools/article-links";
+import { calculatorUrl, getCalculatorById } from "@/lib/tools/registry";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +47,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const author = getAuthor(a.author);
   const related = getArticles().filter((x) => x.slug !== a.slug && x.topic === a.topic).slice(0, 3);
   const mostRead = getArticles().filter((x) => x.slug !== a.slug).slice(0, 5);
+  const relatedTools = calculatorIdsForArticle(a.slug).map((id) => getCalculatorById(id));
 
   const articleLd: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -331,6 +335,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Our verdict</p>
               <p className="mt-2 font-display text-lg font-semibold leading-relaxed">{a.bottomLine}</p>
             </div>
+
+            {relatedTools.length > 0 && (
+              <div className="mt-10 rounded-lg border border-line bg-white p-6">
+                <h2 className="font-display text-xl font-bold">Free tools for this topic</h2>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {relatedTools.map((tool) => (
+                    <Link key={tool.id} href={calculatorUrl(tool)} className="group flex items-center gap-3 rounded-lg border border-line p-4 transition hover:border-accent/50 hover:bg-accent/5">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
+                        <ToolIcon icon={tool.icon} className="size-5" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-semibold text-fg transition group-hover:text-accent">{tool.title}</span>
+                        <span className="mt-0.5 block text-xs leading-relaxed text-subtle">{tool.formula}</span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Author bio - human trust signal */}
             <div className="mt-10 flex gap-4 rounded-lg border border-line bg-ink-800/40 p-6">

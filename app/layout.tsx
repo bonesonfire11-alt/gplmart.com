@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Roboto, Roboto_Condensed, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CartProvider } from "@/components/cart/cart-provider";
 import { Analytics } from "@vercel/analytics/react";
+import { AdSenseLoader } from "@/components/ads/adsense-loader";
 import { siteConfig } from "@/lib/site";
 import { SEO_KEYWORDS, jsonLdPayload, orgJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
@@ -63,14 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </CartProvider>
         <Analytics />
-        {process.env.NEXT_PUBLIC_ADSENSE_CLIENT && (
-          <Script
-            id="adsense-loader"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
-        )}
+        {process.env.NEXT_PUBLIC_ADSENSE_CLIENT && <AdSenseLoader client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT} />}
       </body>
     </html>
   );

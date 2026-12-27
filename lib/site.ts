@@ -14,6 +14,7 @@ export const mainNav = [
   { href: "/reviews", label: "Reviews" },
   { href: "/best", label: "Best Of" },
   { href: "/topics", label: "Topics" },
+  { href: "/tools", label: "Free Tools" },
   { href: "/products", label: "Products" },
 ] as const;
 
@@ -38,6 +39,7 @@ export const footerLinks = {
   ],
   Resources: [
     { href: "/access", label: "My downloads" },
+    { href: "/tools", label: "Free tools" },
     { href: "/tools/subscription-calculator", label: "Subscription calculator" },
     { href: "/search", label: "Search articles" },
     { href: "/feed.xml", label: "RSS feed" },

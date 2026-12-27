@@ -80,3 +80,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - FLUX renders legible text as gibberish - prompts must avoid all paper/notebook/signage surfaces and keep screens as blurred color glow only. Verify new visual directions against actual output before mass generation.
 - Daily cap resets midnight UTC. A bulk catch-up run can exhaust it; ongoing automation (~12 images/day) stays comfortably inside.
 - sharp is required (`npm install sharp --no-save` in CI) - crops squares to 1200x675 and compresses.
+
+## Free tools platform
+
+- Calculator definitions live in `lib/tools/calculators/`, pure math in `lib/tools/calculation-functions/`, shared parsing in `lib/tools/input-engine.ts`, and per-calculator client bindings in `components/tools/runtimes/`. Keep these layers separate.
+- `/tools/calculators/[category]/[slug]` is registry-driven. Never copy calculator pages or publish empty categories; `activeCalculatorCategories()` only exposes categories with real tools.
+- Tool ads are inert unless `NEXT_PUBLIC_TOOLS_ADS_ENABLED=true`, a slot/client ID exists, and consent is explicitly granted. Do not activate them without owner approval.
+- Full contributor instructions: `docs/adding-calculators.md`.
