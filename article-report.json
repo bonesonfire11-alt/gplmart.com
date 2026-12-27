@@ -1,19 +1,20 @@
 {
-  "date": "2026-12-26T21:56:06.888Z",
-  "generated": 1,
-  "failed": [
-    "iphone-manufacturing-cost-reduction"
-  ],
+  "date": "2026-12-27T14:06:09.866Z",
+  "generated": 2,
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "cloudways-review-2026",
-        "words": 1970,
-        "type": "review"
+        "slug": "iphone-manufacturing-cost-reduction",
+        "words": 2024,
+        "type": "news"
+      },
+      {
+        "slug": "best-budgeting-apps-ranked",
+        "words": 2205,
+        "type": "roundup"
       }
     ],
-    "failed": [
-      "iphone-manufacturing-cost-reduction"
-    ]
+    "failed": []
   }
 }

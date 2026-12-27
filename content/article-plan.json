@@ -1257,7 +1257,7 @@
     "topic": "mobile-apps",
     "seed": "best budgeting apps ranked",
     "angle": "YNAB, Monarch, Copilot, free alternatives ranked: sync quality, methodology, pricing.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 97,
@@ -2630,7 +2630,7 @@
     "type": "news",
     "seed": "Apple's Shift to Sculpted Glass: A Strategic Pivot in Hardware Design",
     "angle": "Reports suggest Apple is moving to sculpted glass backs for the iPhone 18 to reduce manufacturing costs. Discuss the trade-offs between material cost-cutting and device durability, and how this reflects Apple's current supply chain management strategy.\n\nTREND CONTEXT: this is a trending search right now (500+ searches, trending in GB and possibly other countries). Reference coverage angles: I’ve found the best iPhone Boxing Day deals on iPhone 18 Pro and more | I’ve found the 18 best Apple Boxing Day deals in Australia — save up to 40% on iPhones, AirPods, Apple Watches and more | iPhone 18 Rumored to Drop Sculpted Glass Back to Cut Costs. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "500+",
     "trending": true,
