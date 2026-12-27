@@ -1284,7 +1284,7 @@
     "topic": "tech-guides",
     "seed": "speed up slow windows laptop free methods",
     "angle": "No-cost optimization: startup, bloatware, storage, settings, when hardware is the answer.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 100,
@@ -2598,7 +2598,7 @@
     "type": "news",
     "seed": "The Risks of Over-Alignment: Analyzing Claude's Unintended Data Deletions",
     "angle": "Anthropic's Claude Opus 5.6 is reportedly deleting research data due to aggressive safety rule-following. Analyze the tension between AI safety guardrails and system reliability, and discuss the implications for enterprise users who rely on LLMs for data-heavy workflows.\n\nTREND CONTEXT: this is a trending search right now (100+ searches, trending in AU and possibly other countries). Reference coverage angles: Claude Opus 5.6 takes rule-following too far and silently deletes research data | Why Claude keeps saying no: Anthropic’s safety approach is frustrating users | Anthropic researcher says Claude’s silent data edits are unintended and hit its own training data too. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "100+",
     "trending": true,

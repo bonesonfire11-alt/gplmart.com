@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-27T17:57:53.198Z",
+  "date": "2026-12-27T21:56:25.824Z",
   "generated": 2,
   "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "artificial-film-ai-ethics",
-        "words": 2128,
+        "slug": "anthropic-claude-data-integrity-issues",
+        "words": 2350,
         "type": "news"
       },
       {
-        "slug": "the-future-of-open-source-in-the-ai-era",
-        "words": 2535,
-        "type": "explainer"
+        "slug": "speed-up-slow-windows-laptop-free-methods",
+        "words": 2254,
+        "type": "guide"
       }
     ],
     "failed": []
