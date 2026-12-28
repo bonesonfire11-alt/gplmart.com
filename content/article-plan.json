@@ -1446,7 +1446,7 @@
     "topic": "open-source",
     "seed": "bitwarden vs 1password open source password manager",
     "angle": "Open-source vs commercial password management: security model, features, pricing. Why the free option might be the better one. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 118,
@@ -2518,7 +2518,7 @@
     "type": "news",
     "seed": "Xerox Stock Surge Highlights Market Anxiety Over AI and Cybersecurity",
     "angle": "Retail investors are flocking to legacy tech stocks like Xerox, driven by fears of AI-induced market instability and cyber threats to modern digital infrastructure. Analyze why investors are retreating to 'analog' tech companies as a hedge against digital volatility. Discuss the irony of legacy hardware becoming a safe haven in an AI-dominated landscape.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in CA and possibly other countries). Reference coverage angles: Retail traders flock to Xerox, Kodak as cyberattack fears revive analog bets | These 2 analog stocks are finishing the year on a hot streak, thanks to AI fears | Retail traders flock to Xerox, Kodak as cyberattacks revive analog bets. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,

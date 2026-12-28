@@ -1,19 +1,20 @@
 {
-  "date": "2026-12-28T18:08:40.256Z",
-  "generated": 1,
-  "failed": [
-    "bitwarden-vs-1password-open-source-password-manager"
-  ],
+  "date": "2026-12-28T21:59:14.863Z",
+  "generated": 2,
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "cybersecurity-ai-weaponization-defensive-frameworks",
-        "words": 2408,
+        "slug": "xerox-stock-volatility-ai-fears",
+        "words": 1900,
         "type": "news"
+      },
+      {
+        "slug": "bitwarden-vs-1password-open-source-password-manager",
+        "words": 1603,
+        "type": "comparison"
       }
     ],
-    "failed": [
-      "bitwarden-vs-1password-open-source-password-manager"
-    ]
+    "failed": []
   }
 }
