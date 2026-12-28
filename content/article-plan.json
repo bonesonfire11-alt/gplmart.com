@@ -2294,7 +2294,7 @@
     "type": "news",
     "seed": "The Dual-Use Dilemma: When Defensive AI Tools Become Offensive Weapons",
     "angle": "Analyze the recent reports on AI-driven network repair tools being repurposed by threat actors. Discuss the shift toward 'agentic' offensive frameworks and provide actionable advice for security teams on how to harden infrastructure against AI-assisted exploitation.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in GB and possibly other countries). Reference coverage angles: Exclusive | He Built an AI Tool to Fix Networks. Hackers Turned It Into a Weapon. | Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks | Chinese AI hacking tool fuels surge in attacks on global banks: WSJ. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,

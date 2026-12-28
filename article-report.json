@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-28T14:26:21.701Z",
-  "generated": 2,
-  "failed": [],
+  "date": "2026-12-28T18:08:40.256Z",
+  "generated": 1,
+  "failed": [
+    "bitwarden-vs-1password-open-source-password-manager"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "streaming-strategy-netflix-daniel-craig-catalog",
-        "words": 2045,
+        "slug": "cybersecurity-ai-weaponization-defensive-frameworks",
+        "words": 2408,
         "type": "news"
-      },
-      {
-        "slug": "notion-vs-obsidian-vs-onenote-notes-apps",
-        "words": 1919,
-        "type": "comparison"
       }
     ],
-    "failed": []
+    "failed": [
+      "bitwarden-vs-1password-open-source-password-manager"
+    ]
   }
 }
