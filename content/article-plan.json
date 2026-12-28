@@ -951,7 +951,7 @@
     "topic": "office-productivity",
     "seed": "notion vs obsidian vs onenote notes apps",
     "angle": "Note-taking philosophies compared: databases vs plain text vs freeform. Who each suits with pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 63,
@@ -2566,7 +2566,7 @@
     "type": "news",
     "seed": "Netflix Strategy: Expanding the Daniel Craig Franchise Portfolio",
     "angle": "Netflix is consolidating its library by adding the original 'Knives Out' alongside existing Bond-adjacent content. Examine how streaming platforms are leveraging specific actor-led franchises to drive subscriber retention and the strategic value of owning high-profile IP catalogs.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in GB and possibly other countries). Reference coverage angles: It's Almost Impossible For Robert Pattinson's James Bond To Beat Daniel Craig's Best 007 Quote | The Correct Order In Which To Watch Daniel Craig's James Bond Movies | Netflix Officially Adds the Original ‘Knives Out’ on New Year’s Day. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,
@@ -2638,6 +2638,68 @@
       "https://www.independent.co.uk/extras/indybest/boxing-day-sales/best-iphone-boxing-day-deals-2026-b3104650.html",
       "https://www.techradar.com/seasonal-sales/best-apple-boxing-day-deals-au",
       "https://www.macrumors.com/2026/12/21/iphone-18-to-drop-sculpted-glass-back/"
+    ]
+  },
+  {
+    "slug": "mold-linker-high-speed-compilation",
+    "topic": "developer-tools",
+    "type": "news",
+    "seed": "Mold 3.1 Linker Update Brings High-Speed Linking to macOS and Windows",
+    "angle": "The release of Mold 3.1 expands its high-speed linking capabilities to macOS and Windows, offering a significant performance boost for large-scale software builds. Analyze how this shift impacts developer productivity and whether it challenges the dominance of traditional system linkers in cross-platform environments.\n\nTREND CONTEXT: this is a trending search right now (500+ searches, trending in GB and possibly other countries). Reference coverage angles: Mold 3.1 High Speed Linker Now Supports macOS & Windows With Very Fast Results. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "500+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.phoronix.com/news/Mold-3.1-Linker"
+    ]
+  },
+  {
+    "slug": "waymo-autonomous-fleet-operational-glitch",
+    "topic": "mobile-apps",
+    "type": "news",
+    "seed": "Waymo Fleet Congestion Highlights Algorithmic Limitations in Urban Environments",
+    "angle": "A recent incident involving nearly 30 Waymo vehicles converging on a single residential address in Miami exposes potential vulnerabilities in autonomous fleet management systems. Discuss the implications for urban planning and the necessity of more robust edge-case handling in AI-driven navigation software.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in CA and possibly other countries). Reference coverage angles: A Florida homeowner stepped outside her house overnight to discover nearly 30 self-driving Waymo vehicles | Driverless Waymo cars block Miami-Dade home after app mix-up | Nearly 30 driverless Waymo cars line up outside Miami woman's home at 2 am; Google apologises, clarifies:. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://timesofindia.indiatimes.com/world/us/a-florida-homeowner-stepped-outside-her-house-overnight-to-discover-nearly-30-self-driving-waymo-vehicles-lined-up-along-her-residential-street-passengers-said-the-companys-ride-hailing-app-had-directed-them-to-the-neighbourhood/articleshow/136664675.cms",
+      "https://www.newsbytesapp.com/news/science/driverless-waymo-cars-block-miami-dade-home-after-app-mix-up/tldr",
+      "https://timesofindia.indiatimes.com/technology/tech-news/nearly-30-driverless-waymo-cars-line-up-outside-miami-womans-home-at-2-am-google-apologises-clarifies-people-were-depending-on-waymo-to/articleshow/137111839.cms"
+    ]
+  },
+  {
+    "slug": "financial-sector-cybersecurity-breach",
+    "topic": "security",
+    "type": "news",
+    "seed": "Large-Scale Cyberattack on Chinese Payment Firms Signals Escalating Financial Risks",
+    "angle": "A coordinated AI-powered cyberattack has compromised over 50 Chinese payment firms, highlighting the growing sophistication of threats against financial infrastructure. Evaluate the systemic risks posed by automated hacking tools and the urgent need for enhanced AI-driven defensive measures in the fintech sector.\n\nTREND CONTEXT: this is a trending search right now (500+ searches, trending in AU and possibly other countries). Reference coverage angles: AI-powered hack hits over 50 Chinese payment firms, Caixin reports | Asia Nations Face New Cyber Attacks as Hackers Expand Targets | China payment accounts hit in Christmas Eve cyberattacks — report. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "500+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.reuters.com/legal/government/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-2026-12-27/",
+      "https://www.bloomberg.com/news/articles/2026-12-27/china-payment-accounts-hit-in-christmas-eve-cyberattacks-caixin",
+      "https://theedgemalaysia.com/node/831072"
+    ]
+  },
+  {
+    "slug": "samsung-sk-hynix-semiconductor-market-volatility",
+    "topic": "ecommerce-business",
+    "type": "news",
+    "seed": "Semiconductor Market Volatility: Analyzing the Impact of Policy Shifts on Samsung and SK Hynix",
+    "angle": "Recent declines in Samsung and SK Hynix stock prices reflect broader market anxieties regarding semiconductor trade policies and chip-bill adjustments. Provide an analysis of how these geopolitical shifts affect the global supply chain and the long-term strategic outlook for major memory chip manufacturers.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in CA and possibly other countries). Reference coverage angles: SK Hynix and Samsung Stocks Slide in Asia’s First Trade on Trump’s Chip-Bill Flip | GT Voice: What S.Korea’s chip stock declines show about damage of US coercion | Seoul shares open lower on year-end dividend cutoff. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.theglobeandmail.com/investing/markets/stocks/MU/pressreleases/9451646/sk-hynix-and-samsung-stocks-slide-in-asias-first-trade-on-trumps-chip-bill-flip/",
+      "https://www.globaltimes.cn/page/202612/1377061.shtml",
+      "https://www.koreatimes.co.kr/economy/20261228/seoul-shares-open-lower-on-year-end-dividend-cutoff"
     ]
   }
 ]
