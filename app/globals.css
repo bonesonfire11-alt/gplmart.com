@@ -11,7 +11,7 @@
   --color-line-strong: rgb(32 33 36 / 0.18);
   --color-fg: #202124;
   --color-muted: #5f6368;
-  --color-subtle: #80868b;
+  --color-subtle: #6f7377;
   --color-accent: #1a73e8;
   --color-accent-strong: #1765cc;
   --color-mint: #188038;
@@ -56,6 +56,14 @@ body {
   border-radius: 6px;
 }
 
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
+
 .bg-grid {
   display: none;
 }
@@ -77,10 +85,10 @@ body {
   }
 }
 
-.tok-comment { color: #6b7a90; font-style: italic; }
+.tok-comment { color: #58677d; font-style: italic; }
 .tok-string { color: #b45309; }
 .tok-keyword { color: #15803d; }
-.tok-delim { color: #0d9488; }
+.tok-delim { color: #0f766e; }
 .tok-filter { color: #1d4ed8; }
 .tok-number { color: #a21caf; }
 .tok-tag { color: #be123c; }

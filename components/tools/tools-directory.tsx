@@ -72,7 +72,7 @@ export function ToolsDirectory({ tools, showCategoryFilter = true }: { tools: Di
             type="button"
             aria-pressed={category === "all"}
             onClick={() => setCategory("all")}
-            className={`rounded-full border px-3.5 py-2 text-sm font-semibold transition ${category === "all" ? "border-accent bg-accent text-white" : "border-line-strong bg-white text-muted hover:border-accent/40 hover:text-fg"}`}
+            className={`inline-flex min-h-10 items-center rounded-full border px-3.5 py-2 text-sm font-semibold transition ${category === "all" ? "border-accent bg-accent text-white" : "border-line-strong bg-white text-muted hover:border-accent/40 hover:text-fg"}`}
           >
             All tools
           </button>
@@ -84,7 +84,7 @@ export function ToolsDirectory({ tools, showCategoryFilter = true }: { tools: Di
                 type="button"
                 aria-pressed={category === item}
                 onClick={() => setCategory(item)}
-                className={`rounded-full border px-3.5 py-2 text-sm font-semibold transition ${category === item ? "border-accent bg-accent text-white" : "border-line-strong bg-white text-muted hover:border-accent/40 hover:text-fg"}`}
+                className={`inline-flex min-h-10 items-center rounded-full border px-3.5 py-2 text-sm font-semibold transition ${category === item ? "border-accent bg-accent text-white" : "border-line-strong bg-white text-muted hover:border-accent/40 hover:text-fg"}`}
               >
                 {item} <span className={category === item ? "text-white/80" : "text-subtle"}>({count})</span>
               </button>

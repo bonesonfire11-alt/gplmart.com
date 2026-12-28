@@ -9,6 +9,15 @@ import { StoreCheckoutForm, type CheckoutLine } from "./store-checkout-form";
 import { useCart } from "@/components/cart/cart-provider";
 import { getStoreItem } from "@/lib/store";
 
+function CheckoutLoading() {
+  return (
+    <div className="w-full max-w-lg rounded-2xl border border-line-strong bg-ink-900/70 p-5 shadow-card sm:p-8">
+      <h1 className="font-display text-3xl font-semibold">Checkout</h1>
+      <p className="mt-2 text-sm text-muted">Loading checkout…</p>
+    </div>
+  );
+}
+
 function CheckoutInner({ open, testMode }: { open: boolean; testMode: boolean }) {
   const { lines, hydrated, clear, add } = useCart();
   const params = useSearchParams();
@@ -43,13 +52,13 @@ function CheckoutInner({ open, testMode }: { open: boolean; testMode: boolean })
   const totalUsdCents = checkoutLines.reduce((s, l) => s + l.priceUsdCents * l.qty, 0);
 
   if (!hydrated || (!paramHandled && params.get("product"))) {
-    return <p className="py-16 text-center text-sm text-muted">Loading checkout…</p>;
+    return <CheckoutLoading />;
   }
 
   if (checkoutLines.length === 0) {
     return (
       <div className="grid place-items-center rounded-2xl border border-dashed border-line-strong px-6 py-16 text-center">
-        <h2 className="font-display text-xl font-semibold">Nothing to check out</h2>
+        <h1 className="font-display text-xl font-semibold">Nothing to check out</h1>
         <p className="mt-2 max-w-sm text-sm text-muted">
           Your cart is empty. Browse the store to add digital products.
         </p>
@@ -63,7 +72,7 @@ function CheckoutInner({ open, testMode }: { open: boolean; testMode: boolean })
   }
 
   return (
-    <div className="w-full max-w-lg rounded-2xl border border-line-strong bg-ink-900/70 p-8 shadow-card">
+    <div className="w-full max-w-lg rounded-2xl border border-line-strong bg-ink-900/70 p-5 shadow-card sm:p-8">
       <h1 className="font-display text-3xl font-semibold">Checkout</h1>
       <p className="mt-2 text-sm text-muted">
         One payment for {checkoutLines.length} item{checkoutLines.length === 1 ? "" : "s"} - no account needed.
@@ -91,33 +100,38 @@ function CheckoutInner({ open, testMode }: { open: boolean; testMode: boolean })
           <ShieldCheck aria-hidden className="size-4 text-mint" /> Secure checkout
         </p>
         <p className="mt-1 text-xs text-muted">
-          Digital products unlock instantly after payment; software licenses are delivered to your
-          WhatsApp/email. Questions? Message us before paying.
+          Digital products unlock instantly after payment, and account credentials are emailed. Questions?{" "}
+          <Link href="/contact" className="font-medium text-accent hover:underline">
+            Contact us
+          </Link>{" "}
+          before paying.
         </p>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Payment methods">
-        {[
-          { label: "UPI", icon: Smartphone },
-          { label: "Cards", icon: CreditCard },
-          { label: "Net banking", icon: Wallet },
-          { label: "Wallets", icon: Wallet },
-        ].map(({ label, icon: Icon }) => (
-          <span
-            key={label}
-            className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-ink-800 px-2.5 py-1 text-[0.68rem] font-semibold text-muted"
-          >
-            <Icon aria-hidden className="size-3.5 text-mint" />
-            {label}
-          </span>
-        ))}
-      </div>
+      {open && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Payment methods">
+          {[
+            { label: "UPI", icon: Smartphone },
+            { label: "Cards", icon: CreditCard },
+            { label: "Net banking", icon: Wallet },
+            { label: "Wallets", icon: Wallet },
+          ].map(({ label, icon: Icon }) => (
+            <span
+              key={label}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-ink-800 px-2.5 py-1 text-[0.68rem] font-semibold text-muted"
+            >
+              <Icon aria-hidden className="size-3.5 text-mint" />
+              {label}
+            </span>
+          ))}
+        </div>
+      )}
 
       <ul className="mt-4 space-y-1.5 text-xs text-subtle">
         {[
           "Payment handled by Razorpay - card details never touch this site",
           "Prices are confirmed server-side before the payment window opens",
-          "Instant delivery for digital products, WhatsApp delivery for licenses",
+          "Instant delivery for digital products, with credentials sent by email",
         ].map((t) => (
           <li key={t} className="flex items-center gap-2">
             <Check aria-hidden className="size-3.5 text-mint" />
@@ -131,7 +145,7 @@ function CheckoutInner({ open, testMode }: { open: boolean; testMode: boolean })
 
 export function CheckoutClient({ open, testMode }: { open: boolean; testMode: boolean }) {
   return (
-    <Suspense fallback={<p className="py-16 text-center text-sm text-muted">Loading checkout…</p>}>
+    <Suspense fallback={<CheckoutLoading />}>
       <CheckoutInner open={open} testMode={testMode} />
     </Suspense>
   );

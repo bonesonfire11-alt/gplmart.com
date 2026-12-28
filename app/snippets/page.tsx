@@ -55,7 +55,7 @@ export default async function SnippetsPage({
               <h2 className="font-display text-2xl font-semibold">Snippet packs</h2>
               <p className="mt-1 text-sm text-muted">Curated packs by job-to-be-done - each downloads as a zip with install guides.</p>
             </div>
-            <Link href="/packs" className="shrink-0 text-sm text-accent underline">All packs →</Link>
+            <Link href="/packs" className="inline-flex min-h-10 shrink-0 items-center text-sm text-accent underline">All packs →</Link>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {packs.map((p) => (

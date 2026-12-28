@@ -26,6 +26,7 @@ export function ThemeChecker() {
       <form onSubmit={check} className="mt-4 flex flex-col gap-3 sm:flex-row">
         <input
           required
+          aria-label="Shopify theme name or theme-store link"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           className={fieldCls}

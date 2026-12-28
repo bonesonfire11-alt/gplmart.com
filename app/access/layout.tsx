@@ -15,8 +15,8 @@ export default async function AccessLayout({ children }: { children: ReactNode }
       <div className="w-full max-w-md rounded-2xl border border-line-strong bg-ink-900/70 p-8 text-center shadow-card">
         <h1 className="font-display text-2xl font-semibold">Your downloads</h1>
         <p className="mt-2 text-sm text-muted">
-          This area is for customers. Sign in to your account, or enter the password you
-          received on WhatsApp after your payment.
+          This area is for customers. Sign in to your account, or enter the shared access
+          password provided after purchase.
         </p>
         <PasswordForm />
         <p className="mt-4 text-xs text-subtle">

@@ -41,6 +41,7 @@ export function NewsletterBox() {
           <input
             type="email"
             required
+            aria-label="Email address for the weekly newsletter"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"

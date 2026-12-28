@@ -1,8 +1,8 @@
 import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 
 export const metadata = infoMetadata(
-  "Refund policy - 30-day money-back guarantee",
-  "GPLMart refund policy: 30-day money-back guarantee on digital products and software licenses, how to request a refund on WhatsApp or email, and what is and is not refundable.",
+  "Refund policy - 30-day unused-purchase guarantee",
+  "GPLMart refund policy: 30-day money-back guarantee on eligible undownloaded digital products, how to request a refund, and what is not refundable.",
   "/refund-policy",
 );
 
@@ -11,22 +11,20 @@ export default function RefundPolicyPage() {
     <InfoPage title="Refund policy" description="How refunds work for GPLMart digital products.">
       <h2>1. The 30-day money-back guarantee</h2>
       <p>
-        Every purchase is covered by a 30-day money-back guarantee. If what you bought does not work for
-        you, message us on WhatsApp or email within 30 days of purchase and we will refund the payment.
+        Eligible unused digital-product purchases are covered by a 30-day money-back guarantee. If you bought the
+        wrong item or changed your mind before downloading the files, message us within 30 days of purchase and we will refund the payment.
       </p>
       <p>
-        The guarantee exists because digital resources can only be evaluated after download. We would rather
-        refund an unhappy customer than hold money for something that did not help.
+        The guarantee covers accidental or unused purchases while keeping instant digital delivery sustainable.
+        Once files have been downloaded, they cannot be returned.
       </p>
 
       <h2>2. What is refundable</h2>
       <ul>
         <li>Digital products (skill packs, ebooks, spreadsheets, template kits, the Liquid bundle) - in full, within 30 days of purchase, if you have not downloaded the files</li>
-        <li>Software licenses - refundable within 24 hours of purchase, before the license key is delivered</li>
       </ul>
       <p>
-        Software keys that have already been delivered cannot be refunded - once a key is issued it cannot be
-        returned to the supplier. Digital downloads that have already been downloaded are also not refundable.
+        Digital downloads that have already been downloaded are not refundable.
       </p>
       <p>
         Refunds are returned to the original payment method (card, UPI, wallet or net-banking) through our
@@ -46,7 +44,7 @@ export default function RefundPolicyPage() {
       <h2>4. How to request a refund</h2>
       <ul>
         <li>Message us on WhatsApp or email with your order ID and the email used at checkout</li>
-        <li>Briefly describe what did not work - this is for our records, not a gate</li>
+        <li>Briefly describe the reason for the request - this is for our records, not a gate</li>
         <li>We respond within 2 business days and process approved refunds immediately</li>
       </ul>
       <p>
@@ -58,7 +56,6 @@ export default function RefundPolicyPage() {
       <ul>
         <li>Product download access for the refunded item ends when the refund is processed</li>
         <li>Other purchases on your account are not affected</li>
-        <li>Software keys that were already delivered remain valid</li>
       </ul>
 
       <h2>6. Chargebacks</h2>
@@ -70,7 +67,7 @@ export default function RefundPolicyPage() {
 
       <h2>7. Currency of refunds</h2>
       <p>
-        Refunds are issued in US dollars to the original payment method. Your bank may apply its own conversion rate if your account currency differs.
+        Refunds are issued to the original payment method in the currency used for the original charge. Your bank or card provider may apply its own conversion rate or fees if your account currency differs.
       </p>
 
       <h2>8. Contact</h2>

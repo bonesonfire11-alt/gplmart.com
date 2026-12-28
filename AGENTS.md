@@ -17,7 +17,7 @@ An **independent technology publication** for US/international readers (think PC
 
 ## Design system
 
-- Light theme, accent indigo `#4f46e5` / accent-strong `#4338ca`, secondary cyan `#0891b2`. Premium editorial look.
+- Light theme, accent blue `#1a73e8` / accent-strong `#1765cc`, success mint `#188038`. Premium editorial look.
 - Shared primitives: `Container`, `PageHeader` (with `crumbs`), `Badge`, `ButtonLink` from `@/components/ui/*`.
 - Cards: `rounded-2xl border border-line bg-ink-900/60`, `hover:border-accent/50`.
 - Base font-size 16.5px on html — keep compact.
@@ -37,6 +37,8 @@ An **independent technology publication** for US/international readers (think PC
 ## Verify before deploy
 
 `npm run typecheck && npm run lint && npm run build`, then `vercel deploy --prod --yes`. Check `/`, `/blog`, `/reviews`, `/compare`, `/best`, `/topics` and one article page return 200.
+
+For responsive/accessibility regression checks, run a production server on port 3100 (`npm start -- -p 3100`) and then `npm run audit:site`. The report is written to `%TEMP%\gplmart-site-quality-audit.json` with screenshots in `%TEMP%\gplmart-site-audit-shots`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -86,7 +86,7 @@ export function StoreCheckoutForm({ lines, totalUsdCents }: { lines: CheckoutLin
         name: "GPLMart",
         description: summary.slice(0, 200),
         prefill: { name: form.name, email: form.email, contact: form.phone },
-        theme: { color: "#16a34a" },
+        theme: { color: "#1a73e8" },
         handler: async (r: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           await fetch("/api/checkout/verify", {
             method: "POST",
@@ -124,7 +124,7 @@ export function StoreCheckoutForm({ lines, totalUsdCents }: { lines: CheckoutLin
           <span className="font-medium">Total</span>
           <span className="font-display text-lg font-semibold text-accent">{formatUSD(totalUsdCents)}</span>
         </div>
-        <p className="mt-2 text-xs text-subtle">Delivery: software keys via WhatsApp/email · digital products unlock instantly</p>
+        <p className="mt-2 text-xs text-subtle">Delivery: digital products unlock instantly after payment; account credentials are emailed.</p>
       </div>
 
       <div className="grid gap-3.5 sm:grid-cols-2">
@@ -133,7 +133,7 @@ export function StoreCheckoutForm({ lines, totalUsdCents }: { lines: CheckoutLin
           <input required className={fieldCls} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} maxLength={80} autoComplete="name" placeholder="Your name" />
         </label>
         <label className="block">
-          <span className="mb-1 block text-xs font-medium text-muted">Phone / WhatsApp</span>
+          <span className="mb-1 block text-xs font-medium text-muted">Phone</span>
           <input required type="tel" className={fieldCls} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} maxLength={20} autoComplete="tel" placeholder="98765 43210" />
         </label>
       </div>
@@ -143,10 +143,10 @@ export function StoreCheckoutForm({ lines, totalUsdCents }: { lines: CheckoutLin
       </label>
 
       <Button size="lg" className="mt-1 w-full" type="submit" disabled={busy}>
-        <ShoppingCart aria-hidden className="size-4" /> {busy ? "Opening secure checkout…" : `Pay ${formatUSD(totalUsdCents)} securely`}
+        <ShoppingCart aria-hidden className="size-4" /> {busy ? "Opening secure checkout…" : "Continue to secure payment"}
       </Button>
       <p className="text-center text-[0.7rem] text-subtle">
-        UPI · cards · netbanking · wallets — powered by Razorpay
+        UPI · cards · netbanking · wallets — powered by Razorpay. Prices are shown in USD; Razorpay displays the fixed INR equivalent before you confirm.
       </p>
       {error && (
         <p role="alert" className="rounded-lg border border-rose-400/30 bg-rose-400/10 p-3 text-sm text-rose-700">

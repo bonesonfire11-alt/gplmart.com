@@ -2,7 +2,7 @@ import { InfoPage, infoMetadata } from "@/components/ui/info-page";
 
 export const metadata = infoMetadata(
   "Terms of Service - GPLMart Store",
-  "The terms of service governing purchases on GPLMart: software licenses, digital products, the Shopify Liquid bundle, payments, refunds, acceptable use and liability.",
+  "The terms of service governing purchases on GPLMart: digital products, the Shopify Liquid bundle, payments, refunds, acceptable use and liability.",
   "/terms",
 );
 
@@ -12,7 +12,7 @@ export default function TermsPage() {
       <h2>1. Agreement to these terms</h2>
       <p>
         These Terms of Service govern your use of gplmart.com and the purchase and use of products sold on
-        GPLMart - software licenses, digital downloads and the Shopify Liquid bundle. By accessing the site or
+        GPLMart - original digital downloads and the Shopify Liquid bundle. By accessing the site or
         completing a purchase you agree to these terms. If you do not agree, do not use the site or purchase.
       </p>
       <p>
@@ -27,7 +27,6 @@ export default function TermsPage() {
         subscriptions and nothing renews automatically. The catalogue includes:
       </p>
       <ul>
-        <li>Software licenses and subscriptions at reseller prices (video, design, VPN, AI, PDF and cloud tools)</li>
         <li>The Shopify Liquid bundle - the complete snippet &amp; section library as one zip</li>
         <li>Original digital products - AI skill packs, ebooks, spreadsheets, swipe files and template kits</li>
       </ul>
@@ -38,7 +37,7 @@ export default function TermsPage() {
       <h2>3. Pricing and payment</h2>
       <ul>
         <li>
-          Prices are displayed in US dollars (USD). The price shown on the checkout page is the amount charged.
+          Prices are displayed in US dollars (USD). When Razorpay is the enabled payment gateway, the checkout total is converted to Indian rupees (INR) at GPLMart&apos;s fixed checkout conversion rate; the payment window shows the final amount and currency before you confirm.
         </li>
         <li>
           Payment is collected once through our payment processor (Razorpay and/or Stripe, depending on your
@@ -61,7 +60,6 @@ export default function TermsPage() {
       </p>
       <ul>
         <li>Digital products unlock instantly after payment; an account is created automatically and downloads live in your members area.</li>
-        <li>Software licenses are delivered to your WhatsApp number and email, usually within minutes of payment confirmation.</li>
         <li>Downloaded files remain yours to use under the licence in section 6.</li>
       </ul>
       <p>
@@ -104,7 +102,7 @@ export default function TermsPage() {
 
       <h2>8. Refunds</h2>
       <p>
-        Purchases are covered by a 30-day money-back guarantee. The full conditions - eligibility, how to
+        Eligible purchases are covered by a 30-day money-back guarantee. The full conditions - eligibility, how to
         request, and processing times - are on the <a href="/refund-policy">refund policy</a> page, which forms
         part of these terms.
       </p>

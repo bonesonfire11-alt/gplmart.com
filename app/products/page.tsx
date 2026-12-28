@@ -38,26 +38,26 @@ function ProductCard({ p }: { p: ProductItem }) {
   const price = p.priceUsdCents ? formatUSD(p.priceUsdCents) : null;
   return (
     <div className="group flex flex-col rounded-2xl border border-line bg-ink-900/60 transition hover:border-accent/50">
-      <Link href={`/products/${p.slug}`} className="block">
+      <Link href={`/products/${p.slug}`} aria-label={p.title} className="flex flex-1 flex-col">
         <div className="relative aspect-[8/5] overflow-hidden rounded-t-2xl border-b border-line bg-ink-950">
           <Image
             src={p.image ?? `/img/products/${p.slug}.svg`}
-            alt={p.title}
+            alt=""
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition duration-300 group-hover:scale-[1.03]"
           />
         </div>
-      </Link>
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2">
-          <Badge>{kindLabel[p.category] ?? p.category}</Badge>
-          <span className="font-mono text-xs text-subtle">v{p.version}</span>
-        </div>
-        <Link href={`/products/${p.slug}`}>
+        <div className="flex flex-1 flex-col p-5 pb-0">
+          <div className="flex items-center justify-between gap-2">
+            <Badge>{kindLabel[p.category] ?? p.category}</Badge>
+            <span className="font-mono text-xs text-subtle">v{p.version}</span>
+          </div>
           <h3 className="mt-3 font-display text-base font-semibold group-hover:text-accent">{p.title}</h3>
-        </Link>
-        <p className="mt-1.5 line-clamp-2 flex-1 text-sm text-muted">{p.short ?? p.description}</p>
+          <p className="mt-1.5 line-clamp-2 flex-1 text-sm text-muted">{p.short ?? p.description}</p>
+        </div>
+      </Link>
+      <div className="px-5 pb-5">
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3">
           <span className="font-display text-lg font-semibold">{price ?? "—"}</span>
           {p.priceUsdCents ? (
@@ -154,7 +154,7 @@ export default function ProductsPage() {
                       Instructions for AI agents (Claude Code, Devin, etc.) - download, unzip, upload the skill folder. Each pack includes a <code className="rounded bg-ink-800 px-1.5 py-0.5 text-xs">USAGE.md</code> guide.
                     </p>
                   </div>
-                  <Link href="/skills" className="shrink-0 text-sm text-accent underline">View all categorized →</Link>
+                  <Link href="/skills" className="inline-flex min-h-10 shrink-0 items-center text-sm text-accent underline">View all categorized →</Link>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {skills.slice(0, 6).map((p) => <ProductCard key={p.slug} p={p} />)}

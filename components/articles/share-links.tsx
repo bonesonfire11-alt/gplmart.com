@@ -45,7 +45,7 @@ export function ShareLinks({ slug, title }: { slug: string; title: string }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className="flex size-8 items-center justify-center rounded-full text-subtle transition hover:bg-ink-800 hover:text-accent"
+          className="flex size-10 items-center justify-center rounded-full text-subtle transition hover:bg-ink-800 hover:text-accent"
         >
           <Icon className="size-3.5" />
         </a>
@@ -53,7 +53,7 @@ export function ShareLinks({ slug, title }: { slug: string; title: string }) {
       <a
         href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`}
         aria-label="Share by email"
-        className="flex size-8 items-center justify-center rounded-full text-subtle transition hover:bg-ink-800 hover:text-accent"
+        className="flex size-10 items-center justify-center rounded-full text-subtle transition hover:bg-ink-800 hover:text-accent"
       >
         <Mail aria-hidden className="size-4" />
       </a>

@@ -331,13 +331,13 @@ export function CalculatorEngine({
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Inputs</p>
                 <h2 className="mt-1 font-display text-2xl font-bold tracking-tight">Enter your numbers</h2>
-                <p className="mt-1 text-sm text-muted">Results update automatically as you type. Nothing is sent to a server.</p>
+                <p className="mt-1 text-sm text-muted">Results update automatically as you type.</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={loadExample} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-accent/20 bg-accent/5 px-3 text-sm font-semibold text-accent transition hover:border-accent/40 hover:bg-accent/10">
+                <button type="button" onClick={loadExample} className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-accent/20 bg-accent/5 px-3 text-sm font-semibold text-accent transition hover:border-accent/40 hover:bg-accent/10">
                   <Sparkles aria-hidden className="size-4" /> Example
                 </button>
-                <button type="button" onClick={reset} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-strong px-3 text-sm font-semibold text-muted transition hover:bg-ink-800 hover:text-fg">
+                <button type="button" onClick={reset} className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-line-strong px-3 text-sm font-semibold text-muted transition hover:bg-ink-800 hover:text-fg">
                   <RotateCcw aria-hidden className="size-4" /> Reset
                 </button>
               </div>
@@ -375,7 +375,7 @@ export function CalculatorEngine({
                     <button
                       type="button"
                       onClick={exportCsv}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-3 text-sm font-semibold text-muted transition hover:bg-ink-800 hover:text-fg"
+                      className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-3 text-sm font-semibold text-muted transition hover:bg-ink-800 hover:text-fg"
                     >
                       <Download aria-hidden className="size-4" /> CSV
                     </button>
@@ -384,7 +384,7 @@ export function CalculatorEngine({
                     type="button"
                     onClick={copyResults}
                     disabled={hasErrors || result.results.length === 0}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-accent px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {copied ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />}
                     {copied ? "Copied" : "Copy"}

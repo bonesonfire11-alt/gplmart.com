@@ -176,7 +176,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
         eyebrow={`Free ${categoryInfo.shortName.toLowerCase()} calculator`}
       />
 
-      <Container className="py-10 sm:py-12">
+      <Container className="py-6 sm:py-12">
         <Runtime definition={{ id: tool.id, title: tool.title, inputs: tool.inputs, exampleValues: tool.exampleValues }} />
         <AdSlot position="calculator-after-tool" className="mt-8" />
 
@@ -257,7 +257,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
                 <div key={`faq-column-${columnIndex}`} className="space-y-3">
                   {column.map((item) => (
                     <details key={item.question} className="group rounded-xl border border-line bg-white px-5 py-4 shadow-sm open:bg-ink-800/40">
-                      <summary className="cursor-pointer list-none font-semibold text-fg marker:hidden">
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center font-semibold text-fg marker:hidden">
                         <span className="inline-flex w-full items-center justify-between gap-4">
                           {item.question}
                           <span aria-hidden className="text-xl leading-none text-accent transition group-open:rotate-45">+</span>
@@ -279,7 +279,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
                   Related calculators
                 </h2>
               </div>
-              <Link href="/tools/calculators" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition hover:text-accent-strong">
+              <Link href="/tools/calculators" className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-accent transition hover:text-accent-strong">
                 All calculators <ArrowRight aria-hidden className="size-4" />
               </Link>
             </div>
@@ -341,7 +341,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
                   <ul className="mt-2 space-y-2">
                     {tool.references.map((reference) => (
                       <li key={reference.href}>
-                        <a href={reference.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline">
+                        <a href={reference.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-1.5 -my-1.5 font-medium text-accent underline-offset-4 hover:underline">
                           {reference.label} <ExternalLink aria-hidden className="size-3.5" />
                         </a>
                       </li>

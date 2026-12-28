@@ -57,6 +57,7 @@ export function LeadForm() {
           <input
             required
             type="email"
+            aria-label="Email address for new prompt notifications"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className={fieldCls}

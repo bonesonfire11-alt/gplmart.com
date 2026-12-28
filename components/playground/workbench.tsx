@@ -68,7 +68,7 @@ function Field({ def, value, onChange }: { def: ControlDef; value: string | bool
             type="color"
             value={/^#[0-9a-f]{6}$/i.test(String(value)) ? String(value) : "#000000"}
             onChange={(e) => onChange(e.target.value)}
-            className="h-9 w-12 cursor-pointer rounded-md border border-line-strong bg-transparent"
+            className="h-10 w-12 cursor-pointer rounded-md border border-line-strong bg-transparent"
           />
           <span className="font-mono text-xs text-subtle">{String(value)}</span>
         </div>
@@ -199,7 +199,7 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
 
   const chipCls = (on: boolean) =>
     cn(
-      "rounded-full border px-4 py-2 text-sm font-medium transition",
+      "inline-flex min-h-10 items-center rounded-full border px-4 py-2 text-sm font-medium transition",
       on ? "border-accent bg-accent text-ink-950" : "border-line-strong text-muted hover:border-accent/50 hover:text-fg",
     );
 
@@ -313,7 +313,7 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
               aria-pressed={device === d}
               title={label}
               className={cn(
-                "inline-flex size-8 items-center justify-center rounded-lg transition",
+                "inline-flex size-10 items-center justify-center rounded-lg transition",
                 device === d ? "bg-ink-800 text-accent" : "text-muted hover:text-fg",
               )}
             >
@@ -326,7 +326,7 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
             type="checkbox"
             checked={darkCanvas}
             onChange={(e) => setDarkCanvas(e.target.checked)}
-            className="size-3.5 accent-[#16a34a]"
+            className="size-4 accent-[#16a34a]"
           />
           Dark theme canvas
         </label>
@@ -438,7 +438,7 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
                 type="button"
                 onClick={back}
                 aria-label="Close detail view"
-                className="grid size-9 place-items-center rounded-lg border border-line-strong text-muted transition hover:border-accent/50 hover:text-fg"
+                className="grid size-10 place-items-center rounded-lg border border-line-strong text-muted transition hover:border-accent/50 hover:text-fg"
               >
                 <X aria-hidden className="size-4.5" />
               </button>
@@ -457,7 +457,7 @@ export function Workbench({ initialId, basePath = "/playground", freeTier = true
               type="button"
               aria-pressed={view === v}
               onClick={() => setView(v)}
-              className={cn("rounded-lg py-2 text-sm font-medium capitalize transition", view === v ? "bg-ink-800 text-fg" : "text-muted")}
+              className={cn("min-h-10 rounded-lg py-2 text-sm font-medium capitalize transition", view === v ? "bg-ink-800 text-fg" : "text-muted")}
             >
               {v}
             </button>

@@ -61,6 +61,7 @@ export function LiquidChecker({ member }: { member: boolean }) {
             <textarea
               value={code}
               onChange={(e) => setCode(e.target.value)}
+              aria-label="Liquid code to check"
               spellCheck={false}
               placeholder="{% if product.available %} ... {% endif %}"
               className="h-64 w-full resize-y rounded-xl border border-line-strong bg-ink-950 p-4 font-mono text-sm text-fg outline-none placeholder:text-subtle focus:border-accent"
@@ -76,7 +77,7 @@ export function LiquidChecker({ member }: { member: boolean }) {
               </button>
               <button
                 onClick={() => setCode(SAMPLE)}
-                className="text-sm font-medium text-accent hover:underline"
+                className="inline-flex min-h-10 items-center text-sm font-medium text-accent hover:underline"
               >
                 Load sample
               </button>

@@ -7,9 +7,9 @@ import { footerLinks, mainNav } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="mt-16 bg-[#202124] text-[#bdc1c6]">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.5fr_repeat(5,1fr)]">
-        <div>
-          <Link href="/" className="flex items-center" aria-label="GPLMart home">
+      <Container className="grid gap-10 py-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(5,1fr)]">
+        <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
+          <Link href="/" className="inline-flex py-2" aria-label="GPLMart home">
             <LogoLight />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#9aa0a6]">
@@ -17,7 +17,7 @@ export function Footer() {
             alternatives and practical guides - what to pay for, what to get free. No sponsored
             scores, no thin content.
           </p>
-          <div className="mt-6 text-xs text-[#80868b]">
+          <div className="mt-6 text-xs text-[#9aa0a6]">
             <p className="flex items-center gap-1.5 font-semibold text-[#bdc1c6]">
               <MapPin aria-hidden className="size-3.5 text-[#8ab4f8]" /> United States
             </p>
@@ -31,7 +31,7 @@ export function Footer() {
             <ul className="mt-5 space-y-2.5">
               {links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-[#9aa0a6] transition hover:text-[#e8eaed]">
+                  <Link href={l.href} className="-mx-1 inline-flex min-h-10 items-center px-1 py-2 -my-2 text-sm text-[#9aa0a6] transition hover:text-[#e8eaed]">
                     {l.label}
                   </Link>
                 </li>
@@ -42,11 +42,11 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-3 py-6 text-xs text-[#80868b] sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-3 py-6 text-xs text-[#9aa0a6] sm:flex-row sm:items-center sm:justify-between">
           <p suppressHydrationWarning>&copy; {new Date().getFullYear()} GPLMart. All rights reserved.</p>
           <nav aria-label="Bottom" className="flex flex-wrap gap-x-5 gap-y-1">
             {mainNav.slice(0, 5).map((l) => (
-              <Link key={l.href} href={l.href} className="font-semibold uppercase tracking-wider transition hover:text-[#e8eaed]">
+              <Link key={l.href} href={l.href} className="-mx-1 inline-flex min-h-10 items-center px-1 py-2 -my-2 font-semibold uppercase tracking-wider transition hover:text-[#e8eaed]">
                 {l.label}
               </Link>
             ))}

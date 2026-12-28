@@ -17,7 +17,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:tools:browser": "node scripts/verify-tools-browser.mjs"
+    "test:tools:browser": "node scripts/verify-tools-browser.mjs",
+    "audit:site": "node scripts/audit-site-quality.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

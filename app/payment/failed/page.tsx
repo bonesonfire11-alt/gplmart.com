@@ -18,6 +18,9 @@ export default function PaymentFailedPage() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/checkout">Retry payment</ButtonLink>
+          <ButtonLink href="/contact" variant="secondary">
+            Contact support
+          </ButtonLink>
           <ButtonLink href="/" variant="secondary">
             Back to home
           </ButtonLink>

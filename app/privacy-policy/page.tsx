@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
       <h2>3. How we use data</h2>
       <ul>
         <li>To create and verify your payment and deliver your purchases</li>
-        <li>To send your access details on WhatsApp and by email</li>
+        <li>To send transactional access details and purchase confirmations by email</li>
         <li>To run your account area - authentication, download delivery and abuse prevention</li>
         <li>To answer support requests</li>
         <li>To display pricing in your local currency</li>
@@ -69,7 +69,8 @@ export default function PrivacyPolicyPage() {
         <li><strong>Payment processor</strong> (Razorpay and/or Stripe) - processes your payment under their own privacy policies.</li>
         <li><strong>Supabase</strong> - database and authentication for accounts, orders and access records.</li>
         <li><strong>Hosting provider</strong> (Vercel) - serves the site and keeps standard logs.</li>
-        <li><strong>WhatsApp / email</strong> - delivery of access details and support conversations.</li>
+        <li><strong>Email provider</strong> - transactional access details and support conversations.</li>
+        <li><strong>WhatsApp</strong> - optional support conversations when you choose to contact us there.</li>
       </ul>
       <p>Each provider handles data under its own policies; we share only what is needed for them to operate.</p>
 
