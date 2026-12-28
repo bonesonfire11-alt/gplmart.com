@@ -34,6 +34,12 @@ An **independent technology publication** for US/international readers (think PC
 
 - `/snippets`, `/playground`, `/packs`, `/ebooks`, `/prompts`, `/skills` remain live (SEO + product value) but are NOT in the main nav. Nav = Articles, Reviews, Compare, Best Of, Topics, Products.
 
+## AdSense verification and ads
+
+- `NEXT_PUBLIC_ADSENSE_CLIENT` emits the `google-adsense-account` meta tag and activates the loader. The loader is server-rendered into the initial head on eligible public routes, while auth, account, access, checkout, payment, and admin routes remain excluded through `shouldLoadAdSense()`.
+- `ADSENSE_PUBLISHER_ID` controls `/ads.txt`.
+- These are ownership-verification/loading primitives, not approval to show ad units. Tool ad units still require `NEXT_PUBLIC_TOOLS_ADS_ENABLED=true`, a real slot ID, owner approval, and explicit consent.
+
 ## Verify before deploy
 
 `npm run typecheck && npm run lint && npm run build`, then `vercel deploy --prod --yes`. Check `/`, `/blog`, `/reviews`, `/compare`, `/best`, `/topics` and one article page return 200.
