@@ -8,8 +8,8 @@ export function FaqList({ items }: { items: readonly FAQ[] }) {
   return (
     <div className="divide-y divide-line rounded-2xl border border-line bg-ink-900/60">
       {items.map((item) => (
-        <details key={item.question} className="group px-5 py-4 open:bg-ink-800/50">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+        <details key={item.question} className="group px-5 py-3 open:bg-ink-800/50">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
             {item.question}
             <ChevronDown
               aria-hidden

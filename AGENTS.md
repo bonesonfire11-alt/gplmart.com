@@ -17,7 +17,7 @@ An **independent technology publication** for US/international readers (think PC
 
 ## Design system
 
-- Light theme, accent indigo `#4f46e5` / accent-strong `#4338ca`, secondary cyan `#0891b2`. Premium editorial look.
+- Light theme, accent blue `#1a73e8` / accent-strong `#1765cc`, success mint `#188038`. Premium editorial look.
 - Shared primitives: `Container`, `PageHeader` (with `crumbs`), `Badge`, `ButtonLink` from `@/components/ui/*`.
 - Cards: `rounded-2xl border border-line bg-ink-900/60`, `hover:border-accent/50`.
 - Base font-size 16.5px on html — keep compact.
@@ -34,9 +34,17 @@ An **independent technology publication** for US/international readers (think PC
 
 - `/snippets`, `/playground`, `/packs`, `/ebooks`, `/prompts`, `/skills` remain live (SEO + product value) but are NOT in the main nav. Nav = Articles, Reviews, Compare, Best Of, Topics, Products.
 
+## AdSense verification and ads
+
+- `NEXT_PUBLIC_ADSENSE_CLIENT` emits the `google-adsense-account` meta tag and activates the loader. The loader is server-rendered into the initial head on eligible public routes, while auth, account, access, checkout, payment, and admin routes remain excluded through `shouldLoadAdSense()`.
+- `ADSENSE_PUBLISHER_ID` controls `/ads.txt`.
+- These are ownership-verification/loading primitives, not approval to show ad units. Tool ad units still require `NEXT_PUBLIC_TOOLS_ADS_ENABLED=true`, a real slot ID, owner approval, and explicit consent.
+
 ## Verify before deploy
 
 `npm run typecheck && npm run lint && npm run build`, then `vercel deploy --prod --yes`. Check `/`, `/blog`, `/reviews`, `/compare`, `/best`, `/topics` and one article page return 200.
+
+For responsive/accessibility regression checks, run a production server on port 3100 (`npm start -- -p 3100`) and then `npm run audit:site`. The report is written to `%TEMP%\gplmart-site-quality-audit.json` with screenshots in `%TEMP%\gplmart-site-audit-shots`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

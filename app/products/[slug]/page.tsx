@@ -141,15 +141,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             className="object-cover"
           />
         </div>
+        <div className="mb-8 flex flex-wrap gap-2">
+          <Badge>{label(p.category)}</Badge>
+          {resellCategories.has(p.category) && <Badge className="border-mint/40 bg-mint/10 text-mint">Resell rights</Badge>}
+          <Badge>v{p.version}</Badge>
+          <Badge className="border-mint/40 bg-mint/10 text-mint">{p.license}</Badge>
+        </div>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="min-w-0">
-            <div className="flex flex-wrap gap-2">
-              <Badge>{label(p.category)}</Badge>
-              {resellCategories.has(p.category) && <Badge className="border-mint/40 bg-mint/10 text-mint">Resell rights</Badge>}
-              <Badge>v{p.version}</Badge>
-              <Badge className="border-mint/40 bg-mint/10 text-mint">{p.license}</Badge>
-            </div>
-            <h2 className="mt-8 font-display text-xl font-semibold">What&apos;s in the zip</h2>
+          <div className="order-2 min-w-0 lg:order-1">
+            <h2 className="font-display text-xl font-semibold">What&apos;s in the zip</h2>
             {p.includes && p.includes.length > 0 && (
               <p className="mt-3 rounded-lg border border-accent/30 bg-accent/[0.06] px-4 py-3 text-sm text-muted">
                 <span className="font-semibold text-fg">Mega bundle:</span> this zip also contains{" "}
@@ -189,7 +189,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               ))}
             </ol>
           </div>
-          <aside className="h-fit rounded-2xl border border-line-strong bg-ink-900 p-6 lg:sticky lg:top-24">
+          <aside className="order-1 h-fit rounded-2xl border border-line-strong bg-ink-900 p-5 sm:p-6 lg:order-2 lg:sticky lg:top-24">
             <div className="flex items-end justify-between gap-3">
               <div>
                 <p className="font-display text-3xl font-semibold">
@@ -215,8 +215,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <li className="flex items-center gap-2"><Download aria-hidden className="size-3.5 text-mint" /> Re-download anytime from your dashboard</li>
             </ul>
             <p className="mt-4 text-xs text-subtle">
-              Also need software licenses?{" "}
-              <Link href="/products" className="text-accent underline">Browse all products</Link> - priced per item.
+              Need more digital tools?{" "}
+              <Link href="/products" className="text-accent underline">Browse all products</Link> - each priced per item.
             </p>
           </aside>
         </div>

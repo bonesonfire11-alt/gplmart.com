@@ -1,6 +1,5 @@
 "use client";
 
-import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { shouldLoadAdSense } from "@/lib/ads";
 
@@ -9,11 +8,10 @@ export function AdSenseLoader({ client }: { client: string }) {
   if (!shouldLoadAdSense(pathname)) return null;
 
   return (
-    <Script
-      id="adsense-loader"
+    <script
+      async
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
       crossOrigin="anonymous"
-      strategy="afterInteractive"
     />
   );
 }

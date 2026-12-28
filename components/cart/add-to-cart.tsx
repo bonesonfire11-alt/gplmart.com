@@ -73,7 +73,7 @@ export function AddToCartButton({
             <button
               aria-label="Dismiss"
               onClick={close}
-              className="rounded-md p-1 text-subtle transition hover:bg-ink-800 hover:text-fg"
+              className="grid size-10 shrink-0 place-items-center rounded-md text-subtle transition hover:bg-ink-800 hover:text-fg"
             >
               <X aria-hidden className="size-4" />
             </button>
@@ -81,13 +81,13 @@ export function AddToCartButton({
           <div className="mt-3 grid grid-cols-2 gap-2">
             <button
               onClick={close}
-              className="inline-flex h-9 items-center justify-center rounded-lg border border-line-strong text-sm font-medium text-muted transition hover:border-accent/50 hover:text-fg"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-line-strong text-sm font-medium text-muted transition hover:border-accent/50 hover:text-fg"
             >
               Continue shopping
             </button>
             <button
               onClick={() => router.push("/checkout")}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-accent text-sm font-semibold text-white transition hover:bg-accent-strong"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-accent text-sm font-semibold text-white transition hover:bg-accent-strong"
             >
               Checkout <ArrowRight aria-hidden className="size-3.5" />
             </button>

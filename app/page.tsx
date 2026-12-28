@@ -65,16 +65,16 @@ export default function HomePage() {
       <div className="border-b border-line bg-ink-900">
         <Container className="py-3">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line/60 pb-2.5">
-            <p className="font-display text-base font-bold tracking-tight text-fg">
+            <h1 className="font-display text-base font-bold tracking-tight text-fg">
               The software buyer&apos;s publication — <span className="text-accent">what to pay for, what to get free.</span>
-            </p>
+            </h1>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-subtle">
               {new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })} · International edition
             </p>
           </div>
           <nav className="mt-2.5 hidden flex-wrap items-center gap-x-4 gap-y-1.5 md:flex" aria-label="Coverage areas">
             {topics.slice(0, 8).map((t) => (
-              <Link key={t.slug} href={`/topics/${t.slug}`} className="group inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted transition hover:text-fg">
+              <Link key={t.slug} href={`/topics/${t.slug}`} className="group inline-flex items-center gap-1.5 py-1.5 -my-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted transition hover:text-fg">
                 <span className="size-1.5 rounded-full transition group-hover:scale-125" style={{ backgroundColor: t.color }} />
                 {t.name}
               </Link>
@@ -88,11 +88,11 @@ export default function HomePage() {
         <Container className="py-8 sm:py-10">
           <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
             {/* Featured lead story */}
-            <Link href={`/blog/${featured.slug}`} className="group block">
+            <Link href={`/blog/${featured.slug}`} aria-label={featured.title} className="group block">
               <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-lg border border-line">
                 <ResponsiveArt
                   src={featured.coverImage ?? `/img/articles/${featured.slug}.svg`}
-                  alt={featured.title}
+                  alt=""
                   className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.015]"
                   sizes="(max-width: 1024px) 100vw, 900px"
                   priority
@@ -100,9 +100,9 @@ export default function HomePage() {
               </div>
               <div className="mt-4">
                 <Eyebrow>{articleTypeLabels[featured.type]} &middot; {getTopic(featured.topic)?.name}</Eyebrow>
-                <h1 className="mt-2 font-display text-3xl font-bold leading-[1.15] tracking-tight text-balance transition group-hover:text-accent sm:text-4xl">
+                <h2 className="mt-2 font-display text-3xl font-bold leading-[1.15] tracking-tight text-balance transition group-hover:text-accent sm:text-4xl">
                   {featured.title}
-                </h1>
+                </h2>
                 <p className="mt-3 leading-relaxed text-muted line-clamp-2">{featured.excerpt}</p>
                 <Byline a={featured} className="mt-3" />
               </div>
@@ -325,9 +325,9 @@ export default function HomePage() {
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {products.map((p) => (
-                <Link key={p.slug} href={`/products/${p.slug}`} className="group overflow-hidden rounded-lg border border-line bg-ink-900 transition hover:border-accent/50">
+                <Link key={p.slug} href={`/products/${p.slug}`} aria-label={p.title} className="group overflow-hidden rounded-lg border border-line bg-ink-900 transition hover:border-accent/50">
                   <div className="relative aspect-[1200/630] w-full overflow-hidden border-b border-line">
-                    <Image src={p.image ?? `/img/products/${p.slug}.svg`} alt={p.title} fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
+                    <Image src={p.image ?? `/img/products/${p.slug}.svg`} alt="" fill className="object-cover transition duration-300 group-hover:scale-[1.02]" unoptimized />
                   </div>
                   <div className="p-4">
                     <h3 className="font-display text-sm font-bold leading-snug transition group-hover:text-accent">{p.title}</h3>

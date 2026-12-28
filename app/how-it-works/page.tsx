@@ -6,7 +6,7 @@ import {
   CreditCard,
   Download,
   Eye,
-  KeyRound,
+  FileSpreadsheet,
   MessageCircle,
   Sparkles,
   Store,
@@ -18,7 +18,7 @@ import { freeExampleIds } from "@/lib/playground/examples";
 
 export const metadata = infoMetadata(
   "How it works",
-  "Step-by-step: browse the store, add products to your cart, pay once and get instant downloads or license keys.",
+  "Step-by-step: browse the store, add digital products to your cart, pay once and get instant downloads.",
   "/how-it-works",
 );
 
@@ -31,7 +31,7 @@ const steps = [
   {
     icon: CreditCard,
     title: "Fill your cart & pay once",
-    text: "Add any digital products to your cart, then check out with a single secure payment in INR - UPI, cards, netbanking. No account, no subscription, card details never touch our servers.",
+    text: "Add any digital products to your cart, then check out with a single secure payment. No account is needed before purchase, there is no subscription, and card details never touch our servers.",
   },
   {
     icon: MessageCircle,
@@ -39,9 +39,9 @@ const steps = [
     text: "Digital products unlock the moment payment confirms - an account is created automatically and downloads appear in your downloads area (credentials arrive by email).",
   },
   {
-    icon: KeyRound,
-    title: "License keys on WhatsApp",
-    text: "Your download links are unlocked immediately after payment and emailed to you as a backup. Keep your order reference for support.",
+    icon: Download,
+    title: "Re-download anytime",
+    text: "Your download links unlock immediately after payment and your account credentials are emailed as a backup. Keep your order reference for support.",
   },
 ];
 
@@ -59,10 +59,10 @@ const inside = [
     text: "17 installable AI-agent skill packs for ecommerce workflows, plus in-depth PDF ebooks with resell rights - instant downloads from your dashboard.",
   },
   {
-    icon: KeyRound,
-    tag: "Licenses",
-    title: "Software licenses",
-    text: "Filmora, Canva, Office, Windows, VPNs and AI tools at reseller prices - pay per product, keys delivered to WhatsApp and email right after payment.",
+    icon: FileSpreadsheet,
+    tag: "Templates",
+    title: "Spreadsheets & template kits",
+    text: "Profit calculators, pricing workbooks, swipe files and operating templates for ecommerce teams - practical files you can download, copy and adapt.",
   },
   {
     icon: Sparkles,
@@ -159,10 +159,10 @@ export default function HowItWorksPage() {
         </li>
         <li>
           <strong>Instant access after payment</strong> - digital downloads unlock automatically and an account
-          is created for you; software keys arrive on WhatsApp and email.
+          is created for you and credentials arrive by email.
         </li>
         <li>
-          <strong>Not a subscription</strong> - every product is a one-time purchase in INR. No renewal, no monthly charge.
+          <strong>Not a subscription</strong> - every product is a one-time purchase. No renewal, no monthly charge.
         </li>
       </ul>
 

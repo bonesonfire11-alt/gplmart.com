@@ -31,7 +31,7 @@ function Announcement({ v }: P) {
           type="button"
           aria-label="Dismiss announcement"
           onClick={() => setHidden(true)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-xl leading-none"
+          className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-xl leading-none"
         >
           &times;
         </button>
@@ -1184,7 +1184,7 @@ function GiftWrap({ v }: P) {
       {checked && (
         <div className="mt-2.5">
           <label className="mb-1 block text-xs font-semibold" htmlFor="gw-msg">Your message (optional)</label>
-          <textarea id="gw-msg" rows={2} maxLength={200} placeholder="Happy birthday! Love, Priya" className="w-full resize-vertical rounded-lg border border-slate-300 bg-transparent p-2.5 text-sm" />
+          <textarea id="gw-msg" rows={2} maxLength={200} placeholder="Happy birthday! Love, Priya" aria-label="Gift message" className="w-full resize-vertical rounded-lg border border-slate-300 bg-transparent p-2.5 text-sm" />
         </div>
       )}
       <p className="m-0 mt-3 text-[0.65rem] text-neutral-400">Travels as line-item properties - visible on the packing slip.</p>
@@ -1292,6 +1292,7 @@ function CodChecker({ v }: P) {
           value={pin}
           onChange={(e) => setPin(e.target.value)}
           placeholder="Enter pincode"
+          aria-label="Enter delivery pincode"
           className="flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none"
         />
         <button
@@ -1865,7 +1866,7 @@ function CartNotes({ v }: P) {
   return (
     <div className="p-4">
       <label className="mb-1.5 block text-[0.72rem] font-semibold">{str(v, "label") || "Order instructions"}</label>
-      <textarea rows={3} placeholder={str(v, "placeholder")} className="w-full resize-y rounded-lg border border-neutral-300 p-2.5 text-[0.75rem] outline-none" />
+      <textarea rows={3} placeholder={str(v, "placeholder")} aria-label={str(v, "placeholder") || "Order instructions"} className="w-full resize-y rounded-lg border border-neutral-300 p-2.5 text-[0.75rem] outline-none" />
       <p className="m-0 mt-1 text-[0.6rem] text-neutral-400">Saves to order.note automatically</p>
     </div>
   );
@@ -1919,7 +1920,7 @@ function PersonalizationField({ v }: P) {
       <label className="mb-1.5 block text-[0.72rem] font-semibold">
         {str(v, "label") || "Personalization"}{on(v, "required") && <span className="text-red-500">*</span>}
       </label>
-      <input type="text" maxLength={Number(str(v, "max")) || 30} placeholder="Type here" className="w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm outline-none" />
+      <input type="text" maxLength={Number(str(v, "max")) || 30} placeholder="Type here" aria-label="Personalization text" className="w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm outline-none" />
       <p className="m-0 mt-1 text-[0.6rem] text-neutral-400">Max {str(v, "max") || 30} characters - saves to order properties</p>
     </div>
   );
@@ -2081,7 +2082,7 @@ function PriceDropAlert({ v }: P) {
         <div className="absolute bottom-full left-4 mb-2 w-56 rounded-xl border border-neutral-200 bg-white p-3.5 shadow-lg">
           <p className="m-0 mb-2 text-[0.7rem] font-bold">Price drop alert</p>
           <div className="flex gap-1.5">
-            <input type="email" placeholder="Your email" className="min-w-0 flex-1 rounded border border-neutral-300 px-2 py-1.5 text-[0.65rem] outline-none" />
+            <input type="email" placeholder="Your email" aria-label="Your email" className="min-w-0 flex-1 rounded border border-neutral-300 px-2 py-1.5 text-[0.65rem] outline-none" />
             <button type="button" className="rounded bg-neutral-900 px-2.5 py-1.5 text-[0.6rem] font-bold text-white">Notify me</button>
           </div>
         </div>
@@ -2111,7 +2112,7 @@ function FaqSearch({ v }: P) {
   const hits = rows.filter((r) => !q || r.toLowerCase().includes(q.toLowerCase()));
   return (
     <div className="p-4">
-      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search answers…" className="mb-3 w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-[0.78rem] outline-none" />
+      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search answers…" aria-label="Search answers" className="mb-3 w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-[0.78rem] outline-none" />
       {hits.map((r) => {
         const [qn, a] = r.split("|").map((s) => s.trim());
         return (
@@ -2135,9 +2136,9 @@ function ContactFormSection({ v }: P) {
         <p className="m-0 text-[0.75rem] font-bold text-emerald-600">Thanks - we reply within a business day.</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-2">
-          <input required placeholder="Your name" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.75rem] outline-none" />
-          <input required type="email" placeholder="Your email" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.75rem] outline-none" />
-          <textarea required rows={3} placeholder="Your message" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.75rem] outline-none" />
+          <input required placeholder="Your name" aria-label="Your name" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.75rem] outline-none" />
+          <input required type="email" placeholder="Your email" aria-label="Your email" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.75rem] outline-none" />
+          <textarea required rows={3} placeholder="Your message" aria-label="Your message" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.75rem] outline-none" />
           <button type="submit" className="w-fit rounded-lg bg-neutral-900 px-5 py-2 text-xs font-extrabold text-white">Send message</button>
         </form>
       )}
@@ -2187,7 +2188,7 @@ function ComingSoon({ v }: P) {
         ))}
       </div>
       <div className="mx-auto mt-5 flex max-w-60 gap-1.5">
-        <input type="email" placeholder="Get notified at launch" className="min-w-0 flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-[0.72rem] outline-none" />
+        <input type="email" placeholder="Get notified at launch" aria-label="Get notified at launch" className="min-w-0 flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-[0.72rem] outline-none" />
         <button type="button" className="rounded-lg bg-neutral-900 px-3.5 py-2 text-[0.65rem] font-bold text-white">Notify me</button>
       </div>
     </div>
@@ -2226,7 +2227,7 @@ function SearchHero({ v }: P) {
     <div className="p-5 text-center">
       <p className="m-0 text-lg font-extrabold">{str(v, "heading") || "What are you looking for?"}</p>
       <div className="mx-auto mt-3.5 flex max-w-80 gap-1.5">
-        <input type="search" placeholder="Search products…" className="flex-1 rounded-full border border-neutral-300 px-4 py-2.5 text-[0.78rem] outline-none" />
+        <input type="search" placeholder="Search products…" aria-label="Search products…" className="flex-1 rounded-full border border-neutral-300 px-4 py-2.5 text-[0.78rem] outline-none" />
         <button type="button" className="grid size-10 place-items-center rounded-full bg-neutral-900 text-white">&#128269;</button>
       </div>
       <div className="mt-3 flex flex-wrap justify-center gap-1.5">
@@ -2301,7 +2302,7 @@ function VariantSwatches({ v }: P) {
       <p className="m-0 mb-2 text-[0.68rem] text-neutral-500">Colour: <b className="text-neutral-900">{sel}</b></p>
       <div className="flex gap-2">
         {([["#1e293b", "Midnight"], ["#15803d", "Forest"], ["#b91c1c", "Crimson"], ["#d4d4d4", "Cloud"]] as [string, string][]).map(([c, n]) => (
-          <button key={n} type="button" onClick={() => setSel(n)} title={n} className={`size-6 border-2 p-0 ${sq ? "rounded-md" : "rounded-full"} ${sel === n ? "border-neutral-900 ring-2 ring-white ring-inset" : "border-neutral-300"}`} style={{ background: c }} />
+          <button key={n} type="button" onClick={() => setSel(n)} title={n} aria-label={`Select ${n}`} className={`size-6 border-2 p-0 ${sq ? "rounded-md" : "rounded-full"} ${sel === n ? "border-neutral-900 ring-2 ring-white ring-inset" : "border-neutral-300"}`} style={{ background: c }} />
         ))}
       </div>
     </div>
@@ -2498,7 +2499,7 @@ function WholesaleInquiry({ v }: P) {
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-2">
           {["Your name", "Company / shop name", "Work email", "Approx. quantity"].map((p) => (
-            <input key={p} required={!p.includes("quantity")} placeholder={p} className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.72rem] outline-none" />
+            <input key={p} required={!p.includes("quantity")} placeholder={p} aria-label={p} className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.72rem] outline-none" />
           ))}
           <button type="submit" className="w-fit rounded-lg bg-neutral-900 px-4 py-2 text-xs font-extrabold text-white">Request wholesale pricing</button>
         </form>
@@ -2516,9 +2517,9 @@ function ReturnsRequest({ v }: P) {
         <p className="m-0 text-[0.75rem] font-bold text-emerald-600">Request received - we&apos;ll email the return label within a day.</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-2">
-          <input required placeholder="Order number (e.g. #1042)" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.72rem] outline-none" />
-          <input required type="email" placeholder="Order email" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.72rem] outline-none" />
-          <textarea required rows={2} placeholder="What went wrong?" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.72rem] outline-none" />
+          <input required placeholder="Order number (e.g. #1042)" aria-label="Order number (e.g. #1042)" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.72rem] outline-none" />
+          <input required type="email" placeholder="Order email" aria-label="Order email" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.72rem] outline-none" />
+          <textarea required rows={2} placeholder="What went wrong?" aria-label="What went wrong?" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.72rem] outline-none" />
           <button type="submit" className="w-fit rounded-lg bg-neutral-900 px-4 py-2 text-xs font-extrabold text-white">Request return</button>
         </form>
       )}
@@ -2600,7 +2601,7 @@ function GiftMessageCart() {
         <input type="checkbox" checked={on} onChange={() => setOn(!on)} className="accent-emerald-600" />
         This order is a gift
       </label>
-      {on && <textarea rows={2} placeholder="Write your gift message…" className="mt-2 w-full resize-y rounded-lg border border-neutral-300 p-2.5 text-[0.7rem] outline-none" />}
+      {on && <textarea rows={2} placeholder="Write your gift message…" aria-label="Gift message" className="mt-2 w-full resize-y rounded-lg border border-neutral-300 p-2.5 text-[0.7rem] outline-none" />}
     </div>
   );
 }
@@ -2688,7 +2689,7 @@ function NotFoundSearch({ v }: P) {
     <div className="p-5 text-center">
       <p className="m-0 text-lg font-extrabold">{str(v, "heading") || "Page not found"}</p>
       <div className="mx-auto mt-3.5 flex max-w-56 gap-1.5">
-        <input type="search" placeholder="Search the store…" className="min-w-0 flex-1 rounded-full border border-neutral-300 px-3.5 py-2 text-[0.72rem] outline-none" />
+        <input type="search" placeholder="Search the store…" aria-label="Search the store" className="min-w-0 flex-1 rounded-full border border-neutral-300 px-3.5 py-2 text-[0.72rem] outline-none" />
         <button type="button" className="rounded-full bg-neutral-900 px-3.5 py-2 text-[0.65rem] font-bold text-white">Search</button>
       </div>
       <div className="mt-3.5 flex flex-wrap justify-center gap-3.5">
@@ -2772,7 +2773,7 @@ function PredictiveSearch({ v }: P) {
   const hits = items.filter(([n]) => !q || n.toLowerCase().includes(q.toLowerCase())).slice(0, Number(str(v, "limit")) || 5);
   return (
     <div className="relative p-4">
-      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={str(v, "placeholder") || "Search…"} className="w-full rounded-full border border-neutral-300 px-4 py-2.5 text-[0.78rem] outline-none" />
+      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={str(v, "placeholder") || "Search…"} aria-label={str(v, "placeholder") || "Search products"} className="w-full rounded-full border border-neutral-300 px-4 py-2.5 text-[0.78rem] outline-none" />
       {q.length >= 2 && (
         <div className="absolute inset-x-4 top-full z-10 mt-1 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-lg">
           {hits.map(([n = "", c]) => (
@@ -2803,8 +2804,8 @@ function ReviewSubmitForm({ v }: P) {
         <p className="m-0 text-[0.72rem] font-bold text-emerald-600">Thanks - review received</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-2">
-          <input required placeholder="Your name" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.7rem] outline-none" />
-          <textarea required rows={2} placeholder="What did you think?" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.7rem] outline-none" />
+          <input required placeholder="Your name" aria-label="Your name" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.7rem] outline-none" />
+          <textarea required rows={2} placeholder="What did you think?" aria-label="What did you think?" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.7rem] outline-none" />
           <button type="submit" className="w-fit rounded-lg bg-neutral-900 px-4 py-1.5 text-[0.65rem] font-bold text-white">Submit review</button>
         </form>
       )}
@@ -2821,8 +2822,8 @@ function AskQuestion({ v }: P) {
         <p className="m-0 text-[0.68rem] font-bold text-emerald-600">Question sent - we&apos;ll email the answer</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-1.5">
-          <input required type="email" placeholder="Your email" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.68rem] outline-none" />
-          <input required placeholder="Ask about this product" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.68rem] outline-none" />
+          <input required type="email" placeholder="Your email" aria-label="Your email" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.68rem] outline-none" />
+          <input required placeholder="Ask about this product" aria-label="Ask about this product" className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.68rem] outline-none" />
           <button type="submit" className="w-fit rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[0.62rem] font-bold text-white">Ask</button>
         </form>
       )}
@@ -2986,7 +2987,7 @@ function WarrantyRegistration({ v }: P) {
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-2">
           {["Order number", "Serial / product code", "Email"].map((p) => (
-            <input key={p} required placeholder={p} className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.7rem] outline-none" />
+            <input key={p} required placeholder={p} aria-label={p} className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.7rem] outline-none" />
           ))}
           <button type="submit" className="w-fit rounded-lg bg-neutral-900 px-4 py-2 text-xs font-extrabold text-white">Register warranty</button>
         </form>
@@ -3031,7 +3032,7 @@ function VipSignup({ v }: P) {
         <p className="m-0 mt-3.5 text-[0.72rem] font-bold text-emerald-600">You&apos;re on the list</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="mx-auto mt-3.5 flex max-w-56 gap-1.5">
-          <input required type="email" placeholder="Your email" className="min-w-0 flex-1 rounded-full border border-neutral-300 px-3.5 py-2 text-[0.7rem] outline-none" />
+          <input required type="email" placeholder="Your email" aria-label="Your email" className="min-w-0 flex-1 rounded-full border border-neutral-300 px-3.5 py-2 text-[0.7rem] outline-none" />
           <button type="submit" className="rounded-full bg-neutral-900 px-3.5 py-2 text-[0.65rem] font-bold text-white">Join</button>
         </form>
       )}
@@ -3091,9 +3092,9 @@ function RequestQuote({ v }: P) {
         <div className="absolute left-4 top-full z-10 mt-1 w-52 rounded-xl border border-neutral-200 bg-white p-3.5 shadow-lg">
           <p className="m-0 mb-2 text-[0.7rem] font-extrabold">Get bulk pricing</p>
           <div className="grid gap-1.5">
-            <input placeholder="Name" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
-            <input type="email" placeholder="Email" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
-            <input placeholder="Product + qty" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
+            <input placeholder="Name" aria-label="Name" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
+            <input type="email" placeholder="Email" aria-label="Email" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
+            <input placeholder="Product + qty" aria-label="Product + qty" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
             <button type="button" className="rounded bg-neutral-900 py-1.5 text-[0.6rem] font-bold text-white">Send request</button>
           </div>
         </div>
@@ -3112,8 +3113,8 @@ function UgcSubmit({ v }: P) {
         <p className="m-0 mt-2 text-[0.65rem] font-bold text-emerald-600">Shared - we&apos;ll credit you if featured</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="mt-2 grid gap-1.5">
-          <input placeholder="Link to your post or photo" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
-          <input required type="email" placeholder="Email (to credit you)" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
+          <input placeholder="Link to your post or photo" aria-label="Link to your post or photo" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
+          <input required type="email" placeholder="Email (to credit you)" aria-label="Email (to credit you)" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
           <button type="submit" className="w-fit rounded bg-neutral-900 px-3 py-1.5 text-[0.6rem] font-bold text-white">Share</button>
         </form>
       )}
@@ -3143,7 +3144,7 @@ function AmbassadorSignup({ v }: P) {
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="mt-2.5 grid gap-2">
           {["Name", "Instagram handle", "Email"].map((p) => (
-            <input key={p} required placeholder={p} className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.68rem] outline-none" />
+            <input key={p} required placeholder={p} aria-label={p} className="rounded-lg border border-neutral-300 px-3 py-2 text-[0.68rem] outline-none" />
           ))}
           <button type="submit" className="w-fit rounded-lg bg-neutral-900 px-4 py-2 text-xs font-extrabold text-white">Apply</button>
         </form>
@@ -3161,7 +3162,7 @@ function CollectionNotify({ v }: P) {
         <p className="m-0 mt-2 text-[0.65rem] font-bold text-emerald-600">You&apos;ll be first to know</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="mt-2 flex gap-1.5">
-          <input required type="email" placeholder="Your email" className="min-w-0 flex-1 rounded-full border border-neutral-300 px-3 py-1.5 text-[0.65rem] outline-none" />
+          <input required type="email" placeholder="Your email" aria-label="Your email" className="min-w-0 flex-1 rounded-full border border-neutral-300 px-3 py-1.5 text-[0.65rem] outline-none" />
           <button type="submit" className="rounded-full bg-neutral-900 px-3 py-1.5 text-[0.6rem] font-bold text-white">Notify me</button>
         </form>
       )}
@@ -3180,7 +3181,7 @@ function BirthdayCapture({ v }: P) {
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="mt-2 grid gap-1.5">
           <input required type="date" aria-label="Date of birth" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.65rem] outline-none" />
-          <input required type="email" placeholder="Your email" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.65rem] outline-none" />
+          <input required type="email" placeholder="Your email" aria-label="Your email" className="rounded border border-neutral-300 px-2.5 py-1.5 text-[0.65rem] outline-none" />
           <button type="submit" className="w-fit rounded bg-neutral-900 px-3 py-1.5 text-[0.6rem] font-bold text-white">Save my birthday</button>
         </form>
       )}
@@ -3275,8 +3276,8 @@ function CallbackRequest({ v }: P) {
         <p className="m-0 text-[0.65rem] font-bold text-emerald-600">We&apos;ll call at your preferred time</p>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-1.5">
-          <input required placeholder="Name" className="rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
-          <input required type="tel" placeholder="Phone" className="rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
+          <input required placeholder="Name" aria-label="Name" className="rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
+          <input required type="tel" placeholder="Phone" aria-label="Phone" className="rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.62rem] outline-none" />
           <select aria-label="Preferred call time" className="rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.62rem]">
             <option>Best time: morning</option><option>Best time: afternoon</option><option>Best time: evening</option>
           </select>
@@ -3332,8 +3333,8 @@ function SizeRecommender({ v }: P) {
     <div className="m-4 rounded-lg border border-dashed border-neutral-300 p-3.5">
       <p className="m-0 mb-2 text-[0.68rem] font-bold">{str(v, "label") || "Find your size"}</p>
       <div className="flex gap-2">
-        <input type="number" placeholder="Height (cm)" value={h} onChange={(e) => setH(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.68rem] outline-none" />
-        <input type="number" placeholder="Weight (kg)" value={w} onChange={(e) => setW(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.68rem] outline-none" />
+        <input type="number" placeholder="Height (cm)" aria-label="Height (cm)" value={h} onChange={(e) => setH(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.68rem] outline-none" />
+        <input type="number" placeholder="Weight (kg)" aria-label="Weight (kg)" value={w} onChange={(e) => setW(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.68rem] outline-none" />
       </div>
       {size && <p className="m-0 mt-2 text-[0.65rem] font-bold text-emerald-600">Suggested size: {size}</p>}
     </div>
@@ -3546,7 +3547,7 @@ function EmiCalculator({ v }: P) {
   return (
     <div className="m-4 rounded-lg border border-neutral-200 p-3.5">
       <p className="m-0 mb-2 text-[0.7rem] font-extrabold">EMI calculator</p>
-      <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Price" className="mb-2 w-full rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.68rem] outline-none" />
+      <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Price" aria-label="Product price for EMI calculation" className="mb-2 w-full rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[0.68rem] outline-none" />
       <div className="flex gap-1.5">
         {[3, 6, 9, 12].map((m) => (
           <button key={m} type="button" onClick={() => setMonths(m)} className={`flex-1 rounded border py-1 text-[0.6rem] ${months === m ? "border-transparent bg-neutral-900 text-white" : "border-neutral-300"}`}>{m} mo</button>
@@ -3883,7 +3884,7 @@ function StockAlert({ v }: P) {
         <p className="m-0 mt-3 text-[0.6rem] font-bold text-emerald-600">Done - we will email you as soon as it is back.</p>
       ) : (
         <div className="mt-3 flex gap-2">
-          <input readOnly placeholder="you@email.com" className="min-w-0 flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-[0.62rem]" />
+          <input readOnly placeholder="you@email.com" aria-label="you@email.com" className="min-w-0 flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-[0.62rem]" />
           <button type="button" onClick={() => setSent(true)} className="rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[0.62rem] font-bold text-white">{str(v, "button") || "Notify me"}</button>
         </div>
       )}

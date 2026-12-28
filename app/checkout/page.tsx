@@ -14,7 +14,7 @@ export default async function CheckoutPage() {
   const open = configured && checkoutOpen({ testMode, liveEnabled: isLiveCheckoutEnabled(), contentReady: ready });
 
   return (
-    <Container className="grid min-h-[70vh] place-items-center py-16">
+    <Container className="grid min-h-[60vh] justify-items-center py-8 sm:py-16 lg:items-center">
       <CheckoutClient open={open} testMode={testMode} />
     </Container>
   );

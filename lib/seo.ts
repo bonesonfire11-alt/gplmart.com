@@ -64,7 +64,7 @@ export function storeJsonLd() {
     name: "GPLMart",
     url: absoluteUrl("/"),
     description:
-      "Software licenses at reseller prices, the complete Shopify Liquid bundle, AI skill packs, ebooks, spreadsheets, swipe files and template kits - each product priced individually, no subscription.",
+      "The complete Shopify Liquid bundle, AI skill packs, ebooks, spreadsheets, swipe files and template kits - each original digital product priced individually, with no subscription.",
     brand: { "@type": "Brand", name: "GPLMart" },
   };
 }

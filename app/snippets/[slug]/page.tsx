@@ -195,14 +195,14 @@ export default async function SnippetPage({ params }: Params) {
                 <ul className="mt-3 space-y-2">
                   {related.map((r) => (
                     <li key={r.id}>
-                      <Link href={`/snippets/${r.id}`} className="group flex items-center justify-between gap-2 text-sm text-muted transition hover:text-fg">
+                      <Link href={`/snippets/${r.id}`} className="group flex items-center justify-between gap-2 py-1.5 -my-1.5 text-sm text-muted transition hover:text-fg">
                         <span>{r.name}</span>
                         <ArrowRight aria-hidden className="size-3.5 shrink-0 text-subtle transition group-hover:translate-x-0.5 group-hover:text-accent" />
                       </Link>
                     </li>
                   ))}
                 </ul>
-                <Link href={`/snippets/category/${catSlug}`} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent">
+                <Link href={`/snippets/category/${catSlug}`} className="mt-3 inline-flex min-h-10 items-center gap-1 text-xs font-medium text-accent">
                   All {ex.category.toLowerCase()} snippets <ArrowRight aria-hidden className="size-3" />
                 </Link>
               </div>

@@ -40,13 +40,13 @@ export default function CartPage() {
           </div>
         ) : (
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-            <ul className="space-y-3">
+            <ul className="min-w-0 space-y-3">
               {lines.map((l) => {
                 if (!l.item) return null;
                 const it = l.item;
                 return (
-                  <li key={`${l.kind}:${l.slug}`} className="flex gap-4 rounded-2xl border border-line bg-ink-900/60 p-4">
-                    <Link href={it.href} className="relative size-20 shrink-0 overflow-hidden rounded-xl border border-line bg-ink-950">
+                  <li key={`${l.kind}:${l.slug}`} className="flex gap-3 rounded-2xl border border-line bg-ink-900/60 p-3 sm:gap-4 sm:p-4">
+                    <Link href={it.href} aria-label={`View ${it.name}`} className="relative size-16 shrink-0 overflow-hidden rounded-xl border border-line bg-ink-950 sm:size-20">
                       <Image src={it.image} alt="" fill sizes="80px" className="object-cover" />
                     </Link>
                     <div className="min-w-0 flex-1">
@@ -61,7 +61,7 @@ export default function CartPage() {
                           type="button"
                           onClick={() => remove(l.kind, l.slug)}
                           aria-label={`Remove ${it.name}`}
-                          className="grid size-8 shrink-0 place-items-center rounded-lg text-subtle transition hover:bg-ink-800 hover:text-rose-600"
+                          className="grid size-10 shrink-0 place-items-center rounded-lg text-subtle transition hover:bg-ink-800 hover:text-rose-600"
                         >
                           <Trash2 aria-hidden className="size-4" />
                         </button>
@@ -72,7 +72,7 @@ export default function CartPage() {
                             type="button"
                             onClick={() => setQty(l.kind, l.slug, l.qty - 1)}
                             aria-label="Decrease quantity"
-                            className="grid size-8 place-items-center rounded-lg border border-line bg-ink-950 text-muted transition hover:border-accent/50 hover:text-fg"
+                            className="grid size-10 place-items-center rounded-lg border border-line bg-ink-950 text-muted transition hover:border-accent/50 hover:text-fg"
                           >
                             <Minus aria-hidden className="size-3.5" />
                           </button>
@@ -81,7 +81,7 @@ export default function CartPage() {
                             type="button"
                             onClick={() => setQty(l.kind, l.slug, l.qty + 1)}
                             aria-label="Increase quantity"
-                            className="grid size-8 place-items-center rounded-lg border border-line bg-ink-950 text-muted transition hover:border-accent/50 hover:text-fg"
+                            className="grid size-10 place-items-center rounded-lg border border-line bg-ink-950 text-muted transition hover:border-accent/50 hover:text-fg"
                           >
                             <Plus aria-hidden className="size-3.5" />
                           </button>
@@ -97,7 +97,7 @@ export default function CartPage() {
               })}
             </ul>
 
-            <aside className="h-fit rounded-2xl border border-line-strong bg-ink-900 p-6 lg:sticky lg:top-24">
+            <aside className="min-w-0 h-fit rounded-2xl border border-line-strong bg-ink-900 p-6 lg:sticky lg:top-24">
               <h2 className="font-display text-lg font-semibold">Order summary</h2>
               <dl className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between text-muted">
@@ -106,7 +106,7 @@ export default function CartPage() {
                 </div>
                 <div className="flex justify-between text-muted">
                   <dt>Delivery</dt>
-                  <dd>Instant - email/WhatsApp</dd>
+                  <dd>Instant - account downloads</dd>
                 </div>
                 <div className="flex justify-between border-t border-line pt-3">
                   <dt className="font-medium">Total</dt>
@@ -119,7 +119,7 @@ export default function CartPage() {
               <button
                 type="button"
                 onClick={clear}
-                className="mt-3 w-full text-center text-xs text-subtle underline hover:text-muted"
+                className="mx-auto mt-3 flex min-h-10 w-full items-center justify-center text-center text-xs text-subtle underline hover:text-muted"
               >
                 Clear cart
               </button>

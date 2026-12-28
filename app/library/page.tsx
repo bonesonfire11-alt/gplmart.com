@@ -8,17 +8,20 @@ import { ButtonLink } from "@/components/ui/button";
 import { examples } from "@/lib/playground/examples";
 import { packs } from "@/lib/packs";
 import { getCatalog } from "@/lib/products";
+import { formatUSD } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Resource library",
   description:
-    "Browse the GPLMart store: software licenses, the Shopify Liquid bundle, digital products, ebooks and free AI prompts - every item priced individually.",
+    "Browse the GPLMart store: the Shopify Liquid bundle, AI skill packs, digital products, ebooks and free AI prompts - every item priced individually.",
   alternates: { canonical: "/library" },
 };
 
 const catalog = getCatalog().items;
 const ebookCount = catalog.filter((p) => p.category === "ebook").length;
 const productCount = catalog.filter((p) => p.category !== "ebook").length;
+const liquidBundle = catalog.find((p) => p.slug === "shopify-liquid-code-bundle");
+const liquidBundlePrice = liquidBundle?.priceUsdCents ? formatUSD(liquidBundle.priceUsdCents) : "";
 
 
 const sections = [
@@ -72,11 +75,11 @@ export default function LibraryPage() {
           <div>
             <h2 className="font-display text-lg font-semibold">Pay per product - no subscriptions</h2>
             <p className="mt-1 text-sm text-muted">
-              Add anything to your cart and check out once. Software keys arrive on WhatsApp/email; digital downloads unlock instantly.
+              Add anything to your cart and check out once. Digital downloads unlock instantly, and account credentials are emailed after payment.
             </p>
           </div>
           <ButtonLink href="/products/shopify-liquid-code-bundle" className="shrink-0">
-            Liquid bundle - ₹1,499
+            {liquidBundlePrice ? `Liquid bundle - ${liquidBundlePrice}` : "Liquid bundle"}
           </ButtonLink>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -110,8 +113,8 @@ export default function LibraryPage() {
             </div>
             <h2 className="mt-4 font-display text-lg font-semibold">One cart. Everything.</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-              Software licenses, the Liquid bundle, skill packs, ebooks and template kits - all priced per
-              item. Add to cart, pay once, get everything instantly. 30-day money-back guarantee.
+              The Liquid bundle, skill packs, ebooks, spreadsheets and template kits - all priced per item.
+              Add to cart, pay once and get instant access. Eligible undownloaded purchases include a 30-day money-back guarantee.
             </p>
             <ButtonLink href="/cart" className="mt-5 w-full">
               View cart

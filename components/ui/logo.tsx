@@ -49,7 +49,7 @@ export function LogoMark({ className = "size-8" }: { className?: string }) {
 /** Header logo - dark-lettered artwork for the light header surface. */
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center" aria-label="GPLMart home">
+    <Link href="/" className="flex h-10 shrink-0 items-center" aria-label="GPLMart home">
       <Image
         src="/img/brand-lockup-dark.png"
         alt="GPLMart"

@@ -39,11 +39,11 @@ export function ArticleCard({ a }: { a: Article }) {
   const topic = getTopic(a.topic);
   const author = getAuthor(a.author);
   return (
-    <Link href={`/blog/${a.slug}`} className="group flex flex-col">
+    <Link href={`/blog/${a.slug}`} aria-label={a.title} className="group flex flex-col">
       <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-md border border-line">
         <ResponsiveArt
           src={a.coverImage ?? `/img/articles/${a.slug}.svg`}
-          alt={a.title}
+          alt=""
           className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
         />

@@ -111,9 +111,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <article className="min-w-0">
             {/* Breadcrumb */}
             <nav className="flex items-center gap-1.5 text-xs text-subtle" aria-label="Breadcrumb">
-              <Link href="/" className="transition hover:text-accent">Home</Link>
+              <Link href="/" className="inline-flex min-h-10 items-center py-2 -my-2 transition hover:text-accent">Home</Link>
               <ChevronRight aria-hidden className="size-3" />
-              <Link href={`/topics/${a.topic}`} className="transition hover:text-accent">{topic?.name ?? a.topic}</Link>
+              <Link href={`/topics/${a.topic}`} className="inline-flex min-h-10 items-center py-2 -my-2 transition hover:text-accent">{topic?.name ?? a.topic}</Link>
               <ChevronRight aria-hidden className="size-3" />
               <span className="text-fg">{articleTypeLabels[a.type]}</span>
             </nav>
@@ -270,13 +270,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <ul className="space-y-1 border-t border-line px-5 py-4">
                 {a.sections.slice(0, 8).map((s, i) => (
                   <li key={s.h}>
-                    <a href={`#section-${i}`} className="block border-l-2 border-line py-1 pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
+                    <a href={`#section-${i}`} className="block border-l-2 border-line py-2.5 pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
                       {s.h}
                     </a>
                   </li>
                 ))}
                 <li>
-                  <a href="#faq" className="block border-l-2 border-line py-1 pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
+                  <a href="#faq" className="block border-l-2 border-line py-2.5 pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
                     FAQ
                   </a>
                 </li>
@@ -400,13 +400,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 <ul className="mt-3 space-y-2">
                   {a.sections.slice(0, 8).map((s, i) => (
                     <li key={s.h}>
-                      <a href={`#section-${i}`} className="block border-l-2 border-line pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
+                      <a href={`#section-${i}`} className="block border-l-2 border-line py-2.5 pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
                         {s.h}
                       </a>
                     </li>
                   ))}
                   <li>
-                    <a href="#faq" className="block border-l-2 border-line pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
+                    <a href="#faq" className="block border-l-2 border-line py-2.5 pl-3 text-sm text-muted transition hover:border-accent hover:text-fg">
                       FAQ
                     </a>
                   </li>

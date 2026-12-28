@@ -21,7 +21,7 @@ const topics = [
   {
     icon: Wallet,
     title: "Orders & access",
-    text: "Payment confirmation, access codes, WhatsApp handoff - include your order reference (the ID shown after payment) and the email used at checkout.",
+    text: "Payment confirmation, account access or download help - include your order reference (the ID shown after payment) and the email used at checkout.",
   },
   {
     icon: Scale,

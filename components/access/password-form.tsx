@@ -74,7 +74,7 @@ function PasswordStep() {
   const [state, action, pending] = useActionState(unlockAccess, undefined);
   return (
     <details className="mt-5 text-left">
-      <summary className="cursor-pointer text-xs text-subtle hover:text-muted">Have a shared access password instead?</summary>
+      <summary className="cursor-pointer py-1.5 -my-1.5 text-xs text-subtle hover:text-muted">Have a shared access password instead?</summary>
       <form action={action} className="mt-3 grid gap-3">
         <input
           type="password"

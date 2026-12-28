@@ -101,24 +101,26 @@ export function SubscriptionCalculator() {
           <input
             value={customName}
             onChange={(e) => setCustomName(e.target.value)}
+            aria-label="Custom subscription name"
             placeholder="Add your own (e.g. Gym app)"
-            className="min-w-40 flex-1 rounded-md border border-line bg-white px-3 py-2 text-sm outline-none focus:border-accent"
+            className="h-10 min-w-40 flex-1 rounded-md border border-line bg-white px-3 py-2 text-sm outline-none focus:border-accent"
           />
           <div className="flex items-center gap-1">
             <span className="text-sm text-subtle">$</span>
             <input
               value={customPrice}
               onChange={(e) => setCustomPrice(e.target.value)}
+              aria-label="Custom subscription monthly price in US dollars"
               placeholder="9.99"
               inputMode="decimal"
-              className="w-20 rounded-md border border-line bg-white px-3 py-2 text-sm outline-none focus:border-accent"
+              className="h-10 w-20 rounded-md border border-line bg-white px-3 py-2 text-sm outline-none focus:border-accent"
               onKeyDown={(e) => e.key === "Enter" && addCustom()}
             />
           </div>
           <button
             type="button"
             onClick={addCustom}
-            className="inline-flex items-center gap-1.5 rounded-md bg-ink-800 px-3 py-2 text-sm font-semibold text-fg transition hover:bg-ink-700"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-ink-800 px-3 py-2 text-sm font-semibold text-fg transition hover:bg-ink-700"
           >
             <Plus className="size-4" /> Add
           </button>
@@ -159,7 +161,7 @@ export function SubscriptionCalculator() {
             <button
               type="button"
               onClick={() => setServices((prev) => prev.map((s) => ({ ...s, on: false })))}
-              className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-subtle transition hover:text-fg"
+              className="mt-5 inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-subtle transition hover:text-fg"
             >
               <RotateCcw className="size-3.5" /> Reset all
             </button>
