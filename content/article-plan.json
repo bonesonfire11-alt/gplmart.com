@@ -2502,7 +2502,7 @@
     "type": "news",
     "seed": "Leaked iPhone Duo 2 Schematics Suggest Major Camera Module Overhaul",
     "angle": "Recent leaks indicate a significant redesign of the camera plateau for the upcoming iPhone Duo 2. Evaluate how these hardware changes address long-standing user complaints regarding camera aesthetics and functionality. Discuss the potential impact of these design shifts on the broader mobile photography market.\n\nTREND CONTEXT: this is a trending search right now (500+ searches, trending in GB and possibly other countries). Reference coverage angles: iPhone Duo 2 Rumored to Get iPhone 18 Pro-Style Camera Plateau | Leaks reveal new iPhone Duo 2 and iPhone 20 Pro changes | iPhone Duo 2 camera island redesign could address one of the complaints. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "500+",
     "trending": true,
@@ -2700,6 +2700,54 @@
       "https://www.theglobeandmail.com/investing/markets/stocks/MU/pressreleases/9451646/sk-hynix-and-samsung-stocks-slide-in-asias-first-trade-on-trumps-chip-bill-flip/",
       "https://www.globaltimes.cn/page/202612/1377061.shtml",
       "https://www.koreatimes.co.kr/economy/20261228/seoul-shares-open-lower-on-year-end-dividend-cutoff"
+    ]
+  },
+  {
+    "slug": "ai-mathematics-langlands-proof",
+    "topic": "future",
+    "type": "news",
+    "seed": "The Role of AI in Validating the Grand Unified Theory of Mathematics",
+    "angle": "Analyze the implications of AI-assisted proofs in theoretical mathematics, focusing on the Langlands program. Discuss the reliability of machine-verified proofs versus traditional peer review and what this shift means for the future of computational research.\n\nTREND CONTEXT: this is a trending search right now (1000+ searches, trending in GB and possibly other countries). Reference coverage angles: Math’s ‘grand unified theory’ may be partly solved thanks to AI | The anonymous Langlands proof shares code with a Claude project | AI-assisted Langlands proof claim passes five checks without settling what it proves. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "1000+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
+      "https://kingy.ai/blog/langlands-proof/",
+      "https://superpowerdaily.com/posts/ai-assisted-langlands-proof-claim-passes-five-checks-without-settling-what-it-proves"
+    ]
+  },
+  {
+    "slug": "gemini-ai-security-breach",
+    "topic": "security",
+    "type": "news",
+    "seed": "Security Analysis: The Implications of the Gemini AI Model Code Theft",
+    "angle": "Examine the technical fallout of the Gemini model breach and what it reveals about the vulnerability of proprietary AI weights and training code. Discuss the broader security challenges tech giants face in protecting intellectual property in the age of generative AI.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in US and possibly other countries). Reference coverage angles: Google says attacker stole code of Gemini AI models in cyber breach | Two of Google’s Most Powerful AI Models Were Hacked Over Christmas | Google says hacker stole code of two Gemini AI models in data breach. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+      "https://gizmodo.com/two-of-googles-most-powerful-ai-models-were-hacked-over-christmas-2000858369",
+      "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/"
+    ]
+  },
+  {
+    "slug": "gta-vi-gaming-platform-performance",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "seed": "Platform Performance and Market Dominance: A Post-Holiday Review",
+    "angle": "Evaluate the current state of the gaming market following the holiday season, specifically focusing on how GTA VI hype is influencing console and platform adoption. Analyze the competitive landscape between Xbox, PlayStation, and Steam in the context of high-profile game releases.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in CA and possibly other countries). Reference coverage angles: GTA 6: How to Find the Scarface Easter Egg and Little Friend SMG | How to get the Scarface easter egg in GTA 6 | Who won holiday week on Xbox, PlayStation, and Steam?. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.keengamer.com/articles/guides/gta-6-scarface-easter-egg-little-friend-smg/",
+      "https://www.eurogamer.net/how-to-get-scarface-easter-egg-gta-6",
+      "https://alineaanalytics.substack.com/p/who-won-holiday-week-on-xbox-playstation"
     ]
   }
 ]

@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-29T18:09:00.965Z",
-  "generated": 2,
-  "failed": [],
+  "date": "2026-12-29T21:59:57.336Z",
+  "generated": 1,
+  "failed": [
+    "davinci-resolve-studio-review"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "mold-linker-high-speed-compilation",
-        "words": 2181,
+        "slug": "iphone-duo-2-camera-redesign-leaks",
+        "words": 1712,
         "type": "news"
-      },
-      {
-        "slug": "best-ai-voice-generators-comparison",
-        "words": 2026,
-        "type": "roundup"
       }
     ],
-    "failed": []
+    "failed": [
+      "davinci-resolve-studio-review"
+    ]
   }
 }
