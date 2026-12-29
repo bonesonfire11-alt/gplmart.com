@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-28T21:59:14.863Z",
-  "generated": 2,
-  "failed": [],
+  "date": "2026-12-29T14:18:20.389Z",
+  "generated": 1,
+  "failed": [
+    "mold-linker-high-speed-compilation"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "xerox-stock-volatility-ai-fears",
-        "words": 1900,
-        "type": "news"
-      },
-      {
-        "slug": "bitwarden-vs-1password-open-source-password-manager",
-        "words": 1603,
-        "type": "comparison"
+        "slug": "surfshark-review-2026",
+        "words": 1841,
+        "type": "review"
       }
     ],
-    "failed": []
+    "failed": [
+      "mold-linker-high-speed-compilation"
+    ]
   }
 }
