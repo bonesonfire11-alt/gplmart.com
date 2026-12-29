@@ -591,7 +591,7 @@
     "topic": "ai-video",
     "seed": "best ai voice generators comparison",
     "angle": "ElevenLabs, Murf, PlayHT compared: realism, accents/languages, pricing, commercial licensing.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 23,
@@ -2646,7 +2646,7 @@
     "type": "news",
     "seed": "Mold 3.1 Linker Update Brings High-Speed Linking to macOS and Windows",
     "angle": "The release of Mold 3.1 expands its high-speed linking capabilities to macOS and Windows, offering a significant performance boost for large-scale software builds. Analyze how this shift impacts developer productivity and whether it challenges the dominance of traditional system linkers in cross-platform environments.\n\nTREND CONTEXT: this is a trending search right now (500+ searches, trending in GB and possibly other countries). Reference coverage angles: Mold 3.1 High Speed Linker Now Supports macOS & Windows With Very Fast Results. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "500+",
     "trending": true,

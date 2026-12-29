@@ -1,19 +1,20 @@
 {
-  "date": "2026-12-29T14:18:20.389Z",
-  "generated": 1,
-  "failed": [
-    "mold-linker-high-speed-compilation"
-  ],
+  "date": "2026-12-29T18:09:00.965Z",
+  "generated": 2,
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "surfshark-review-2026",
-        "words": 1841,
-        "type": "review"
+        "slug": "mold-linker-high-speed-compilation",
+        "words": 2181,
+        "type": "news"
+      },
+      {
+        "slug": "best-ai-voice-generators-comparison",
+        "words": 2026,
+        "type": "roundup"
       }
     ],
-    "failed": [
-      "mold-linker-high-speed-compilation"
-    ]
+    "failed": []
   }
 }
