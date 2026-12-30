@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-29T21:59:57.336Z",
+  "date": "2026-12-30T14:21:34.264Z",
   "generated": 1,
   "failed": [
-    "davinci-resolve-studio-review"
+    "streaming-platforms-inbetweeners-netflix-expansion"
   ],
   "detail": {
     "generated": [
       {
-        "slug": "iphone-duo-2-camera-redesign-leaks",
-        "words": 1712,
-        "type": "news"
+        "slug": "davinci-resolve-studio-review",
+        "words": 1811,
+        "type": "review"
       }
     ],
     "failed": [
-      "davinci-resolve-studio-review"
+      "streaming-platforms-inbetweeners-netflix-expansion"
     ]
   }
 }
