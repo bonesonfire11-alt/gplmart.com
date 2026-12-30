@@ -50,7 +50,7 @@ export default function CopyrightPage() {
 
       <h2>5. Contact</h2>
       <ul>
-        <li>Hexkey Infotech Private Limited, House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India</li>
+        <li>Hexkey Infotech Private Limited, C201-202, Platina Tower, Phase 8B, Sector 74, Mohali, Punjab 140307, India</li>
       </ul>
 
       <h2>6. Licence terms for buyers</h2>

@@ -104,12 +104,12 @@ export default function AboutPage() {
       <div className="not-prose mt-5 grid gap-4">
         <div className="rounded-2xl border border-line bg-ink-900/60 p-5">
           <p className="flex items-center gap-1.5 font-display text-base font-semibold">
-            <MapPin aria-hidden className="size-4 text-accent" /> Registered office
+            <MapPin aria-hidden className="size-4 text-accent" /> Office address
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-muted">
             GPLMart is operated by Hexkey Infotech Private Limited<br />
-            House No 1001, Phase 4, Sector 59<br />
-            S.A.S. Nagar, Mohali, Punjab 160059, India
+            C201-202, Platina Tower, Phase 8B, Sector 74<br />
+            Mohali, Punjab 140307, India
           </p>
         </div>
       </div>

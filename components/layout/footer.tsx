@@ -21,8 +21,8 @@ export function Footer() {
             <p className="flex items-center gap-1.5 font-semibold text-[#bdc1c6]">
               <MapPin aria-hidden className="size-3.5 text-[#8ab4f8]" /> Operated by Hexkey Infotech Private Limited
             </p>
-            <p className="mt-1 leading-relaxed">House No 1001, Phase 4, Sector 59</p>
-            <p className="leading-relaxed">S.A.S. Nagar, Mohali, Punjab 160059, India</p>
+            <p className="mt-1 leading-relaxed">C201-202, Platina Tower, Phase 8B, Sector 74</p>
+            <p className="leading-relaxed">Mohali, Punjab 140307, India</p>
           </div>
         </div>
         {Object.entries(footerLinks).map(([group, links]) => (

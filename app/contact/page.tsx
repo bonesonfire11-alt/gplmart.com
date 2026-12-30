@@ -32,8 +32,8 @@ const topics = [
 
 const addresses = [
   {
-    label: "Registered office",
-    lines: ["Hexkey Infotech Private Limited", "House No 1001, Phase 4, Sector 59", "S.A.S. Nagar, Mohali, Punjab 160059, India"],
+    label: "Office address",
+    lines: ["Hexkey Infotech Private Limited", "C201-202, Platina Tower, Phase 8B, Sector 74", "Mohali, Punjab 140307, India"],
   },
 ];
 
@@ -65,7 +65,7 @@ export default function ContactPage() {
         ))}
       </div>
 
-      <h2>Legal operator &amp; registered office</h2>
+      <h2>Legal operator &amp; office address</h2>
       <div className="not-prose mt-4 grid gap-4 sm:grid-cols-2">
         {addresses.map((a) => (
           <div key={a.label} className="rounded-2xl border border-line bg-ink-900/60 p-5">

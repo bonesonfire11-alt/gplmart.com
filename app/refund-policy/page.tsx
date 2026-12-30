@@ -72,7 +72,7 @@ export default function RefundPolicyPage() {
 
       <h2>8. Contact</h2>
       <ul>
-        <li>Hexkey Infotech Private Limited, House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India</li>
+        <li>Hexkey Infotech Private Limited, C201-202, Platina Tower, Phase 8B, Sector 74, Mohali, Punjab 140307, India</li>
       </ul>
       <p>Or through the <a href="/contact">contact page</a>.</p>
     </InfoPage>

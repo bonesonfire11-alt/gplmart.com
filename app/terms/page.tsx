@@ -143,7 +143,7 @@ export default function TermsPage() {
       <h2>13. Contact</h2>
       <p>Questions about these terms:</p>
       <ul>
-        <li>Hexkey Infotech Private Limited, House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India</li>
+        <li>Hexkey Infotech Private Limited, C201-202, Platina Tower, Phase 8B, Sector 74, Mohali, Punjab 140307, India</li>
       </ul>
       <p>You can also reach us through the <a href="/contact">contact page</a>.</p>
     </InfoPage>
