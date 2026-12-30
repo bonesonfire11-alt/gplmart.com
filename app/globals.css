@@ -115,3 +115,6 @@ body {
 @keyframes blink {
   50% { opacity: 0; }
 }
+@media print {
+  header, footer, nav, form button { display: none !important; }
+}

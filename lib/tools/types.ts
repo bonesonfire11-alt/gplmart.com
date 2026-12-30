@@ -7,7 +7,9 @@ export type CalculatorCategorySlug =
   | "construction"
   | "health"
   | "automotive"
-  | "date-time";
+  | "date-time"
+  | "home-improvement"
+  | "gardening";
 
 export type ReservedToolSectionSlug =
   | "converters"
@@ -60,6 +62,10 @@ interface InputBase {
   visibleWhen?: InputVisibility;
 }
 
+export type UnitDimension = "length" | "small" | "area" | "volume" | "capacity" | "mass" | "density" | "coverage" | "pricePerArea" | "pricePerVolume" | "pricePerMass" | "perArea";
+
+export type MeasurementSystem = "metric" | "imperial";
+
 export interface NumberInput extends InputBase {
   type: "number";
   min?: number;
@@ -67,6 +73,8 @@ export interface NumberInput extends InputBase {
   step?: number;
   placeholder?: string;
   inputMode?: "decimal" | "numeric";
+  /** Converted automatically when the "system" select changes. Use "{u}" in the label. */
+  unit?: UnitDimension;
 }
 
 export interface SliderInput extends InputBase {
@@ -85,9 +93,30 @@ export interface DateInput extends InputBase {
   type: "date";
   min?: string;
   max?: string;
+  /** Replaces the default with the visitor's current date in the browser. */
+  defaultToday?: boolean;
 }
 
-export type CalculatorInput = NumberInput | SliderInput | SelectInput | DateInput;
+export interface TimeInput extends InputBase {
+  type: "time";
+}
+
+export interface TextInput extends InputBase {
+  type: "text";
+}
+
+export type ScalarInput = NumberInput | SliderInput | SelectInput | DateInput | TimeInput | TextInput;
+
+/** Repeatable group (rooms, loans, shifts). The raw value is a JSON array of string records. */
+export interface RowsInput extends InputBase {
+  type: "rows";
+  rowLabel: string;
+  columns: ScalarInput[];
+  minRows?: number;
+  maxRows?: number;
+}
+
+export type CalculatorInput = ScalarInput | RowsInput;
 
 export type CalculatorId =
   | "profit-margin"
@@ -119,7 +148,11 @@ export type CalculatorId =
   | "hourly-to-annual-salary"
   | "sales-tax"
   | "gst"
-  | "vat";
+  | "vat"
+  | "compound-interest" | "loan-emi" | "mortgage" | "loan-comparison" | "credit-card-payoff"
+  | "savings-goal" | "simple-interest" | "sip" | "roi" | "inflation"
+  | "age" | "date-difference" | "time-duration" | "business-days" | "tip"
+  | "ratio" | "unit-price" | "grade" | "gpa" | "time-card";
 
 export interface ToolLink {
   href: string;
@@ -155,6 +188,7 @@ export interface CalculatorDefinition {
   };
   content: CalculatorContentSection[];
   faq: { question: string; answer: string }[];
+  diagram?: DiagramId;
   relatedCalculators: CalculatorId[];
   relatedArticles: ToolLink[];
   references?: ToolLink[];
@@ -166,6 +200,8 @@ export interface CalculatorDefinition {
     summary: string;
   };
 }
+
+export type DiagramId = "slab" | "room" | "roof" | "tile" | "pool" | "fence" | "wall" | "bed" | "deck";
 
 export type ResultValueKind = "currency" | "percent" | "number" | "ratio" | "text";
 
@@ -200,9 +236,12 @@ export interface CalculationResult {
   note?: string;
   table?: ResultTable;
   chart?: ResultChart;
+  /** Long supporting tables (amortization, shopping list) shown collapsed with their own CSV export. */
+  schedules?: ResultTable[];
 }
 
 export type CalculatorRuntimeDefinition = Pick<CalculatorDefinition, "id" | "title" | "inputs" | "exampleValues">;
 
 export type RawInputValues = Record<string, string>;
-export type ParsedInputValues = Record<string, number | string | undefined>;
+export type ParsedRow = Record<string, number | string | undefined>;
+export type ParsedInputValues = Record<string, number | string | ParsedRow[] | undefined>;

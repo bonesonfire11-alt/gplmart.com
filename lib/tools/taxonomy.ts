@@ -61,6 +61,10 @@ export const calculatorCategories: Record<CalculatorCategorySlug, CalculatorCate
     name: "Construction calculators",
     shortName: "Construction",
     description: "Material, measurement and estimating tools for building and renovation work.",
+    guidance: [
+      "Measure the space twice and in one system before ordering. A small error in depth or thickness changes a volume estimate far more than the same error in length, because depth is usually the smallest number in the calculation.",
+      "These tools estimate material quantities and cost from the specifications you enter. Check yields and coverage on the product you will actually buy. They are not structural design, code compliance or safety assessments.",
+    ],
     icon: "hard-hat",
   },
   health: {
@@ -82,7 +86,33 @@ export const calculatorCategories: Record<CalculatorCategorySlug, CalculatorCate
     name: "Date and time calculators",
     shortName: "Date & time",
     description: "Date, duration and scheduling tools for practical everyday planning.",
+    guidance: [
+      "Date math depends on definitions that are easy to overlook: whether the end date counts, which days form the weekend and which holidays apply. Each calculator states its convention next to the result.",
+      "For contracts, payroll and legal deadlines, confirm the counting rule in the governing document. Calendar arithmetic cannot know which rule your agreement uses.",
+    ],
     icon: "calendar",
+  },
+  "home-improvement": {
+    slug: "home-improvement",
+    name: "Home improvement calculators",
+    shortName: "Home improvement",
+    description: "Room-by-room material estimators for paint, flooring, tile, fencing, decking and other home projects.",
+    guidance: [
+      "Start from a simple sketch with each wall, room or run labelled, then enter them as separate rows. That makes a wrong measurement easy to find and lets you reuse the same numbers for flooring, paint and trim.",
+      "Order quantities round up to whole containers and boxes. Keep the label from what you buy: batch, shade and size can differ between production runs.",
+    ],
+    icon: "wrench",
+  },
+  gardening: {
+    slug: "gardening",
+    name: "Gardening calculators",
+    shortName: "Gardening",
+    description: "Soil, mulch, compost, lawn and pond estimators for planting and landscaping projects.",
+    guidance: [
+      "Loose landscaping materials settle, so depth measured on the day of delivery is not the depth you will have a month later. Choose the allowance that matches your material and how you will compact it.",
+      "Weight depends heavily on moisture and composition. Ask the supplier for the density of the actual product before arranging transport.",
+    ],
+    icon: "ruler",
   },
 };
 

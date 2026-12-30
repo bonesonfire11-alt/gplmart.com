@@ -28,6 +28,10 @@ import { calculateSalesTax } from "./calculation-functions/sales-tax";
 import { calculateShopifyFee } from "./calculation-functions/shopify-fee";
 import { calculateShopifyProfit } from "./calculation-functions/shopify-profit";
 import { calculateVat } from "./calculation-functions/vat";
+import { calculateCompoundInterest, calculateSavingsGoal, calculateSimpleInterest, calculateSip, calculateRoi, calculateInflation } from "./calculation-functions/growth";
+import { calculateLoanEmi, calculateMortgage, calculateLoanComparison, calculateCreditCardPayoff } from "./calculation-functions/loans";
+import { calculateAge, calculateDateDifference, calculateTimeDuration, calculateBusinessDays, calculateTimeCard } from "./calculation-functions/datetime";
+import { calculateTip, calculateRatio, calculateUnitPrice, calculateGrade, calculateGpa } from "./calculation-functions/everyday";
 import { parseCalculatorInputs, visibleCalculatorInputs } from "./input-engine";
 import type { CalculationResult, CalculatorId, CalculatorRuntimeDefinition, ParsedInputValues, RawInputValues } from "./types";
 
@@ -62,6 +66,26 @@ export {
   calculateShopifyFee,
   calculateShopifyProfit,
   calculateVat,
+  calculateCompoundInterest,
+  calculateLoanEmi,
+  calculateMortgage,
+  calculateLoanComparison,
+  calculateCreditCardPayoff,
+  calculateSavingsGoal,
+  calculateSimpleInterest,
+  calculateSip,
+  calculateRoi,
+  calculateInflation,
+  calculateAge,
+  calculateDateDifference,
+  calculateTimeDuration,
+  calculateBusinessDays,
+  calculateTip,
+  calculateRatio,
+  calculateUnitPrice,
+  calculateGrade,
+  calculateGpa,
+  calculateTimeCard,
   parseCalculatorInputs,
   visibleCalculatorInputs,
 };
@@ -97,7 +121,29 @@ const calculationFunctions: Record<CalculatorId, (values: ParsedInputValues) => 
   "sales-tax": calculateSalesTax,
   gst: calculateGst,
   vat: calculateVat,
+  "compound-interest": calculateCompoundInterest,
+  "loan-emi": calculateLoanEmi,
+  "mortgage": calculateMortgage,
+  "loan-comparison": calculateLoanComparison,
+  "credit-card-payoff": calculateCreditCardPayoff,
+  "savings-goal": calculateSavingsGoal,
+  "simple-interest": calculateSimpleInterest,
+  "sip": calculateSip,
+  "roi": calculateRoi,
+  "inflation": calculateInflation,
+  "age": calculateAge,
+  "date-difference": calculateDateDifference,
+  "time-duration": calculateTimeDuration,
+  "business-days": calculateBusinessDays,
+  "tip": calculateTip,
+  "ratio": calculateRatio,
+  "unit-price": calculateUnitPrice,
+  "grade": calculateGrade,
+  "gpa": calculateGpa,
+  "time-card": calculateTimeCard,
 };
+
+export const calculationFunctionIds = Object.keys(calculationFunctions);
 
 export function runCalculator(definition: CalculatorRuntimeDefinition, raw: RawInputValues): CalculationResult {
   const parsed = parseCalculatorInputs(definition, raw);

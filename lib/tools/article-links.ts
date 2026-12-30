@@ -6,8 +6,8 @@ const toolsByArticleSlug: Record<string, CalculatorId[]> = {
   "boxing-day-ecommerce-tech-trends": ["discount", "percentage", "marketplace-fee", "profit-margin"],
   "streaming-bundle-math-when-bundles-save-and-when-they-trap": ["percentage"],
   "the-rotation-method-one-streaming-service-at-a-time": ["percentage"],
-  "the-subscription-audit-find-and-cancel-everything-you-pay-for": ["percentage"],
-  "best-budgeting-apps-ranked": ["percentage", "hourly-to-annual-salary", "sales-tax"],
+  "the-subscription-audit-find-and-cancel-everything-you-pay-for": ["percentage", "credit-card-payoff", "savings-goal"],
+  "best-budgeting-apps-ranked": ["savings-goal", "compound-interest", "percentage", "hourly-to-annual-salary", "sales-tax"],
   "best-web-hosting-tested-and-ranked": ["adsense-revenue", "conversion-rate"],
 };
 

@@ -9,8 +9,7 @@ import { calculatorCategories } from "@/lib/tools/taxonomy";
 
 export const metadata: Metadata = {
   title: "Free Calculators",
-  description:
-    "Browse 30 free GPLMart calculators for e-commerce, marketing, business, finance and everyday math. Accurate formulas, examples and no signup.",
+  description: `Browse ${calculators.length} free GPLMart calculators for money, business, dates, math and projects. Transparent formulas, examples and no signup.`,
   alternates: { canonical: "/tools/calculators" },
   openGraph: {
     type: "website",

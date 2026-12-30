@@ -42,10 +42,10 @@ function expectValid(result: CalculationResult) {
 }
 
 describe("phase-two registry integration", () => {
-  it("registers 30 total calculators with unique ids", () => {
-    expect(calculators).toHaveLength(30);
-    expect(new Set(calculators.map((tool) => tool.id)).size).toBe(30);
-    expect(new Set(calculators.map((tool) => `${tool.category}/${tool.slug}`)).size).toBe(30);
+  it("registers 50 total calculators with unique ids", () => {
+    expect(calculators).toHaveLength(50);
+    expect(new Set(calculators.map((tool) => tool.id)).size).toBe(50);
+    expect(new Set(calculators.map((tool) => `${tool.category}/${tool.slug}`)).size).toBe(50);
   });
 
   it("calculates valid default examples for every registered calculator", () => {

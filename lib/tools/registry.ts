@@ -30,6 +30,26 @@ import { salesTaxCalculator } from "./calculators/sales-tax";
 import { shopifyFeeCalculator } from "./calculators/shopify-fee";
 import { shopifyProfitCalculator } from "./calculators/shopify-profit";
 import { vatCalculator } from "./calculators/vat";
+import { compoundInterestCalculator } from "./calculators/compound-interest";
+import { loanEmiCalculator } from "./calculators/loan-emi";
+import { mortgageCalculator } from "./calculators/mortgage";
+import { loanComparisonCalculator } from "./calculators/loan-comparison";
+import { creditCardPayoffCalculator } from "./calculators/credit-card-payoff";
+import { savingsGoalCalculator } from "./calculators/savings-goal";
+import { simpleInterestCalculator } from "./calculators/simple-interest";
+import { sipCalculator } from "./calculators/sip";
+import { roiCalculator } from "./calculators/roi";
+import { inflationCalculator } from "./calculators/inflation";
+import { ageCalculator } from "./calculators/age";
+import { dateDifferenceCalculator } from "./calculators/date-difference";
+import { timeDurationCalculator } from "./calculators/time-duration";
+import { businessDaysCalculator } from "./calculators/business-days";
+import { tipCalculator } from "./calculators/tip";
+import { ratioCalculator } from "./calculators/ratio";
+import { unitPriceCalculator } from "./calculators/unit-price";
+import { gradeCalculator } from "./calculators/grade";
+import { gpaCalculator } from "./calculators/gpa";
+import { timeCardCalculator } from "./calculators/time-card";
 
 export const calculators: CalculatorDefinition[] = [
   profitMarginCalculator,
@@ -62,6 +82,26 @@ export const calculators: CalculatorDefinition[] = [
   salesTaxCalculator,
   gstCalculator,
   vatCalculator,
+  compoundInterestCalculator,
+  loanEmiCalculator,
+  mortgageCalculator,
+  loanComparisonCalculator,
+  creditCardPayoffCalculator,
+  savingsGoalCalculator,
+  simpleInterestCalculator,
+  sipCalculator,
+  roiCalculator,
+  inflationCalculator,
+  ageCalculator,
+  dateDifferenceCalculator,
+  timeDurationCalculator,
+  businessDaysCalculator,
+  tipCalculator,
+  ratioCalculator,
+  unitPriceCalculator,
+  gradeCalculator,
+  gpaCalculator,
+  timeCardCalculator,
 ];
 
 export interface LegacyTool {

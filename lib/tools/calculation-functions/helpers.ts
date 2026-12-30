@@ -1,4 +1,4 @@
-import type { CalculationResult, ParsedInputValues, ResultValue } from "../types";
+import type { CalculationResult, ParsedInputValues, ParsedRow, ResultValue } from "../types";
 
 export function value(kind: ResultValue["kind"], input: number | string | null, precision?: number): ResultValue {
   if (typeof input === "number" && (!Number.isFinite(input) || Number.isNaN(input))) return { kind, value: null, precision };
@@ -49,4 +49,9 @@ export function nonNegativeErrors(values: ParsedInputValues, keys: string[], mes
 
 export function validRate(input: number, allowHundred = false): boolean {
   return Number.isFinite(input) && input >= 0 && (allowHundred ? input <= 100 : input < 100);
+}
+
+export function rowsValue(values: ParsedInputValues, key: string): ParsedRow[] {
+  const input = values[key];
+  return Array.isArray(input) ? input : [];
 }
