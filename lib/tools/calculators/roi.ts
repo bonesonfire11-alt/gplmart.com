@@ -27,6 +27,5 @@ export const roiCalculator = defineTool({
   ],
   faq: [["Can ROI be negative?", "Yes. It is negative whenever value plus income is below the total cost."], ["Should I include tax?", "For an after-tax figure, subtract estimated tax from the final value or add it to costs."]],
   related: ["compound-interest", "profit-margin", "roas", "inflation"],
-  articles: [link("/blog/best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
   references: [link("https://www.investor.gov/introduction-investing/investing-basics/glossary/return-investment-roi", "Investor.gov: return on investment")],
 });

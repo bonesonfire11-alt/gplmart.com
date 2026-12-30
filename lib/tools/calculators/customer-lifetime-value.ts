@@ -79,9 +79,7 @@ export const customerLifetimeValueCalculator = {
     { question: "Does this model churn?", answer: "Only indirectly through average lifespan. It does not model monthly churn curves, cohort expansion, discount rates or changing order values." },
   ],
   relatedCalculators: ["customer-acquisition-cost", "cpa", "break-even-roas", "profit-margin"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Connect repeat-purchase value with product, fulfillment and acquisition economics." },
-  ],
+  relatedArticles: [],
   disclaimer: "This simplified CLV model is not a financial valuation. It does not discount future cash flow, model cohorts, churn curves, refunds or changing margins.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

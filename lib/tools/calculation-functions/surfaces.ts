@@ -104,7 +104,8 @@ export function bestCans(liters: number, sizes: { size: number; price: number }[
   let score = [Infinity, Infinity, Infinity];
   const largest = usable[0]!.size ? max[0]! : 0;
   for (let a = Math.max(0, largest - 40); a <= largest; a++) {
-    for (let b = 0; b <= Math.min(max[1]!, 200); b++) {
+    const from = largest ? 0 : Math.max(0, max[1]! - 200);
+    for (let b = from; b <= Math.min(max[1]!, from + 200); b++) {
       const rest = liters - a * usable[0]!.size - b * usable[1]!.size;
       const c = rest <= 1e-6 ? 0 : usable[2]!.size ? wholeUnits(rest / usable[2]!.size) : -1;
       if (c < 0) continue;

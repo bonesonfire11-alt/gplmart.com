@@ -29,7 +29,7 @@ export const creditCardPayoffCalculator = defineTool({
   ],
   faq: [["Does this include annual or late fees?", "No. Add them to the balance if they are already charged."], ["What about a 0% promotional rate?", "Enter 0% and a target equal to the promotional months to find the payment that clears it before the rate changes."]],
   related: ["loan-emi", "loan-comparison", "savings-goal", "compound-interest"],
-  articles: [article("the-subscription-audit-find-and-cancel-everything-you-pay-for", "Audit recurring charges on your card")],
+  articles: [article("best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
   references: [link("https://www.consumerfinance.gov/ask-cfpb/how-does-my-credit-card-company-calculate-the-amount-of-interest-i-owe-en-51/", "CFPB: how card interest is calculated")],
   disclaimer: "An estimate assuming a constant APR and no new purchases.",
 });

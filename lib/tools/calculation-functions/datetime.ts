@@ -121,7 +121,10 @@ export function calculateBusinessDays(v: ParsedInputValues): CalculationResult {
 }
 
 const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
-const clock = (total: number) => `${total < 0 ? "-" : ""}${Math.floor(Math.abs(total) / 60)}h ${String(Math.round(Math.abs(total) % 60)).padStart(2, "0")}m`;
+const clock = (total: number) => {
+  const whole = Math.round(Math.abs(total));
+  return `${total < 0 && whole ? "-" : ""}${Math.floor(whole / 60)}h ${String(whole % 60).padStart(2, "0")}m`;
+};
 const span = (start: number, end: number) => (end - start + 1440) % 1440;
 
 export function calculateTimeDuration(v: ParsedInputValues): CalculationResult {

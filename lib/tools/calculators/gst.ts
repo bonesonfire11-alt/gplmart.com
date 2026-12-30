@@ -70,7 +70,6 @@ export const gstCalculator = {
   ],
   relatedCalculators: ["vat", "sales-tax", "profit-margin", "product-pricing"],
   relatedArticles: [
-    { href: "/blog/best-budgeting-apps-ranked", label: "Best Budgeting Apps in 2026", description: "Track business purchases and tax reserves with better financial visibility." },
     { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Useful context for pricing and cross-border selling decisions." },
   ],
   disclaimer: "GST legislation, credit eligibility, filing periods, exemptions and cross-border treatment vary by country. This calculator performs simplified arithmetic only and is not tax or filing advice.",

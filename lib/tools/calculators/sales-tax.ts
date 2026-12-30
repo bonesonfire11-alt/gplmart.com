@@ -69,7 +69,6 @@ export const salesTaxCalculator = {
   ],
   relatedCalculators: ["vat", "gst", "discount", "profit-margin"],
   relatedArticles: [
-    { href: "/blog/best-budgeting-apps-ranked", label: "Best Budgeting Apps in 2026", description: "Track tax-inclusive spending and recurring costs more accurately." },
     { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Important context for ecommerce pricing and checkout planning." },
   ],
   disclaimer: "Sales tax rules vary by state and local jurisdiction, product, sourcing, exemption and marketplace responsibility. This is arithmetic only and is not tax advice.",

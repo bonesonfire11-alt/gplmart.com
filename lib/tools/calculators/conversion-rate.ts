@@ -78,10 +78,7 @@ export const conversionRateCalculator = {
     { question: "How many visitors do I need for 100 conversions?", answer: "Divide 100 by the expected conversion rate as a decimal. At 3%, you need about 3,333 visitors or sessions on average." },
   ],
   relatedCalculators: ["ctr", "cpc", "cpa", "google-ads-roi"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Connect conversion performance with store economics before scaling traffic." },
-    { href: "/blog/best-web-hosting-tested-and-ranked", label: "Best Web Hosting in 2026", description: "Fast, reliable pages support better conversion measurement and user experience." },
-  ],
+  relatedArticles: [],
   disclaimer: "The calculator performs ratio math only. It does not provide statistical confidence intervals or prove causation between page changes and conversion movement.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

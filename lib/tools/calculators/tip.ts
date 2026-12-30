@@ -28,6 +28,5 @@ export const tipCalculator = defineTool({
   ],
   faq: [["How much should I tip?", "Customs differ widely by country and service. The table compares common rates without recommending one."], ["Can people pay unequal amounts?", "This splits evenly. Calculate separate orders individually for an itemized split."]],
   related: ["percentage", "discount", "sales-tax", "unit-price"],
-  articles: [link("/blog/best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
   references: [link("https://www.irs.gov/taxtopics/tc761", "IRS: tips versus service charges")],
 });

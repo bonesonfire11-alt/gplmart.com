@@ -116,5 +116,6 @@ body {
   50% { opacity: 0; }
 }
 @media print {
-  header, footer, nav, form button { display: none !important; }
+  body:has([data-calculator]) :is(header, footer, nav),
+  [data-calculator] form button { display: none !important; }
 }

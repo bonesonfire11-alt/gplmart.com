@@ -33,6 +33,5 @@ export const timeDurationCalculator = defineTool({
   ],
   faq: [["How is an overnight shift handled?", "22:00 to 06:00 is treated as eight hours into the next day."], ["Can I total a week of shifts with pay?", "Use the time card calculator, which adds overtime and gross pay."]],
   related: ["time-card", "date-difference", "business-days", "age"],
-  articles: [link("/blog/best-productivity-apps-iphone-android-ranked", "Best productivity apps for iPhone and Android")],
   references: [link("https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst", "NIST: daylight saving time")],
 });

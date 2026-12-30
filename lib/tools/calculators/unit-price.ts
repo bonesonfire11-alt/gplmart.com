@@ -32,6 +32,5 @@ export const unitPriceCalculator = defineTool({
   ],
   faq: [["Are gallons US or imperial?", "US gallons and US fluid ounces. Imperial units are about 20% larger for gallons."], ["Does it include tax?", "Only if you include tax in the prices entered."]],
   related: ["discount", "ratio", "percentage", "tip"],
-  articles: [link("/blog/best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
   references: [link("https://www.nist.gov/pml/special-publication-811", "NIST SP 811 unit conversion guide")],
 });

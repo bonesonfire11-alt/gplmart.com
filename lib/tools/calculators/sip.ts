@@ -26,7 +26,6 @@ export const sipCalculator = defineTool({
   ],
   faq: [["Can I use SIP math outside India?", "Yes. It is ordinary monthly investing, also called dollar-cost or pound-cost averaging. Pick your currency; no exchange conversion is applied."], ["Are expense ratios and taxes deducted?", "No. Reduce the return assumption by expected fund costs."]],
   related: ["compound-interest", "savings-goal", "roi", "inflation"],
-  articles: [link("/blog/best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
   references: [link("https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging", "Investor.gov: dollar-cost averaging")],
   disclaimer: "Not investment advice. Market-linked investments can lose money.",
 });

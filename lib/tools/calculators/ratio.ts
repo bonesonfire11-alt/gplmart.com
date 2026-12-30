@@ -26,6 +26,5 @@ export const ratioCalculator = defineTool({
   ],
   faq: [["Can I enter decimals?", "Yes. Up to six decimal places are scaled to whole numbers before reducing."], ["Are negative terms supported?", "No. Terms must be above zero, which covers physical quantities and parts."]],
   related: ["percentage", "unit-price", "grade"],
-  articles: [link("/blog/best-photo-editing-apps-mobile-ranked", "Best mobile photo editing apps")],
   references: [link("https://mathworld.wolfram.com/Ratio.html", "Wolfram MathWorld: ratio")],
 });

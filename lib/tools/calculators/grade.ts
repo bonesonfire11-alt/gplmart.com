@@ -32,6 +32,5 @@ export const gradeCalculator = defineTool({
   ],
   faq: [["What if the weights total 100%?", "There is nothing left to solve, so only the final weighted grade is shown."], ["What if the needed score is over 100%?", "The target is out of reach without extra credit, and the calculator says so."]],
   related: ["gpa", "percentage", "ratio"],
-  articles: [link("/blog/notion-vs-obsidian-vs-onenote-notes-apps", "Note apps for students compared")],
   references: [link("https://mathworld.wolfram.com/WeightedMean.html", "Wolfram MathWorld: weighted mean")],
 });

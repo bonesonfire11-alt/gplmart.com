@@ -83,13 +83,7 @@ export const breakEvenCalculator = {
       href: "/blog/how-to-start-an-online-store-complete-guide",
       label: "Starting an Online Store in 2026",
       description: "Estimate demand and cost structure before committing to a store launch.",
-    },
-    {
-      href: "/blog/best-budgeting-apps-ranked",
-      label: "Best Budgeting Apps Ranked",
-      description: "Useful for tracking the fixed and variable costs that feed this calculation.",
-    },
-  ],
+    },],
   disclaimer:
     "Break-even output is a simplified planning estimate. It does not include taxes, financing, capacity changes, stepped costs, seasonality or cash-flow timing.",
   lastReviewed: "2026-12-27",

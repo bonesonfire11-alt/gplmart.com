@@ -5,10 +5,13 @@ import { countInput, moneyInput, percentInput } from "./shared";
 export const systemSelect = () => select("system", "Measurement system", [["imperial", "Imperial (ft, in, US)"], ["metric", "Metric (m, cm, L, kg)"]], "Switching converts the values already entered.");
 
 /** A measurement that converts with the system selector. Defaults are imperial. */
-export const measure = (id: string, label: string, unit: UnitDimension, imperial: string, extra: Partial<NumberInput> = {}): NumberInput =>
-  moneyInput(id, `${label} ({u})`, imperial, extra.help, { step: 0.01, unit, ...extra });
+/** Default prices are placeholders, and the form has to say so beside each one. */
+const illustrative = (value: string) => (Number(value) > 0 ? "Illustrative estimate, not a market price. Replace it with your quote." : undefined);
 
-export const price = (id: string, label: string, value = "0", extra: Partial<NumberInput> = {}) => moneyInput(id, label, value, extra.help, extra);
+export const measure = (id: string, label: string, unit: UnitDimension, imperial: string, extra: Partial<NumberInput> = {}): NumberInput =>
+  moneyInput(id, `${label} ({u})`, imperial, extra.help ?? (unit.startsWith("price") ? illustrative(imperial) : undefined), { step: 0.01, unit, ...extra });
+
+export const price = (id: string, label: string, value = "0", extra: Partial<NumberInput> = {}) => moneyInput(id, label, value, extra.help ?? illustrative(value), extra);
 export const waste = (value = "10", label = "Waste allowance (%)") => percentInput("wastePct", label, value);
 export const count = (id: string, label: string, value: string, extra: Partial<NumberInput> = {}) => countInput(id, label, value, extra.help, extra);
 

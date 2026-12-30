@@ -82,9 +82,7 @@ export const dropshippingProfitCalculator = {
   ],
   relatedCalculators: ["shopify-profit", "product-pricing", "break-even-roas", "profit-margin"],
   relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Evaluate product economics before choosing suppliers and channels." },
-    { href: "/blog/boxing-day-ecommerce-tech-trends", label: "Boxing Day Tech Sales Exposed", description: "A useful look at how discounts can change the real economics of ecommerce promotions." },
-  ],
+    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Evaluate product economics before choosing suppliers and channels." },],
   references: [{ href: "https://stripe.com/pricing/local-payment-methods", label: "Stripe payment-method pricing details" }],
   disclaimer: "Dropshipping outcomes depend on supplier agreements, shipping times, refund policies, payment-processor rules and advertising performance. This is a planning model, not income or business advice.",
   lastReviewed: "2026-12-28",

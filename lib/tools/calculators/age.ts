@@ -25,7 +25,6 @@ export const ageCalculator = defineTool({
   ],
   faq: [["Is my date of birth stored?", "No. The calculation runs in this browser tab and the date is not sent anywhere."], ["How is age at month end handled?", "A monthly anniversary that does not exist, such as April 31, is counted on the last day of that month."]],
   related: ["date-difference", "business-days", "time-duration"],
-  articles: [link("/blog/best-productivity-apps-iphone-android-ranked", "Best productivity apps for iPhone and Android")],
   references: [link("https://www.timeanddate.com/date/leapyear.html", "Timeanddate: leap year rules")],
   disclaimer: "Not proof of age. Legal age rules vary by jurisdiction.",
 });

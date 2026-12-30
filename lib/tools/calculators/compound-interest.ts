@@ -1,4 +1,4 @@
-import { article, defineTool, link, select } from "./define";
+import { defineTool, link, select } from "./define";
 import { currencyInput, moneyInput, percentInput } from "./shared";
 
 export const compoundInterestCalculator = defineTool({
@@ -30,7 +30,6 @@ export const compoundInterestCalculator = defineTool({
   ],
   faq: [["Does daily compounding make a big difference?", "Usually not. At 7%, daily compounding yields about 7.25% a year against 7.23% for monthly. The rate, time and deposits matter far more."], ["Are taxes and fees included?", "No. Lower the rate by an expected fee, and consider tax separately because it depends on the account type and where you live."]],
   related: ["savings-goal", "simple-interest", "sip", "inflation"],
-  articles: [article("best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
   references: [link("https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator", "Investor.gov compound interest calculator")],
   disclaimer: "A projection at a constant rate, not a forecast or financial advice.",
 });

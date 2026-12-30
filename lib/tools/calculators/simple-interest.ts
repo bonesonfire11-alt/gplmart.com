@@ -29,6 +29,5 @@ export const simpleInterestCalculator = defineTool({
   ],
   faq: [["Can the time be a fraction of a year?", "Yes. Six months is 0.5 years, or choose months and enter 6."], ["Does it handle payments made during the term?", "No. Use the loan calculator for an amortizing loan with monthly payments."]],
   related: ["compound-interest", "loan-emi", "roi", "percentage"],
-  articles: [link("/blog/best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
   references: [link("https://www.investor.gov/introduction-investing/investing-basics/glossary/simple-interest", "Investor.gov: simple interest")],
 });

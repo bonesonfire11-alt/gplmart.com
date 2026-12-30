@@ -32,7 +32,6 @@ export const loanComparisonCalculator = defineTool({
   ],
   faq: [["Why is my lender's APR different?", "Disclosure rules decide which charges count. This estimate includes only the fees you enter."], ["Can I compare different amounts?", "Yes, but total cost naturally favors borrowing less. For a fair comparison, use the same amount where possible."]],
   related: ["loan-emi", "mortgage", "credit-card-payoff", "roi"],
-  articles: [link("/blog/best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
   references: [link("https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/", "CFPB: interest rate versus APR")],
   disclaimer: "Comparison estimate only. Read each loan agreement for variable rates, balloon payments and penalties.",
 });

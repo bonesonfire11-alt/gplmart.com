@@ -35,7 +35,6 @@ export const timeCardCalculator = defineTool({
   ],
   faq: [["How do overnight shifts work?", "A clock-out earlier than the clock-in is counted as the next day."], ["Is this a payroll record?", "No. It is an estimate before taxes and deductions; keep your employer's official records."]],
   related: ["time-duration", "hourly-to-annual-salary", "business-days", "freelance-hourly-rate"],
-  articles: [link("/blog/best-productivity-apps-iphone-android-ranked", "Best productivity apps for iPhone and Android")],
   references: [link("https://www.dol.gov/agencies/whd/overtime", "US Department of Labor: overtime pay")],
   disclaimer: "Not legal or payroll advice. Overtime law varies by location and employment status.",
 });

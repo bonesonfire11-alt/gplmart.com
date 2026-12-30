@@ -69,7 +69,6 @@ export const vatCalculator = {
   ],
   relatedCalculators: ["gst", "sales-tax", "discount", "profit-margin"],
   relatedArticles: [
-    { href: "/blog/best-budgeting-apps-ranked", label: "Best Budgeting Apps in 2026", description: "Track gross and net spending more accurately across currencies and tax-inclusive prices." },
     { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Relevant when pricing products for customers in VAT jurisdictions." },
   ],
   disclaimer: "VAT rates, exemptions, reduced categories, input recovery and cross-border rules vary. This calculator performs arithmetic only and is not tax advice.",

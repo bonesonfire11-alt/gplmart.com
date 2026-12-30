@@ -33,7 +33,6 @@ export const mortgageCalculator = defineTool({
   ],
   faq: [["How much does a 15-year term save?", "At the same rate, the total interest is far lower but the monthly payment is higher. The comparison table shows both for your loan. Real 15-year rates are often lower still."], ["Does an extra payment change the required payment?", "No. It shortens the payoff. A lender recast is needed to lower the required amount."]],
   related: ["loan-emi", "loan-comparison", "savings-goal", "inflation"],
-  articles: [link("/blog/best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
   references: [link("https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/", "CFPB: removing private mortgage insurance")],
   disclaimer: "An estimate only. It is not a loan estimate, approval or advice.",
 });

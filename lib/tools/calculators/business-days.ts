@@ -28,6 +28,5 @@ export const businessDaysCalculator = defineTool({
   ],
   faq: [["Is the start date counted when adding days?", "No. Day one is the next working day after the start date."], ["How long a range is supported?", "Up to 100 years, with up to 40 entered holidays."]],
   related: ["date-difference", "time-card", "age"],
-  articles: [link("/blog/best-productivity-apps-iphone-android-ranked", "Best productivity apps for iPhone and Android")],
   references: [link("https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/", "US Office of Personnel Management: federal holidays")],
 });

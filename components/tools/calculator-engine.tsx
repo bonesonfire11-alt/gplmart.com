@@ -3,7 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Check, Copy, Download, Printer, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { convertSystem, measurementSystem, parseCalculatorInputs, visibleCalculatorInputs } from "@/lib/tools/input-engine";
-import { formatResultValue } from "@/lib/tools/format";
+import { csvCell, formatResultValue } from "@/lib/tools/format";
 import { Field, RowsField } from "./field";
 import type { CalculationResult, CalculatorRuntimeDefinition, ParsedInputValues, RawInputValues, ResultChart, ResultTable } from "@/lib/tools/types";
 
@@ -154,10 +154,6 @@ function BreakdownShapePlaceholders({ shape }: { shape: CalculationResult | null
   );
 }
 
-function csvCell(value: string): string {
-  return `"${value.replace(/"/g, '""')}"`;
-}
-
 function downloadTableCsv(table: ResultTable, currency: string, filename: string) {
   const lines = [
     table.columns.map(csvCell).join(","),
@@ -182,11 +178,12 @@ export function CalculatorEngine({
   calculate: (values: ParsedInputValues) => CalculationResult;
 }) {
   const [edited, setValues] = useState<RawInputValues>(() => defaultValues(definition));
+  const [touched, setTouched] = useState<string[]>([]);
   const today = useSyncExternalStore(noSubscription, localToday, () => "");
   const values = useMemo(() => {
-    const todayFields = definition.inputs.filter((input) => input.type === "date" && input.defaultToday && edited[input.id] === input.defaultValue);
+    const todayFields = definition.inputs.filter((input) => input.type === "date" && input.defaultToday && !touched.includes(input.id));
     return today && todayFields.length ? { ...edited, ...Object.fromEntries(todayFields.map((input) => [input.id, today])) } : edited;
-  }, [definition, edited, today]);
+  }, [definition, edited, today, touched]);
   const system = measurementSystem(values, definition.inputs);
   const [copied, setCopied] = useState(false);
   const result = useMemo(() => {
@@ -211,16 +208,19 @@ export function CalculatorEngine({
 
   const update = (id: string, value: string) => {
     setCopied(false);
+    setTouched((current) => [...current, id]);
     setValues((current) => (id === "system" ? convertSystem(definition, current, value === "metric" ? "metric" : "imperial") : { ...current, [id]: value }));
   };
 
   const reset = () => {
     setCopied(false);
+    setTouched([]);
     setValues(defaultValues(definition));
   };
 
   const loadExample = () => {
     setCopied(false);
+    setTouched(definition.inputs.map((input) => input.id));
     setValues({ ...defaultValues(definition), ...definition.exampleValues });
   };
 
@@ -246,7 +246,7 @@ export function CalculatorEngine({
   const schedules = hasErrors ? [] : (result.schedules ?? []);
 
   return (
-    <div className="min-w-0">
+    <div className="min-w-0" data-calculator>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <form className="self-start overflow-hidden rounded-2xl border border-line bg-white shadow-[0_18px_50px_rgba(26,115,232,0.08)]" onSubmit={(event) => event.preventDefault()}>
           <div className="h-1.5 bg-gradient-to-r from-accent via-cyan-500 to-emerald-500" aria-hidden="true" />

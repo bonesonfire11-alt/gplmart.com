@@ -30,6 +30,5 @@ export const dateDifferenceCalculator = defineTool({
   ],
   faq: [["Does it handle leap years?", "Yes, using the Gregorian calendar rules."], ["Can the end date come first?", "Yes. The span is shown as a positive number with a note."]],
   related: ["business-days", "age", "time-duration"],
-  articles: [link("/blog/best-productivity-apps-iphone-android-ranked", "Best productivity apps for iPhone and Android")],
   references: [link("https://www.timeanddate.com/date/leapyear.html", "Timeanddate: leap year rules")],
 });

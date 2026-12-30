@@ -81,13 +81,7 @@ export const roasCalculator = {
     },
   ],
   relatedCalculators: ["profit-margin", "break-even", "percentage"],
-  relatedArticles: [
-    {
-      href: "/blog/how-to-start-an-online-store-complete-guide",
-      label: "Starting an Online Store in 2026",
-      description: "Build the unit economics underneath your advertising decisions.",
-    },
-    {
+  relatedArticles: [{
       href: "/blog/shopify-review-honest-assessment",
       label: "Shopify Review 2026",
       description: "Platform fees and operating costs belong in the same profitability conversation as ad spend.",

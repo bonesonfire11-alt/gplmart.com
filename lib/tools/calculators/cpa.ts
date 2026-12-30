@@ -79,9 +79,7 @@ export const cpaCalculator = {
     { question: "How many conversions can a $2,000 budget produce?", answer: "Divide budget by expected CPA. At a $40 CPA, the estimate is 50 conversions, assuming CPA remains constant." },
   ],
   relatedCalculators: ["customer-acquisition-cost", "break-even-roas", "conversion-rate", "cpc"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Use CPA targets grounded in product economics rather than ad-platform averages." },
-  ],
+  relatedArticles: [],
   disclaimer: "CPA depends on conversion definitions and attribution. It is not proof of incremental customer acquisition or profitability.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

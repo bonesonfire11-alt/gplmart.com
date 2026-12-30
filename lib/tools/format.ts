@@ -38,3 +38,9 @@ export function formatResultValue(result: ResultValue, currency = "USD"): string
   }
   return formatPlainNumber(numeric, precision);
 }
+
+/** Quotes a CSV field and stops spreadsheet apps from treating typed labels as formulas. */
+export function csvCell(value: string): string {
+  const safe = /^[=+@\t\r]/.test(value) ? `'${value}` : value;
+  return `"${safe.replace(/"/g, '""')}"`;
+}

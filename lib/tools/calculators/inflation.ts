@@ -26,7 +26,6 @@ export const inflationCalculator = defineTool({
   ],
   faq: [["What is the rule of 72?", "Dividing 72 by the rate gives a quick estimate of years for prices to double. The result shown uses the exact logarithm."], ["Does this convert currencies?", "No. The currency only changes formatting."]],
   related: ["savings-goal", "compound-interest", "percentage", "roi"],
-  articles: [link("/blog/best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
   references: [link("https://www.bls.gov/data/inflation_calculator.htm", "US Bureau of Labor Statistics CPI inflation calculator")],
   disclaimer: "A scenario tool, not an inflation forecast.",
 });
