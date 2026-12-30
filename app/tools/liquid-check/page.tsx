@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tools/liquid-check" },
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export default async function LiquidCheckPage() {
   const member = await hasAccess();

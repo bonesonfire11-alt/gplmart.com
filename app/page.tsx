@@ -40,10 +40,9 @@ function Byline({ a, className = "" }: { a: Article; className?: string }) {
     </p>
   );
 }
-
-// Rendered per request - trending timestamps and fresh articles stay accurate
-// between the three daily content deploys.
-export const dynamic = "force-dynamic";
+// ISR with hourly revalidation - trending timestamps and fresh articles stay
+// accurate enough between the three daily content deploys.
+export const revalidate = 3600;
 
 export default function HomePage() {
   const jsonLd = jsonLdPayload(faqJsonLd(faqs));

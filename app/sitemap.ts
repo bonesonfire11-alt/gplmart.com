@@ -12,7 +12,7 @@ import { topics } from "@/lib/editorial";
 import { getArticles } from "@/lib/articles";
 import { activeCalculatorCategories, calculators, calculatorUrl } from "@/lib/tools/registry";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const staticRoutes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },

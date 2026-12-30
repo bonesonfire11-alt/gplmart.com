@@ -5,7 +5,12 @@ import { ArticleCard } from "@/components/articles/article-hub";
 import { getTopic } from "@/lib/editorial";
 import { articlesByTopic } from "@/lib/articles";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return [];
+}
+
 
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }): Promise<Metadata> {
   const { topic } = await params;

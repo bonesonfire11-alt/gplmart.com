@@ -7,7 +7,7 @@ export const metadata = infoMetadata(
   "/best",
 );
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export default function BestHub() {
   return (

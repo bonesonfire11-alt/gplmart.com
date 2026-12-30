@@ -10,7 +10,7 @@ export const metadata = infoMetadata(
   "/trending",
 );
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export default function TrendingHub() {
   const items = getArticles().filter((a) => a.trending);

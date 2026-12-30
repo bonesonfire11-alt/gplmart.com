@@ -12,7 +12,12 @@ import { getPublicSnippet, listCategories } from "@/lib/snippets";
 import { buildPreviewDoc } from "@/lib/snippet-utils";
 
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return [];
+}
+
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

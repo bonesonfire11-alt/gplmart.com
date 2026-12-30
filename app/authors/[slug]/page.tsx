@@ -9,7 +9,7 @@ import { getArticles } from "@/lib/articles";
 import { articleTypeLabels } from "@/lib/articles";
 import { AuthorAvatar } from "@/components/articles/author-avatar";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return authors.map((a) => ({ slug: a.slug }));
