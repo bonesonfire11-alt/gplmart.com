@@ -32,6 +32,6 @@ export const loanEmiCalculator = defineTool({
   faq: [["Is EMI different from a monthly loan payment?", "No. Equated monthly installment is the term common in India and other markets for the level monthly payment on an amortizing loan."], ["Why does my lender's figure differ by a small amount?", "Rounding, the first payment date, daily interest and added insurance or fees can all move an installment."]],
   related: ["mortgage", "loan-comparison", "credit-card-payoff", "simple-interest"],
   articles: [link("/blog/best-budgeting-apps-ranked", "Best budgeting apps, ranked")],
-  references: [link("https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-845/", "CFPB: what amortization means")],
+  references: [link("https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/", "CFPB: what amortization means")],
   disclaimer: "An estimate, not a loan offer. Confirm terms, fees and payoff figures with the lender.",
 });

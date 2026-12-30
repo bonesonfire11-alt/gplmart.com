@@ -152,7 +152,10 @@ export type CalculatorId =
   | "compound-interest" | "loan-emi" | "mortgage" | "loan-comparison" | "credit-card-payoff"
   | "savings-goal" | "simple-interest" | "sip" | "roi" | "inflation"
   | "age" | "date-difference" | "time-duration" | "business-days" | "tip"
-  | "ratio" | "unit-price" | "grade" | "gpa" | "time-card";
+  | "ratio" | "unit-price" | "grade" | "gpa" | "time-card"
+  | "concrete" | "paint" | "tile" | "flooring" | "gravel" | "mulch" | "drywall" | "fence" | "square-footage" | "paver"
+  | "roofing" | "deck-board" | "wallpaper" | "brick" | "concrete-block" | "mortar" | "insulation" | "asphalt" | "topsoil"
+  | "raised-bed-soil" | "lawn-seed" | "sod" | "pool-volume" | "pond-volume" | "compost";
 
 export interface ToolLink {
   href: string;

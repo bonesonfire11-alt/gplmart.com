@@ -2,25 +2,13 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Check, Copy, Download, Printer, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
-import { measurementSystem, parseCalculatorInputs, parseRows, visibleCalculatorInputs } from "@/lib/tools/input-engine";
+import { convertSystem, measurementSystem, parseCalculatorInputs, visibleCalculatorInputs } from "@/lib/tools/input-engine";
 import { formatResultValue } from "@/lib/tools/format";
 import { Field, RowsField } from "./field";
-import { convertSystemValue } from "@/lib/tools/units";
-import type { CalculationResult, CalculatorRuntimeDefinition, MeasurementSystem, ScalarInput, ParsedInputValues, RawInputValues, ResultChart, ResultTable } from "@/lib/tools/types";
+import type { CalculationResult, CalculatorRuntimeDefinition, ParsedInputValues, RawInputValues, ResultChart, ResultTable } from "@/lib/tools/types";
 
 function defaultValues(definition: CalculatorRuntimeDefinition): RawInputValues {
   return Object.fromEntries(definition.inputs.map((input) => [input.id, input.defaultValue]));
-}
-
-function convertSystem(definition: CalculatorRuntimeDefinition, current: RawInputValues, from: MeasurementSystem, to: MeasurementSystem): RawInputValues {
-  const next: RawInputValues = { ...current, system: to };
-  const convert = (input: ScalarInput, raw: string) => (input.type === "number" && input.unit ? convertSystemValue(raw, input.unit, from, to) : raw);
-  for (const input of definition.inputs) {
-    if (input.type === "rows") {
-      next[input.id] = JSON.stringify(parseRows(current[input.id] ?? input.defaultValue).map((row) => ({ ...row, ...Object.fromEntries(input.columns.filter((column) => column.id in row).map((column) => [column.id, convert(column, row[column.id] ?? "")])) })));
-    } else next[input.id] = convert(input, current[input.id] ?? input.defaultValue);
-  }
-  return next;
 }
 
 const noSubscription = () => () => {};
@@ -223,7 +211,7 @@ export function CalculatorEngine({
 
   const update = (id: string, value: string) => {
     setCopied(false);
-    setValues((current) => (id === "system" ? convertSystem(definition, current, measurementSystem(current, definition.inputs), value === "metric" ? "metric" : "imperial") : { ...current, [id]: value }));
+    setValues((current) => (id === "system" ? convertSystem(definition, current, value === "metric" ? "metric" : "imperial") : { ...current, [id]: value }));
   };
 
   const reset = () => {
@@ -416,7 +404,7 @@ export function CalculatorEngine({
       {schedules.map((schedule, index) => (
         <details key={schedule.caption} className="mt-5 rounded-2xl border border-line bg-white p-4 shadow-sm">
           <summary className="flex min-h-10 cursor-pointer items-center font-semibold text-fg">
-            {schedule.caption} ({schedule.rows.length} rows)
+            {schedule.caption} ({schedule.rows.length} {schedule.rows.length === 1 ? "row" : "rows"})
           </summary>
           <button type="button" onClick={() => downloadTableCsv(schedule, currency, `${definition.id}-schedule-${index + 1}.csv`)} className="my-3 inline-flex h-10 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-3 text-sm font-semibold text-muted hover:bg-ink-800 print:hidden">
             <Download aria-hidden className="size-4" /> Download full table

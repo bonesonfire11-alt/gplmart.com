@@ -50,6 +50,31 @@ import { unitPriceCalculator } from "./calculators/unit-price";
 import { gradeCalculator } from "./calculators/grade";
 import { gpaCalculator } from "./calculators/gpa";
 import { timeCardCalculator } from "./calculators/time-card";
+import { concreteCalculator } from "./calculators/concrete";
+import { paintCalculator } from "./calculators/paint";
+import { tileCalculator } from "./calculators/tile";
+import { flooringCalculator } from "./calculators/flooring";
+import { gravelCalculator } from "./calculators/gravel";
+import { mulchCalculator } from "./calculators/mulch";
+import { drywallCalculator } from "./calculators/drywall";
+import { fenceCalculator } from "./calculators/fence";
+import { squareFootageCalculator } from "./calculators/square-footage";
+import { paverCalculator } from "./calculators/paver";
+import { roofingCalculator } from "./calculators/roofing";
+import { deckBoardCalculator } from "./calculators/deck-board";
+import { wallpaperCalculator } from "./calculators/wallpaper";
+import { brickCalculator } from "./calculators/brick";
+import { concreteBlockCalculator } from "./calculators/concrete-block";
+import { mortarCalculator } from "./calculators/mortar";
+import { insulationCalculator } from "./calculators/insulation";
+import { asphaltCalculator } from "./calculators/asphalt";
+import { topsoilCalculator } from "./calculators/topsoil";
+import { raisedBedSoilCalculator } from "./calculators/raised-bed-soil";
+import { lawnSeedCalculator } from "./calculators/lawn-seed";
+import { sodCalculator } from "./calculators/sod";
+import { poolVolumeCalculator } from "./calculators/pool-volume";
+import { pondVolumeCalculator } from "./calculators/pond-volume";
+import { compostCalculator } from "./calculators/compost";
 
 export const calculators: CalculatorDefinition[] = [
   profitMarginCalculator,
@@ -102,6 +127,31 @@ export const calculators: CalculatorDefinition[] = [
   gradeCalculator,
   gpaCalculator,
   timeCardCalculator,
+  concreteCalculator,
+  paintCalculator,
+  tileCalculator,
+  flooringCalculator,
+  gravelCalculator,
+  mulchCalculator,
+  drywallCalculator,
+  fenceCalculator,
+  squareFootageCalculator,
+  paverCalculator,
+  roofingCalculator,
+  deckBoardCalculator,
+  wallpaperCalculator,
+  brickCalculator,
+  concreteBlockCalculator,
+  mortarCalculator,
+  insulationCalculator,
+  asphaltCalculator,
+  topsoilCalculator,
+  raisedBedSoilCalculator,
+  lawnSeedCalculator,
+  sodCalculator,
+  poolVolumeCalculator,
+  pondVolumeCalculator,
+  compostCalculator,
 ];
 
 export interface LegacyTool {

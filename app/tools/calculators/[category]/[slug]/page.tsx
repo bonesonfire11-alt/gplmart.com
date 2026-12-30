@@ -9,6 +9,7 @@ import { absoluteUrl } from "@/lib/site";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdPayload } from "@/lib/seo";
 import { calculators, getCalculator, calculatorUrl, relatedCalculators } from "@/lib/tools/registry";
 import { calculatorCategories } from "@/lib/tools/taxonomy";
+import { MeasurementDiagram } from "@/components/tools/measurement-diagram";
 import { RuntimeLoader } from "@/components/tools/runtime-loader";
 
 export const dynamicParams = false;
@@ -115,6 +116,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
 
       <Container className="py-6 sm:py-12">
         <RuntimeLoader definition={{ id: tool.id, title: tool.title, inputs: tool.inputs, exampleValues: tool.exampleValues }} />
+        {tool.diagram && <MeasurementDiagram id={tool.diagram} />}
         <AdSlot position="calculator-after-tool" className="mt-8" />
 
         <div className="mt-12 space-y-12">

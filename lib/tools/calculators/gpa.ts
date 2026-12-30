@@ -39,5 +39,5 @@ export const gpaCalculator = defineTool({
   faq: [["Is A+ worth more than 4.0 here?", "No. Enter it as A, which matches schools that cap unweighted points at 4.0."], ["Why does cumulative GPA move slowly?", "Each new term is averaged with all previous credits, so a large record changes gradually."]],
   related: ["grade", "percentage", "ratio"],
   articles: [link("/blog/notion-vs-obsidian-vs-onenote-notes-apps", "Note apps for students compared")],
-  references: [link("https://bigfuture.collegeboard.org/plan-for-college/your-high-school-record/how-to-convert-gpa-4.0-scale", "College Board BigFuture: converting GPA to a 4.0 scale")],
+  references: [link("https://bigfuture.collegeboard.org/plan-for-college/get-started/how-to-calculate-gpa-4.0-scale", "College Board BigFuture: calculating GPA on a 4.0 scale")],
 });

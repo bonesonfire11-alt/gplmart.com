@@ -32,6 +32,12 @@ import { calculateCompoundInterest, calculateSavingsGoal, calculateSimpleInteres
 import { calculateLoanEmi, calculateMortgage, calculateLoanComparison, calculateCreditCardPayoff } from "./calculation-functions/loans";
 import { calculateAge, calculateDateDifference, calculateTimeDuration, calculateBusinessDays, calculateTimeCard } from "./calculation-functions/datetime";
 import { calculateTip, calculateRatio, calculateUnitPrice, calculateGrade, calculateGpa } from "./calculation-functions/everyday";
+import { calculateConcrete, calculateBulkMaterial, calculateAsphalt, calculateRaisedBedSoil, calculateCompost } from "./calculation-functions/bulk";
+import { calculatePaint, calculateTile, calculateFlooring, calculateSquareFootage } from "./calculation-functions/surfaces";
+import { calculateDrywall, calculateWallpaper, calculateInsulation } from "./calculation-functions/interiors";
+import { calculateFence, calculatePaver, calculateRoofing, calculateDeckBoards } from "./calculation-functions/outdoors";
+import { calculateMasonryUnits, calculateMortar } from "./calculation-functions/masonry";
+import { calculateLawnSeed, calculateSod, calculatePoolVolume, calculatePondVolume } from "./calculation-functions/garden";
 import { parseCalculatorInputs, visibleCalculatorInputs } from "./input-engine";
 import type { CalculationResult, CalculatorId, CalculatorRuntimeDefinition, ParsedInputValues, RawInputValues } from "./types";
 
@@ -86,6 +92,28 @@ export {
   calculateGrade,
   calculateGpa,
   calculateTimeCard,
+  calculateConcrete,
+  calculatePaint,
+  calculateTile,
+  calculateFlooring,
+  calculateBulkMaterial,
+  calculateDrywall,
+  calculateFence,
+  calculateSquareFootage,
+  calculatePaver,
+  calculateRoofing,
+  calculateDeckBoards,
+  calculateWallpaper,
+  calculateMasonryUnits,
+  calculateMortar,
+  calculateInsulation,
+  calculateAsphalt,
+  calculateRaisedBedSoil,
+  calculateLawnSeed,
+  calculateSod,
+  calculatePoolVolume,
+  calculatePondVolume,
+  calculateCompost,
   parseCalculatorInputs,
   visibleCalculatorInputs,
 };
@@ -141,6 +169,31 @@ const calculationFunctions: Record<CalculatorId, (values: ParsedInputValues) => 
   "grade": calculateGrade,
   "gpa": calculateGpa,
   "time-card": calculateTimeCard,
+  "concrete": calculateConcrete,
+  "paint": calculatePaint,
+  "tile": calculateTile,
+  "flooring": calculateFlooring,
+  "gravel": calculateBulkMaterial,
+  "mulch": calculateBulkMaterial,
+  "drywall": calculateDrywall,
+  "fence": calculateFence,
+  "square-footage": calculateSquareFootage,
+  "paver": calculatePaver,
+  "roofing": calculateRoofing,
+  "deck-board": calculateDeckBoards,
+  "wallpaper": calculateWallpaper,
+  "brick": calculateMasonryUnits,
+  "concrete-block": calculateMasonryUnits,
+  "mortar": calculateMortar,
+  "insulation": calculateInsulation,
+  "asphalt": calculateAsphalt,
+  "topsoil": calculateBulkMaterial,
+  "raised-bed-soil": calculateRaisedBedSoil,
+  "lawn-seed": calculateLawnSeed,
+  "sod": calculateSod,
+  "pool-volume": calculatePoolVolume,
+  "pond-volume": calculatePondVolume,
+  "compost": calculateCompost,
 };
 
 export const calculationFunctionIds = Object.keys(calculationFunctions);

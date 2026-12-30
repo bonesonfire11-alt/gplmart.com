@@ -95,3 +95,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - `/tools/calculators/[category]/[slug]` is registry-driven. Never copy calculator pages or publish empty categories; `activeCalculatorCategories()` only exposes categories with real tools.
 - Tool ads are inert unless `NEXT_PUBLIC_TOOLS_ADS_ENABLED=true`, a slot/client ID exists, and consent is explicitly granted. Do not activate them without owner approval.
 - Full contributor instructions: `docs/adding-calculators.md`.
+
+- Calculator verification: `npm run test:tools:browser` is registry-driven; set `TOOLS_PORT` if 3100 is busy and never stop servers you did not start. After adding a runtime run `node scripts/sync-tool-runtimes.mjs`. Keyword ownership lives in `docs/tools-keyword-map.md`.

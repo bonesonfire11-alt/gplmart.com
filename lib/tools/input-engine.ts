@@ -1,4 +1,4 @@
-import { systemUnits } from "./units";
+import { convertSystemValue, systemUnits } from "./units";
 import type { CalculatorInput, CalculatorRuntimeDefinition, MeasurementSystem, ParsedInputValues, ParsedRow, RawInputValues, RowsInput, ScalarInput } from "./types";
 
 function isVisible(input: CalculatorInput, raw: RawInputValues, allInputs: CalculatorInput[]): boolean {
@@ -101,4 +101,18 @@ export function parseCalculatorInputs(
   }
 
   return { values, errors };
+}
+
+/** Switches the measurement system and converts every entered value that has a unit. */
+export function convertSystem(definition: CalculatorRuntimeDefinition, current: RawInputValues, to: MeasurementSystem): RawInputValues {
+  const from = measurementSystem(current, definition.inputs);
+  const next: RawInputValues = { ...current };
+  const convert = (input: ScalarInput, raw: string) => (input.type === "number" && input.unit ? convertSystemValue(raw, input.unit, from, to) : raw);
+  for (const input of definition.inputs) {
+    if (input.type === "rows") {
+      next[input.id] = JSON.stringify(parseRows(current[input.id] ?? input.defaultValue).map((row) => ({ ...row, ...Object.fromEntries(input.columns.filter((column) => column.id in row).map((column) => [column.id, convert(column, row[column.id] ?? "")])) })));
+    } else next[input.id] = convert(input, current[input.id] ?? input.defaultValue);
+  }
+  next.system = to;
+  return next;
 }

@@ -264,8 +264,13 @@ async function smoke(cdp, tool) {
     const system = document.querySelector('form select#system');
     let systemSwitchOk = true;
     if (system) {
-      await window.__set(system, system.value === 'metric' ? 'imperial' : 'metric');
-      systemSwitchOk = !panel().includes('Check the highlighted fields');
+      const headline = () => Number(section().querySelector('dd')?.textContent.replace(/[^0-9.]/g, ''));
+      const labels = () => document.querySelector('form').innerText;
+      const [quantity, text] = [headline(), labels()];
+      const next = system.value === 'metric' ? 'imperial' : 'metric';
+      await window.__set(system, next);
+      // the selector must stick, labels must change units and the same project must give the same quantity
+      systemSwitchOk = system.value === next && labels() !== text && !panel().includes('Check the highlighted fields') && Math.abs(headline() - quantity) <= Math.max(1, quantity * 0.001);
       window.__button('Reset').click();
       await window.__wait();
     }
@@ -293,7 +298,7 @@ async function smoke(cdp, tool) {
   check(result.changed, `${tool.id} did not react to input`);
   check(!result.hasError, `${tool.id} shows errors after reset`);
   check(!result.broken, `${tool.id} shows NaN/Infinity/undefined`);
-  check(result.systemSwitchOk, `${tool.id} errors after switching measurement system`);
+  check(result.systemSwitchOk, `${tool.id} measurement system switch is wrong`);
   check(result.rowsOk, `${tool.id} could not add a row`);
   check(result.copy, `${tool.id} has no copy button`);
   if (example.table) check(result.csvButton && result.csvBytes > 0, `${tool.id} CSV export missing or empty`);
