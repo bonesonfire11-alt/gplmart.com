@@ -104,11 +104,12 @@ export default function AboutPage() {
       <div className="not-prose mt-5 grid gap-4">
         <div className="rounded-2xl border border-line bg-ink-900/60 p-5">
           <p className="flex items-center gap-1.5 font-display text-base font-semibold">
-            <MapPin aria-hidden className="size-4 text-accent" /> United States
+            <MapPin aria-hidden className="size-4 text-accent" /> Registered office
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-muted">
-            202 Main Street,<br />
-            Wasco, Oregon 97065
+            GPLMart is operated by Hexkey Infotech Private Limited<br />
+            House No 1001, Phase 4, Sector 59<br />
+            S.A.S. Nagar, Mohali, Punjab 160059, India
           </p>
         </div>
       </div>

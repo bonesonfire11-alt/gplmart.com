@@ -16,9 +16,9 @@ export default function TermsPage() {
         completing a purchase you agree to these terms. If you do not agree, do not use the site or purchase.
       </p>
       <p>
-        GPLMart is an independent digital-resource platform operated from the United States, with a mailing
-        address in Wasco, Oregon. We are not affiliated with Shopify Inc., Automattic Inc. or any
-        third-party theme or plugin vendor.
+        GPLMart is an independent digital-resource platform operated by Hexkey Infotech Private Limited,
+        a private limited company registered in India (CIN: U72900PB2019PTC049013). We are not affiliated
+        with Shopify Inc., Automattic Inc. or any third-party theme or plugin vendor.
       </p>
 
       <h2>2. What we sell</h2>
@@ -136,14 +136,14 @@ export default function TermsPage() {
 
       <h2>12. Governing law</h2>
       <p>
-        These terms are governed by the laws of the State of Oregon, United States, without prejudice to any
-        non-waivable consumer rights you hold in your own jurisdiction.
+        These terms are governed by the laws of India, without prejudice to any non-waivable consumer rights
+        you hold in your own jurisdiction.
       </p>
 
       <h2>13. Contact</h2>
       <p>Questions about these terms:</p>
       <ul>
-        <li>USA: 202 Main Street, Wasco, Oregon 97065</li>
+        <li>Hexkey Infotech Private Limited, House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India</li>
       </ul>
       <p>You can also reach us through the <a href="/contact">contact page</a>.</p>
     </InfoPage>

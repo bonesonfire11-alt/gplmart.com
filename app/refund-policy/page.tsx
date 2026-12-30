@@ -72,7 +72,7 @@ export default function RefundPolicyPage() {
 
       <h2>8. Contact</h2>
       <ul>
-        <li>USA: 202 Main Street, Wasco, Oregon 97065</li>
+        <li>Hexkey Infotech Private Limited, House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India</li>
       </ul>
       <p>Or through the <a href="/contact">contact page</a>.</p>
     </InfoPage>

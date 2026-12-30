@@ -11,9 +11,10 @@ export default function PrivacyPolicyPage() {
     <InfoPage title="Privacy policy" description="What data GPLMart collects, why, and your choices.">
       <h2>1. Who we are</h2>
       <p>
-        GPLMart is an independent digital-resource platform operated from the United States, with a mailing
-        address. This policy explains what personal data we collect when you visit gplmart.com, make a
-        purchase or use your account area - and what you can do about it.
+        GPLMart is an independent digital-resource platform operated by Hexkey Infotech Private Limited,
+        a private limited company registered in India (CIN: U72900PB2019PTC049013). This policy explains what
+        personal data we collect when you visit gplmart.com, make a purchase or use your account area - and
+        what you can do about it.
       </p>
 
       <h2>2. Data we collect</h2>
@@ -126,7 +127,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>13. Contact</h2>
       <ul>
-        <li>USA: 202 Main Street, Wasco, Oregon 97065</li>
+        <li>Hexkey Infotech Private Limited, House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India</li>
       </ul>
       <p>Or reach us through the <a href="/contact">contact page</a>.</p>
     </InfoPage>

@@ -84,7 +84,7 @@ function digestHtml(articles, recipientEmail) {
         </td></tr>
         <tr><td style="padding:20px 32px;border-top:1px solid #e8eaed">
           <p style="margin:0;font-size:11px;color:#9aa0a6;line-height:1.6">
-            You are receiving this because you subscribed at gplmart.com. GPLMart - 202 Main Street, Wasco, Oregon 97065.<br/>
+            You are receiving this because you subscribed at gplmart.com. GPLMart is operated by Hexkey Infotech Private Limited, House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India.<br/>
             <a href="${BASE}/unsubscribe?email=${encodeURIComponent(recipientEmail)}" style="color:#9aa0a6">Unsubscribe instantly</a>
           </p>
         </td></tr>

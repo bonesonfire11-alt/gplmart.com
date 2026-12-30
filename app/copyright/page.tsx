@@ -50,7 +50,7 @@ export default function CopyrightPage() {
 
       <h2>5. Contact</h2>
       <ul>
-        <li>USA: 202 Main Street, Wasco, Oregon 97065</li>
+        <li>Hexkey Infotech Private Limited, House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India</li>
       </ul>
 
       <h2>6. Licence terms for buyers</h2>

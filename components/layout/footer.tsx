@@ -19,10 +19,10 @@ export function Footer() {
           </p>
           <div className="mt-6 text-xs text-[#9aa0a6]">
             <p className="flex items-center gap-1.5 font-semibold text-[#bdc1c6]">
-              <MapPin aria-hidden className="size-3.5 text-[#8ab4f8]" /> United States
+              <MapPin aria-hidden className="size-3.5 text-[#8ab4f8]" /> Operated by Hexkey Infotech Private Limited
             </p>
-            <p className="mt-1 leading-relaxed">202 Main Street,</p>
-            <p className="leading-relaxed">Wasco, Oregon 97065</p>
+            <p className="mt-1 leading-relaxed">House No 1001, Phase 4, Sector 59</p>
+            <p className="leading-relaxed">S.A.S. Nagar, Mohali, Punjab 160059, India</p>
           </div>
         </div>
         {Object.entries(footerLinks).map(([group, links]) => (
@@ -43,7 +43,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-3 py-6 text-xs text-[#9aa0a6] sm:flex-row sm:items-center sm:justify-between">
-          <p suppressHydrationWarning>&copy; {new Date().getFullYear()} GPLMart. All rights reserved.</p>
+          <p suppressHydrationWarning>&copy; {new Date().getFullYear()} GPLMart, operated by Hexkey Infotech Private Limited. All rights reserved.</p>
           <nav aria-label="Bottom" className="flex flex-wrap gap-x-5 gap-y-1">
             {mainNav.slice(0, 5).map((l) => (
               <Link key={l.href} href={l.href} className="-mx-1 inline-flex min-h-10 items-center px-1 py-2 -my-2 font-semibold uppercase tracking-wider transition hover:text-[#e8eaed]">

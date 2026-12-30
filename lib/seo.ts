@@ -30,16 +30,22 @@ const orgBase = {
     width: 512,
     height: 449,
   },
+  legalName: "Hexkey Infotech Private Limited",
   description:
-    "GPLMart is an independent technology publication for US and international readers - long-form software reviews, AI tool comparisons, ranked roundups and practical guides - plus a store of original digital products.",
+    "GPLMart is an independent technology publication operated by Hexkey Infotech Private Limited for US and international readers - long-form software reviews, AI tool comparisons, ranked roundups and practical guides - plus a store of original digital products.",
+  identifier: {
+    "@type": "PropertyValue",
+    name: "Corporate Identification Number",
+    value: "U72900PB2019PTC049013",
+  },
   email: "info@gplmart.com",
   address: {
       "@type": "PostalAddress",
-      streetAddress: "202 Main Street",
-      addressLocality: "Wasco",
-      addressRegion: "OR",
-      postalCode: "97065",
-      addressCountry: "US",
+      streetAddress: "House No 1001, Phase 4, Sector 59",
+      addressLocality: "S.A.S. Nagar, Mohali",
+      addressRegion: "Punjab",
+      postalCode: "160059",
+      addressCountry: "IN",
     },
 };
 
