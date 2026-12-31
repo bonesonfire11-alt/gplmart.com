@@ -107,11 +107,9 @@ export const markupCalculator = {
       label: "Starting an Online Store in 2026",
       description: "Use markup alongside demand, platform costs and fulfillment economics.",
     },
-    {
-      href: "/blog/boxing-day-ecommerce-tech-trends",
-      label: "Boxing Day Tech Sales Exposed",
-      description: "A useful reminder that discount percentages and real pricing are not always the same thing.",
-    },
+  ],
+  references: [
+    { href: "https://openstax.org/books/contemporary-mathematics/pages/6-2-discounts-markups-and-sales-tax", label: "OpenStax Contemporary Mathematics: discounts, markups and sales tax" },
   ],
   disclaimer:
     "Pricing outcomes depend on demand, competition, taxes, returns, fees and overhead. This calculator performs the math but does not recommend a market price.",

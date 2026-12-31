@@ -69,10 +69,8 @@ export const adsenseRevenueCalculator = {
     { question: "Does adding more ads always increase revenue?", answer: "No. More ads can reduce viewability, user trust, page performance or click quality. Policy-compliant placement and user experience matter." },
   ],
   relatedCalculators: ["cpm", "ctr", "cpc", "conversion-rate"],
-  relatedArticles: [
-    { href: "/blog/best-web-hosting-tested-and-ranked", label: "Best Web Hosting in 2026", description: "Page performance affects user experience and monetization quality." },
-  ],
-  references: [{ href: "https://support.google.com/adsense/", label: "Google AdSense Help Center" }],
+  relatedArticles: [],
+  references: [{ href: "https://support.google.com/adsense/answer/112030?hl=en", label: "Google AdSense Help: page RPM" }],
   disclaimer: "This calculator does not use or predict Google AdSense account data. Revenue depends on auctions, geography, viewability, invalid traffic filtering, policy compliance and account-specific factors.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

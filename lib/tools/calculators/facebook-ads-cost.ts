@@ -58,9 +58,7 @@ export const facebookAdsCostCalculator = {
     { question: "Does this connect to Meta Ads Manager?", answer: "No. It is a private client-side planning calculator. Enter exported or reported campaign values." },
   ],
   relatedCalculators: ["cpm", "ctr", "conversion-rate", "cpa"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Plan paid social acquisition alongside store margins and fulfillment." },
-  ],
+  relatedArticles: [],
   references: [{ href: "https://www.facebook.com/business/help", label: "Meta Business Help Center" }],
   disclaimer: "This is not a Meta auction forecast. Delivery, learning, attribution and cost per result can differ materially from scenario inputs.",
   lastReviewed: "2026-12-28",

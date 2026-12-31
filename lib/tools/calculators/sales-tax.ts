@@ -68,9 +68,9 @@ export const salesTaxCalculator = {
     { question: "Are all products taxable at the same rate?", answer: "No. Product exemptions, reduced categories, shipping treatment, digital goods and local rules can vary. This calculator does not determine taxability." },
   ],
   relatedCalculators: ["vat", "gst", "discount", "profit-margin"],
-  relatedArticles: [
-    { href: "/blog/best-budgeting-apps-ranked", label: "Best Budgeting Apps in 2026", description: "Track tax-inclusive spending and recurring costs more accurately." },
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Important context for ecommerce pricing and checkout planning." },
+  relatedArticles: [],
+  references: [
+    { href: "https://www.revenue.state.mn.us/guide/taxes-and-rates", label: "Minnesota Department of Revenue: calculating sales tax" },
   ],
   disclaimer: "Sales tax rules vary by state and local jurisdiction, product, sourcing, exemption and marketplace responsibility. This is arithmetic only and is not tax advice.",
   lastReviewed: "2026-12-28",

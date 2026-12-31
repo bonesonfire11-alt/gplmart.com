@@ -76,9 +76,9 @@ export const hourlyToAnnualSalaryCalculator = {
     { question: "Is monthly pay exactly annual divided by 12?", answer: "Mathematically yes for an annual average, but actual deposits depend on whether payroll is weekly, biweekly, semimonthly or monthly." },
   ],
   relatedCalculators: ["freelance-hourly-rate", "break-even", "sales-tax", "percentage"],
-  relatedArticles: [
-    { href: "/blog/best-budgeting-apps-ranked", label: "Best Budgeting Apps in 2026", description: "Turn gross pay estimates into a realistic monthly budget." },
-    { href: "/blog/the-subscription-audit-find-and-cancel-everything-you-pay-for", label: "Subscription Audit Guide", description: "Compare recurring costs with your actual income rhythm." },
+  relatedArticles: [],
+  references: [
+    { href: "https://www.bls.gov/opub/hom/oews/concepts.htm", label: "US Bureau of Labor Statistics: wage concepts and 2,080-hour conversion" },
   ],
   disclaimer: "This is a gross-pay conversion only. It does not calculate tax, overtime, benefits, deductions, holiday pay or local labor-rule compliance.",
   lastReviewed: "2026-12-28",

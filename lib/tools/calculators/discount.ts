@@ -79,6 +79,9 @@ export const discountCalculator = {
     { href: "/blog/boxing-day-ecommerce-tech-trends", label: "Boxing Day Tech Sales Exposed", description: "A practical look at how sale framing differs from the real price reduction." },
     { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Use promotions deliberately rather than letting discounts erase margin." },
   ],
+  references: [
+    { href: "https://openstax.org/books/contemporary-mathematics/pages/6-2-discounts-markups-and-sales-tax", label: "OpenStax Contemporary Mathematics: discounts, markups and sales tax" },
+  ],
   disclaimer: "Tax treatment of coupons, vouchers and discounts varies. This calculator performs arithmetic only and does not determine the correct tax base for a transaction.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

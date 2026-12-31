@@ -68,9 +68,9 @@ export const vatCalculator = {
     { question: "Does this calculator choose the correct country rate?", answer: "No. VAT rates and product treatment vary. Enter the rate applicable to the transaction yourself or confirm it with an official source or adviser." },
   ],
   relatedCalculators: ["gst", "sales-tax", "discount", "profit-margin"],
-  relatedArticles: [
-    { href: "/blog/best-budgeting-apps-ranked", label: "Best Budgeting Apps in 2026", description: "Track gross and net spending more accurately across currencies and tax-inclusive prices." },
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Relevant when pricing products for customers in VAT jurisdictions." },
+  relatedArticles: [],
+  references: [
+    { href: "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm", label: "European Commission: VAT rules and rates" },
   ],
   disclaimer: "VAT rates, exemptions, reduced categories, input recovery and cross-border rules vary. This calculator performs arithmetic only and is not tax advice.",
   lastReviewed: "2026-12-28",

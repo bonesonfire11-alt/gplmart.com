@@ -61,6 +61,10 @@ export const calculatorCategories: Record<CalculatorCategorySlug, CalculatorCate
     name: "Construction calculators",
     shortName: "Construction",
     description: "Material, measurement and estimating tools for building and renovation work.",
+    guidance: [
+      "Measure the space twice and in one system before ordering. A small error in depth or thickness changes a volume estimate far more than the same error in length, because depth is usually the smallest number in the calculation.",
+      "These tools estimate material quantities and cost from the specifications you enter. Check yields and coverage on the product you will actually buy. They are not structural design, code compliance or safety assessments.",
+    ],
     icon: "hard-hat",
   },
   health: {
@@ -75,14 +79,66 @@ export const calculatorCategories: Record<CalculatorCategorySlug, CalculatorCate
     name: "Automotive calculators",
     shortName: "Automotive",
     description: "Vehicle cost, fuel and ownership math tools for drivers and buyers.",
+    guidance: [
+      "Vehicle decisions mix several different cost types: depreciation, financing, energy, insurance, maintenance, taxes and one-time fees. Compare them over the same ownership period and distance before drawing a conclusion.",
+      "Fuel economy, EV efficiency, charging loss and range depend on driving conditions. Use measurements from your own vehicle or manufacturer data for the same test basis, and treat every price as an editable scenario rather than a market average.",
+    ],
     icon: "car",
+  },
+  energy: {
+    slug: "energy",
+    name: "Energy calculators",
+    shortName: "Energy",
+    description: "Electricity, appliance, heating, solar and battery cost tools built around transparent user-entered assumptions.",
+    guidance: [
+      "Energy calculations are only as useful as the tariff and usage inputs behind them. Replace illustrative rates with your bill, measured consumption or a quote, and separate one-time purchases from recurring operating costs.",
+      "Power and energy answer different questions. Watts and kilowatts describe rate of use, while watt-hours and kilowatt-hours describe accumulated energy. These tools keep the conversion explicit.",
+    ],
+    icon: "zap",
+  },
+  technology: {
+    slug: "technology",
+    name: "Technology calculators",
+    shortName: "Technology",
+    description: "Practical device and battery math tools with transparent unit conversion and safety boundaries.",
+    guidance: [
+      "Battery marketing often mixes capacity, power and runtime. Convert milliamp-hours to watt-hours before comparing products at different voltages, then apply usable capacity and conversion losses separately.",
+      "These tools estimate energy only. They do not assess charging protocol compatibility, cable quality, electrical safety, airline approval or whether a device can supply a peak load.",
+    ],
+    icon: "battery",
   },
   "date-time": {
     slug: "date-time",
     name: "Date and time calculators",
     shortName: "Date & time",
     description: "Date, duration and scheduling tools for practical everyday planning.",
+    guidance: [
+      "Date math depends on definitions that are easy to overlook: whether the end date counts, which days form the weekend and which holidays apply. Each calculator states its convention next to the result.",
+      "For contracts, payroll and legal deadlines, confirm the counting rule in the governing document. Calendar arithmetic cannot know which rule your agreement uses.",
+    ],
     icon: "calendar",
+  },
+  "home-improvement": {
+    slug: "home-improvement",
+    name: "Home improvement calculators",
+    shortName: "Home improvement",
+    description: "Room-by-room material estimators for paint, flooring, tile, fencing, decking and other home projects.",
+    guidance: [
+      "Start from a simple sketch with each wall, room or run labelled, then enter them as separate rows. That makes a wrong measurement easy to find and lets you reuse the same numbers for flooring, paint and trim.",
+      "Order quantities round up to whole containers and boxes. Keep the label from what you buy: batch, shade and size can differ between production runs.",
+    ],
+    icon: "wrench",
+  },
+  gardening: {
+    slug: "gardening",
+    name: "Gardening calculators",
+    shortName: "Gardening",
+    description: "Soil, mulch, compost, lawn and pond estimators for planting and landscaping projects.",
+    guidance: [
+      "Loose landscaping materials settle, so depth measured on the day of delivery is not the depth you will have a month later. Choose the allowance that matches your material and how you will compact it.",
+      "Weight depends heavily on moisture and composition. Ask the supplier for the density of the actual product before arranging transport.",
+    ],
+    icon: "ruler",
   },
 };
 

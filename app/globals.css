@@ -115,3 +115,7 @@ body {
 @keyframes blink {
   50% { opacity: 0; }
 }
+@media print {
+  body:has([data-calculator]) :is(header, footer, nav),
+  [data-calculator] form button { display: none !important; }
+}

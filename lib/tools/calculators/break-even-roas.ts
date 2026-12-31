@@ -69,8 +69,10 @@ export const breakEvenRoasCalculator = {
     { question: "Should lifetime value change break-even ROAS?", answer: "It can. If repeat gross profit is reliably attributable to the first acquisition, the allowable first-order CPA may rise. Model that separately and avoid counting uncertain future revenue as immediate profit." },
   ],
   relatedCalculators: ["roas", "google-ads-roi", "cpa", "dropshipping-profit"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Connect advertising targets to real product and fulfillment economics." },
+  relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/13405059?hl=en", label: "Google Ads Help: conversion value per cost" },
+    { href: "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin", label: "OpenStax Managerial Accounting: contribution margin" },
   ],
   disclaimer: "Advertising profitability depends on attribution, margins, overhead, refunds, customer lifetime value and incrementality. This calculator does not prove that reported ad revenue was caused by ads.",
   lastReviewed: "2026-12-28",

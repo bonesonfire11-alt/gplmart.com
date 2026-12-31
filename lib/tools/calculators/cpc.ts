@@ -75,8 +75,9 @@ export const cpcCalculator = {
     { question: "How much budget do I need for 1,000 clicks?", answer: "Multiply 1,000 by expected CPC. At $1.65 expected CPC, the estimate is $1,650 before accounting for auction variability." },
   ],
   relatedCalculators: ["ctr", "cpm", "conversion-rate", "cpa"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Avoid evaluating click cost separately from store conversion and margin." },
+  relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/116495?hl=en", label: "Google Ads Help: cost-per-click definition" },
   ],
   disclaimer: "CPC scenarios are not auction forecasts. Platform click definitions and analytics sessions may differ, and costs can change as delivery scales.",
   lastReviewed: "2026-12-28",

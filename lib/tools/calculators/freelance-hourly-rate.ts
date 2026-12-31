@@ -80,9 +80,9 @@ export const freelanceHourlyRateCalculator = {
     { question: "Does this calculate taxes?", answer: "No. The tax reserve is a user-entered planning percentage. Actual tax liability depends on jurisdiction, deductions, entity structure and personal circumstances." },
   ],
   relatedCalculators: ["hourly-to-annual-salary", "profit-margin", "break-even", "sales-tax"],
-  relatedArticles: [
-    { href: "/blog/best-budgeting-apps-ranked", label: "Best Budgeting Apps in 2026", description: "Track irregular freelance income, tax reserves and business expenses." },
-    { href: "/blog/the-subscription-audit-find-and-cancel-everything-you-pay-for", label: "Subscription Audit Guide", description: "Recurring software costs directly affect the freelance rate you need." },
+  relatedArticles: [],
+  references: [
+    { href: "https://economicdevelopment.umw.edu/blog/2021/08/24/how-much-should-i-bill-for-services/", label: "University of Mary Washington Center for Economic Development: service-rate cost approach" },
   ],
   disclaimer: "This is a planning model, not tax, accounting or employment advice. It does not calculate benefits, retirement contributions, insurance, overtime, late payment risk or jurisdiction-specific tax liability.",
   lastReviewed: "2026-12-28",

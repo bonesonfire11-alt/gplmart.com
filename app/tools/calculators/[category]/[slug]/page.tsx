@@ -9,69 +9,8 @@ import { absoluteUrl } from "@/lib/site";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdPayload } from "@/lib/seo";
 import { calculators, getCalculator, calculatorUrl, relatedCalculators } from "@/lib/tools/registry";
 import { calculatorCategories } from "@/lib/tools/taxonomy";
-import ProfitMarginRuntime from "@/components/tools/runtimes/profit-margin";
-import MarkupRuntime from "@/components/tools/runtimes/markup";
-import RoasRuntime from "@/components/tools/runtimes/roas";
-import BreakEvenRuntime from "@/components/tools/runtimes/break-even";
-import PercentageRuntime from "@/components/tools/runtimes/percentage";
-import ShopifyProfitRuntime from "@/components/tools/runtimes/shopify-profit";
-import ShopifyFeeRuntime from "@/components/tools/runtimes/shopify-fee";
-import DropshippingProfitRuntime from "@/components/tools/runtimes/dropshipping-profit";
-import ProductPricingRuntime from "@/components/tools/runtimes/product-pricing";
-import PaymentProcessingFeeRuntime from "@/components/tools/runtimes/payment-processing-fee";
-import MarketplaceFeeRuntime from "@/components/tools/runtimes/marketplace-fee";
-import DiscountRuntime from "@/components/tools/runtimes/discount";
-import BreakEvenRoasRuntime from "@/components/tools/runtimes/break-even-roas";
-import GoogleAdsRoiRuntime from "@/components/tools/runtimes/google-ads-roi";
-import FacebookAdsCostRuntime from "@/components/tools/runtimes/facebook-ads-cost";
-import ConversionRateRuntime from "@/components/tools/runtimes/conversion-rate";
-import CtrRuntime from "@/components/tools/runtimes/ctr";
-import CpcRuntime from "@/components/tools/runtimes/cpc";
-import CpmRuntime from "@/components/tools/runtimes/cpm";
-import CpaRuntime from "@/components/tools/runtimes/cpa";
-import CustomerAcquisitionCostRuntime from "@/components/tools/runtimes/customer-acquisition-cost";
-import CustomerLifetimeValueRuntime from "@/components/tools/runtimes/customer-lifetime-value";
-import AdsenseRevenueRuntime from "@/components/tools/runtimes/adsense-revenue";
-import EmailMarketingRoiRuntime from "@/components/tools/runtimes/email-marketing-roi";
-import AffiliateCommissionRuntime from "@/components/tools/runtimes/affiliate-commission";
-import FreelanceHourlyRateRuntime from "@/components/tools/runtimes/freelance-hourly-rate";
-import HourlyToAnnualSalaryRuntime from "@/components/tools/runtimes/hourly-to-annual-salary";
-import SalesTaxRuntime from "@/components/tools/runtimes/sales-tax";
-import GstRuntime from "@/components/tools/runtimes/gst";
-import VatRuntime from "@/components/tools/runtimes/vat";
-
-const calculatorRuntimes = {
-  "profit-margin": ProfitMarginRuntime,
-  markup: MarkupRuntime,
-  roas: RoasRuntime,
-  "break-even": BreakEvenRuntime,
-  percentage: PercentageRuntime,
-  "shopify-profit": ShopifyProfitRuntime,
-  "shopify-fee": ShopifyFeeRuntime,
-  "dropshipping-profit": DropshippingProfitRuntime,
-  "product-pricing": ProductPricingRuntime,
-  "payment-processing-fee": PaymentProcessingFeeRuntime,
-  "marketplace-fee": MarketplaceFeeRuntime,
-  discount: DiscountRuntime,
-  "break-even-roas": BreakEvenRoasRuntime,
-  "google-ads-roi": GoogleAdsRoiRuntime,
-  "facebook-ads-cost": FacebookAdsCostRuntime,
-  "conversion-rate": ConversionRateRuntime,
-  ctr: CtrRuntime,
-  cpc: CpcRuntime,
-  cpm: CpmRuntime,
-  cpa: CpaRuntime,
-  "customer-acquisition-cost": CustomerAcquisitionCostRuntime,
-  "customer-lifetime-value": CustomerLifetimeValueRuntime,
-  "adsense-revenue": AdsenseRevenueRuntime,
-  "email-marketing-roi": EmailMarketingRoiRuntime,
-  "affiliate-commission": AffiliateCommissionRuntime,
-  "freelance-hourly-rate": FreelanceHourlyRateRuntime,
-  "hourly-to-annual-salary": HourlyToAnnualSalaryRuntime,
-  "sales-tax": SalesTaxRuntime,
-  gst: GstRuntime,
-  vat: VatRuntime,
-};
+import { MeasurementDiagram } from "@/components/tools/measurement-diagram";
+import { RuntimeLoader } from "@/components/tools/runtime-loader";
 
 export const dynamicParams = false;
 
@@ -130,7 +69,6 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
   const categoryInfo = calculatorCategories[tool.category];
   const path = calculatorUrl(tool);
   const related = relatedCalculators(tool);
-  const Runtime = calculatorRuntimes[tool.id];
   const contentColumns = splitContiguousByWeight(tool.content, (section) => section.heading.length + section.paragraphs.join(" ").length + (section.list?.join(" ").length ?? 0));
   const faqColumns = splitContiguousByWeight(tool.faq, (item) => item.question.length + item.answer.length);
 
@@ -177,7 +115,8 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
       />
 
       <Container className="py-6 sm:py-12">
-        <Runtime definition={{ id: tool.id, title: tool.title, inputs: tool.inputs, exampleValues: tool.exampleValues }} />
+        <RuntimeLoader definition={{ id: tool.id, title: tool.title, inputs: tool.inputs, exampleValues: tool.exampleValues }} />
+        {tool.diagram && <MeasurementDiagram id={tool.diagram} />}
         <AdSlot position="calculator-after-tool" className="mt-8" />
 
         <div className="mt-12 space-y-12">
@@ -298,6 +237,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
             </div>
           </section>
 
+          {tool.relatedArticles.length > 0 && (
           <section aria-labelledby="related-reading" className="border-t border-line pt-10">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Learn more</p>
             <h2 id="related-reading" className="mt-1 font-display text-2xl font-bold tracking-tight">
@@ -314,6 +254,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ cat
               ))}
             </div>
           </section>
+          )}
 
           <section aria-labelledby="calculator-review" className="rounded-2xl border border-line bg-ink-800/60 p-5 text-sm leading-relaxed text-muted sm:p-6">
             <h2 id="calculator-review" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-fg">

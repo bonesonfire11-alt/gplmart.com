@@ -81,17 +81,9 @@ export const roasCalculator = {
     },
   ],
   relatedCalculators: ["profit-margin", "break-even", "percentage"],
-  relatedArticles: [
-    {
-      href: "/blog/how-to-start-an-online-store-complete-guide",
-      label: "Starting an Online Store in 2026",
-      description: "Build the unit economics underneath your advertising decisions.",
-    },
-    {
-      href: "/blog/shopify-review-honest-assessment",
-      label: "Shopify Review 2026",
-      description: "Platform fees and operating costs belong in the same profitability conversation as ad spend.",
-    },
+  relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/13405059?hl=en", label: "Google Ads Help: conversion value per cost" },
   ],
   disclaimer:
     "Attribution models differ and may overstate or understate advertising-caused revenue. This calculator performs arithmetic only; validate measurement quality before making budget decisions.",

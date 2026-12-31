@@ -252,9 +252,8 @@ describe("calculator registry", () => {
     }
   });
 
-  it("related editorial links point at real existing articles", () => {
+  it("related editorial links point at real existing articles when a relevant article exists", () => {
     for (const tool of calculators) {
-      expect(tool.relatedArticles.length).toBeGreaterThan(0);
       for (const link of tool.relatedArticles.filter((item) => item.href.startsWith("/blog/"))) {
         const slug = link.href.replace(/^\/blog\//, "");
         expect(fs.existsSync(path.join(process.cwd(), "content", "articles", `${slug}.json`)), `${tool.id} links to missing article ${slug}`).toBe(true);

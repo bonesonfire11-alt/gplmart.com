@@ -30,6 +30,76 @@ import { salesTaxCalculator } from "./calculators/sales-tax";
 import { shopifyFeeCalculator } from "./calculators/shopify-fee";
 import { shopifyProfitCalculator } from "./calculators/shopify-profit";
 import { vatCalculator } from "./calculators/vat";
+import { compoundInterestCalculator } from "./calculators/compound-interest";
+import { loanEmiCalculator } from "./calculators/loan-emi";
+import { mortgageCalculator } from "./calculators/mortgage";
+import { loanComparisonCalculator } from "./calculators/loan-comparison";
+import { creditCardPayoffCalculator } from "./calculators/credit-card-payoff";
+import { savingsGoalCalculator } from "./calculators/savings-goal";
+import { simpleInterestCalculator } from "./calculators/simple-interest";
+import { sipCalculator } from "./calculators/sip";
+import { roiCalculator } from "./calculators/roi";
+import { inflationCalculator } from "./calculators/inflation";
+import { ageCalculator } from "./calculators/age";
+import { dateDifferenceCalculator } from "./calculators/date-difference";
+import { timeDurationCalculator } from "./calculators/time-duration";
+import { businessDaysCalculator } from "./calculators/business-days";
+import { tipCalculator } from "./calculators/tip";
+import { ratioCalculator } from "./calculators/ratio";
+import { unitPriceCalculator } from "./calculators/unit-price";
+import { gradeCalculator } from "./calculators/grade";
+import { gpaCalculator } from "./calculators/gpa";
+import { timeCardCalculator } from "./calculators/time-card";
+import { concreteCalculator } from "./calculators/concrete";
+import { paintCalculator } from "./calculators/paint";
+import { tileCalculator } from "./calculators/tile";
+import { flooringCalculator } from "./calculators/flooring";
+import { gravelCalculator } from "./calculators/gravel";
+import { mulchCalculator } from "./calculators/mulch";
+import { drywallCalculator } from "./calculators/drywall";
+import { fenceCalculator } from "./calculators/fence";
+import { squareFootageCalculator } from "./calculators/square-footage";
+import { paverCalculator } from "./calculators/paver";
+import { roofingCalculator } from "./calculators/roofing";
+import { deckBoardCalculator } from "./calculators/deck-board";
+import { wallpaperCalculator } from "./calculators/wallpaper";
+import { brickCalculator } from "./calculators/brick";
+import { concreteBlockCalculator } from "./calculators/concrete-block";
+import { mortarCalculator } from "./calculators/mortar";
+import { insulationCalculator } from "./calculators/insulation";
+import { asphaltCalculator } from "./calculators/asphalt";
+import { topsoilCalculator } from "./calculators/topsoil";
+import { raisedBedSoilCalculator } from "./calculators/raised-bed-soil";
+import { lawnSeedCalculator } from "./calculators/lawn-seed";
+import { sodCalculator } from "./calculators/sod";
+import { poolVolumeCalculator } from "./calculators/pool-volume";
+import { pondVolumeCalculator } from "./calculators/pond-volume";
+import { compostCalculator } from "./calculators/compost";
+import { electricityBillCalculator } from "./calculators/electricity-bill";
+import { acElectricityCostCalculator } from "./calculators/ac-electricity-cost";
+import { heaterElectricityCostCalculator } from "./calculators/heater-electricity-cost";
+import { applianceCostComparisonCalculator } from "./calculators/appliance-cost-comparison";
+import { kwhConsumptionCalculator } from "./calculators/kwh-consumption";
+import { timeOfUseCostCalculator } from "./calculators/time-of-use-cost";
+import { standbyPowerCostCalculator } from "./calculators/standby-power-cost";
+import { heatPumpOperatingCostCalculator } from "./calculators/heat-pump-operating-cost";
+import { ledEnergySavingsCalculator } from "./calculators/led-energy-savings";
+import { batteryRuntimeCalculator } from "./calculators/battery-runtime";
+import { generatorFuelCostCalculator } from "./calculators/generator-fuel-cost";
+import { solarPaybackCalculator } from "./calculators/solar-payback";
+import { solarPanelSizingCalculator } from "./calculators/solar-panel-sizing";
+import { solarBatteryCapacityCalculator } from "./calculators/solar-battery-capacity";
+import { powerBankCapacityCalculator } from "./calculators/power-bank-capacity";
+import { evChargingCostCalculator } from "./calculators/ev-charging-cost";
+import { evVsPetrolCostCalculator } from "./calculators/ev-vs-petrol-cost";
+import { fuelCostCalculator } from "./calculators/fuel-cost";
+import { carOwnershipCostCalculator } from "./calculators/car-ownership-cost";
+import { fuelEconomyCalculator } from "./calculators/fuel-economy";
+import { carLoanCalculator } from "./calculators/car-loan";
+import { carLeaseCalculator } from "./calculators/car-lease";
+import { carDepreciationCalculator } from "./calculators/car-depreciation";
+import { evChargingTimeCalculator } from "./calculators/ev-charging-time";
+import { evRangeCalculator } from "./calculators/ev-range";
 
 export const calculators: CalculatorDefinition[] = [
   profitMarginCalculator,
@@ -62,6 +132,76 @@ export const calculators: CalculatorDefinition[] = [
   salesTaxCalculator,
   gstCalculator,
   vatCalculator,
+  compoundInterestCalculator,
+  loanEmiCalculator,
+  mortgageCalculator,
+  loanComparisonCalculator,
+  creditCardPayoffCalculator,
+  savingsGoalCalculator,
+  simpleInterestCalculator,
+  sipCalculator,
+  roiCalculator,
+  inflationCalculator,
+  ageCalculator,
+  dateDifferenceCalculator,
+  timeDurationCalculator,
+  businessDaysCalculator,
+  tipCalculator,
+  ratioCalculator,
+  unitPriceCalculator,
+  gradeCalculator,
+  gpaCalculator,
+  timeCardCalculator,
+  concreteCalculator,
+  paintCalculator,
+  tileCalculator,
+  flooringCalculator,
+  gravelCalculator,
+  mulchCalculator,
+  drywallCalculator,
+  fenceCalculator,
+  squareFootageCalculator,
+  paverCalculator,
+  roofingCalculator,
+  deckBoardCalculator,
+  wallpaperCalculator,
+  brickCalculator,
+  concreteBlockCalculator,
+  mortarCalculator,
+  insulationCalculator,
+  asphaltCalculator,
+  topsoilCalculator,
+  raisedBedSoilCalculator,
+  lawnSeedCalculator,
+  sodCalculator,
+  poolVolumeCalculator,
+  pondVolumeCalculator,
+  compostCalculator,
+  electricityBillCalculator,
+  acElectricityCostCalculator,
+  heaterElectricityCostCalculator,
+  applianceCostComparisonCalculator,
+  kwhConsumptionCalculator,
+  timeOfUseCostCalculator,
+  standbyPowerCostCalculator,
+  heatPumpOperatingCostCalculator,
+  ledEnergySavingsCalculator,
+  batteryRuntimeCalculator,
+  generatorFuelCostCalculator,
+  solarPaybackCalculator,
+  solarPanelSizingCalculator,
+  solarBatteryCapacityCalculator,
+  powerBankCapacityCalculator,
+  evChargingCostCalculator,
+  evVsPetrolCostCalculator,
+  fuelCostCalculator,
+  carOwnershipCostCalculator,
+  fuelEconomyCalculator,
+  carLoanCalculator,
+  carLeaseCalculator,
+  carDepreciationCalculator,
+  evChargingTimeCalculator,
+  evRangeCalculator,
 ];
 
 export interface LegacyTool {
@@ -122,6 +262,13 @@ export function relatedCalculators(tool: CalculatorDefinition): CalculatorDefini
 
 export function popularCalculators(): CalculatorDefinition[] {
   return calculators.filter((tool) => tool.popular);
+}
+
+export function recentlyAddedCalculators(): CalculatorDefinition[] {
+  const registrationOrder = new Map(calculators.map((tool, index) => [tool.id, index]));
+  return calculators
+    .filter((tool) => tool.addedAt)
+    .sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || "") || registrationOrder.get(b.id)! - registrationOrder.get(a.id)!);
 }
 
 export function validateCalculatorRegistry(): string[] {

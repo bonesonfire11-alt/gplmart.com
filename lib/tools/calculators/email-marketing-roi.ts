@@ -62,8 +62,9 @@ export const emailMarketingRoiCalculator = {
     { question: "Does attributed email revenue prove incremental profit?", answer: "No. Attribution does not prove the orders would not have happened without email. Use controlled tests or cohort analysis for incrementality questions." },
   ],
   relatedCalculators: ["conversion-rate", "ctr", "google-ads-roi", "customer-lifetime-value"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Evaluate email acquisition and retention costs within a complete store funnel." },
+  relatedArticles: [],
+  references: [
+    { href: "https://mailchimp.com/solutions/calculate-email-sms-roi/", label: "Mailchimp: how to calculate email marketing ROI" },
   ],
   disclaimer: "Email attribution and open tracking are imperfect. This scenario calculator does not measure incrementality, deliverability, spam placement or privacy-related tracking distortion.",
   lastReviewed: "2026-12-28",

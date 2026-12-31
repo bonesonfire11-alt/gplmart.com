@@ -60,8 +60,10 @@ export const customerAcquisitionCostCalculator = {
     { question: "What is a good CAC?", answer: "There is no universal number. CAC must be compared with gross-profit lifetime value, payback period, retention, cash flow and growth objectives." },
   ],
   relatedCalculators: ["cpa", "customer-lifetime-value", "google-ads-roi", "break-even-roas"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Ground acquisition cost in the economics of a real ecommerce business." },
+  relatedArticles: [],
+  references: [
+    { href: "https://openstax.org/books/principles-marketing/pages/15-5-sales-promotion-and-its-role-in-the-promotion-mix", label: "OpenStax Principles of Marketing: cost of customer acquisition" },
+    { href: "https://online.hbs.edu/blog/post/ltv-cac", label: "Harvard Business School Online: LTV/CAC ratio" },
   ],
   disclaimer: "CAC inclusion rules vary by business. This calculator does not allocate overhead, measure payback timing or prove causality between spending and customer growth.",
   lastReviewed: "2026-12-28",

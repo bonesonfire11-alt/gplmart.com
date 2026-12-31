@@ -60,10 +60,8 @@ export const googleAdsRoiCalculator = {
     { question: "Does this calculator use live Google Ads data?", answer: "No. It is a client-side scenario calculator. Enter exported or reported values from Google Ads and your store analytics." },
   ],
   relatedCalculators: ["roas", "break-even-roas", "cpc", "cpa"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Tie paid acquisition decisions back to realistic store economics." },
-  ],
-  references: [{ href: "https://support.google.com/google-ads/", label: "Google Ads Help Center" }],
+  relatedArticles: [],
+  references: [{ href: "https://support.google.com/google-ads/answer/6270625?hl=en", label: "Google Ads Help: conversion tracking data" }],
   disclaimer: "This is a scenario model, not a Google forecast. Attribution, conversion definitions, margin and incrementality affect whether apparent ROI represents real business value.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

@@ -14,28 +14,26 @@ Do not copy a calculator page to add another calculator. New tools should reuse 
 
 ## Add a new calculator
 
-1. Create `lib/tools/calculators/<id>.ts`.
-2. Export a `CalculatorDefinition` using `satisfies CalculatorDefinition`.
-3. Give it a unique lowercase `id`, `slug` and an existing or newly reserved `category`. Add the `id` to the `CalculatorId` union in `lib/tools/types.ts` so runtime wiring and related-tool references remain type-safe.
-4. Define inputs using the shared input types:
-   - `number` for numeric fields, with `min`, `max`, `step` and `inputMode` where appropriate
-   - `select` for dropdowns and calculation modes
-   - `slider` for bounded numeric choices
-   - `date` for date-only values
-   - `visibleWhen` for inputs that apply only to one mode
-5. Add `exampleValues` covering every input used by the default mode and give hidden mode-specific inputs realistic defaults. Registry integration tests exercise every select-mode value, so alternate modes must be valid with those defaults.
-6. Write original explanatory content:
-   - one exact formula
-   - a plain-language formula explanation
-   - a worked example with correct arithmetic
-   - useful sections that answer the reader's real decision-making questions
-   - concise FAQs
-   - a disclaimer when the calculation simplifies tax, finance, health, construction or other high-impact topics
-7. Import and register the definition in `lib/tools/registry.ts`.
-8. Add a pure calculation function in `lib/tools/calculation-functions/<id>.ts`, reusing the result helpers in `lib/tools/calculation-functions/helpers.ts`.
-9. Create `components/tools/runtimes/<id>.tsx` following one of the existing runtime files, then add it to the runtime map in `app/tools/calculators/[category]/[slug]/page.tsx`.
-10. Wire the function into the dispatcher in `lib/tools/calculations.ts`. The dispatcher is exhaustive over `CalculatorId`; TypeScript should fail if a registered calculator has no calculation function.
-11. Add unit and edge-case tests before considering the tool complete. Shared formula coverage lives in `lib/tools/calculations.test.ts`; expansion and mode-integration coverage lives in `lib/tools/calculations-phase-two.test.ts`. Cover every calculation mode, every hidden-input branch and mathematically undefined outputs.
+1. Create `lib/tools/calculators/<id>.ts` with `defineTool()` (or `defineProject()` for material estimators, which adds the unit system, currency and estimate disclaimer). Use the id as the slug.
+2. Add the id to the `CalculatorId` union in `lib/tools/types.ts` and register the definition in `lib/tools/registry.ts`.
+3. Add a pure function to a domain module in `lib/tools/calculation-functions/` and wire it into `lib/tools/calculations.ts`.
+4. Create `components/tools/runtimes/<id>.tsx`, then run `node scripts/sync-tool-runtimes.mjs` to regenerate the lazy loader.
+5. Include an original formula, checked worked example, sections, FAQs, related calculators and verified references. Link published articles only when they are genuinely relevant; do not force a weak blog internal link just to fill the slot.
+6. Add value, edge-case and unit-consistency tests. Add the keyword to `docs/tools-keyword-map.md`; primary keywords must be unique.
+
+### Input types
+
+`number`, `slider`, `select`, `date` (`defaultToday` uses the visitor's date), `time`, `text` and `rows`. A `rows` input is a repeatable group (rooms, loans, shifts) whose raw value is a JSON array. `visibleWhen` works for top-level inputs and for columns within a row.
+
+### Measurements
+
+Give a number input a `unit` dimension and put `{u}` in its label (the `measure()` helper does both). Imperial values are the defaults; switching the `system` select converts them. Calculation functions convert to SI with `toSi()`. Shared geometry, waste, package rounding and cost helpers are in `lib/tools/construction/`.
+
+### Energy and automotive patterns
+
+Energy calculators use `lib/tools/calculators/energy-inputs.ts` and pure functions in `lib/tools/calculation-functions/energy.ts`. Keep power (W/kW) separate from energy (Wh/kWh), make every tariff editable, and state clearly whether a quantity is battery-side energy or energy drawn from the wall. Do not present solar sizing, battery sizing or payback scenarios as certified designs, installation instructions or guaranteed returns.
+
+Automotive calculators use `lib/tools/calculators/auto-inputs.ts` and `lib/tools/calculation-functions/automotive.ts`. Normalize distance, volume and efficiency inside the pure functions; distinguish US gallons from imperial gallons and support both distance-per-energy and energy-per-distance conventions. Lease, loan, depreciation, charging and ownership figures are editable scenarios, not lender offers, manufacturer data or market valuations.
 
 ## Calculation rules
 
@@ -114,28 +112,15 @@ Do not enable these flags or add publisher/slot IDs without owner approval. Ad p
 
 ## Verification checklist
 
-Before committing a new calculator, run:
-
 ```bash
 npm test
 npm run typecheck
 npm run lint
 npm run build
-```
-
-For a real-browser smoke test, start the production build in one terminal:
-
-```bash
-npm start -- -p 3100
-```
-
-Then run this in another terminal:
-
-```bash
 npm run test:tools:browser
 ```
 
-The browser script checks mobile, tablet and desktop overflow, keyboard reachability, labels, calculator interactions, directory search, canonical metadata and structured data. It requires a local Chrome or Chromium executable; set `CHROME_PATH` if auto-detection fails and `TOOLS_BASE_URL` if the server uses a different port.
+The browser script discovers calculators and categories from the registry. It starts its own `next start` on `TOOLS_PORT` (default 3100), fails if the port is busy and stops only the processes it started. `TOOLS_BASE_URL` targets an already running server, `EXPECT_CALCULATORS` asserts a count, `CHROME_PATH` selects the browser and `TOOLS_REPORT` sets the JSON report path. It checks status, titles, descriptions, canonicals, structured data, internal links, sitemap entries, interaction, CSV, measurement switching, rows, labels, overflow, LCP and CLS. These are local lab figures, not field Core Web Vitals.
 
 Also inspect the rendered page locally for:
 

@@ -84,11 +84,9 @@ export const breakEvenCalculator = {
       label: "Starting an Online Store in 2026",
       description: "Estimate demand and cost structure before committing to a store launch.",
     },
-    {
-      href: "/blog/best-budgeting-apps-ranked",
-      label: "Best Budgeting Apps Ranked",
-      description: "Useful for tracking the fixed and variable costs that feed this calculation.",
-    },
+  ],
+  references: [
+    { href: "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars", label: "OpenStax Managerial Accounting: break-even point in units and dollars" },
   ],
   disclaimer:
     "Break-even output is a simplified planning estimate. It does not include taxes, financing, capacity changes, stepped costs, seasonality or cash-flow timing.",

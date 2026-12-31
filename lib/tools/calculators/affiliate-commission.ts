@@ -77,8 +77,9 @@ export const affiliateCommissionCalculator = {
     { question: "Can fixed commission have a high effective rate?", answer: "Yes. A fixed bounty divided by a small sale amount can represent a very high percentage, which is why the calculator shows effective commission rate." },
   ],
   relatedCalculators: ["customer-lifetime-value", "customer-acquisition-cost", "profit-margin", "sales-tax"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Useful when designing referral acquisition within broader store economics." },
+  relatedArticles: [],
+  references: [
+    { href: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255", label: "eCFR: FTC endorsement and material-connection guides" },
   ],
   disclaimer: "Affiliate program terms, attribution, reversals, tax treatment and commission bases vary. This calculator does not determine whether a referral qualifies for payment.",
   lastReviewed: "2026-12-28",

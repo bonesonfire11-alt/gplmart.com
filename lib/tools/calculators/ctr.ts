@@ -74,9 +74,9 @@ export const ctrCalculator = {
     { question: "How many impressions do I need for 1,000 clicks?", answer: "Divide 1,000 by expected CTR as a decimal. At a 2% CTR, the average requirement is 50,000 impressions." },
   ],
   relatedCalculators: ["cpm", "cpc", "conversion-rate", "facebook-ads-cost"],
-  relatedArticles: [
-    { href: "/blog/best-web-hosting-tested-and-ranked", label: "Best Web Hosting in 2026", description: "Landing-page reliability matters after the click is won." },
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Use traffic metrics alongside conversion and profit calculations." },
+  relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/2615875?hl=en", label: "Google Ads Help: clickthrough rate definition" },
   ],
   disclaimer: "CTR definitions differ across platforms and placements. This tool performs arithmetic but does not benchmark creative quality or predict delivery.",
   lastReviewed: "2026-12-28",

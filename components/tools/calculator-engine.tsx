@@ -1,103 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Check, Copy, Download, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
-import { parseCalculatorInputs, visibleCalculatorInputs } from "@/lib/tools/input-engine";
-import { formatResultValue } from "@/lib/tools/format";
-import type { CalculationResult, CalculatorInput, CalculatorRuntimeDefinition, ParsedInputValues, RawInputValues, ResultChart, ResultTable } from "@/lib/tools/types";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { Check, Copy, Download, Printer, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
+import { convertSystem, measurementSystem, parseCalculatorInputs, visibleCalculatorInputs } from "@/lib/tools/input-engine";
+import { csvCell, formatResultValue } from "@/lib/tools/format";
+import { Field, RowsField } from "./field";
+import type { CalculationResult, CalculatorRuntimeDefinition, ParsedInputValues, RawInputValues, ResultChart, ResultTable } from "@/lib/tools/types";
 
 function defaultValues(definition: CalculatorRuntimeDefinition): RawInputValues {
   return Object.fromEntries(definition.inputs.map((input) => [input.id, input.defaultValue]));
 }
 
-function inputClasses(invalid: boolean): string {
-  return `w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-fg shadow-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 ${
-    invalid ? "border-red-500" : "border-line-strong"
-  }`;
-}
-
-function Field({
-  input,
-  value,
-  error,
-  onChange,
-}: {
-  input: CalculatorInput;
-  value: string;
-  error?: string;
-  onChange: (id: string, value: string) => void;
-}) {
-  const helpId = `${input.id}-help`;
-  const errorId = `${input.id}-error`;
-  const describedBy = [input.help ? helpId : "", error ? errorId : ""].filter(Boolean).join(" ") || undefined;
-  const common = {
-    id: input.id,
-    name: input.id,
-    value,
-    "aria-invalid": error ? true : undefined,
-    "aria-describedby": describedBy,
-    className: inputClasses(Boolean(error)),
-  };
-
-  return (
-    <div className="min-w-0">
-      <label htmlFor={input.id} className="block text-sm font-semibold text-fg">
-        {input.label}
-        {input.required === false && <span className="ml-1 font-normal text-subtle">(optional)</span>}
-      </label>
-      <div className="mt-1.5">
-        {input.type === "select" ? (
-          <select {...common} onChange={(event) => onChange(input.id, event.target.value)}>
-            {input.options.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        ) : input.type === "slider" ? (
-          <div className="rounded-lg border border-line-strong bg-white px-3.5 py-3 shadow-sm">
-            <div className="flex items-center gap-3">
-              <input
-                {...common}
-                type="range"
-                min={input.min}
-                max={input.max}
-                step={input.step}
-                onChange={(event) => onChange(input.id, event.target.value)}
-                className="min-w-0 flex-1 accent-accent"
-              />
-              <output htmlFor={input.id} className="w-16 text-right font-mono text-sm tabular-nums text-fg">
-                {value}
-              </output>
-            </div>
-          </div>
-        ) : input.type === "date" ? (
-          <input {...common} type="date" min={input.min} max={input.max} onChange={(event) => onChange(input.id, event.target.value)} />
-        ) : (
-          <input
-            {...common}
-            type="number"
-            min={input.min}
-            max={input.max}
-            step={input.step}
-            inputMode={input.inputMode ?? "decimal"}
-            placeholder={input.placeholder}
-            onChange={(event) => onChange(input.id, event.target.value)}
-          />
-        )}
-      </div>
-      {input.help && (
-        <p id={helpId} className="mt-1.5 text-xs leading-relaxed text-subtle">
-          {input.help}
-        </p>
-      )}
-      {error && (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs font-semibold leading-relaxed text-red-700">
-          {error}
-        </p>
-      )}
-    </div>
-  );
+const noSubscription = () => () => {};
+function localToday(): string {
+  const now = new Date();
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
 
 function ResultTableView({ table, currency }: { table: ResultTable; currency: string }) {
@@ -120,8 +37,8 @@ function ResultTableView({ table, currency }: { table: ResultTable; currency: st
           </tr>
         </thead>
         <tbody>
-          {table.rows.map((row) => (
-            <tr key={row.label} className="border-b border-line/60 last:border-0">
+          {table.rows.map((row, rowIndex) => (
+            <tr key={`${row.label}-${rowIndex}`} className="border-b border-line/60 last:border-0">
               <th scope="row" className="px-4 py-3 text-left font-semibold text-fg">
                 {row.label}
               </th>
@@ -237,10 +154,6 @@ function BreakdownShapePlaceholders({ shape }: { shape: CalculationResult | null
   );
 }
 
-function csvCell(value: string): string {
-  return `"${value.replace(/"/g, '""')}"`;
-}
-
 function downloadTableCsv(table: ResultTable, currency: string, filename: string) {
   const lines = [
     table.columns.map(csvCell).join(","),
@@ -264,7 +177,14 @@ export function CalculatorEngine({
   definition: CalculatorRuntimeDefinition;
   calculate: (values: ParsedInputValues) => CalculationResult;
 }) {
-  const [values, setValues] = useState<RawInputValues>(() => defaultValues(definition));
+  const [edited, setValues] = useState<RawInputValues>(() => defaultValues(definition));
+  const [touched, setTouched] = useState<string[]>([]);
+  const today = useSyncExternalStore(noSubscription, localToday, () => "");
+  const values = useMemo(() => {
+    const todayFields = definition.inputs.filter((input) => input.type === "date" && input.defaultToday && !touched.includes(input.id));
+    return today && todayFields.length ? { ...edited, ...Object.fromEntries(todayFields.map((input) => [input.id, today])) } : edited;
+  }, [definition, edited, today, touched]);
+  const system = measurementSystem(values, definition.inputs);
   const [copied, setCopied] = useState(false);
   const result = useMemo(() => {
     const parsed = parseCalculatorInputs(definition, values);
@@ -288,16 +208,19 @@ export function CalculatorEngine({
 
   const update = (id: string, value: string) => {
     setCopied(false);
-    setValues((current) => ({ ...current, [id]: value }));
+    setTouched((current) => [...current, id]);
+    setValues((current) => (id === "system" ? convertSystem(definition, current, value === "metric" ? "metric" : "imperial") : { ...current, [id]: value }));
   };
 
   const reset = () => {
     setCopied(false);
+    setTouched([]);
     setValues(defaultValues(definition));
   };
 
   const loadExample = () => {
     setCopied(false);
+    setTouched(definition.inputs.map((input) => input.id));
     setValues({ ...defaultValues(definition), ...definition.exampleValues });
   };
 
@@ -320,9 +243,10 @@ export function CalculatorEngine({
     if (hasErrors || !result.table) return;
     downloadTableCsv(result.table, currency, `${definition.id}-breakdown.csv`);
   };
+  const schedules = hasErrors ? [] : (result.schedules ?? []);
 
   return (
-    <div className="min-w-0">
+    <div className="min-w-0" data-calculator>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <form className="self-start overflow-hidden rounded-2xl border border-line bg-white shadow-[0_18px_50px_rgba(26,115,232,0.08)]" onSubmit={(event) => event.preventDefault()}>
           <div className="h-1.5 bg-gradient-to-r from-accent via-cyan-500 to-emerald-500" aria-hidden="true" />
@@ -344,9 +268,13 @@ export function CalculatorEngine({
             </div>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:gap-5">
-              {visibleInputs.map((input) => (
-                <Field key={input.id} input={input} value={values[input.id] ?? ""} error={result.errors[input.id]} onChange={update} />
-              ))}
+              {visibleInputs.map((input) =>
+                input.type === "rows" ? (
+                  <RowsField key={input.id} input={input} value={values[input.id] ?? input.defaultValue} errors={result.errors} raw={values} inputs={definition.inputs} system={system} onChange={(value) => update(input.id, value)} />
+                ) : (
+                  <Field key={input.id} input={input} value={values[input.id] ?? ""} error={result.errors[input.id]} system={system} onChange={(value) => update(input.id, value)} />
+                ),
+              )}
             </div>
 
             <div className="mt-6 flex items-start gap-3 rounded-xl border border-line bg-ink-800/70 p-4 text-sm leading-relaxed text-muted">
@@ -380,6 +308,9 @@ export function CalculatorEngine({
                       <Download aria-hidden className="size-4" /> CSV
                     </button>
                   )}
+                  <button type="button" onClick={() => window.print()} className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-3 text-sm font-semibold text-muted transition hover:bg-ink-800 hover:text-fg print:hidden">
+                    <Printer aria-hidden className="size-4" /> Print
+                  </button>
                   <button
                     type="button"
                     onClick={copyResults}
@@ -469,6 +400,20 @@ export function CalculatorEngine({
           </div>
         </section>
       )}
+
+      {schedules.map((schedule, index) => (
+        <details key={schedule.caption} className="mt-5 rounded-2xl border border-line bg-white p-4 shadow-sm">
+          <summary className="flex min-h-10 cursor-pointer items-center font-semibold text-fg">
+            {schedule.caption} ({schedule.rows.length} {schedule.rows.length === 1 ? "row" : "rows"})
+          </summary>
+          <button type="button" onClick={() => downloadTableCsv(schedule, currency, `${definition.id}-schedule-${index + 1}.csv`)} className="my-3 inline-flex h-10 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-3 text-sm font-semibold text-muted hover:bg-ink-800 print:hidden">
+            <Download aria-hidden className="size-4" /> Download full table
+          </button>
+          <div className="max-h-[32rem] overflow-auto">
+            <ResultTableView table={schedule} currency={currency} />
+          </div>
+        </details>
+      ))}
     </div>
   );
 }

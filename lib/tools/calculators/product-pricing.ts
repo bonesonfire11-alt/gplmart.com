@@ -94,6 +94,9 @@ export const productPricingCalculator = {
     { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Use pricing, platform and demand checks together when planning a catalog." },
     { href: "/blog/shopify-review-honest-assessment", label: "Shopify Review 2026", description: "Understand recurring platform costs before choosing product prices." },
   ],
+  references: [
+    { href: "https://openstax.org/books/principles-marketing/pages/12-4-pricing-strategies-for-new-products", label: "OpenStax Principles of Marketing: pricing strategies" },
+  ],
   disclaimer: "Pricing is a market decision as well as a calculation. This tool does not account for demand elasticity, taxes, regulation, psychology, or competitor response.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

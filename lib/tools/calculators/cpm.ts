@@ -75,8 +75,9 @@ export const cpmCalculator = {
     { question: "How many impressions can $1,000 buy?", answer: "Divide budget by CPM and multiply by 1,000. At a $10 CPM, $1,000 buys approximately 100,000 impressions." },
   ],
   relatedCalculators: ["ctr", "cpc", "facebook-ads-cost", "adsense-revenue"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Use media cost calculations within a full ecommerce funnel." },
+  relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/6310?hl=en", label: "Google Ads Help: cost-per-thousand impressions definition" },
   ],
   disclaimer: "CPM scenarios are not delivery guarantees. Impression definitions, auction competition and inventory quality vary across platforms and placements.",
   lastReviewed: "2026-12-28",

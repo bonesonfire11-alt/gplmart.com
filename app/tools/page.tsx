@@ -4,13 +4,13 @@ import { PageHeader } from "@/components/ui/page-header";
 import { ToolCard } from "@/components/tools/tool-card";
 import { ToolsDirectory, type DirectoryTool } from "@/components/tools/tools-directory";
 import { breadcrumbJsonLd, collectionJsonLd, jsonLdPayload } from "@/lib/seo";
-import { activeCalculatorCategories, calculators, calculatorUrl, legacyTools, popularCalculators } from "@/lib/tools/registry";
+import { activeCalculatorCategories, calculators, calculatorUrl, legacyTools, popularCalculators, recentlyAddedCalculators } from "@/lib/tools/registry";
 import { calculatorCategories } from "@/lib/tools/taxonomy";
 
 export const metadata: Metadata = {
   title: "Free Online Tools",
   description:
-    "Free calculators and practical web tools from GPLMart: ecommerce, marketing, business, finance, math and utility tools with transparent formulas.",
+    "Free calculators and practical web tools from GPLMart: ecommerce, marketing, business, finance, math, project, energy, solar, vehicle and utility tools with transparent formulas.",
   alternates: { canonical: "/tools" },
   openGraph: {
     type: "website",
@@ -46,10 +46,7 @@ export default function ToolsPage() {
   const allTools = [...calculatorCards, ...utilityCards];
   const categories = activeCalculatorCategories();
   const popular = popularCalculators().slice(0, 4);
-  const recentlyAdded = calculators
-    .filter((tool) => tool.addedAt)
-    .sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || ""))
-    .slice(0, 4);
+  const recentlyAdded = recentlyAddedCalculators().slice(0, 4);
   const jsonLd = jsonLdPayload(
     breadcrumbJsonLd([
       { name: "Home", url: "/" },
