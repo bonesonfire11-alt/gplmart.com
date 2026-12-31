@@ -1320,7 +1320,7 @@
     "topic": "tech-guides",
     "seed": "backup your computer complete guide",
     "angle": "3-2-1 backup simply explained, free tools, automation, testing restores.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 104,
@@ -2582,7 +2582,7 @@
     "type": "news",
     "seed": "Netflix Strategy: Licensing and Original Content Expansion",
     "angle": "Reports indicate a new Inbetweeners project is slated for Netflix, signaling a continued reliance on established cult-classic IP to compete in the streaming wars. Discuss the trend of platforms reviving legacy content versus investing in original productions to maintain market share.\n\nTREND CONTEXT: this is a trending search right now (500+ searches, trending in GB and possibly other countries). Reference coverage angles: Stalker who targeted Inbetweeners star James Buckley avoids jail | The Inbetweeners star confirms return for new Netflix movie | Greg Davies to return as Mr Gilbert in new Inbetweeners movie on Netflix. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "500+",
     "trending": true,
