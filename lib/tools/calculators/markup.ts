@@ -106,7 +106,8 @@ export const markupCalculator = {
       href: "/blog/how-to-start-an-online-store-complete-guide",
       label: "Starting an Online Store in 2026",
       description: "Use markup alongside demand, platform costs and fulfillment economics.",
-    },],
+    },
+  ],
   disclaimer:
     "Pricing outcomes depend on demand, competition, taxes, returns, fees and overhead. This calculator performs the math but does not recommend a market price.",
   lastReviewed: "2026-12-27",
