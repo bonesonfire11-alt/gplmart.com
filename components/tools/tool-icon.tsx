@@ -1,6 +1,14 @@
 import {
   BarChart3,
+  Battery,
   Calculator,
+  Fuel,
+  Gauge,
+  Lightbulb,
+  PlugZap,
+  Sun,
+  Timer,
+  Zap,
   CalendarDays,
   Car,
   CircleDollarSign,
@@ -40,6 +48,14 @@ const icons = {
   calendar: CalendarDays,
   ruler: Ruler,
   wrench: Wrench,
+  zap: Zap,
+  sun: Sun,
+  battery: Battery,
+  plug: PlugZap,
+  fuel: Fuel,
+  gauge: Gauge,
+  timer: Timer,
+  lightbulb: Lightbulb,
 } satisfies Record<ToolIconName, typeof Calculator>;
 
 export function ToolIcon({ icon, ...props }: { icon: ToolIconName } & ComponentProps<typeof Calculator>) {

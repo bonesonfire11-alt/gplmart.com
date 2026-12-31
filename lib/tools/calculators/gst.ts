@@ -69,9 +69,7 @@ export const gstCalculator = {
     { question: "Why is net payable floored at zero?", answer: "This simplified planning view separates excess input credit into a carried-forward amount instead of treating it as a negative payment. Actual refund or carry-forward treatment depends on local law." },
   ],
   relatedCalculators: ["vat", "sales-tax", "profit-margin", "product-pricing"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Useful context for pricing and cross-border selling decisions." },
-  ],
+  relatedArticles: [],
   disclaimer: "GST legislation, credit eligibility, filing periods, exemptions and cross-border treatment vary by country. This calculator performs simplified arithmetic only and is not tax or filing advice.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

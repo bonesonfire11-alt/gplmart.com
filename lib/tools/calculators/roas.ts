@@ -81,12 +81,7 @@ export const roasCalculator = {
     },
   ],
   relatedCalculators: ["profit-margin", "break-even", "percentage"],
-  relatedArticles: [{
-      href: "/blog/shopify-review-honest-assessment",
-      label: "Shopify Review 2026",
-      description: "Platform fees and operating costs belong in the same profitability conversation as ad spend.",
-    },
-  ],
+  relatedArticles: [],
   disclaimer:
     "Attribution models differ and may overstate or understate advertising-caused revenue. This calculator performs arithmetic only; validate measurement quality before making budget decisions.",
   lastReviewed: "2026-12-27",

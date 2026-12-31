@@ -4,18 +4,18 @@ import { PageHeader } from "@/components/ui/page-header";
 import { ToolCard } from "@/components/tools/tool-card";
 import { ToolsDirectory, type DirectoryTool } from "@/components/tools/tools-directory";
 import { breadcrumbJsonLd, collectionJsonLd, jsonLdPayload } from "@/lib/seo";
-import { activeCalculatorCategories, calculators, calculatorsByCategory, calculatorUrl, popularCalculators } from "@/lib/tools/registry";
+import { activeCalculatorCategories, calculators, calculatorsByCategory, calculatorUrl, popularCalculators, recentlyAddedCalculators } from "@/lib/tools/registry";
 import { calculatorCategories } from "@/lib/tools/taxonomy";
 
 export const metadata: Metadata = {
   title: "Free Calculators",
-  description: `Browse ${calculators.length} free GPLMart calculators for money, business, dates, math and projects. Transparent formulas, examples and no signup.`,
+  description: `Browse ${calculators.length} free GPLMart calculators for money, business, dates, math, projects, energy, solar and vehicles. Transparent formulas, examples and no signup.`,
   alternates: { canonical: "/tools/calculators" },
   openGraph: {
     type: "website",
     siteName: "GPLMart",
     title: "Free Calculators | GPLMart",
-    description: "E-commerce, marketing, business, finance and math calculators with formulas explained.",
+    description: "E-commerce, marketing, business, finance, math, project, energy, solar and vehicle calculators with formulas explained.",
     url: "/tools/calculators",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GPLMart free calculators" }],
   },
@@ -24,10 +24,7 @@ export const metadata: Metadata = {
 export default function CalculatorsPage() {
   const categories = activeCalculatorCategories();
   const popular = popularCalculators().slice(0, 4);
-  const recentlyAdded = calculators
-    .filter((tool) => tool.addedAt)
-    .sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || ""))
-    .slice(0, 4);
+  const recentlyAdded = recentlyAddedCalculators().slice(0, 4);
   const directoryTools: DirectoryTool[] = calculators.map((tool) => ({
     title: tool.title,
     href: calculatorUrl(tool),
@@ -54,7 +51,7 @@ export default function CalculatorsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <PageHeader
         title="Free Calculators"
-        description="E-commerce, marketing, business, finance and everyday math calculators. Every tool runs in your browser and shows the formula behind the answer."
+        description="E-commerce, marketing, business, finance, project, energy, solar, vehicle and everyday math calculators. Every tool runs in your browser and shows the formula behind the answer."
         crumbs={[{ label: "Home", href: "/" }, { label: "Free tools", href: "/tools" }, { label: "Calculators" }]}
         eyebrow="Calculator directory"
       />

@@ -68,9 +68,7 @@ export const salesTaxCalculator = {
     { question: "Are all products taxable at the same rate?", answer: "No. Product exemptions, reduced categories, shipping treatment, digital goods and local rules can vary. This calculator does not determine taxability." },
   ],
   relatedCalculators: ["vat", "gst", "discount", "profit-margin"],
-  relatedArticles: [
-    { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Important context for ecommerce pricing and checkout planning." },
-  ],
+  relatedArticles: [],
   disclaimer: "Sales tax rules vary by state and local jurisdiction, product, sourcing, exemption and marketplace responsibility. This is arithmetic only and is not tax advice.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

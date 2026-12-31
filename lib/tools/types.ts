@@ -7,6 +7,8 @@ export type CalculatorCategorySlug =
   | "construction"
   | "health"
   | "automotive"
+  | "energy"
+  | "technology"
   | "date-time"
   | "home-improvement"
   | "gardening";
@@ -37,7 +39,15 @@ export type ToolIcon =
   | "car"
   | "calendar"
   | "ruler"
-  | "wrench";
+  | "wrench"
+  | "zap"
+  | "sun"
+  | "battery"
+  | "plug"
+  | "fuel"
+  | "gauge"
+  | "timer"
+  | "lightbulb";
 
 export interface CalculatorCategory {
   slug: CalculatorCategorySlug;
@@ -155,7 +165,12 @@ export type CalculatorId =
   | "ratio" | "unit-price" | "grade" | "gpa" | "time-card"
   | "concrete" | "paint" | "tile" | "flooring" | "gravel" | "mulch" | "drywall" | "fence" | "square-footage" | "paver"
   | "roofing" | "deck-board" | "wallpaper" | "brick" | "concrete-block" | "mortar" | "insulation" | "asphalt" | "topsoil"
-  | "raised-bed-soil" | "lawn-seed" | "sod" | "pool-volume" | "pond-volume" | "compost";
+  | "raised-bed-soil" | "lawn-seed" | "sod" | "pool-volume" | "pond-volume" | "compost"
+  | "electricity-bill" | "ac-electricity-cost" | "heater-electricity-cost" | "appliance-cost-comparison" | "kwh-consumption"
+  | "time-of-use-cost" | "standby-power-cost" | "heat-pump-operating-cost" | "led-energy-savings" | "battery-runtime"
+  | "generator-fuel-cost" | "solar-payback" | "solar-panel-sizing" | "solar-battery-capacity" | "power-bank-capacity"
+  | "ev-charging-cost" | "ev-vs-petrol-cost" | "fuel-cost" | "car-ownership-cost" | "fuel-economy"
+  | "car-loan" | "car-lease" | "car-depreciation" | "ev-charging-time" | "ev-range";
 
 export interface ToolLink {
   href: string;

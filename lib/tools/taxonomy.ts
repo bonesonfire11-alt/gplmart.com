@@ -79,7 +79,33 @@ export const calculatorCategories: Record<CalculatorCategorySlug, CalculatorCate
     name: "Automotive calculators",
     shortName: "Automotive",
     description: "Vehicle cost, fuel and ownership math tools for drivers and buyers.",
+    guidance: [
+      "Vehicle decisions mix several different cost types: depreciation, financing, energy, insurance, maintenance, taxes and one-time fees. Compare them over the same ownership period and distance before drawing a conclusion.",
+      "Fuel economy, EV efficiency, charging loss and range depend on driving conditions. Use measurements from your own vehicle or manufacturer data for the same test basis, and treat every price as an editable scenario rather than a market average.",
+    ],
     icon: "car",
+  },
+  energy: {
+    slug: "energy",
+    name: "Energy calculators",
+    shortName: "Energy",
+    description: "Electricity, appliance, heating, solar and battery cost tools built around transparent user-entered assumptions.",
+    guidance: [
+      "Energy calculations are only as useful as the tariff and usage inputs behind them. Replace illustrative rates with your bill, measured consumption or a quote, and separate one-time purchases from recurring operating costs.",
+      "Power and energy answer different questions. Watts and kilowatts describe rate of use, while watt-hours and kilowatt-hours describe accumulated energy. These tools keep the conversion explicit.",
+    ],
+    icon: "zap",
+  },
+  technology: {
+    slug: "technology",
+    name: "Technology calculators",
+    shortName: "Technology",
+    description: "Practical device and battery math tools with transparent unit conversion and safety boundaries.",
+    guidance: [
+      "Battery marketing often mixes capacity, power and runtime. Convert milliamp-hours to watt-hours before comparing products at different voltages, then apply usable capacity and conversion losses separately.",
+      "These tools estimate energy only. They do not assess charging protocol compatibility, cable quality, electrical safety, airline approval or whether a device can supply a peak load.",
+    ],
+    icon: "battery",
   },
   "date-time": {
     slug: "date-time",

@@ -185,7 +185,7 @@ class Cdp {
       if (this.loads > before && (await this.evaluate(`Boolean(document.querySelector(${JSON.stringify(selector)})) && !document.querySelector("div[hidden][id^='S:']")`).catch(() => false))) {
         // wait for React to attach before interacting
         for (let j = 0; j < 100; j++) {
-          if (await this.evaluate(`Object.keys(document.querySelector(${JSON.stringify(selector)})).some((key) => key.startsWith('__react'))`)) return;
+          if (await this.evaluate(`(() => { const node = document.querySelector(${JSON.stringify(selector)}); return Boolean(node) && Object.keys(node).some((key) => key.startsWith('__react')); })()`)) return;
           await sleep(50);
         }
         throw new Error(`Page did not hydrate: ${url}`);

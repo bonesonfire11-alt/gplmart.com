@@ -65,7 +65,7 @@ Research used web search result summaries on December 31, 2026, not a full audit
 | /tools/calculators/gardening/pond-volume | pond volume calculator | pond liner calculator, pond gallons calculator, pond pump size calculator | Volume, liner, pump | Pond.com-style volume, liner, pump | One form for all three; editable shape factor |
 | /tools/calculators/gardening/compost | compost calculator | how much compost to add to soil, lawn top dressing calculator, compost volume calculator | Compost to buy | Depth guidance by use | Percent-of-mix amendment mode |
 
-## All 75 calculator URLs
+## All 100 calculator URLs
 
 | Primary keyword | URL |
 | --- | --- |
@@ -144,3 +144,111 @@ Research used web search result summaries on December 31, 2026, not a full audit
 | pool volume calculator | https://gplmart.com/tools/calculators/home-improvement/pool-volume |
 | pond volume calculator | https://gplmart.com/tools/calculators/gardening/pond-volume |
 | compost calculator | https://gplmart.com/tools/calculators/gardening/compost |
+| electricity bill calculator | https://gplmart.com/tools/calculators/energy/electricity-bill |
+| ac electricity cost calculator | https://gplmart.com/tools/calculators/energy/ac-electricity-cost |
+| heater electricity cost calculator | https://gplmart.com/tools/calculators/energy/heater-electricity-cost |
+| appliance running cost comparison calculator | https://gplmart.com/tools/calculators/energy/appliance-cost-comparison |
+| kwh consumption calculator | https://gplmart.com/tools/calculators/energy/kwh-consumption |
+| time of use electricity cost calculator | https://gplmart.com/tools/calculators/energy/time-of-use-cost |
+| standby power cost calculator | https://gplmart.com/tools/calculators/energy/standby-power-cost |
+| heat pump operating cost calculator | https://gplmart.com/tools/calculators/energy/heat-pump-operating-cost |
+| led energy savings calculator | https://gplmart.com/tools/calculators/energy/led-energy-savings |
+| battery runtime calculator | https://gplmart.com/tools/calculators/energy/battery-runtime |
+| generator fuel cost calculator | https://gplmart.com/tools/calculators/energy/generator-fuel-cost |
+| solar payback calculator | https://gplmart.com/tools/calculators/energy/solar-payback |
+| solar panel sizing calculator | https://gplmart.com/tools/calculators/energy/solar-panel-sizing |
+| solar battery capacity calculator | https://gplmart.com/tools/calculators/energy/solar-battery-capacity |
+| power bank capacity calculator | https://gplmart.com/tools/calculators/technology/power-bank-capacity |
+| ev charging cost calculator | https://gplmart.com/tools/calculators/automotive/ev-charging-cost |
+| ev vs petrol cost calculator | https://gplmart.com/tools/calculators/automotive/ev-vs-petrol-cost |
+| fuel cost calculator | https://gplmart.com/tools/calculators/automotive/fuel-cost |
+| car ownership cost calculator | https://gplmart.com/tools/calculators/automotive/car-ownership-cost |
+| fuel economy calculator | https://gplmart.com/tools/calculators/automotive/fuel-economy |
+| car loan calculator | https://gplmart.com/tools/calculators/automotive/car-loan |
+| car lease calculator | https://gplmart.com/tools/calculators/automotive/car-lease |
+| car depreciation calculator | https://gplmart.com/tools/calculators/automotive/car-depreciation |
+| ev charging time calculator | https://gplmart.com/tools/calculators/automotive/ev-charging-time |
+| ev range calculator | https://gplmart.com/tools/calculators/automotive/ev-range |
+
+## Phase 5 research: energy, solar, technology, automotive and EV calculators
+
+Research used observable search-result snippets, publicly visible competitor pages where accessible, official documentation for unit definitions and the feature inventory documented below. It did **not** use verified search-volume, CPC, keyword-difficulty or traffic data, so none is claimed here. Competitor observations are functional comparisons, not statements about relative traffic or ranking strength.
+
+### Intent boundaries that prevent cannibalization
+
+- **Electricity Bill** is a multi-appliance bill aggregator with fixed charges, taxes and appliance shares. It does not duplicate single-load conversion.
+- **kWh Consumption** is a power-to-energy converter for one load or one measurement period. It is not a household bill model.
+- **AC Electricity Cost** and **Heater Electricity Cost** model one cycling HVAC appliance, distinguishing rated power from duty-cycle average power.
+- **Heat Pump Operating Cost** starts with useful heat demand and COP, not simple resistance-heater watts.
+- **Appliance Running Cost Comparison** is a purchase-versus-operating-cost ownership comparison with break-even, not a bill calculator.
+- **Time-of-Use Electricity Cost** prices a user-entered consumption split across tariff periods and compares it with a flat rate.
+- **Standby Power Cost** handles low-watt always-on loads across many devices.
+- **Solar Payback** models cumulative cash flow; **Solar Panel Sizing** estimates array size and roof area; **Solar Battery Capacity** sizes backup energy storage. They deliberately do not collapse into one generic solar calculator.
+- **EV Charging Cost** prices energy and fees; **EV Charging Time** estimates duration from power limits; **EV Range** converts stored energy into distance. Each keeps its own search intent.
+- **EV vs Petrol/Diesel** is a comparative operating-cost and break-even model; **Car Ownership Cost** is a broader depreciation/financing/insurance/registration model; **Fuel Cost** is trip-level direct cost.
+- **Fuel Economy** converts measured distance and fuel into efficiency units; it does not estimate a trip cost unless price is supplied.
+- **Car Loan** is vehicle-specific because it includes trade-in equity, negative equity, sales-tax treatment, rolled fees, LTV, term comparison and first-year equity. The existing Loan and EMI calculator remains the generic amortization tool.
+
+### Phase 5 keyword, intent and canonical map
+
+| Canonical URL | Primary keyword | Secondary and long-tail keywords | Search intent |
+|---|---|---|---|
+| https://gplmart.com/tools/calculators/energy/electricity-bill | electricity bill calculator | electric bill estimator; home energy bill calculator; calculate electricity bill from appliances | Estimate a monthly/annual household bill from several appliances, fixed charges and taxes. |
+| https://gplmart.com/tools/calculators/energy/ac-electricity-cost | ac electricity cost calculator | air conditioner running cost calculator; monthly AC electricity cost; cost to run central AC per hour | Estimate realistic AC operating cost while distinguishing rated input power from duty-cycle average use. |
+| https://gplmart.com/tools/calculators/energy/heater-electricity-cost | heater electricity cost calculator | space heater cost calculator; electric heater running cost; cost to run a 1500 watt heater per hour or month | Estimate resistance-heater operating cost with thermostat cycling and seasonal use. |
+| https://gplmart.com/tools/calculators/energy/appliance-cost-comparison | appliance running cost comparison calculator | appliance lifetime cost calculator; efficient appliance payback calculator; compare appliance energy costs | Compare competing appliance choices on purchase price, operating cost, lifetime cost and break-even. |
+| https://gplmart.com/tools/calculators/energy/kwh-consumption | kwh consumption calculator | watts to kWh calculator; amps to kWh calculator; calculate kWh from watts and hours | Convert one power/load profile into energy over a selected period. |
+| https://gplmart.com/tools/calculators/energy/time-of-use-cost | time of use electricity cost calculator | peak off peak electricity calculator; time-of-use vs flat rate calculator; TOU tariff comparison calculator | Compare peak/shoulder/off-peak pricing with a flat tariff using the same consumption. |
+| https://gplmart.com/tools/calculators/energy/standby-power-cost | standby power cost calculator | phantom load calculator; vampire power calculator; how much does standby power cost per year | Aggregate always-on device loads and estimate annual cost/reduction scenarios. |
+| https://gplmart.com/tools/calculators/energy/heat-pump-operating-cost | heat pump operating cost calculator | heat pump electricity cost calculator; heat pump vs electric resistance cost; COP operating cost calculator | Convert heat demand and COP into annual electricity use and operating cost. |
+| https://gplmart.com/tools/calculators/energy/led-energy-savings | led energy savings calculator | LED vs incandescent savings calculator; LED bulb payback calculator; lighting energy cost calculator | Quantify electricity, replacement-cost and payback effects of switching bulbs. |
+| https://gplmart.com/tools/calculators/energy/battery-runtime | battery runtime calculator | battery run time calculator; Ah to hours calculator; 100 Ah battery runtime calculator | Estimate constant-power runtime after usable-capacity and conversion losses. |
+| https://gplmart.com/tools/calculators/energy/generator-fuel-cost | generator fuel cost calculator | generator fuel consumption calculator; generator cost per kWh; outage generator fuel cost calculator | Estimate fuel use, cost, cost per generated kWh and runtime from fuel on hand. |
+| https://gplmart.com/tools/calculators/energy/solar-payback | solar payback calculator | solar panel payback period calculator; solar ROI calculator; solar payback calculator with degradation | Model cumulative solar savings and payback under explicit degradation/rate assumptions. |
+| https://gplmart.com/tools/calculators/energy/solar-panel-sizing | solar panel sizing calculator | how many solar panels do I need; solar system size calculator; solar roof area calculator | Make a preliminary array-size, panel-count and roof-area estimate. |
+| https://gplmart.com/tools/calculators/energy/solar-battery-capacity | solar battery capacity calculator | solar battery bank size calculator; backup battery capacity estimator; battery autonomy calculator | Estimate backup energy storage from critical load, autonomy, usable capacity and efficiency. |
+| https://gplmart.com/tools/calculators/technology/power-bank-capacity | power bank capacity calculator | power bank how many charges; mAh to Wh calculator; power bank Wh airline calculator | Convert capacity to Wh and estimate realistic device charges/runtime. |
+| https://gplmart.com/tools/calculators/automotive/ev-charging-cost | ev charging cost calculator | cost to charge an electric car; home vs public EV charging cost; EV charging cost per mile calculator | Compare home/public session cost after charging losses and fees. |
+| https://gplmart.com/tools/calculators/automotive/ev-vs-petrol-cost | ev vs petrol cost calculator | EV vs gasoline cost calculator; electric car vs petrol cost per mile; EV break-even calculator | Compare annual and multi-year operating costs and estimate purchase-price break-even. |
+| https://gplmart.com/tools/calculators/automotive/fuel-cost | fuel cost calculator | trip fuel cost calculator; round trip gas cost calculator; split fuel cost between passengers | Estimate direct trip fuel cost with tolls, parking, passengers and repeated trips. |
+| https://gplmart.com/tools/calculators/automotive/car-ownership-cost | car ownership cost calculator | total cost of owning a car; true cost to own calculator; cost per mile to own a car | Combine depreciation, financing interest, energy, insurance, maintenance and registration. |
+| https://gplmart.com/tools/calculators/automotive/fuel-economy | fuel economy calculator | mpg calculator; L/100 km to mpg converter; imperial mpg vs US mpg calculator | Calculate measured efficiency and convert between international fuel-economy units. |
+| https://gplmart.com/tools/calculators/automotive/car-loan | car loan calculator | auto loan calculator; car payment calculator with trade in; negative equity car loan calculator | Estimate vehicle-specific financing with trade equity, negative equity, taxes and fees. |
+| https://gplmart.com/tools/calculators/automotive/car-lease | car lease calculator | lease payment calculator; money factor calculator; car lease calculator with tax and fees | Estimate lease payments, due-at-signing cash and total lease cost under configurable assumptions. |
+| https://gplmart.com/tools/calculators/automotive/car-depreciation | car depreciation calculator | vehicle depreciation calculator; car value over time calculator; car depreciation per mile calculator | Project value over time with editable rates and optional current-value anchoring. |
+| https://gplmart.com/tools/calculators/automotive/ev-charging-time | ev charging time calculator | how long to charge an electric car; EV charging time calculator 20 to 80; charging time by kW calculator | Estimate constant-power charging duration from battery delta and power limits. |
+| https://gplmart.com/tools/calculators/automotive/ev-range | ev range calculator | electric car range calculator; EV range above reserve; range from battery kWh calculator | Convert available battery energy into estimated distance under user-entered conditions. |
+
+### Competitor observations and differentiation
+
+| Calculator | Observed competitor functionality | GPLMart differentiation |
+|---|---|---|
+| Electricity Bill | Calculator.net-style appliance calculators use power, hours and rate; RapidTables-style pages emphasize watt-to-kWh arithmetic; several niche pages add fixed fees or taxes. | Multiple editable appliance rows, watts/kW per row, quantity and days/week, fixed charge, tax, appliance-share table and CSV export without sending inputs anywhere. |
+| AC Electricity Cost | Competitors often ask BTU, SEER or watts plus hours; some assume continuous operation or use regional price presets. | Explicitly separates electrical input power from cooling capacity, rated power from duty-cycle average, seasonal months and full-power sensitivity. |
+| Heater Electricity Cost | Common pages answer “cost to run a 1,500 W heater” with simple watts × hours × rate. | Adds thermostat duty cycle, days/week, heating-season months, rated-versus-average comparison and safety boundaries. |
+| Appliance Cost Comparison | Energy-use calculators often compare only annual electricity. | Compares 2–4 choices on purchase cost, maintenance, lifetime cost, savings and efficient-model break-even. |
+| kWh Consumption | Calculator.net, RapidTables and similar tools convert watts, amps, volts and time. | Keeps single-load conversion distinct from billing, supports W/kW or amps/volts/power factor and shows period, monthly and annual equivalents. |
+| Time-of-Use Cost | Utility and engineering sites explain peak/off-peak arithmetic; many comparisons use only two periods or omit fixed charges. | Three editable periods, fixed charge included in both plans, flat-tariff comparison, blended TOU rate and peak cost share. |
+| Standby Power Cost | Phantom-load pages often calculate one device or use generalized watt values. | Multiple devices with quantities and standby hours, continuous-equivalent draw and an explicit reduction scenario. |
+| Heat Pump Operating Cost | Some calculators convert heat demand with COP; others compare broad fuel costs without separating hot water or backup heat. | Separates space heat, direct electric backup, hot-water COP, maintenance and resistance-heat comparison; clearly excludes system sizing. |
+| LED Energy Savings | Lighting pages usually calculate watts saved and simple payback. | Adds bulb count, rated life, replacement-bulb cost, multi-year net savings and sensitivity around initial price. |
+| Battery Runtime | Common tools divide Wh by watts; some omit inverter loss or usable-capacity reserve. | Wh/Ah/mAh conversion, nominal voltage, user-entered usable share, conversion efficiency, separate idle draw and no unsafe wiring guidance. |
+| Generator Fuel Cost | Competitors often rely on fitted consumption curves or a single universal gallons-per-kWh estimate. | Uses transparent editable no-load and full-load endpoints, interpolates by load, reports cost per kWh and runtime from fuel on hand. |
+| Solar Payback | Solar company calculators often optimize lead generation; technical calculators may omit degradation, maintenance or export compensation. | Separates incentives, self-consumption, retail/export value, maintenance, degradation, rate escalation and a full annual cumulative schedule; explicitly no guaranteed returns. |
+| Solar Panel Sizing | NLR PVWatts is a detailed production model; simple competitor pages divide bill energy by sun hours. | Lightweight transparent sizing with target offset, combined losses, panel rounding, recalculated production and a preliminary roof-area check. |
+| Solar Battery Capacity | Off-grid calculators commonly use load, autonomy and depth of discharge. | Adds inverter efficiency, system-voltage Ah conversion, whole-battery rounding and clear power-versus-energy limitation. |
+| Power Bank Capacity | Brand and travel pages explain mAh/Wh and airline thresholds; few calculate realistic charge count well. | Converts both bank and device batteries to Wh, applies usable capacity and end-to-end efficiency, estimates charges, required bank energy and steady-load runtime. |
+| EV Charging Cost | Competitors use battery capacity and state-of-charge delta; some include efficiency or public fees. | Home/public side-by-side pricing, session fee, wall-versus-battery energy, range added and cost per mile/km in multiple efficiency units. |
+| EV vs Petrol/Diesel | Comparison pages often focus on US gasoline averages or a narrow vehicle pair. | International unit support for petrol/diesel and EV efficiency, charging losses, maintenance assumptions, purchase-price difference, annual/multi-year table and break-even distance. |
+| Fuel Cost | Trip calculators usually use distance, MPG and fuel price; some omit tolls/parking or repeat frequency. | Round-trip control, US/imperial/L/100 km/km-L support, tolls, parking, passengers and annual repeated-trip estimate. |
+| Car Ownership Cost | Edmunds/KBB/AAA-style ownership figures are data-driven but model assumptions are partly opaque. | Transparent editable depreciation, financing interest during ownership, energy, insurance, maintenance and registration with category shares and cost per distance. |
+| Fuel Economy | Calculatorsoup and vehicle sites calculate MPG or convert units. | Reports US MPG, imperial MPG, L/100 km and km/L together, with explicit gallon definitions and cost per mile/km. |
+| Car Loan | NerdWallet, Calculator.net and similar tools support taxes, fees and trade-ins. | Adds explicit negative equity, trade-in tax-credit treatment, financed/upfront fee choice, LTV, term comparison, full amortization and first-year equity check. |
+| Car Lease | Lease guides explain depreciation plus rent charge; many calculators use a fixed tax assumption. | Configurable rolled/upfront fees and three simplified tax methods, money-factor APR equivalent, due-at-signing cash and total lease cost. |
+| Car Depreciation | Valuation sites provide current market values; simple calculators use one annual rate. | Separate first-year and later rates, optional current-value anchoring, annual schedule, chart, retained value and depreciation per mile. |
+| EV Charging Time | Some tools divide battery energy by charger power only. | Uses minimum of charger, vehicle and optional site power; separates battery energy, wall energy, efficiency, limiting factor and charger comparison while warning about DC taper. |
+| EV Range | Many range pages multiply full battery capacity by one efficiency figure. | Uses current charge minus reserve, multiple efficiency units, condition adjustment applied to consumption, full-battery comparison and clear battery-side-versus-wall-energy guidance. |
+
+### Long-tail opportunities represented in page copy
+
+Long-tail phrases were selected from observed query phrasing and competitor page intent, not from verified keyword-volume tools: “cost to run a 1500 watt heater”, “how many solar panels do I need”, “home vs public EV charging cost”, “car payment calculator with trade in”, “power bank how many charges”, “peak off peak electricity calculator”, “battery autonomy calculator”, “how long to charge an electric car” and “how much does a car depreciate”. These are support phrases; every page keeps one distinct primary keyword.

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { calculationFunctionIds, runCalculator } from "./calculations";
-import { calculators, calculatorUrl, validateCalculatorRegistry } from "./registry";
+import { calculators, calculatorUrl, recentlyAddedCalculators, validateCalculatorRegistry } from "./registry";
 
 const unique = (items: string[]) => items.filter((item, index) => items.indexOf(item) !== index);
 
@@ -21,6 +21,10 @@ describe("calculator registry integrity", () => {
     expect([...calculationFunctionIds].sort()).toEqual(calculators.map((tool) => tool.id).sort());
     const loader = fs.readFileSync(path.join(process.cwd(), "components/tools/runtime-loader.tsx"), "utf8");
     for (const tool of calculators) expect(loader, tool.id).toContain(`./runtimes/${tool.id}"`);
+  });
+
+  it("breaks equal added-date ties with the newest registry entries first", () => {
+    expect(recentlyAddedCalculators()[0]?.id).toBe(calculators.at(-1)?.id);
   });
 
   it("links only to published articles and registered calculators", () => {

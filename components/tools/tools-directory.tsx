@@ -21,14 +21,31 @@ export function ToolsDirectory({ tools, showCategoryFilter = true }: { tools: Di
   const [category, setCategory] = useState("all");
   const categories = useMemo(() => Array.from(new Set(tools.map((tool) => tool.category || tool.group))).sort((a, b) => a.localeCompare(b)), [tools]);
   const filtered = useMemo(() => {
-    const tokens = normalized(query).split(/\s+/).filter(Boolean);
-    return tools.filter((tool) => {
-      const toolCategory = tool.category || tool.group;
-      if (category !== "all" && toolCategory !== category) return false;
-      if (tokens.length === 0) return true;
-      const haystack = normalized(`${tool.title} ${tool.description} ${tool.group} ${toolCategory} ${tool.keywords.join(" ")}`);
-      return tokens.every((token) => haystack.includes(token));
-    });
+    const normalizedQuery = normalized(query);
+    const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+    return tools
+      .filter((tool) => {
+        const toolCategory = tool.category || tool.group;
+        if (category !== "all" && toolCategory !== category) return false;
+        if (tokens.length === 0) return true;
+        const haystack = normalized(`${tool.title} ${tool.description} ${tool.group} ${toolCategory} ${tool.keywords.join(" ")}`);
+        return tokens.every((token) => haystack.includes(token));
+      })
+      .sort((a, b) => {
+        const score = (tool: DirectoryTool) => {
+          if (!normalizedQuery) return tool.popular ? -1 : 0;
+          const title = normalized(tool.title);
+          let value = 0;
+          if (title === normalizedQuery) value -= 100;
+          if (title.startsWith(normalizedQuery)) value -= 30;
+          for (const token of tokens) {
+            if (title.includes(token)) value -= 10;
+            if (tool.keywords.some((keyword) => normalized(keyword) === token)) value -= 5;
+          }
+          return value;
+        };
+        return score(a) - score(b) || a.title.localeCompare(b.title);
+      });
   }, [category, query, tools]);
   const hasFilters = query.trim().length > 0 || category !== "all";
 
@@ -46,7 +63,10 @@ export function ToolsDirectory({ tools, showCategoryFilter = true }: { tools: Di
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Try “margin”, “ROAS”, “tax” or “Shopify”"
+              placeholder="Try “solar”, “EV”, “mortgage”, “concrete” or “ROAS”"
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="search"
               className="h-12 w-full rounded-xl border border-line-strong bg-white pl-10 pr-4 text-sm shadow-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15"
             />
           </div>

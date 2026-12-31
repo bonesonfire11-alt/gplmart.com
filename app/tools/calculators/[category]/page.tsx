@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
-import { ToolCard } from "@/components/tools/tool-card";
+import { ToolsDirectory, type DirectoryTool } from "@/components/tools/tools-directory";
 import { breadcrumbJsonLd, collectionJsonLd, jsonLdPayload } from "@/lib/seo";
 import { activeCalculatorCategories, calculatorsByCategory, calculatorUrl } from "@/lib/tools/registry";
 import { calculatorCategories, isCalculatorCategory } from "@/lib/tools/taxonomy";
@@ -72,19 +73,39 @@ export default async function CalculatorCategoryPage({ params }: { params: Promi
             Every calculator below is functional, client-side and supported by a plain-language explanation of the formula, assumptions and edge cases.
           </p>
         </div>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
-            <ToolCard
-              key={tool.id}
-              tool={{
+        <nav aria-label="Calculator categories" className="mt-6 flex flex-wrap gap-2">
+          <Link href="/tools/calculators#all-calculators" className="inline-flex min-h-9 items-center rounded-full border border-line-strong bg-white px-3 py-1.5 text-sm font-semibold text-muted transition hover:border-accent/40 hover:text-fg">
+            Search all
+          </Link>
+          {activeCalculatorCategories().map((item) => (
+            <Link
+              key={item.slug}
+              href={`/tools/calculators/${item.slug}`}
+              aria-current={item.slug === category.slug ? "page" : undefined}
+              className={`inline-flex min-h-9 items-center rounded-full border px-3 py-1.5 text-sm font-semibold transition ${item.slug === category.slug ? "border-accent bg-accent text-white" : "border-line-strong bg-white text-muted hover:border-accent/40 hover:text-fg"}`}
+            >
+              {item.shortName}
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-8">
+          <ToolsDirectory
+            showCategoryFilter={false}
+            tools={tools.map(
+              (tool): DirectoryTool => ({
                 title: tool.title,
                 href: calculatorUrl(tool),
                 description: tool.description,
                 icon: tool.icon,
                 eyebrow: category.shortName,
-              }}
-            />
-          ))}
+                group: category.shortName,
+                category: category.slug,
+                keywords: tool.keywords,
+                addedAt: tool.addedAt,
+                popular: tool.popular,
+              }),
+            )}
+          />
         </div>
         {category.guidance && (
           <section aria-labelledby="category-guidance" className="mt-12 max-w-3xl border-t border-line pt-8">

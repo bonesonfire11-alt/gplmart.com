@@ -18,7 +18,7 @@ Do not copy a calculator page to add another calculator. New tools should reuse 
 2. Add the id to the `CalculatorId` union in `lib/tools/types.ts` and register the definition in `lib/tools/registry.ts`.
 3. Add a pure function to a domain module in `lib/tools/calculation-functions/` and wire it into `lib/tools/calculations.ts`.
 4. Create `components/tools/runtimes/<id>.tsx`, then run `node scripts/sync-tool-runtimes.mjs` to regenerate the lazy loader.
-5. Include an original formula, checked worked example, sections, FAQs, at least one published article link, related calculators and verified references.
+5. Include an original formula, checked worked example, sections, FAQs, related calculators and verified references. Link published articles only when they are genuinely relevant; do not force a weak blog internal link just to fill the slot.
 6. Add value, edge-case and unit-consistency tests. Add the keyword to `docs/tools-keyword-map.md`; primary keywords must be unique.
 
 ### Input types
@@ -28,6 +28,12 @@ Do not copy a calculator page to add another calculator. New tools should reuse 
 ### Measurements
 
 Give a number input a `unit` dimension and put `{u}` in its label (the `measure()` helper does both). Imperial values are the defaults; switching the `system` select converts them. Calculation functions convert to SI with `toSi()`. Shared geometry, waste, package rounding and cost helpers are in `lib/tools/construction/`.
+
+### Energy and automotive patterns
+
+Energy calculators use `lib/tools/calculators/energy-inputs.ts` and pure functions in `lib/tools/calculation-functions/energy.ts`. Keep power (W/kW) separate from energy (Wh/kWh), make every tariff editable, and state clearly whether a quantity is battery-side energy or energy drawn from the wall. Do not present solar sizing, battery sizing or payback scenarios as certified designs, installation instructions or guaranteed returns.
+
+Automotive calculators use `lib/tools/calculators/auto-inputs.ts` and `lib/tools/calculation-functions/automotive.ts`. Normalize distance, volume and efficiency inside the pure functions; distinguish US gallons from imperial gallons and support both distance-per-energy and energy-per-distance conventions. Lease, loan, depreciation, charging and ownership figures are editable scenarios, not lender offers, manufacturer data or market valuations.
 
 ## Calculation rules
 
