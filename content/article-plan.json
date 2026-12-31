@@ -420,7 +420,7 @@
     "topic": "ai-tools",
     "seed": "chatgpt plus review worth 20 dollars",
     "angle": "In-depth review with rating: what Plus actually unlocks, usage caps reality, who should pay, who should stay free. Include pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 4,
@@ -2692,7 +2692,7 @@
     "type": "news",
     "seed": "Semiconductor Market Volatility: Analyzing the Impact of Policy Shifts on Samsung and SK Hynix",
     "angle": "Recent declines in Samsung and SK Hynix stock prices reflect broader market anxieties regarding semiconductor trade policies and chip-bill adjustments. Provide an analysis of how these geopolitical shifts affect the global supply chain and the long-term strategic outlook for major memory chip manufacturers.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in CA and possibly other countries). Reference coverage angles: SK Hynix and Samsung Stocks Slide in Asia’s First Trade on Trump’s Chip-Bill Flip | GT Voice: What S.Korea’s chip stock declines show about damage of US coercion | Seoul shares open lower on year-end dividend cutoff. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,
@@ -2748,6 +2748,38 @@
       "https://www.keengamer.com/articles/guides/gta-6-scarface-easter-egg-little-friend-smg/",
       "https://www.eurogamer.net/how-to-get-scarface-easter-egg-gta-6",
       "https://alineaanalytics.substack.com/p/who-won-holiday-week-on-xbox-playstation"
+    ]
+  },
+  {
+    "slug": "streaming-strategy-apple-tv-content-roadmap",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "seed": "Apple TV’s 2027 Content Strategy: Balancing Prestige Drama and Platform Growth",
+    "angle": "Apple TV is doubling down on high-budget original series like 'The Wanted Man' to compete with established streaming incumbents. Analyze how these specific content investments impact subscriber retention and whether the platform's current pricing model remains sustainable against competitors. Focus on the shift toward star-driven prestige dramas as a primary driver for platform adoption.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in GB and possibly other countries). Reference coverage angles: 7 New Shows Coming to Apple TV in 2027 | Hugh Laurie stars as crime boss in new Apple TV series 'The Wanted Man' | Coming to Apple TV in January: ‘Fleetwood Mac: The Chain’ doc, Hugh Laurie in ‘The Wanted Man’ and More. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.thewrap.com/creative-content/what-to-watch/new-2027-apple-tv-shows/",
+      "https://www.cbs19.tv/video/news/local/hugh-laurie-stars-as-crime-boss-in-new-apple-tv-series-the-wanted-man/501-710d406f-b5da-4374-8f1f-79734fc3da9c",
+      "https://www.yahoo.com/entertainment/music/new-albums/articles/coming-apple-tv-january-fleetwood-160000214.html"
+    ]
+  },
+  {
+    "slug": "prime-video-content-strategy-analysis",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "seed": "Prime Video’s Aggressive Expansion into Original Crime Thrillers",
+    "angle": "Amazon is leveraging high-profile casting to bolster its Prime Video library, aiming to capture market share through exclusive, high-production-value content. Discuss how this strategy integrates with the broader Amazon ecosystem and the role of exclusive content in maintaining Prime subscription growth. Evaluate the effectiveness of star-power as a marketing lever in an increasingly saturated streaming market.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in GB and possibly other countries). Reference coverage angles: Emilia Clarke’s (Very) R-Rated Crime Thriller Officially Arrives in 2 Weeks | Charlie Hunnam and Emilia Clarke Star in trailer for Prime Video’s ‘Criminal’ | Patrick J. Adams Officially Returns to Prime Video in 2 Weeks With Emilia Clarke. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://collider.com/criminal-series-premiere-airdate/",
+      "https://www.cilfm.com/2026/12/30/charlie-hunnam-and-emilia-clarke-star-in-trailer-for-prime-videos-criminal/",
+      "https://www.imdb.com/news/ni66170733/?ref_=ttnw_art_perm"
     ]
   }
 ]
