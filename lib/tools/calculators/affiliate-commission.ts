@@ -78,6 +78,9 @@ export const affiliateCommissionCalculator = {
   ],
   relatedCalculators: ["customer-lifetime-value", "customer-acquisition-cost", "profit-margin", "sales-tax"],
   relatedArticles: [],
+  references: [
+    { href: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255", label: "eCFR: FTC endorsement and material-connection guides" },
+  ],
   disclaimer: "Affiliate program terms, attribution, reversals, tax treatment and commission bases vary. This calculator does not determine whether a referral qualifies for payment.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

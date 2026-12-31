@@ -69,6 +69,9 @@ export const salesTaxCalculator = {
   ],
   relatedCalculators: ["vat", "gst", "discount", "profit-margin"],
   relatedArticles: [],
+  references: [
+    { href: "https://www.revenue.state.mn.us/guide/taxes-and-rates", label: "Minnesota Department of Revenue: calculating sales tax" },
+  ],
   disclaimer: "Sales tax rules vary by state and local jurisdiction, product, sourcing, exemption and marketplace responsibility. This is arithmetic only and is not tax advice.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

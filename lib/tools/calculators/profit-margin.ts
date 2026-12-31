@@ -89,6 +89,9 @@ export const profitMarginCalculator = {
       description: "Understand platform costs before deciding what margin your store needs.",
     },
   ],
+  references: [
+    { href: "https://openstax.org/books/entrepreneurship/pages/9-4-developing-startup-financial-statements-and-projections", label: "OpenStax Entrepreneurship: profit margin and startup financial statements" },
+  ],
   disclaimer:
     "This calculator is for education and planning. It does not account for taxes, financing, inventory valuation rules or industry-specific accounting treatment.",
   lastReviewed: "2026-12-27",

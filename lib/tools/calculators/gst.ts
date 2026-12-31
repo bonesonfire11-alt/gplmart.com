@@ -70,6 +70,9 @@ export const gstCalculator = {
   ],
   relatedCalculators: ["vat", "sales-tax", "profit-margin", "product-pricing"],
   relatedArticles: [],
+  references: [
+    { href: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/calculate-net-gst-hst.html", label: "Canada Revenue Agency: calculate net GST/HST" },
+  ],
   disclaimer: "GST legislation, credit eligibility, filing periods, exemptions and cross-border treatment vary by country. This calculator performs simplified arithmetic only and is not tax or filing advice.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

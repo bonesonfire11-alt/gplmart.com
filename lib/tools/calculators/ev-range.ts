@@ -30,6 +30,6 @@ export const evRangeCalculator = defineTool({
   ],
   faq: [["Should I use wall-to-wheel efficiency?", "No. Charging losses affect cost, but they do not change how far stored battery energy can drive the vehicle. Use battery-side consumption."], ["Does this replace a route planner?", "No. It does not know elevation, weather, charger locations or traffic. Use it for energy arithmetic and sensitivity testing."]],
   related: ["ev-charging-time", "ev-charging-cost", "ev-vs-petrol-cost", "fuel-economy"],
-  references: [link("https://www.fueleconomy.gov/feg/evsbs.shtml", "FuelEconomy.gov electric vehicle information"), link("https://afdc.energy.gov/vehicles/electric.html", "US DOE AFDC: electric vehicles")],
+  references: [link("https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing", "US EPA: fuel economy and EV range testing"), link("https://afdc.energy.gov/vehicles/electric.html", "US DOE AFDC: electric vehicles")],
   disclaimer: "An energy-based estimate, not a route plan or guarantee of reaching a charger. Actual range depends on conditions, vehicle behavior and battery state.",
 });

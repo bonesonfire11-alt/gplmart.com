@@ -29,5 +29,5 @@ export const asphaltCalculator = defineProject({
   ],
   faq: [["Does this include the gravel base?", "No. Use the gravel calculator for the base layer."], ["Can it estimate cold patch bags?", "Use the weight in kilograms or pounds and divide by the bag weight."]],
   related: ["gravel", "concrete", "paver", "square-footage"],
-  references: [link("https://www.asphaltpavement.org/", "National Asphalt Pavement Association")],
+  references: [link("https://handbook.asphaltpavement.org/section/7-5-layer-thickness/", "National Asphalt Pavement Association handbook: layer thickness")],
 });

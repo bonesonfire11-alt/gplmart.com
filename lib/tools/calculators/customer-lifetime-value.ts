@@ -80,6 +80,9 @@ export const customerLifetimeValueCalculator = {
   ],
   relatedCalculators: ["customer-acquisition-cost", "cpa", "break-even-roas", "profit-margin"],
   relatedArticles: [],
+  references: [
+    { href: "https://online.hbs.edu/blog/post/ltv-cac", label: "Harvard Business School Online: lifetime value and CAC" },
+  ],
   disclaimer: "This simplified CLV model is not a financial valuation. It does not discount future cash flow, model cohorts, churn curves, refunds or changing margins.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

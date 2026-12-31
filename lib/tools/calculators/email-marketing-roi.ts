@@ -63,6 +63,9 @@ export const emailMarketingRoiCalculator = {
   ],
   relatedCalculators: ["conversion-rate", "ctr", "google-ads-roi", "customer-lifetime-value"],
   relatedArticles: [],
+  references: [
+    { href: "https://mailchimp.com/solutions/calculate-email-sms-roi/", label: "Mailchimp: how to calculate email marketing ROI" },
+  ],
   disclaimer: "Email attribution and open tracking are imperfect. This scenario calculator does not measure incrementality, deliverability, spam placement or privacy-related tracking distortion.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

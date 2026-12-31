@@ -157,6 +157,9 @@ export const percentageCalculator = {
       description: "How discount percentages can obscure the real reference price.",
     },
   ],
+  references: [
+    { href: "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent", label: "OpenStax Prealgebra: applications of percent" },
+  ],
   disclaimer: "This calculator performs general percentage arithmetic. Always confirm which base value a real-world percentage uses.",
   lastReviewed: "2026-12-27",
 } satisfies CalculatorDefinition;

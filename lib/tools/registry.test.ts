@@ -43,6 +43,8 @@ describe("calculator registry integrity", () => {
       expect(tool.faq.length, tool.id).toBeGreaterThanOrEqual(2);
       expect(tool.relatedCalculators.length, tool.id).toBeGreaterThanOrEqual(2);
       expect(tool.workedExample.steps.length, tool.id).toBeGreaterThanOrEqual(2);
+      expect((tool.references ?? []).length, tool.id).toBeGreaterThan(0);
+      for (const reference of tool.references ?? []) expect(reference.href, `${tool.id} ${reference.label}`).toMatch(/^https:\/\//);
       const defaults = Object.fromEntries(tool.inputs.map((input) => [input.id, input.defaultValue]));
       for (const values of [defaults, { ...defaults, ...tool.exampleValues }]) {
         const result = runCalculator(tool, values);

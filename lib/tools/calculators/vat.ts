@@ -69,6 +69,9 @@ export const vatCalculator = {
   ],
   relatedCalculators: ["gst", "sales-tax", "discount", "profit-margin"],
   relatedArticles: [],
+  references: [
+    { href: "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm", label: "European Commission: VAT rules and rates" },
+  ],
   disclaimer: "VAT rates, exemptions, reduced categories, input recovery and cross-border rules vary. This calculator performs arithmetic only and is not tax advice.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

@@ -61,7 +61,7 @@ export const googleAdsRoiCalculator = {
   ],
   relatedCalculators: ["roas", "break-even-roas", "cpc", "cpa"],
   relatedArticles: [],
-  references: [{ href: "https://support.google.com/google-ads/", label: "Google Ads Help Center" }],
+  references: [{ href: "https://support.google.com/google-ads/answer/6270625?hl=en", label: "Google Ads Help: conversion tracking data" }],
   disclaimer: "This is a scenario model, not a Google forecast. Attribution, conversion definitions, margin and incrementality affect whether apparent ROI represents real business value.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

@@ -75,6 +75,9 @@ export const ctrCalculator = {
   ],
   relatedCalculators: ["cpm", "cpc", "conversion-rate", "facebook-ads-cost"],
   relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/2615875?hl=en", label: "Google Ads Help: clickthrough rate definition" },
+  ],
   disclaimer: "CTR definitions differ across platforms and placements. This tool performs arithmetic but does not benchmark creative quality or predict delivery.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

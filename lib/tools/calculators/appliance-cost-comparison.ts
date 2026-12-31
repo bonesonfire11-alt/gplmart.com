@@ -35,6 +35,6 @@ export const applianceCostComparisonCalculator = defineTool({
   ],
   faq: [["Can I compare appliances with different capabilities?", "You can, but the result is only a cost comparison. Capacity, performance, noise, size and features may make two products non-equivalent."], ["Why is the efficient model not always the winner?", "Efficiency savings may be too small or the ownership period too short to recover a higher purchase price. The table makes that trade-off explicit."]],
   related: ["electricity-bill", "kwh-consumption", "led-energy-savings", "standby-power-cost"],
-  references: [link("https://www.pubs.ext.vt.edu/2901/2901-9014/2901-9014.html", "Virginia Cooperative Extension: estimating appliance energy use"), link("https://www.ftc.gov/business-guidance/resources/energyguide-labeling-faqs-appliance-manufacturers", "US FTC: EnergyGuide appliance labels")],
+  references: [link("https://www.pubs.ext.vt.edu/2901/2901-9014/2901-9014.html", "Virginia Cooperative Extension: estimating appliance energy use"), link("https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf", "Energy.gov Energy Saver guide: EnergyGuide labels and appliance operating costs")],
   disclaimer: "A cost-of-ownership scenario, not a product recommendation or financial advice. Prices, reliability, usage and electricity tariffs are user assumptions.",
 });

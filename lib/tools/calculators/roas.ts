@@ -82,6 +82,9 @@ export const roasCalculator = {
   ],
   relatedCalculators: ["profit-margin", "break-even", "percentage"],
   relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/13405059?hl=en", label: "Google Ads Help: conversion value per cost" },
+  ],
   disclaimer:
     "Attribution models differ and may overstate or understate advertising-caused revenue. This calculator performs arithmetic only; validate measurement quality before making budget decisions.",
   lastReviewed: "2026-12-27",

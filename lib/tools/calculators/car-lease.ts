@@ -35,6 +35,6 @@ export const carLeaseCalculator = defineTool({
   ],
   faq: [["What is the APR equivalent of a money factor?", "Multiply the money factor by 2,400 for a rough APR comparison. It is a conversion shortcut, not a lender disclosure."], ["Does this include mileage charges?", "No. Excess-mileage, wear, disposition, purchase-option and early-termination charges are contract-specific and not estimated here."]],
   related: ["car-loan", "car-depreciation", "car-ownership-cost", "loan-emi"],
-  references: [link("https://consumer.ftc.gov/articles/financing-or-leasing-car", "US FTC: financing or leasing a car"), link("https://www.consumerfinance.gov/consumer-tools/auto-loans/", "CFPB auto financing resources")],
+  references: [link("https://www.federalreserve.gov/pubs/Leasing/resource/consider/ongoing_info6.htm", "Federal Reserve: lease rent charges and money factors"), link("https://www.consumerfinance.gov/consumer-tools/auto-loans/", "CFPB auto financing resources")],
   disclaimer: "A simplified lease estimate, not a lease offer or financial advice. Verify the full lease worksheet, tax treatment, mileage allowance and end-of-lease charges.",
 });

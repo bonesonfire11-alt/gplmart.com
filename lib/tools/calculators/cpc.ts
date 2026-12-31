@@ -76,6 +76,9 @@ export const cpcCalculator = {
   ],
   relatedCalculators: ["ctr", "cpm", "conversion-rate", "cpa"],
   relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/116495?hl=en", label: "Google Ads Help: cost-per-click definition" },
+  ],
   disclaimer: "CPC scenarios are not auction forecasts. Platform click definitions and analytics sessions may differ, and costs can change as delivery scales.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

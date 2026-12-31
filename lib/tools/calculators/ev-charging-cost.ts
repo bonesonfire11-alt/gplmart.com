@@ -35,6 +35,6 @@ export const evChargingCostCalculator = defineTool({
   ],
   faq: [["Why is public charging sometimes much more expensive?", "Public networks include equipment, land, payment, demand and service costs, and may add session or idle fees. Enter the exact price structure rather than relying on averages."], ["Should I use gross or usable battery capacity?", "Usable capacity is the better input because state-of-charge percentages usually refer to the portion of the pack the vehicle makes available."]],
   related: ["ev-charging-time", "ev-range", "ev-vs-petrol-cost", "time-of-use-cost"],
-  references: [link("https://afdc.energy.gov/fuels/electricity-charging-home", "US DOE AFDC: charging at home"), link("https://www.fueleconomy.gov/feg/evsbs.shtml", "FuelEconomy.gov electric vehicle information")],
+  references: [link("https://afdc.energy.gov/fuels/electricity-charging-home", "US DOE AFDC: charging at home"), link("https://www.epa.gov/fueleconomy/text-version-electric-vehicle-label", "US EPA: electric vehicle label and kWh per 100 miles")],
   disclaimer: "An estimate using editable prices and efficiency. Vehicle limitations, network pricing, taxes, session fees and charging losses can change actual cost.",
 });

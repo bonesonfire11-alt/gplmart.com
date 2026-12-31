@@ -29,6 +29,6 @@ export const fuelEconomyCalculator = defineTool({
   ],
   faq: [["Why is imperial MPG higher than US MPG?", "An imperial gallon is larger than a US gallon, so the same vehicle travels more miles per imperial gallon even though its actual fuel consumption is unchanged."], ["Which number is better for comparing vehicles?", "Use the same unit for both vehicles. L/100 km moves downward as efficiency improves, while MPG and km/L move upward."]],
   related: ["fuel-cost", "car-ownership-cost", "ev-vs-petrol-cost", "car-depreciation"],
-  references: [link("https://www.fueleconomy.gov/feg/calculator/fuelcalculator.jsp", "FuelEconomy.gov fuel calculator"), link("https://www.nist.gov/pml/special-publication-811", "NIST unit conversion guide")],
+  references: [link("https://www.epa.gov/fueleconomy", "US EPA: fuel economy information"), link("https://www.nist.gov/pml/special-publication-811", "NIST unit conversion guide")],
   disclaimer: "A unit conversion and cost estimate. It does not certify official fuel-economy ratings or predict consumption for a future route.",
 });

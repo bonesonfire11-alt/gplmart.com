@@ -35,6 +35,6 @@ export const fuelCostCalculator = defineTool({
   ],
   faq: [["Are US and imperial MPG both supported?", "Yes. They are different because a US gallon is 3.785 L and an imperial gallon is 4.546 L. The result labels remain distinct."], ["Can I use it for a commute?", "Yes. Enter the one-way commute, choose round trip and set the number of commuting round trips per year."]],
   related: ["fuel-economy", "car-ownership-cost", "ev-vs-petrol-cost", "car-depreciation"],
-  references: [link("https://www.fueleconomy.gov/feg/drive.shtml", "FuelEconomy.gov: driving more efficiently"), link("https://www.eia.gov/petroleum/gasdiesel/", "US EIA gasoline and diesel information")],
+  references: [link("https://afdc.energy.gov/conserve/driving-behavior", "US DOE AFDC: efficient driving behavior"), link("https://www.eia.gov/petroleum/gasdiesel/", "US EIA gasoline and diesel information")],
   disclaimer: "A trip-cost estimate from editable assumptions. Actual fuel use, tolls, parking and prices vary by route, vehicle and conditions.",
 });

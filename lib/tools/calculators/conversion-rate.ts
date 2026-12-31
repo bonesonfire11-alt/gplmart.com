@@ -79,6 +79,9 @@ export const conversionRateCalculator = {
   ],
   relatedCalculators: ["ctr", "cpc", "cpa", "google-ads-roi"],
   relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/6270625?hl=en", label: "Google Ads Help: conversion tracking data" },
+  ],
   disclaimer: "The calculator performs ratio math only. It does not provide statistical confidence intervals or prove causation between page changes and conversion movement.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

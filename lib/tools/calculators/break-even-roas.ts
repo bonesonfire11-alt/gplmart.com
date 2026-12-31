@@ -70,6 +70,10 @@ export const breakEvenRoasCalculator = {
   ],
   relatedCalculators: ["roas", "google-ads-roi", "cpa", "dropshipping-profit"],
   relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/13405059?hl=en", label: "Google Ads Help: conversion value per cost" },
+    { href: "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin", label: "OpenStax Managerial Accounting: contribution margin" },
+  ],
   disclaimer: "Advertising profitability depends on attribution, margins, overhead, refunds, customer lifetime value and incrementality. This calculator does not prove that reported ad revenue was caused by ads.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

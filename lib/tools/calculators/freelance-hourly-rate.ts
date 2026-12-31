@@ -81,6 +81,9 @@ export const freelanceHourlyRateCalculator = {
   ],
   relatedCalculators: ["hourly-to-annual-salary", "profit-margin", "break-even", "sales-tax"],
   relatedArticles: [],
+  references: [
+    { href: "https://economicdevelopment.umw.edu/blog/2021/08/24/how-much-should-i-bill-for-services/", label: "University of Mary Washington Center for Economic Development: service-rate cost approach" },
+  ],
   disclaimer: "This is a planning model, not tax, accounting or employment advice. It does not calculate benefits, retirement contributions, insurance, overtime, late payment risk or jurisdiction-specific tax liability.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

@@ -38,6 +38,6 @@ export const evVsPetrolCostCalculator = defineTool({
   ],
   faq: [["Does this work for diesel as well as petrol?", "Yes. The fuel arithmetic is the same; enter diesel economy and price in the correct units."], ["What if the EV is cheaper to buy?", "Enter zero or a negative price difference. If it also costs less to operate, the break-even period is immediate in this simplified model."]],
   related: ["car-ownership-cost", "ev-charging-cost", "fuel-cost", "fuel-economy"],
-  references: [link("https://www.fueleconomy.gov/", "FuelEconomy.gov vehicle fuel-economy information"), link("https://afdc.energy.gov/vehicles/electric.html", "US DOE AFDC: electric vehicles")],
+  references: [link("https://afdc.energy.gov/fuels/electricity-benefits", "US DOE AFDC: electric vehicle benefits and efficiency"), link("https://afdc.energy.gov/vehicles/electric.html", "US DOE AFDC: electric vehicles")],
   disclaimer: "A simplified scenario, not a purchase recommendation or financial advice. Prices, incentives, depreciation, financing, insurance and real-world efficiency vary.",
 });

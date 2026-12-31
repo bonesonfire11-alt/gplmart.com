@@ -30,5 +30,5 @@ export const wallpaperCalculator = defineProject({
   ],
   faq: [["Are US double rolls handled?", "Yes. Enter the length actually on the roll you buy and its price."], ["Why are windows not deducted?", "Pieces around openings often cannot be reused while keeping the pattern aligned."]],
   related: ["paint", "square-footage", "drywall", "flooring"],
-  references: [link("https://wallcoverings.org/", "Wallcoverings Association")],
+  references: [link("https://www.wallcoverings.org/page/HowtoEstimate", "Wallcoverings Association: how to estimate")],
 });

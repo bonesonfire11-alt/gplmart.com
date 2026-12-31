@@ -80,6 +80,9 @@ export const cpaCalculator = {
   ],
   relatedCalculators: ["customer-acquisition-cost", "break-even-roas", "conversion-rate", "cpc"],
   relatedArticles: [],
+  references: [
+    { href: "https://support.google.com/google-ads/answer/13278730?hl=en", label: "Google Ads Help: cost per action definition" },
+  ],
   disclaimer: "CPA depends on conversion definitions and attribution. It is not proof of incremental customer acquisition or profitability.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

@@ -36,6 +36,6 @@ export const carLoanCalculator = defineTool({
   ],
   faq: [["Is this the lender's exact payment?", "It is an estimate. The lender's day-count, first-payment date, exact fees, taxes, add-ons and credit approval determine the final contract."], ["Why compare several terms?", "A longer term lowers the payment but usually increases total interest and extends the period when the loan balance can exceed the car's value."]],
   related: ["loan-emi", "car-lease", "car-depreciation", "car-ownership-cost"],
-  references: [link("https://www.consumerfinance.gov/consumer-tools/auto-loans/", "CFPB auto loan resources"), link("https://consumer.ftc.gov/articles/financing-or-leasing-car", "US FTC: financing or leasing a car")],
+  references: [link("https://www.consumerfinance.gov/consumer-tools/auto-loans/", "CFPB auto loan resources"), link("https://www.federalreserve.gov/pubs/leasing/resource/different/rate.htm", "Federal Reserve: vehicle-loan APR disclosure versus lease rates")],
   disclaimer: "An estimate, not a loan offer or financial advice. Lender calculations, taxes, credit approval, add-ons and payoff quotes control the real transaction.",
 });

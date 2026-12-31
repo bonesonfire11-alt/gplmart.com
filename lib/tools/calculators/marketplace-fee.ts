@@ -71,6 +71,10 @@ export const marketplaceFeeCalculator = {
   relatedArticles: [
     { href: "/blog/how-to-start-an-online-store-complete-guide", label: "Starting an Online Store in 2026", description: "Compare marketplace and owned-store economics before choosing a channel." },
   ],
+  references: [
+    { href: "https://sell.amazon.com/pricing", label: "Amazon seller pricing and referral fees" },
+    { href: "https://www.ebay.com/help/selling/fees-credits-invoices/fee-tables?id=4822", label: "eBay selling fee tables" },
+  ],
   disclaimer: "Marketplace rules change by category, region, account type and fulfillment method. Enter the fee schedule shown for your own listing; this calculator does not determine tax or legal compliance.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

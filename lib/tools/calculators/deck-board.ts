@@ -34,5 +34,5 @@ export const deckBoardCalculator = defineProject({
   ],
   faq: [["Why not simply divide deck area by board area?", "Row counting reflects that you cannot always join short offcuts into a row."], ["Can composite decking be used?", "Yes, using the manufacturer's width, gap and spacing."]],
   related: ["fence", "flooring", "square-footage", "concrete"],
-  references: [link("https://awc.org/", "American Wood Council")],
+  references: [link("https://awc.org/topic/decks/", "American Wood Council: deck construction resources")],
 });

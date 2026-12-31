@@ -70,7 +70,7 @@ export const adsenseRevenueCalculator = {
   ],
   relatedCalculators: ["cpm", "ctr", "cpc", "conversion-rate"],
   relatedArticles: [],
-  references: [{ href: "https://support.google.com/adsense/", label: "Google AdSense Help Center" }],
+  references: [{ href: "https://support.google.com/adsense/answer/112030?hl=en", label: "Google AdSense Help: page RPM" }],
   disclaimer: "This calculator does not use or predict Google AdSense account data. Revenue depends on auctions, geography, viewability, invalid traffic filtering, policy compliance and account-specific factors.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

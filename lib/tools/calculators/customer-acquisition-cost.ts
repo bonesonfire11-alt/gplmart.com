@@ -61,6 +61,10 @@ export const customerAcquisitionCostCalculator = {
   ],
   relatedCalculators: ["cpa", "customer-lifetime-value", "google-ads-roi", "break-even-roas"],
   relatedArticles: [],
+  references: [
+    { href: "https://openstax.org/books/principles-marketing/pages/15-5-sales-promotion-and-its-role-in-the-promotion-mix", label: "OpenStax Principles of Marketing: cost of customer acquisition" },
+    { href: "https://online.hbs.edu/blog/post/ltv-cac", label: "Harvard Business School Online: LTV/CAC ratio" },
+  ],
   disclaimer: "CAC inclusion rules vary by business. This calculator does not allocate overhead, measure payback timing or prove causality between spending and customer growth.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",

@@ -77,6 +77,9 @@ export const hourlyToAnnualSalaryCalculator = {
   ],
   relatedCalculators: ["freelance-hourly-rate", "break-even", "sales-tax", "percentage"],
   relatedArticles: [],
+  references: [
+    { href: "https://www.bls.gov/opub/hom/oews/concepts.htm", label: "US Bureau of Labor Statistics: wage concepts and 2,080-hour conversion" },
+  ],
   disclaimer: "This is a gross-pay conversion only. It does not calculate tax, overtime, benefits, deductions, holiday pay or local labor-rule compliance.",
   lastReviewed: "2026-12-28",
   addedAt: "2026-12-28",
