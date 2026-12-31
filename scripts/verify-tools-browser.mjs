@@ -410,6 +410,7 @@ try {
 }
 report.failures = failures;
 const output = process.env.TOOLS_REPORT || path.join(os.tmpdir(), "gplmart-tools-verification.json");
+fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(output, JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
 console.log(failures.length ? `FAILED with ${failures.length} problem(s)` : `Verification passed for ${calculators.length} calculators`);
