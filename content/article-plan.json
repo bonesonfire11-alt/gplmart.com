@@ -75,7 +75,7 @@
     "slug": "one-time-payment-software-that-replaces-subscriptions",
     "topic": "office-productivity",
     "type": "roundup",
-    "status": "pending",
+    "status": "done",
     "priority": "unique-angle",
     "seed": "one time payment software buy once",
     "angle": "The best software you can still buy once instead of renting: ranked picks across categories (office, photo, video, passwords, backup) with exact prices, update-policy honesty, and what you give up versus the subscription version."
@@ -2342,7 +2342,7 @@
     "type": "news",
     "seed": "Navigating the New Era of AI-Enabled Cyberattacks",
     "angle": "Discuss the recent warnings regarding AI-driven cyber threats and the necessity for organizations to update their incident response checklists. Provide a critical look at how businesses can distinguish between genuine security infrastructure and performative compliance measures in the face of evolving threats.\n\nTREND CONTEXT: this is a trending search right now (2000+ searches, trending in CA and possibly other countries). Reference coverage angles: Canada issues emergency checklist as it warns of AI-enabled cyberattacks | As data breaches become more common, expert offers protection tips | Deposit insurance head sorry for confusion caused by cyber-attack post. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "2000+",
     "trending": true,
