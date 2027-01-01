@@ -2366,7 +2366,7 @@
     "type": "news",
     "seed": "The Billion-Dollar Cost of Supply Chain Vulnerability",
     "angle": "Woolworths' massive revenue loss highlights the catastrophic financial impact of supply chain cyberattacks. Analyze how enterprise-level infrastructure failures ripple through national economies and discuss the urgent need for zero-trust architectures in retail logistics.\n\nTREND CONTEXT: this is a trending search right now (5000+ searches, trending in AU and possibly other countries). Reference coverage angles: Australia's Albanese vows to protect supply chains amid wave of cyberattacks | Australia says criminal groups, not state actors, are behind a wave of cyberattacks | Woolworths Lost Revenue Seen Soaring Past A$1 Billion After Hack. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "5000+",
     "trending": true,
