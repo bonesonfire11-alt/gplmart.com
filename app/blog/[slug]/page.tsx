@@ -139,7 +139,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   <Link href={`/authors/${author.slug}`} className="transition hover:text-accent">{author.name}</Link>
                 </p>
                 <p className="text-xs text-subtle">
-                  {author.role} &middot; {formatArticleDate(a.publishedAt)} &middot; {a.readMin} min read
+                  {author.role} &middot; {a.updatedAt ? `Updated ${formatArticleDate(a.updatedAt)}` : formatArticleDate(a.publishedAt)} &middot; {a.readMin} min read
                 </p>
               </div>
               <ShareLinks slug={a.slug} title={a.title} />
