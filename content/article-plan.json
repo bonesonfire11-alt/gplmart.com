@@ -688,9 +688,11 @@
     "slug": "best-vpn-services-tested-and-ranked",
     "type": "roundup",
     "topic": "vpn-privacy",
-    "seed": "best vpn services tested and ranked",
-    "angle": "Tested ranking: NordVPN, Surfshark, ExpressVPN, Proton. Speeds, streaming, audits, pricing. Winner per use case.",
-    "status": "done"
+    "seed": "best VPN services 2027",
+    "angle": "Refresh the flagship VPN ranking for 2027 around the exact searcher question. Lead with the best overall pick and who each alternative fits, compare real first-term and renewal pricing, speed/privacy trade-offs, streaming reliability, audits, and refund terms. Explain the ranking methodology transparently and include honest downsides for every pick.",
+    "status": "pending",
+    "priority": "gsc-demand",
+    "refresh": true
   },
   {
     "id": 34,
@@ -762,9 +764,11 @@
     "slug": "best-antivirus-software-tested-ranked",
     "type": "roundup",
     "topic": "security",
-    "seed": "best antivirus software tested ranked",
-    "angle": "Ranked: Bitdefender, Norton, Kaspersky, McAfee. Lab scores, system impact, pricing. Winner per user type.",
-    "status": "done"
+    "seed": "best antivirus software 2027",
+    "angle": "Refresh the flagship antivirus ranking for 2027 around the exact searcher question. Lead with the best overall pick, explain whether Defender is enough, compare protection, performance impact, renewal pricing, bundled extras, privacy trade-offs, and who each suite fits. Make the scoring methodology and honest downsides explicit.",
+    "status": "pending",
+    "priority": "gsc-demand",
+    "refresh": true
   },
   {
     "id": 42,

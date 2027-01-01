@@ -67,7 +67,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Article generation pipeline (critical knowledge)
 
 - `content/article-plan.json` items MUST have `seed` (human-readable topic) and `angle` (coverage instructions) — the Gemini prompt is built from these, NOT the slug. Items missing them generate off-topic freelance content. Never add seeds without both fields.
-- `priority: "gsc-demand"` items are measured Google Search Console demand and one jumps the queue each run; `priority: "unique-angle"` remains the differentiation lane.
+- `priority: "gsc-demand"` items are measured Google Search Console demand and one jumps the queue each run; `priority: "unique-angle"` remains the differentiation lane. A pending item with `refresh: true` deliberately rewrites an existing article at the same slug, preserves its original `publishedAt`, and sets `updatedAt`.
 - Generation: `ARTICLES_PER_RUN=5 node --env-file=.env.local scripts/generate-articles.mjs` (the `--env-file` is required locally).
 - Images: `node --env-file=.env.local scripts/generate-images.mjs` — needs a billing-enabled Gemini key (free tier has ZERO image quota). Articles fall back to SVG covers when no `-cover.jpg` exists.
 - Banned-phrase validation rejects ~40% of first attempts; failures retry next run automatically.

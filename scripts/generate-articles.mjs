@@ -384,6 +384,7 @@ function buildPrompt(item, sources = "", linkCatalog = [], seo = { keywords: [],
 
 TOPIC SEED: "${item.seed}"
 ANGLE TO COVER: ${item.angle}
+${item.refresh === true ? `REFRESH ASSIGNMENT: this rewrites an existing ranking page for the current year while preserving the same slug and search intent. Make the direct answer obvious in the first section, include a comparison table worth scanning, explain methodology and update-date context honestly, and prioritize the exact searcher question over generic background.` : ""}
 CATEGORY: ${TOPIC_LABELS[item.topic] || item.topic}
 ${TYPE_INSTRUCTIONS[item.type] || TYPE_INSTRUCTIONS.guide}
 ${sources ? `
@@ -527,7 +528,7 @@ async function main() {
     return;
   }
   const plan = JSON.parse(fs.readFileSync(PLAN_PATH, "utf8"));
-  const pending = plan.filter((p) => p.status === "pending" && !fs.existsSync(path.join(OUT_DIR, `${p.slug}.json`)));
+  const pending = plan.filter((p) => p.status === "pending" && (p.refresh === true || !fs.existsSync(path.join(OUT_DIR, `${p.slug}.json`))));
   if (!pending.length) {
     console.log("article plan exhausted - all articles generated.");
     return;
@@ -558,7 +559,9 @@ async function main() {
       const ta = TYPE_PRIORITY[a.type] ?? 9;
       const tb = TYPE_PRIORITY[b.type] ?? 9;
       if (ta !== tb) return ta - tb;
-      return priorityRank(a) - priorityRank(b);
+      const pr = priorityRank(a) - priorityRank(b);
+      if (pr !== 0) return pr;
+      return (a.refresh === true ? 0 : 1) - (b.refresh === true ? 0 : 1);
     });
   }
   const topicsList = Object.keys(byTopic).sort((a, b) => (doneCount[a] || 0) - (doneCount[b] || 0));
@@ -571,12 +574,17 @@ async function main() {
       break;
     }
   }
-  for (const tpc of topicsList) {
-    const gidx = byTopic[tpc].findIndex((p) => p.priority === "gsc-demand" && !picked.includes(p));
-    if (gidx >= 0 && picked.length < PER_RUN) {
-      picked.push(byTopic[tpc].splice(gidx, 1)[0]);
-      break;
+  let gscPicked = false;
+  for (const refreshWanted of [true, false]) {
+    for (const tpc of topicsList) {
+      const gidx = byTopic[tpc].findIndex((p) => p.priority === "gsc-demand" && !picked.includes(p) && (p.refresh === true) === refreshWanted);
+      if (gidx >= 0 && picked.length < PER_RUN) {
+        picked.push(byTopic[tpc].splice(gidx, 1)[0]);
+        gscPicked = true;
+        break;
+      }
     }
+    if (gscPicked) break;
   }
   let ti = 0;
   while (picked.length < PER_RUN && topicsList.some((t) => byTopic[t].length)) {
@@ -615,6 +623,11 @@ async function main() {
       report.failed.push(item.slug);
       continue;
     }
+    const outPath = path.join(OUT_DIR, `${item.slug}.json`);
+    let previous = null;
+    if (item.refresh === true && fs.existsSync(outPath)) {
+      try { previous = JSON.parse(fs.readFileSync(outPath, "utf8")); } catch {}
+    }
     // Stagger publish times with organic jitter (cumulative 35-95 min gaps) so
     // the feed reads as a human editorial rhythm, not a batch job.
     if (report.generated.length === 0) jitterCursor = 0;
@@ -628,7 +641,8 @@ async function main() {
       keywords: data.keywords || "",
       topic: item.topic,
       author: authorFor(item.topic),
-      publishedAt,
+      publishedAt: previous?.publishedAt || publishedAt,
+      ...(previous ? { updatedAt: new Date(now).toISOString() } : {}),
       ...(Array.isArray(data.takeaways) ? { takeaways: data.takeaways.filter((t) => typeof t === "string" && t.length > 20).slice(0, 5) } : {}),
       readMin: Math.max(6, Math.round((data._words || 2000) / 220)),
       sections: data.sections,
@@ -652,7 +666,7 @@ async function main() {
           }
         : {}),
     };
-    fs.writeFileSync(path.join(OUT_DIR, `${item.slug}.json`), JSON.stringify(article, null, 2));
+    fs.writeFileSync(outPath, JSON.stringify(article, null, 2));
     fs.writeFileSync(path.join(IMG_DIR, `${item.slug}.svg`), makeCover(article.title, item.topic, TYPE_COVER_LABELS[item.type]));
     item.status = "done";
     report.generated.push({ slug: item.slug, words: data._words, type: item.type });
