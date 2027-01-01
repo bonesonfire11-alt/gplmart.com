@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-31T21:57:59.808Z",
-  "generated": 2,
-  "failed": [],
+  "date": "2027-01-01T18:17:31.176Z",
+  "generated": 1,
+  "failed": [
+    "blender-vs-paid-3d-software-can-free-compete"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "samsung-sk-hynix-semiconductor-market-volatility",
-        "words": 2144,
+        "slug": "waymo-autonomous-fleet-operational-glitch",
+        "words": 1981,
         "type": "news"
-      },
-      {
-        "slug": "chatgpt-plus-review-worth-20-dollars",
-        "words": 2438,
-        "type": "review"
       }
     ],
-    "failed": []
+    "failed": [
+      "blender-vs-paid-3d-software-can-free-compete"
+    ]
   }
 }

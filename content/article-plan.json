@@ -2660,7 +2660,7 @@
     "type": "news",
     "seed": "Waymo Fleet Congestion Highlights Algorithmic Limitations in Urban Environments",
     "angle": "A recent incident involving nearly 30 Waymo vehicles converging on a single residential address in Miami exposes potential vulnerabilities in autonomous fleet management systems. Discuss the implications for urban planning and the necessity of more robust edge-case handling in AI-driven navigation software.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in CA and possibly other countries). Reference coverage angles: A Florida homeowner stepped outside her house overnight to discover nearly 30 self-driving Waymo vehicles | Driverless Waymo cars block Miami-Dade home after app mix-up | Nearly 30 driverless Waymo cars line up outside Miami woman's home at 2 am; Google apologises, clarifies:. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,
