@@ -36,6 +36,8 @@ const FORCE = process.argv.includes("--force");
 const ONLY_SLUG = (process.argv.find((a) => a.startsWith("--slug=")) || "").split("=")[1] || null;
 // One mid-article image is the editorial standard for pieces this length.
 const INLINE_SECTION_INDEXES = [2];
+const IMAGE_TIMEOUT_MS = Number(process.env.CF_IMAGE_TIMEOUT_MS) || 180_000;
+const BRIEF_TIMEOUT_MS = Number(process.env.GEMINI_BRIEF_TIMEOUT_MS) || 30_000;
 
 const STYLE =
   "Editorial magazine photograph, warm natural light, shallow depth of field, photorealistic, premium publication quality, muted warm color grade. The scene contains zero text-like marks: no paper, notebooks, packaging, screens or signs anywhere in frame; never render letters, words, numbers, handwriting, keyboards with visible key labels, or logos. Screens if present are pure soft blurred color glow only. No people looking at the camera.";
@@ -88,6 +90,7 @@ async function sectionBrief(article, sectionIndex) {
           }],
           generationConfig: { temperature: 0.6, maxOutputTokens: 120 },
         }),
+        signal: AbortSignal.timeout(BRIEF_TIMEOUT_MS),
       },
     );
     if (!res.ok) return null;
@@ -121,6 +124,7 @@ async function productBrief(product) {
           }],
           generationConfig: { temperature: 0.7, maxOutputTokens: 120 },
         }),
+        signal: AbortSignal.timeout(BRIEF_TIMEOUT_MS),
       },
     );
     if (!res.ok) return null;
@@ -231,7 +235,7 @@ async function generateImage(prompt, outPath, auth, { square = false } = {}) {
         method: "POST",
         headers: { Authorization: `Bearer ${auth.token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ prompt, steps: 4 }),
-        signal: AbortSignal.timeout(180_000),
+        signal: AbortSignal.timeout(IMAGE_TIMEOUT_MS),
       });
       if (res.status === 401 || res.status === 403) {
         if (auth.wrangler && attempt === 0 && refreshWrangler()) {
@@ -318,14 +322,15 @@ async function main() {
     const jobs = [{ out: path.join(IMG_DIR, `${article.slug}-cover.jpg`), prompt: coverPrompt(article), label: "cover" }];
     for (const idx of INLINE_SECTION_INDEXES) {
       if (article.sections?.length > idx + 2) {
-        jobs.push({ out: path.join(IMG_DIR, `${article.slug}-inline-${idx}.jpg`), prompt: await inlinePrompt(article, idx), label: `inline-${idx}` });
+        jobs.push({ out: path.join(IMG_DIR, `${article.slug}-inline-${idx}.jpg`), sectionIndex: idx, label: `inline-${idx}` });
       }
     }
 
     for (const job of jobs) {
       if (!FORCE && fs.existsSync(job.out)) { skipped++; continue; }
       console.log(`generating ${job.label}: ${article.slug}`);
-      const result = await generate(job.prompt, job.out);
+      const prompt = job.prompt || await inlinePrompt(article, job.sectionIndex);
+      const result = await generate(prompt, job.out);
       if (result === "ok") { made++; console.log(`  ok - ${job.out}`); }
       else if (result === "quota") { quotaStop = true; console.log("  all accounts quota-exhausted - free tiers reset daily"); break; }
       else failed++;
