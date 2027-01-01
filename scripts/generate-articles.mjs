@@ -549,17 +549,16 @@ async function main() {
     }
   }
   // Within each topic: buyer-intent types first (reviews/comparisons are the
-  // monetization inventory), then unique-angle seeds ahead of standard ones
-  // within the same type - differentiation without starving reviews.
+  // monetization inventory), then demand-backed and unique-angle seeds ahead of
+  // standard ones within the same type - differentiation without starving reviews.
   const TYPE_PRIORITY = { review: 0, comparison: 1, roundup: 2, guide: 3, explainer: 4, news: 5 };
+  const priorityRank = (p) => p.priority === "gsc-demand" ? 0 : p.priority === "unique-angle" ? 1 : 2;
   for (const t of Object.keys(byTopic)) {
     byTopic[t].sort((a, b) => {
       const ta = TYPE_PRIORITY[a.type] ?? 9;
       const tb = TYPE_PRIORITY[b.type] ?? 9;
       if (ta !== tb) return ta - tb;
-      const pa = a.priority === "unique-angle" ? 0 : 1;
-      const pb = b.priority === "unique-angle" ? 0 : 1;
-      return pa - pb;
+      return priorityRank(a) - priorityRank(b);
     });
   }
   const topicsList = Object.keys(byTopic).sort((a, b) => (doneCount[a] || 0) - (doneCount[b] || 0));
@@ -569,6 +568,13 @@ async function main() {
     const tidx = byTopic[tpc].findIndex((p) => p.priority === "trending");
     if (tidx >= 0) {
       picked.push(byTopic[tpc].splice(tidx, 1)[0]);
+      break;
+    }
+  }
+  for (const tpc of topicsList) {
+    const gidx = byTopic[tpc].findIndex((p) => p.priority === "gsc-demand" && !picked.includes(p));
+    if (gidx >= 0 && picked.length < PER_RUN) {
+      picked.push(byTopic[tpc].splice(gidx, 1)[0]);
       break;
     }
   }

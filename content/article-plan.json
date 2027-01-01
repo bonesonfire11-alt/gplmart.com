@@ -735,7 +735,8 @@
     "topic": "vpn-privacy",
     "seed": "expressvpn vs nordvpn premium vpn compared",
     "angle": "Is the premium worth it: speed, apps, router support, price. Clear verdict with pros/cons.",
-    "status": "pending"
+    "status": "dropped",
+    "dropReason": "duplicate of expressvpn-vs-nordvpn search intent"
   },
   {
     "id": 39,
@@ -753,7 +754,8 @@
     "topic": "vpn-privacy",
     "seed": "best vpn for streaming netflix hulu tested",
     "angle": "Streaming-focused ranking: unblocking reliability for Netflix, Hulu, BBC iPlayer, speeds for 4K.",
-    "status": "pending"
+    "status": "pending",
+    "priority": "gsc-demand"
   },
   {
     "id": 41,
@@ -1068,7 +1070,8 @@
     "topic": "developer-tools",
     "seed": "cursor vs github copilot which ai coder",
     "angle": "The two leaders compared: agentic capability, editor experience, pricing, who each suits. Pros/cons.",
-    "status": "pending"
+    "status": "pending",
+    "priority": "gsc-demand"
   },
   {
     "id": 76,
@@ -1392,7 +1395,8 @@
     "topic": "open-source",
     "seed": "best free video editing software open source",
     "angle": "Open-source editors ranked: Kdenlive, Shotcut, OpenShot, Olive - plus DaVinci Resolve free tier compared. Real capability assessment.",
-    "status": "pending"
+    "status": "pending",
+    "priority": "gsc-demand"
   },
   {
     "id": 112,
@@ -1789,7 +1793,7 @@
     "topic": "security",
     "seed": "Malwarebytes Premium review",
     "angle": "Review Malwarebytes Premium - the cleanup tool everyone knows, but as a full-time antivirus replacement? Test real-time protection, ransomware layer, what it misses versus full suites, and who should run it alongside Defender instead of replacing anything.",
-    "priority": "standard",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
@@ -1811,12 +1815,12 @@
     "status": "pending"
   },
   {
-    "slug": "protonvpn-review-2026",
+    "slug": "protonvpn-review-2027",
     "type": "review",
     "topic": "vpn-privacy",
-    "seed": "ProtonVPN review",
+    "seed": "ProtonVPN review 2027",
     "angle": "Review ProtonVPN - Swiss jurisdiction, open-source apps, the best free tier in the business. Test the paid tier speeds, Secure Core architecture, streaming support, and whether privacy purists should pay or just use the free plan.",
-    "priority": "standard",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
@@ -1843,7 +1847,7 @@
     "topic": "vpn-privacy",
     "seed": "ExpressVPN vs NordVPN",
     "angle": "The two most expensive mainstream VPNs head to head - speeds tested on the same connection, streaming unblocking reliability, audits and ownership history, app quality, and the blunt verdict on which one deserves the premium price.",
-    "priority": "standard",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
@@ -1874,21 +1878,21 @@
     "status": "done"
   },
   {
-    "slug": "norton-360-review-2026",
+    "slug": "norton-360-review-2027",
     "type": "review",
     "topic": "security",
-    "seed": "Norton 360 review",
+    "seed": "Norton 360 review 2027",
     "angle": "Review Norton 360 Deluxe - the best-known antivirus brand with genuinely excellent protection, buried under aggressive renewal pricing and upsell popups. Cover real protection scores, the VPN inclusion, the renewal price shock, and how to buy it right.",
-    "priority": "standard",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
-    "slug": "mcafee-review-2026",
+    "slug": "mcafee-total-protection-review-2027",
     "type": "review",
     "topic": "security",
-    "seed": "McAfee Total Protection review",
+    "seed": "McAfee Total Protection review 2027",
     "angle": "Review McAfee Total Protection - solid protection that comes preinstalled everywhere, which is exactly why people distrust it. Cover what the tests actually say, the performance impact, the auto-renewal trap, and whether uninstalling it is the right move.",
-    "priority": "standard",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
@@ -2059,7 +2063,7 @@
     "topic": "security",
     "seed": "best antivirus for windows 11",
     "angle": "Rank the best antivirus for Windows 11 specifically - whether Defender is enough for most people, what paid suites actually add, performance impact measured, and the honest answer for different user types.",
-    "priority": "standard",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
@@ -2108,12 +2112,12 @@
     "status": "pending"
   },
   {
-    "slug": "best-free-vpn-services-2026",
+    "slug": "best-free-vpn-services-2027",
     "type": "roundup",
     "topic": "vpn-privacy",
-    "seed": "best free VPN services",
+    "seed": "best free VPN services 2027",
     "angle": "Rank the few free VPNs that are actually safe - the ones with real business models that do not sell your data, their honest limits, and when free is fine versus when you must pay. Building on what we know about free VPN economics.",
-    "priority": "standard",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
@@ -2122,7 +2126,7 @@
     "topic": "video-creativity",
     "seed": "best video editing software for beginners",
     "angle": "Rank the best video editors for true beginners - the ones you can learn in a weekend, what free tiers actually include, export watermark gotchas, and the upgrade path when you outgrow them.",
-    "priority": "standard",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
@@ -2135,21 +2139,21 @@
     "status": "pending"
   },
   {
-    "slug": "norton-vs-mcafee-2026",
+    "slug": "norton-vs-mcafee-2027",
     "type": "comparison",
     "topic": "security",
-    "seed": "Norton vs McAfee",
-    "angle": "The two legacy antivirus giants compared head to head: detection rates, system impact, the renewal pricing games both play, bundle bloat, and which one deserves your money in 2026 - or whether neither does.",
-    "priority": "standard",
+    "seed": "Norton vs McAfee 2027",
+    "angle": "The two legacy antivirus giants compared head to head: detection rates, system impact, the renewal pricing games both play, bundle bloat, and which one deserves your money in 2027 - or whether neither does.",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
-    "slug": "bitdefender-vs-norton-2026",
+    "slug": "bitdefender-vs-norton-2027",
     "type": "comparison",
     "topic": "security",
-    "seed": "Bitdefender vs Norton",
+    "seed": "Bitdefender vs Norton 2027",
     "angle": "The independent-testing champion versus the market-share king: lab scores, real-world protection, system slowdown, privacy track records, and honest pricing math over three years.",
-    "priority": "standard",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
@@ -2189,12 +2193,12 @@
     "status": "pending"
   },
   {
-    "slug": "protonvpn-vs-nordvpn-2026",
+    "slug": "protonvpn-vs-nordvpn-2027",
     "type": "comparison",
     "topic": "vpn-privacy",
-    "seed": "Proton VPN vs NordVPN",
+    "seed": "Proton VPN vs NordVPN 2027",
     "angle": "Privacy-jurisdiction purism versus mainstream performance: Swiss laws and open-source apps versus NordVPN speed and features - audited no-logs claims compared, streaming performance, and honest trade-offs.",
-    "priority": "standard",
+    "priority": "gsc-demand",
     "status": "pending"
   },
   {
@@ -2845,5 +2849,23 @@
       "https://www.yahoo.com/entertainment/movies/articles/netflix-brings-james-bond-2027-223012009.html",
       "https://beritajejaring.co.id/en/netflix-take-january-2027-release"
     ]
+  },
+  {
+    "slug": "best-cheap-vpn-2027",
+    "type": "roundup",
+    "topic": "vpn-privacy",
+    "seed": "best cheap VPN 2027",
+    "angle": "Rank the best low-cost VPNs without recommending unsafe free services. Compare real renewal pricing, device limits, streaming performance, audits, refund terms, and which cheap plans are actually worth paying for.",
+    "priority": "gsc-demand",
+    "status": "pending"
+  },
+  {
+    "slug": "best-vpn-for-windows-2027",
+    "type": "roundup",
+    "topic": "vpn-privacy",
+    "seed": "best VPN for Windows 2027",
+    "angle": "Windows-specific VPN ranking focused on app stability, kill-switch behavior, speed loss, split tunneling, streaming support, privacy policy, and honest pricing. Explain which pick suits casual users, remote workers, and power users.",
+    "priority": "gsc-demand",
+    "status": "pending"
   }
 ]
