@@ -1482,7 +1482,7 @@
     "topic": "open-source",
     "seed": "blender vs paid 3d software can free compete",
     "angle": "Blender against Maya/3ds Max/Cinema 4D: capability, industry adoption, learning resources. The open-source success story honestly assessed. Pros/cons.",
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": 122,
@@ -2780,6 +2780,70 @@
       "https://collider.com/criminal-series-premiere-airdate/",
       "https://www.cilfm.com/2026/12/30/charlie-hunnam-and-emilia-clarke-star-in-trailer-for-prime-videos-criminal/",
       "https://www.imdb.com/news/ni66170733/?ref_=ttnw_art_perm"
+    ]
+  },
+  {
+    "slug": "china-ai-safety-regulations-global-impact",
+    "topic": "ai-tools",
+    "type": "news",
+    "seed": "China’s Proposed AI Safety Laws: Implications for Global Model Development",
+    "angle": "China has introduced draft legislation aimed at curbing runaway AI models and mandating control over extreme risks. Analyze how these regulatory requirements compare to existing US and EU frameworks and what this means for multinational AI developers operating in both markets.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in GB and possibly other countries). Reference coverage angles: China threatens to destroy AI if it goes rogue | China proposes law to curb runaway AI models, raising hope of US safety pact | China calls on AI developers to ‘control extreme risks’. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.telegraph.co.uk/business/2027/01/01/china-threatens-to-destroy-ai-if-it-goes-rogue/",
+      "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+      "https://www.ft.com/content/7d4760de-a28f-4aba-804f-4adae6beb946?syn-25a6b1a6=1"
+    ]
+  },
+  {
+    "slug": "samsung-galaxy-s27-ultra-design-analysis",
+    "topic": "mobile-apps",
+    "type": "news",
+    "seed": "Samsung Galaxy S27 Ultra: Evaluating Hardware Shifts and Market Positioning",
+    "angle": "Leaked dummy units of the S27 Ultra suggest significant design changes and potential regression in zoom capabilities. Provide a critical analysis of whether these hardware trade-offs align with current consumer demands or if Samsung is prioritizing aesthetics over functional performance.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in CA and possibly other countries). Reference coverage angles: Galaxy S27 Ultra and Galaxy S27 Pro dummy units show off Samsung's new design - GSMArena.com news | Galaxy S27 Ultra Release Date: Leaker Says 3x Zoom Looks 'Even Worse' | Galaxy S27 Ultra vs Galaxy S26 Ultra: Should You Upgrade?. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "200+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.gsmarena.com/galaxy_s27_ultra_and_galaxy_s27_pro_dummy_units_show_off_samsungs_new_design-news-76135.php",
+      "https://www.forbes.com/sites/paulmonckton/2026/12/30/samsung-galaxy-s27-ultra-3x-zoom-leak/",
+      "https://sammyguru.com/galaxy-s27-ultra-vs-galaxy-s26-ultra/"
+    ]
+  },
+  {
+    "slug": "twitch-24-7-rerun-controversy",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "seed": "The Economics of Twitch Reruns: Platform Integrity vs. Creator Revenue",
+    "angle": "Twitch is facing internal and external pressure regarding the proliferation of 24/7 automated rerun channels. Examine the impact of these channels on platform discoverability and whether Twitch needs to implement stricter algorithmic or policy-based controls to protect live-streamer engagement.\n\nTREND CONTEXT: this is a trending search right now (100+ searches, trending in AU and possibly other countries). Reference coverage angles: Twitch streamers rake in thousands from 24/7 reruns dubbed “free money” | Old streams, new money | Why does Asmongold want Twitch to ban 24/7 rerun channels? Streamer explains how they are harming the pla. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "100+",
+    "trending": true,
+    "sourceUrls": [
+      "https://www.dexerto.com/twitch/twitch-streamers-rake-in-thousands-from-24-7-reruns-dubbed-free-money-3440050/",
+      "https://www.tubefilter.com/newsletter/old-streams-new-money/",
+      "https://timesofindia.indiatimes.com/world/us-streamers/why-does-asmongold-want-twitch-to-ban-24/7-rerun-channels-streamer-explains-how-they-are-harming-the-platform/articleshow/137204253.cms"
+    ]
+  },
+  {
+    "slug": "netflix-heist-thriller-release-strategy",
+    "topic": "streaming-entertainment",
+    "type": "news",
+    "seed": "Netflix Content Strategy: The Impact of High-Profile Heist Thrillers",
+    "angle": "Netflix is aggressively scheduling high-budget heist thrillers featuring A-list talent to anchor its quarterly release slate. Analyze how this strategy serves to maintain subscriber retention in a competitive streaming landscape and the role of exclusive content in platform growth.\n\nTREND CONTEXT: this is a trending search right now (2000+ searches, trending in US and possibly other countries). Reference coverage angles: Robert Pattinson’s Very R-Rated Heist Thriller Sets Netflix Release Date | Netflix Brings In James Bond for New 2027 Heist Thriller Releasing in 3 Weeks | Netflix Sets January 15 Debut for Robert Pattinson Heist Thriller. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
+    "status": "pending",
+    "priority": "trending",
+    "traffic": "2000+",
+    "trending": true,
+    "sourceUrls": [
+      "https://collider.com/robert-pattinson-thriller-the-take-release-date-netflix-january-2027/",
+      "https://www.yahoo.com/entertainment/movies/articles/netflix-brings-james-bond-2027-223012009.html",
+      "https://beritajejaring.co.id/en/netflix-take-january-2027-release"
     ]
   }
 ]

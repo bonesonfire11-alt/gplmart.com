@@ -1,19 +1,19 @@
 {
-  "date": "2027-01-01T18:17:31.176Z",
+  "date": "2027-01-01T18:28:08.957Z",
   "generated": 1,
   "failed": [
-    "blender-vs-paid-3d-software-can-free-compete"
+    "majoras-mask-remake-development-realities"
   ],
   "detail": {
     "generated": [
       {
-        "slug": "waymo-autonomous-fleet-operational-glitch",
-        "words": 1981,
-        "type": "news"
+        "slug": "blender-vs-paid-3d-software-can-free-compete",
+        "words": 2239,
+        "type": "comparison"
       }
     ],
     "failed": [
-      "blender-vs-paid-3d-software-can-free-compete"
+      "majoras-mask-remake-development-realities"
     ]
   }
 }
