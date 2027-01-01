@@ -12,6 +12,7 @@
  *   GEMINI_API_KEY / GEMINI_API_KEYS - comma-separated keys, rotated per call
  *   GEMINI_MODEL     - default gemini-3.5-flash
  *   ARTICLES_PER_RUN - default 2
+ *   MAX_ARTICLES_PER_DAY - optional UTC-day cap across scheduled batches
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -23,6 +24,7 @@ const nextKey = () => API_KEYS[keyIdx++ % API_KEYS.length];
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
 const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-lite";
 const PER_RUN = Number(process.env.ARTICLES_PER_RUN || 2);
+const MAX_PER_DAY = Number(process.env.MAX_ARTICLES_PER_DAY || 0);
 
 const PLAN_PATH = "content/article-plan.json";
 const OUT_DIR = "content/articles";
@@ -521,6 +523,21 @@ async function coversOnly() {
   console.log("regenerated " + files.length + " covers");
 }
 
+function contentUnitsGeneratedToday() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (!fs.existsSync(OUT_DIR)) return 0;
+  let count = 0;
+  for (const file of fs.readdirSync(OUT_DIR)) {
+    if (!file.endsWith(".json")) continue;
+    try {
+      const article = JSON.parse(fs.readFileSync(path.join(OUT_DIR, file), "utf8"));
+      const dates = [article.publishedAt, article.updatedAt].filter(Boolean).map(String);
+      if (dates.some((value) => value.slice(0, 10) === today)) count++;
+    } catch {}
+  }
+  return count;
+}
+
 async function main() {
   if (process.argv.includes("--covers-only")) return coversOnly();
   if (!API_KEYS.length) {
@@ -532,6 +549,17 @@ async function main() {
   if (!pending.length) {
     console.log("article plan exhausted - all articles generated.");
     return;
+  }
+
+  let perRun = PER_RUN;
+  if (MAX_PER_DAY > 0) {
+    const generatedToday = contentUnitsGeneratedToday();
+    perRun = Math.min(PER_RUN, Math.max(0, MAX_PER_DAY - generatedToday));
+    if (perRun <= 0) {
+      console.log(`daily cap reached - ${generatedToday}/${MAX_PER_DAY} content units already generated today.`);
+      return;
+    }
+    if (perRun < PER_RUN) console.log(`daily cap active - limiting this batch to ${perRun} content unit(s).`);
   }
 
   // Round-robin across topics for category diversity. Topics with the fewest
@@ -578,7 +606,7 @@ async function main() {
   for (const refreshWanted of [true, false]) {
     for (const tpc of topicsList) {
       const gidx = byTopic[tpc].findIndex((p) => p.priority === "gsc-demand" && !picked.includes(p) && (p.refresh === true) === refreshWanted);
-      if (gidx >= 0 && picked.length < PER_RUN) {
+      if (gidx >= 0 && picked.length < perRun) {
         picked.push(byTopic[tpc].splice(gidx, 1)[0]);
         gscPicked = true;
         break;
@@ -587,7 +615,7 @@ async function main() {
     if (gscPicked) break;
   }
   let ti = 0;
-  while (picked.length < PER_RUN && topicsList.some((t) => byTopic[t].length)) {
+  while (picked.length < perRun && topicsList.some((t) => byTopic[t].length)) {
     const t = topicsList[ti % topicsList.length];
     if (byTopic[t].length) picked.push(byTopic[t].shift());
     ti++;
