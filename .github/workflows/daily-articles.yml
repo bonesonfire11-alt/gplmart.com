@@ -2,13 +2,12 @@ name: daily-articles
 
 on:
   schedule:
-    # 3 staggered runs x 2 articles = 6 articles/day at different times
+    # Two staggered batches target 2-3 articles/day while AdSense is reviewed:
+    # the first batch attempts 2 articles and the second attempts 1.
     # 13:30 UTC = 08:30 US Eastern (morning batch)
     - cron: "30 13 * * *"
     # 17:30 UTC = 12:30 US Eastern (midday batch)
     - cron: "30 17 * * *"
-    # 21:30 UTC = 16:30 US Eastern (afternoon batch)
-    - cron: "30 21 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -34,12 +33,21 @@ jobs:
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS || secrets.GEMINI_API_KEY }}
 
+      - name: Choose batch size
+        shell: bash
+        run: |
+          hour=$(date -u +%H)
+          if [ "$hour" = "13" ]; then
+            echo "ARTICLES_PER_RUN=2" >> "$GITHUB_ENV"
+          else
+            echo "ARTICLES_PER_RUN=1" >> "$GITHUB_ENV"
+          fi
+
       - name: Generate articles
         run: node scripts/generate-articles.mjs
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS || secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash' }}
-          ARTICLES_PER_RUN: ${{ vars.ARTICLES_PER_RUN || '2' }}
 
       - name: Install sharp for image processing
         run: npm install sharp --no-save --no-audit --no-fund
