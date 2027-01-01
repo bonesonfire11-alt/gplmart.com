@@ -611,7 +611,7 @@ async function main() {
     }
     // Stagger publish times with organic jitter (cumulative 35-95 min gaps) so
     // the feed reads as a human editorial rhythm, not a batch job.
-    if (idx === 0) jitterCursor = 0;
+    if (report.generated.length === 0) jitterCursor = 0;
     else jitterCursor += 35 + Math.floor(Math.random() * 61);
     const publishedAt = new Date(now + jitterCursor * 60_000).toISOString();
     const article = {
