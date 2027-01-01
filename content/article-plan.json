@@ -2478,7 +2478,7 @@
     "type": "news",
     "seed": "The Technical Hurdles of Modernizing Legacy Game Titles",
     "angle": "A former Nintendo developer has clarified why a Majora's Mask remake is unlikely, citing the high cost of modern graphical fidelity compared to past eras. Discuss the 'remake vs. remaster' dilemma in the gaming industry and why technical debt often prevents the modernization of beloved classics.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in GB and possibly other countries). Reference coverage angles: Zelda: Majora's Mask remake is unlikely, says ex-Nintendo dev, because unlike 26 years ago, \"there's no corners that they can cut\" after Ocarina of Time | Former Nintendo Dev Casts Doubt on Zelda: Majora's Mask Remake | Zelda: Majora's Mask remake is unlikely, says ex-Nintendo dev. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,

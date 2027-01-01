@@ -1,19 +1,15 @@
 {
-  "date": "2027-01-01T20:58:30.370Z",
+  "date": "2027-01-01T22:50:49.919Z",
   "generated": 1,
-  "failed": [
-    "best-vpn-services-tested-and-ranked"
-  ],
+  "failed": [],
   "detail": {
     "generated": [
       {
-        "slug": "cybersecurity-woolworths-billion-dollar-hack",
-        "words": 1727,
+        "slug": "majoras-mask-remake-development-realities",
+        "words": 2371,
         "type": "news"
       }
     ],
-    "failed": [
-      "best-vpn-services-tested-and-ranked"
-    ]
+    "failed": []
   }
 }
