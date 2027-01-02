@@ -1,15 +1,19 @@
 {
-  "date": "2027-01-01T22:50:49.919Z",
+  "date": "2027-01-02T19:00:45.771Z",
   "generated": 1,
-  "failed": [],
+  "failed": [
+    "best-vpn-services-tested-and-ranked"
+  ],
   "detail": {
     "generated": [
       {
-        "slug": "majoras-mask-remake-development-realities",
-        "words": 2371,
+        "slug": "china-ai-safety-regulations-global-impact",
+        "words": 2616,
         "type": "news"
       }
     ],
-    "failed": []
+    "failed": [
+      "best-vpn-services-tested-and-ranked"
+    ]
   }
 }

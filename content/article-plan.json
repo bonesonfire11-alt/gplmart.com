@@ -2796,7 +2796,7 @@
     "type": "news",
     "seed": "China’s Proposed AI Safety Laws: Implications for Global Model Development",
     "angle": "China has introduced draft legislation aimed at curbing runaway AI models and mandating control over extreme risks. Analyze how these regulatory requirements compare to existing US and EU frameworks and what this means for multinational AI developers operating in both markets.\n\nTREND CONTEXT: this is a trending search right now (200+ searches, trending in GB and possibly other countries). Reference coverage angles: China threatens to destroy AI if it goes rogue | China proposes law to curb runaway AI models, raising hope of US safety pact | China calls on AI developers to ‘control extreme risks’. Frame the article as timeless analysis of the development - do not use today/yesterday date-stamps.",
-    "status": "pending",
+    "status": "done",
     "priority": "trending",
     "traffic": "200+",
     "trending": true,
